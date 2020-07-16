@@ -1,0 +1,11 @@
+# Environment root files
+.env
+
+# Logs
+logs
+
+# Specific development
+www/api-ctb/vendor
+www/api-ctb/var
+
+www/web-ctb/node_modules
