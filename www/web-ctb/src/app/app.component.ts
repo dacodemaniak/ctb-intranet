@@ -6,5 +6,10 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'web-ctb';
+  public title = 'Centre Toulousain du Bénévolat';
+  public isSidenavOpened = false;
+
+  public toggleMenuVisibility(): void {
+    this.isSidenavOpened = !this.isSidenavOpened;
+  }
 }
