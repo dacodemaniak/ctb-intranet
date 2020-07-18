@@ -1,4 +1,6 @@
+import { environment } from './../environments/environment';
 import { Component } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
@@ -9,6 +11,9 @@ export class AppComponent {
   public title = 'Centre Toulousain du Bénévolat';
   public isSidenavOpened = false;
 
+  public constructor(private titleService: Title) {
+    this.titleService.setTitle(`${environment.appTitle}`)
+  }
   public toggleMenuVisibility(): void {
     this.isSidenavOpened = !this.isSidenavOpened;
   }
