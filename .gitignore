@@ -9,3 +9,6 @@ www/api-ctb/vendor
 www/api-ctb/var
 
 www/web-ctb/node_modules
+
+# Docker local database
+datas
