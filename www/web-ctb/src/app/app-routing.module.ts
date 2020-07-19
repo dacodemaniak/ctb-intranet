@@ -2,7 +2,21 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
 
-const routes: Routes = [];
+const routes: Routes = [
+  {
+    path: '',
+    redirectTo: 'association',
+    pathMatch: 'full'
+  },
+  {
+    path: 'association',
+    loadChildren: './core/modules/association/association.module#AssociationModule'
+  },
+  {
+    path: '**',
+    redirectTo: 'association'
+  }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
