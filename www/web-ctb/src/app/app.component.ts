@@ -12,7 +12,7 @@ export class AppComponent {
   public isSidenavOpened = false;
 
   public constructor(private titleService: Title) {
-    this.titleService.setTitle(`${environment.appTitle}`)
+    this.titleService.setTitle(`${environment.appTitle}`);
   }
   public toggleMenuVisibility(): void {
     this.isSidenavOpened = !this.isSidenavOpened;
