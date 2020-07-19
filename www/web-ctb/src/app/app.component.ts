@@ -1,4 +1,6 @@
+import { environment } from './../environments/environment';
 import { Component } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +8,13 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'web-ctb';
+  public title = 'Centre Toulousain du Bénévolat';
+  public isSidenavOpened = false;
+
+  public constructor(private titleService: Title) {
+    this.titleService.setTitle(`${environment.appTitle}`);
+  }
+  public toggleMenuVisibility(): void {
+    this.isSidenavOpened = !this.isSidenavOpened;
+  }
 }
