@@ -1,3 +1,4 @@
+import { MaterialModule } from './../../../shared/ui/material/material.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -9,7 +10,8 @@ import { AssociationListComponent } from './association-list/association-list.co
   declarations: [AssociationListComponent],
   imports: [
     CommonModule,
-    AssociationRoutingModule
+    AssociationRoutingModule,
+    MaterialModule
   ]
 })
 export class AssociationModule { }

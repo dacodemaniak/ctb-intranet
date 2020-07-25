@@ -10,6 +10,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
 @NgModule({
   declarations: [],
   imports: [
@@ -20,6 +22,7 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatIconModule,
     MatSidenavModule,
     MatTabsModule,
+    MatProgressSpinnerModule,
   ],
   exports: [
     MatToolbarModule,
@@ -28,6 +31,7 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatIconModule,
     MatSidenavModule,
     MatTabsModule,
+    MatProgressSpinnerModule,
   ]
 })
 export class MaterialModule { }
