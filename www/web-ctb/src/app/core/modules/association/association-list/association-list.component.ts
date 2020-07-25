@@ -1,3 +1,4 @@
+import { AssocationDataSource } from './../helpers/assocation-data-source';
 import { AssociationModel } from './../../../../shared/models/association-model';
 import { AssociationService } from './../../../../shared/services/association.service';
 import { environment } from './../../../../../environments/environment';
@@ -12,8 +13,12 @@ import { Observable } from 'rxjs';
 })
 export class AssociationListComponent implements OnInit {
 
-  public inProgress = true;
-  public associations$: Observable<AssociationModel[]>;
+  public dataSource: AssocationDataSource;
+  public displayedColumns: string[] = [
+    'nom',
+    'sigle',
+    'dateCreation'
+  ];
 
   constructor(
     private titleService: Title,
@@ -23,7 +28,8 @@ export class AssociationListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.associations$ = this.associationService.all();
+    this.dataSource = new AssocationDataSource(this.associationService);
+    this.dataSource.loadAssociations();
   }
 
 }

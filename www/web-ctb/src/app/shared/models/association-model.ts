@@ -30,6 +30,18 @@ export class AssociationModel implements Model<AssociationModel> {
 
   private dateArchivage: Date;
 
+  public getNom(): string {
+    return this.nom;
+  }
+
+  public getSigle(): string {
+    return this.sigle;
+  }
+
+  public getDateCreation(): Date {
+    return this.dateCreation;
+  }
+
   public deserialize(data: any): AssociationModel {
     const datas: any = data['hydra:member'];
     const me: AssociationModel = this;

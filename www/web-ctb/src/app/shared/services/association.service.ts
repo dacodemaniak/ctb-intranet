@@ -1,7 +1,7 @@
 import { AssociationModel } from './../models/association-model';
 import { environment } from './../../../environments/environment';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { take, map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 
@@ -18,9 +18,13 @@ export class AssociationService {
     ).pipe(
       take(1),
       map((response: any) => {
-        return response.map((association) => {
-          return new AssociationModel().deserialize(association);
-        });
+        if (response['hydra:totalItems'] > 0) {
+          return response.map((association) => {
+            return new AssociationModel().deserialize(association);
+          });
+        } else {
+          return [];
+        }
       })
     );
   }

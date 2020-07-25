@@ -1,1 +1,34 @@
-<mat-spinner *ngIf="associations$ | async"></mat-spinner>
+<div class="associations">
+  <div class="spinner-container" *ngIf="dataSource.loading$ | async">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <mat-table class="associations-table mat-elevation-z8" [dataSource]="dataSource">
+    <ng-container matColumnDef="nom">
+      <mat-header-cell *matHeaderCellDef>Nom</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        {{ association.getNom()}}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="sigle">
+      <mat-header-cell *matHeaderCellDef>Sigle</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        {{ association.getSigle()}}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="dateCreation">
+      <mat-header-cell *matHeaderCellDef>Date de création</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        {{ association.getDateCreation() }}
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+    <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+  </mat-table>
+</div>
+
+
