@@ -1,6 +1,7 @@
+import { AppInitService } from './shared/services/app-init.service';
 import { MaterialModule } from './shared/ui/material/material.module';
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule, APP_INITIALIZER } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -10,6 +11,12 @@ import { environment } from '../environments/environment';
 import { AssociationModule } from './core/modules/association/association.module';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
+
+export function initializeApp(appInitService: AppInitService): any {
+  return (): Promise<void> => {
+    return appInitService.init();
+  };
+}
 
 @NgModule({
   declarations: [
@@ -25,7 +32,16 @@ import { ReactiveFormsModule } from '@angular/forms';
     HttpClientModule,
     ReactiveFormsModule
   ],
-  providers: [],
+  providers: [
+    {
+      provide: APP_INITIALIZER,
+      useFactory: initializeApp,
+      deps: [
+        AppInitService
+      ],
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
