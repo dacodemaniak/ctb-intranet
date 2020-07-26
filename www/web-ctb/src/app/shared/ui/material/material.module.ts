@@ -12,6 +12,8 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 @NgModule({
   declarations: [],
@@ -25,6 +27,8 @@ import { MatTableModule } from '@angular/material/table';
     MatTabsModule,
     MatProgressSpinnerModule,
     MatTableModule,
+    MatPaginatorModule,
+    MatExpansionModule,
   ],
   exports: [
     MatToolbarModule,
@@ -35,6 +39,8 @@ import { MatTableModule } from '@angular/material/table';
     MatTabsModule,
     MatProgressSpinnerModule,
     MatTableModule,
+    MatPaginatorModule,
+    MatExpansionModule
   ]
 })
 export class MaterialModule { }

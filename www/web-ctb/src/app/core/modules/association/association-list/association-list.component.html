@@ -3,6 +3,8 @@
     <mat-spinner></mat-spinner>
   </div>
 
+  <app-association-panel></app-association-panel>
+
   <mat-table class="associations-table mat-elevation-z8" [dataSource]="dataSource">
     <ng-container matColumnDef="nom">
       <mat-header-cell *matHeaderCellDef>Nom</mat-header-cell>
@@ -29,6 +31,12 @@
 
     <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
   </mat-table>
+
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 15, 20]"
+    showFirstLastButtons
+  >
+  </mat-paginator>
 </div>
 
 
