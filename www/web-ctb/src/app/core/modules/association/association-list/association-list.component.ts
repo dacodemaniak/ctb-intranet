@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { AssocationDataSource } from './../helpers/assocation-data-source';
 import { AssociationModel } from './../../../../shared/models/association-model';
 import { AssociationService } from './../../../../shared/services/association.service';
@@ -20,9 +21,12 @@ export class AssociationListComponent implements OnInit {
     'dateCreation'
   ];
 
+  private navigationLinks: Map<string, Array<string>> = new Map<string, Array<string>>();
+
   constructor(
     private titleService: Title,
-    private associationService: AssociationService
+    private associationService: AssociationService,
+    private router: Router
     ) {
     this.titleService.setTitle(`${environment.appTitle} - Liste des Associations`);
   }
@@ -30,6 +34,14 @@ export class AssociationListComponent implements OnInit {
   ngOnInit(): void {
     this.dataSource = new AssocationDataSource(this.associationService);
     this.dataSource.loadAssociations();
+
+    this.navigationLinks.set('add', ['association', 'add']);
+  }
+
+  public navigateTo(target: string): void {
+    if (this.navigationLinks.has(target)) {
+      this.router.navigate(this.navigationLinks.get(target));
+    }
   }
 
 }

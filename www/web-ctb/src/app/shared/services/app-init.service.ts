@@ -9,7 +9,6 @@ export class AppInitService {
 
   public init(): Promise<void> {
     return new Promise((resolve) => {
-      console.log('Resolving app initialization');
       resolve();
     });
   }
