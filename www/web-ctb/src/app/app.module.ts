@@ -11,6 +11,7 @@ import { environment } from '../environments/environment';
 import { AssociationModule } from './core/modules/association/association.module';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
+import { RequiredFieldDirective } from './shared/directives/required-field.directive';
 
 export function initializeApp(appInitService: AppInitService): any {
   return (): Promise<void> => {
@@ -20,7 +21,7 @@ export function initializeApp(appInitService: AppInitService): any {
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
   ],
   imports: [
     BrowserModule,

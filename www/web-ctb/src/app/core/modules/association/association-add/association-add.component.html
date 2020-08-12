@@ -1,1 +1,82 @@
-<p>association-add works!</p>
+<form [formGroup]="associationForm">
+  <mat-tab-group mat-align-tabs="start">
+    <mat-tab label="Identité">
+      <fieldset>
+        <div class="flex-container">
+          <mat-form-field class="col-6">
+            <mat-label appRequiredField>Nom</mat-label>
+            <input matInput formControlName="nom">
+            <mat-hint align="start">Nom de l'association</mat-hint>
+            <mat-error *ngIf="getControl('nom').touched && getControl('nom').errors">
+              <span class="form-error" *ngIf="getControl('nom').hasError('required')">
+                Le nom de l'association ne peut être vide
+              </span>
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field class="col-6">
+            <mat-label>Sigle</mat-label>
+            <input matInput formControlName="sigle">
+            <mat-hint align="start">Sigle</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="flex-container">
+          <mat-form-field class="col-6">
+            <mat-label>Objet</mat-label>
+            <textarea matInput formControlName="objet"></textarea>
+            <mat-hint align="start">Objet</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="flex-container">
+          <mat-slide-toggle formControlName="accepteStagiaire" class="col-4">
+            Accepte des stagiaires
+          </mat-slide-toggle>
+          <mat-slide-toggle formControlName="participationForumAssociation" class="col-4">
+            Participe au Forum des Associations
+          </mat-slide-toggle>
+          <mat-slide-toggle formControlName="assocationPartenaire" class="col-4">
+            Association partenaire
+          </mat-slide-toggle>
+        </div>
+
+        <div class="flex-container">
+          <mat-form-field class="col-6">
+            <mat-label>Nb. Salariés</mat-label>
+            <input type="number" min="0" matInput formControlName="nbSalarie">
+            <mat-hint align="start">Salariés au sein de l'Association</mat-hint>
+          </mat-form-field>
+          <mat-form-field class="col-6">
+            <mat-label>Nb. Bénévoles</mat-label>
+            <input type="number" min="0" matInput formControlName="nbBenevoles">
+            <mat-hint align="start">Bénévoles au sein de l'Association</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="flex-container">
+          <mat-slide-toggle formControlName="cotisationBenevoleDemandee" class="col-6" (change)="toggleMontantCotisation()">
+            Cotisation bénévole demandée
+          </mat-slide-toggle>
+
+          <mat-form-field class="col-6">
+            <mat-label>Montant de la cotisation bénévole</mat-label>
+            <input type="number" min="0" matInput formControlName="montantCotisationBenevole">
+            <mat-hint align="start">En €</mat-hint>
+          </mat-form-field>
+        </div>
+      </fieldset>
+    </mat-tab>
+
+    <!-- Cotisations -->
+    <mat-tab label="Cotisations">
+      <div class="flex-container">
+        <mat-slide-toggle formControlName="cotisationCTB" class="col-6">
+            Cotisations CTB
+        </mat-slide-toggle>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+  <div class="validate">
+    <button mat-raised-button color="primary" [disabled]="associationForm.invalid">Valider</button>
+  </div>
+</form>

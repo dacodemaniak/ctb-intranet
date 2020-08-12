@@ -1,34 +1,79 @@
+import { ContactModel } from './contact-model';
 import { Model } from './model';
-export class AssociationModel implements Model<AssociationModel> {
-  private id: number;
+import { Field } from './../decorators/model-decorators';
 
+export class AssociationModel implements Model<AssociationModel> {
+  private id?: number;
+
+  @Field({
+    validators: [
+      'required'
+    ]
+  })
   private nom: string;
 
+  @Field()
   private sigle: string;
 
-  private nbSalarie: number;
+  @Field()
+  private nbSalarie = 0;
 
-  private nbBenevoles: number;
+  @Field()
+  private nbBenevoles = 0;
 
-  private cotisationBenevoleDemandee: boolean;
+  @Field()
+  private cotisationBenevoleDemandee = false;
 
-  private montantCotisationBenevole: number;
+  @Field({
+    isDisabled: true
+  })
+  private montantCotisationBenevole = 0;
 
-  private cotisationCTB: boolean;
+  @Field()
+  private cotisationCTB = false;
 
+  @Field()
   private objet: string;
 
-  private accepteStagiaire: boolean;
+  @Field()
+  private accepteStagiaire = false;
 
-  private participationForumAssociation: boolean;
+  @Field()
+  private participationForumAssociation = false;
 
-  private assocationPartenaire: boolean;
+  @Field()
+  private assocationPartenaire = false;
 
+  @Field()
   private dateCreation: Date;
 
-  private isActive: boolean;
+  @Field()
+  private isActive = true;
 
+  @Field()
   private dateArchivage: Date;
+
+  /**
+   * @todo Explore DI mechanism with TypeScript
+   */
+  @Field({
+    supportField: 'mainContact',
+    model: ContactModel
+  })
+  private mainContact: ContactModel;
+
+  /**
+   * @todo DI for associationContact
+   */
+  @Field({
+    supportField: 'associationContact',
+    model: ContactModel
+  })
+  private associationContact: ContactModel;
+
+  public constructor() {
+    this.dateCreation = new Date();
+  }
 
   public getNom(): string {
     return this.nom;
@@ -40,6 +85,11 @@ export class AssociationModel implements Model<AssociationModel> {
 
   public getDateCreation(): Date {
     return this.dateCreation;
+  }
+
+  public getValue(propertyName: string): any {
+    const me: AssociationModel = this;
+    return me[propertyName];
   }
 
   public deserialize(data: any): AssociationModel {
