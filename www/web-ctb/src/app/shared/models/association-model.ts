@@ -1,6 +1,7 @@
 import { ContactModel } from './contact-model';
 import { Model } from './model';
 import { Field } from './../decorators/model-decorators';
+import { ManyToOne } from './../decorators/many-to-one-decorator';
 
 export class AssociationModel implements Model<AssociationModel> {
   private id?: number;
@@ -56,7 +57,7 @@ export class AssociationModel implements Model<AssociationModel> {
   /**
    * @todo Explore DI mechanism with TypeScript
    */
-  @Field({
+  @ManyToOne({
     supportField: 'mainContact',
     model: ContactModel
   })
@@ -65,7 +66,7 @@ export class AssociationModel implements Model<AssociationModel> {
   /**
    * @todo DI for associationContact
    */
-  @Field({
+  @ManyToOne({
     supportField: 'associationContact',
     model: ContactModel
   })

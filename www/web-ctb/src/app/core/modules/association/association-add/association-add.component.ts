@@ -1,3 +1,5 @@
+import { Model } from './../../../../shared/models/model';
+import { entities } from './../../../../shared/decorators/many-to-one-decorator';
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { AssociationModel } from 'src/app/shared/models/association-model';
 import { Component, OnInit } from '@angular/core';
@@ -32,20 +34,31 @@ export class AssociationAddComponent implements OnInit {
   ngOnInit(): void {
     this.associationForm = this.formBuilder.group({});
     const model = new AssociationModel();
-    this.dump();
+
     fields.forEach((control: FormControl, name: string) => {
-      control.setValue(model.getValue(name));
       this.associationForm.addControl(name, control);
     });
-  }
 
-  private dump(): void {
-    let output: string;
-
-    fields.forEach((formControl: FormControl, controlName: string) => {
-      output += `name : ${controlName}\n`;
+    // Map entities to local attributes
+    entities.forEach((dataModel: Model<any>, supportField: string) => {
+      this[supportField] = dataModel;
     });
-
-    console.log(output);
   }
+
+  public isContactComplete(): boolean {
+    let complete = true;
+    // Loop over ContactModel fields to check validity
+    Object.keys(this.associationForm.controls).forEach((key: string) => {
+      // Is a contact field ?
+      if (key.startsWith('ContactModel')) {
+        const control: AbstractControl = this.associationForm.controls[key];
+        if (control.invalid) {
+          complete = false;
+        }
+      }
+    });
+    return complete;
+  }
+
+  private dump(): void {}
 }

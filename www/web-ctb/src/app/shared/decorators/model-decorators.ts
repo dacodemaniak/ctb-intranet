@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { FormControl, Validators } from '@angular/forms';
 
-export const fields: Map<string, FormControl> = new Map<string, any>();
+export const fields: Map<string, FormControl> = new Map<string, FormControl>();
 
 export const Field = (content?: any) => (target: any, propertyKey: string) => {
   const control: FormControl = new FormControl();
@@ -15,16 +15,15 @@ export const Field = (content?: any) => (target: any, propertyKey: string) => {
         }
       }
     }
+
     if (content.hasOwnProperty('isDisabled') && content.isDisabled) {
       control.disable();
     }
-
-    if (!content.hasOwnProperty('supportField')) {
-      fields.set(propertyKey, control);
-    } else {
-      // Need to DI supportField
-    }
-  } else {
-    fields.set(propertyKey, control);
   }
+
+  const property: string = target.constructor.name + '-' + propertyKey;
+
+  console.log(`Add ${property} to map`);
+
+  fields.set(property, control);
 };

@@ -5,17 +5,17 @@
         <div class="flex-container">
           <mat-form-field class="col-6">
             <mat-label appRequiredField>Nom</mat-label>
-            <input matInput formControlName="nom">
+            <input matInput formControlName="AssociationModel-nom">
             <mat-hint align="start">Nom de l'association</mat-hint>
-            <mat-error *ngIf="getControl('nom').touched && getControl('nom').errors">
-              <span class="form-error" *ngIf="getControl('nom').hasError('required')">
+            <mat-error *ngIf="getControl('AssociationModel-nom').touched && getControl('AssociationModel-nom').errors">
+              <span class="form-error" *ngIf="getControl('AssociationModel-nom').hasError('required')">
                 Le nom de l'association ne peut être vide
               </span>
             </mat-error>
           </mat-form-field>
           <mat-form-field class="col-6">
             <mat-label>Sigle</mat-label>
-            <input matInput formControlName="sigle">
+            <input matInput formControlName="AssociationModel-sigle">
             <mat-hint align="start">Sigle</mat-hint>
           </mat-form-field>
         </div>
@@ -23,19 +23,19 @@
         <div class="flex-container">
           <mat-form-field class="col-6">
             <mat-label>Objet</mat-label>
-            <textarea matInput formControlName="objet"></textarea>
+            <textarea matInput formControlName="AssociationModel-objet"></textarea>
             <mat-hint align="start">Objet</mat-hint>
           </mat-form-field>
         </div>
 
         <div class="flex-container">
-          <mat-slide-toggle formControlName="accepteStagiaire" class="col-4">
+          <mat-slide-toggle formControlName="AssociationModel-accepteStagiaire" class="col-4">
             Accepte des stagiaires
           </mat-slide-toggle>
-          <mat-slide-toggle formControlName="participationForumAssociation" class="col-4">
+          <mat-slide-toggle formControlName="AssociationModel-participationForumAssociation" class="col-4">
             Participe au Forum des Associations
           </mat-slide-toggle>
-          <mat-slide-toggle formControlName="assocationPartenaire" class="col-4">
+          <mat-slide-toggle formControlName="AssociationModel-assocationPartenaire" class="col-4">
             Association partenaire
           </mat-slide-toggle>
         </div>
@@ -43,34 +43,63 @@
         <div class="flex-container">
           <mat-form-field class="col-6">
             <mat-label>Nb. Salariés</mat-label>
-            <input type="number" min="0" matInput formControlName="nbSalarie">
+            <input type="number" min="0" matInput formControlName="AssociationModel-nbSalarie">
             <mat-hint align="start">Salariés au sein de l'Association</mat-hint>
           </mat-form-field>
           <mat-form-field class="col-6">
             <mat-label>Nb. Bénévoles</mat-label>
-            <input type="number" min="0" matInput formControlName="nbBenevoles">
+            <input type="number" min="0" matInput formControlName="AssociationModel-nbBenevoles">
             <mat-hint align="start">Bénévoles au sein de l'Association</mat-hint>
           </mat-form-field>
         </div>
 
         <div class="flex-container">
-          <mat-slide-toggle formControlName="cotisationBenevoleDemandee" class="col-6" (change)="toggleMontantCotisation()">
+          <mat-slide-toggle formControlName="AssociationModel-cotisationBenevoleDemandee" class="col-6" (change)="toggleMontantCotisation()">
             Cotisation bénévole demandée
           </mat-slide-toggle>
 
           <mat-form-field class="col-6">
             <mat-label>Montant de la cotisation bénévole</mat-label>
-            <input type="number" min="0" matInput formControlName="montantCotisationBenevole">
+            <input type="number" min="0" matInput formControlName="AssociationModel-montantCotisationBenevole">
             <mat-hint align="start">En €</mat-hint>
           </mat-form-field>
         </div>
       </fieldset>
     </mat-tab>
+    <!-- Contacts -->
+    <mat-tab label="Contacts">
+      <div class="flex-container">
+        <div class="col-6">
+          <div class="flex-container">
+            <mat-form-field class="col-6">
+              <mat-label appRequiredField>Nom</mat-label>
+              <input matInput formControlName="ContactModel-nom">
+              <mat-hint align="start">Nom</mat-hint>
+              <mat-error *ngIf="getControl('ContactModel-nom').touched && getControl('ContactModel-nom').errors">
+                <span class="form-error" *ngIf="getControl('ContactModel-nom').hasError('required')">
+                  Le nom du contact ne peut être vide
+                </span>
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field class="col-6">
+              <mat-label>Prénom</mat-label>
+              <input matInput formControlName="ContactModel-prenom">
+              <mat-hint align="start">Prénom du contact principal</mat-hint>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-bar flex-container">
+        <button mat-raised-button color="success" [disabled]="!isContactComplete()" type="button">Copier les données</button>
+        <button mat-raised-button color="warning" [disabled]="!isContactComplete()" type="button">Créer un nouveau contact</button>
+      </div>
+    </mat-tab>
 
     <!-- Cotisations -->
     <mat-tab label="Cotisations">
       <div class="flex-container">
-        <mat-slide-toggle formControlName="cotisationCTB" class="col-6">
+        <mat-slide-toggle formControlName="AssociationModel-cotisationCTB" class="col-6">
             Cotisations CTB
         </mat-slide-toggle>
       </div>
