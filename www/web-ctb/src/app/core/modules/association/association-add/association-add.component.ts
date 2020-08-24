@@ -3,7 +3,7 @@ import { entities } from './../../../../shared/decorators/many-to-one-decorator'
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { AssociationModel } from 'src/app/shared/models/association-model';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormControl, AbstractControl } from '@angular/forms';
+import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-association-add',
@@ -23,11 +23,13 @@ export class AssociationAddComponent implements OnInit {
   }
 
   public toggleMontantCotisation(): void {
-    if (this.getControl('cotisationBenevoleDemandee').value) {
-      this.getControl('montantCotisationBenevole').enable();
+    if (this.getControl('AssociationModel-cotisationBenevoleDemandee').value) {
+      this.getControl('AssociationModel-montantCotisationBenevole').enable();
+      this.getControl('AssociationModel-montantCotisationBenevole').setValidators(Validators.required);
     } else {
-      this.getControl('montantCotisationBenevole').disable();
-      this.getControl('montantCotisationBenevole').setValue(0);
+      this.getControl('AssociationModel-montantCotisationBenevole').disable();
+      this.getControl('AssociationModel-montantCotisationBenevole').setValue(0);
+      this.getControl('AssociationModel-montantCotisationBenevole').clearValidators();
     }
   }
 
