@@ -4,6 +4,7 @@ import { fields } from './../../../../shared/decorators/model-decorators';
 import { AssociationModel } from 'src/app/shared/models/association-model';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from '@angular/forms';
+import { timestamp } from 'rxjs/operators';
 
 @Component({
   selector: 'app-association-add',
@@ -13,7 +14,11 @@ import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from
 export class AssociationAddComponent implements OnInit {
 
   public associationForm: FormGroup;
+
   public isAssociationContactHidden = true;
+
+  public cotisations: number[] = [];
+  public cotisationDone = false;
 
   constructor(
     private formBuilder: FormBuilder
@@ -79,6 +84,9 @@ export class AssociationAddComponent implements OnInit {
     fields.set('AssociationContact-adresse1', new FormControl());
     fields.set('AssociationContact-adresse2', new FormControl());
 
+    // Get current year
+    this.cotisations.push(new Date().getFullYear());
+
     fields.forEach((control: FormControl, name: string) => {
       this.associationForm.addControl(name, control);
     });
@@ -87,6 +95,32 @@ export class AssociationAddComponent implements OnInit {
     entities.forEach((dataModel: Model<any>, supportField: string) => {
       this[supportField] = dataModel;
     });
+  }
+
+  public manageCotisationFields(): void {
+    if (this.getControl('AssociationModel-cotisationCTB').value) {
+      const yearField: FormControl = new FormControl();
+      yearField.setValidators(Validators.required);
+      yearField.setValue(0);
+      this.associationForm.addControl(this.cotisations[0].toString(), yearField);
+    } else {
+      this.cotisations.forEach((cotisationYear: number) => {
+        this.associationForm.removeControl(cotisationYear.toString());
+        this.cotisations = [new Date().getFullYear()];
+      });
+    }
+  }
+
+  public addCotisationYear(): void {
+    this.cotisations.push(this.cotisations[this.cotisations.length - 1] - 1);
+    // Add a new field
+    const yearField: FormControl = new FormControl();
+    yearField.setValidators(Validators.required);
+    yearField.setValue(0);
+    this.associationForm.addControl(this.cotisations[this.cotisations.length - 1].toString(), yearField);
+    if (this.cotisations.length === 5) {
+      this.cotisationDone = true;
+    }
   }
 
   public isContactComplete(): boolean {
