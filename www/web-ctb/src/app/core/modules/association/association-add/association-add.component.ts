@@ -13,6 +13,7 @@ import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from
 export class AssociationAddComponent implements OnInit {
 
   public associationForm: FormGroup;
+  public isAssociationContactHidden = true;
 
   constructor(
     private formBuilder: FormBuilder
@@ -33,9 +34,50 @@ export class AssociationAddComponent implements OnInit {
     }
   }
 
+  public copyContactDatas(): void {
+    this.showAssociationContactForm();
+
+    Object.keys(this.associationForm.controls).forEach((key: string) => {
+      // Is a contact field ?
+      if (key.startsWith('ContactModel')) {
+        // Make the AssociationContactKey
+        const keyParts: string[] = key.split('-');
+        const associationKey: string = 'AssociationContact-' + keyParts[1];
+        this.associationForm.controls[associationKey].setValue(this.associationForm.controls[key].value);
+      }
+    });
+  }
+
+  public showAssociationContactForm(): void {
+    this.isAssociationContactHidden = false;
+  }
+
+  public hideAssociationContactForm(): void {
+    Object.keys(this.associationForm.controls).forEach((key: string) => {
+      // Is a contact field ?
+      if (key.startsWith('AssociationContact')) {
+        this.associationForm.controls[key].setValue('');
+      }
+    });
+    this.isAssociationContactHidden = true;
+  }
+
   ngOnInit(): void {
     this.associationForm = this.formBuilder.group({});
     const model = new AssociationModel();
+
+    // Sets AssociationContact fields
+    const newControl: FormControl = new FormControl();
+    newControl.setValidators(Validators.required);
+
+    fields.set('AssociationContact-nom', newControl);
+    fields.set('AssociationContact-prenom', new FormControl());
+    fields.set('AssociationContact-email', new FormControl());
+    fields.set('AssociationContact-siteWeb', new FormControl());
+    fields.set('AssociationContact-telephoneFixe', new FormControl());
+    fields.set('AssociationContact-telephoneMobile', new FormControl());
+    fields.set('AssociationContact-adresse1', new FormControl());
+    fields.set('AssociationContact-adresse2', new FormControl());
 
     fields.forEach((control: FormControl, name: string) => {
       this.associationForm.addControl(name, control);

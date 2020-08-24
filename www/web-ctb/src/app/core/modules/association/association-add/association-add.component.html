@@ -70,7 +70,7 @@
     <!-- Contacts -->
     <mat-tab label="Contacts">
       <div class="row">
-        <div class="col m6 xs12">
+        <div class="col m6 xs12"> <!-- Main column for main contact -->
           <div class="row">
             <mat-form-field class="col m6 xs12">
               <mat-label appRequiredField>Nom</mat-label>
@@ -88,12 +88,126 @@
               <mat-hint align="start">Prénom du contact principal</mat-hint>
             </mat-form-field>
           </div>
+          <div class="row">
+            <mat-form-field class="col xs12">
+              <mat-label>E-Mail</mat-label>
+              <input matInput formControlName="ContactModel-email">
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field class="col xs12">
+              <mat-label>Site web</mat-label>
+              <input matInput formControlName="ContactModel-siteWeb">
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field class="col m6 xs12">
+              <mat-label>Téléphone fixe</mat-label>
+              <input matInput formControlName="ContactModel-telephoneFixe">
+            </mat-form-field>
+            <mat-form-field class="col m6 xs12">
+              <mat-label>Téléphone portable</mat-label>
+              <input matInput formControlName="ContactModel-telephoneMobile">
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field class="col m6 xs12">
+              <mat-label>Adresse 1</mat-label>
+              <input matInput formControlName="ContactModel-adresse1">
+              <mat-hint align="start">Ligne d'adresse postale</mat-hint>
+            </mat-form-field>
+            <mat-form-field class="col m6 xs12">
+              <mat-label>Adresse 2</mat-label>
+              <input matInput formControlName="ContactModel-adresse2">
+              <mat-hint align="start">Seconde ligne d'adresse postale</mat-hint>
+            </mat-form-field>
+          </div>
+          <!-- Code postal et ville -->
         </div>
+
+        <!-- Contact Association : copie ou création -->
+        <div class="col m6 xs12" [hidden]="isAssociationContactHidden"> <!-- Main column for main contact -->
+          <div class="row">
+            <mat-form-field class="col m6 xs12">
+              <mat-label appRequiredField>Nom</mat-label>
+              <input matInput formControlName="AssociationContact-nom">
+              <mat-hint align="start">Nom</mat-hint>
+              <mat-error *ngIf="getControl('AssociationContact-nom').touched && getControl('AssociationContact-nom').errors">
+                <span class="form-error" *ngIf="getControl('AssociationContact-nom').hasError('required')">
+                  Le nom du contact ne peut être vide
+                </span>
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field class="col m6 xs12">
+              <mat-label>Prénom</mat-label>
+              <input matInput formControlName="AssociationContact-prenom">
+              <mat-hint align="start">Prénom du contact de l'Association</mat-hint>
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field class="col xs12">
+              <mat-label>E-Mail</mat-label>
+              <input matInput formControlName="AssociationContact-email">
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field class="col xs12">
+              <mat-label>Site web</mat-label>
+              <input matInput formControlName="AssociationContact-siteWeb">
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field class="col m6 xs12">
+              <mat-label>Téléphone fixe</mat-label>
+              <input matInput formControlName="AssociationContact-telephoneFixe">
+            </mat-form-field>
+            <mat-form-field class="col m6 xs12">
+              <mat-label>Téléphone portable</mat-label>
+              <input matInput formControlName="AssociationContact-telephoneMobile">
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field class="col m6 xs12">
+              <mat-label>Adresse 1</mat-label>
+              <input matInput formControlName="AssociationContact-adresse1">
+              <mat-hint align="start">Ligne d'adresse postale</mat-hint>
+            </mat-form-field>
+            <mat-form-field class="col m6 xs12">
+              <mat-label>Adresse 2</mat-label>
+              <input matInput formControlName="AssociationContact-adresse2">
+              <mat-hint align="start">Seconde ligne d'adresse postale</mat-hint>
+            </mat-form-field>
+          </div>
+          <!-- Code postal et ville -->
+        </div>
+        <!-- Fin contact Association -->
       </div>
 
       <div class="button-bar row">
-        <button mat-raised-button color="success" [disabled]="!isContactComplete()" type="button">Copier les données</button>
-        <button mat-raised-button color="warning" [disabled]="!isContactComplete()" type="button">Créer un nouveau contact</button>
+        <button
+          class="col xs12 m6"
+          mat-raised-button
+          color="success"
+          [disabled]="!isContactComplete()"
+          type="button"
+          (click)="copyContactDatas()"
+        >Copier les données</button>
+        <button
+          class="col xs12 m6"
+          mat-raised-button
+          color="warning"
+          type="button"
+          (click)="showAssociationContactForm()"
+          *ngIf="isAssociationContactHidden"
+        >Créer un nouveau contact</button>
+        <button
+          class="col xs12 m6"
+          mat-raised-button
+          color="warning"
+          type="button"
+          (click)="hideAssociationContactForm()"
+          *ngIf="!isAssociationContactHidden"
+        >Abandonner</button>
       </div>
     </mat-tab>
 
