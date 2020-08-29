@@ -6,7 +6,8 @@
 		"prodigyview/prodigyview" : "^0.9.91",
 		"altorouter/altorouter" : "^2.0",
 		"vlucas/phpdotenv" : "^5.1",
-		"doctrine/orm" : "^2.7"
+		"doctrine/orm" : "^2.7",
+		"keboola/csv": "^2.2"
 	},
 	"license" : "ISC",
 	"authors" : [{

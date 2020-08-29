@@ -7,13 +7,24 @@ namespace IDea\Entities;
  * @version 1.0.0
  * @category Entity
  * @abstract Poor entity implementation (with Doctrine support!)
- *
- * @ORM\Entity(repositoryClass=GamerRepository::class)
- * @ORM\Table(name="gamer")
  */
 
+
+
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\ORM\Mapping\Index as Index;
 use IDea\Repositories\LocationRepository;
+
+/**
+ * @ORM\Entity(repositoryClass=LocationRepository::class)
+ * @ORM\Table(
+ *  name="location",
+ *  indexes={
+ *      @Index(name="name_idx", columns={"name"}),
+ *      @Index(name="zipcode_idx", columns={"zipCode"})
+ *  }
+ * )
+ */
 
 class Location {
     
@@ -53,9 +64,9 @@ class Location {
     
     /**
      * GPS coords
-     * @var string
+     * @var json
      *
-     * @ORM\Column(type="string")
+     * @ORM\Column(type="json")
      */
     private $coords;
     
@@ -78,11 +89,36 @@ class Location {
     }
     
     /**
+     * Sets location name
+     * 
+     * @param string $name
+     * @return self
+     */
+    public function setName(string $name): self {
+        $this->name = $name;
+        
+        return $this;
+    }
+    
+    
+    /**
      * Get the INSEE for the city
      * @return string|NULL
      */
     public function getInsee(): ?string {
         return $this->insee;
+    }
+    
+    /**
+     * Sets location INSEE codification
+     * 
+     * @param string $insee
+     * @return self
+     */
+    public function setInsee(string $insee): self {
+        $this->insee = $insee;
+        
+        return $this;
     }
     
     /**
@@ -94,11 +130,40 @@ class Location {
     }
     
     /**
+     * Sets location zipCode
+     * @param string $zipCode
+     * @return self
+     */
+    public function setZipCode(string $zipCode): self {
+        $this->zipCode = $zipCode;
+        
+        return $this;
+    }
+    
+    /**
      * Get GPS coords (comma separated)
      * @return string|NULL
      */
     public function getCoords(): ?string {
         return $this->coords;
+    }
+    
+    /**
+     * Sets GPS coords of the location
+     * @param string $coords
+     * @return self
+     */
+    public function setCoords(string $coords): self {
+        $coordsParts = explode(',', $coords);
+        
+        $jsonCoords = [
+            'lat' => $coordsParts[0],
+            'lon' => $coordsParts[1]
+        ];
+        
+        $this->coords = json_encode($jsonCoords);
+        
+        return $this;
     }
     
 }

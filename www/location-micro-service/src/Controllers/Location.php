@@ -38,11 +38,19 @@ class Location extends Controller {
      * Get all entries for the Hall of Fame entity
      * @return Response
      */
-    public function getAll(): Response {
+    public function getAll(string $partial): Response {
+        $results = $this->locationService->all($partial);
+        
+        if ($results) {
+            return new JsonResponse(
+                $this->locationService->all($partial)
+            );
+        }
         
         return new JsonResponse(
-            $this->gamerService->all()
-            );
+            ['message' => 'No match found'],
+            403
+        );
     }
     
 

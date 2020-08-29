@@ -20,7 +20,7 @@ class LocationService {
     private $entityManager;
     
     /**
-     * Gamer repository (interface between physical database and our own logic)
+     * Location repository (interface between physical database and our own logic)
      * @var IDea\Repositories\LocationRepository
      */
     private $repository;
@@ -34,25 +34,24 @@ class LocationService {
      * Return all last five gamers from the database
      * @return array
      */
-    public function all(): array {
-        $gamers = $this->repository->lastGamers();
-        
-        $array = [];
-        
-        foreach($gamers as $gamer) {
-            $array[] = [
-                "id" => $gamer->getId(),
-                "name" => $gamer->getName()
-            ];
-        }
-        
-        return $array;
+    public function all(string $partial): array {
+       
+        return $this->repository->fromLocationName($partial);
     }
     
-    public function save(Location $location): Location {
+    /**
+     * Insert or update a location
+     * 
+     * @param Location $location
+     */
+    public function save(Location $location) {
         $this->entityManager->persist($location);
-        $this->entityManager->flush(); // Effectively close the transaction with a commit
-        
-        return $gamer;
+    }
+    
+    /**
+     * Commit the transaction
+     */
+    public function commit() {
+        $this->entityManager->flush();
     }
 }
