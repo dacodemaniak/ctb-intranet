@@ -31,12 +31,21 @@ class LocationService {
     }
     
     /**
-     * Return all last five gamers from the database
+     * Return the first 20 locations matching partial content
      * @return array
      */
     public function all(string $partial): array {
        
         return $this->repository->fromLocationName($partial);
+    }
+    
+    /**
+     * Return locations matching the given zipCode
+     * @param string $zipCode
+     * @return array
+     */
+    public function zipCode(string $zipCode): array {
+        return $this->repository->fromZipCode($zipCode);    
     }
     
     /**

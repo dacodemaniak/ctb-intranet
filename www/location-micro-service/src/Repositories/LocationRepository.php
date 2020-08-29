@@ -13,6 +13,11 @@ class LocationRepository extends EntityRepository
         parent::__construct($em, $class);
     }
     
+    /**
+     * Query database against location beginning with partial content
+     * @param string $partial
+     * @return array
+     */
     public function fromLocationName(string $partial): array {
         $queryBuilder = $this->_em->createQueryBuilder('l');
         
@@ -31,26 +36,30 @@ class LocationRepository extends EntityRepository
             return $query->execute();
         } catch (Doctrine\ORM\Query\QueryException $e) {
             return [];
-        }
-            
+        }    
     }
     
     /**
      * Gets the 5 last gamers from the database
      * @return array
-     
-    public function lastGamers(): array {
-        $queryBuilder = $this->_em->createQueryBuilder();
+    */ 
+    public function fromZipCode(string $zipCode): array {
+        $queryBuilder = $this->_em->createQueryBuilder('l');
         
         $queryBuilder
-        ->select('g')
-        ->from(Gamer::class, 'g')
-        ->orderBy('g.id', 'DESC')
-        ->setFirstResult(0)
-        ->setMaxResults(5);
-        $query = $queryBuilder->getQuery();
+            ->select('l.name, l.zipCode')
+            ->from(Location::class, 'l')
+            ->where('l.zipCode = :zipCode')
+            ->orderBy('l.zipCode')
+            ->setFirstResult(0)
+            ->setMaxResults(20)
+            ->setParameter('zipCode', $zipCode);
         
-        return $query->execute();
+        $query = $queryBuilder->getQuery();
+        try {
+            return $query->execute();
+        } catch (Doctrine\ORM\Query\QueryException $e) {
+            return [];
+        }   
     }
-    */
 }

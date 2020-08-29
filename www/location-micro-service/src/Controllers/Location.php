@@ -35,10 +35,10 @@ class Location extends Controller {
      *  name="partial_location"
      * )
      *
-     * Get all entries for the Hall of Fame entity
+     * Get 20 last location beginning with partial content
      * @return Response
      */
-    public function getAll(string $partial): Response {
+    public function fromName(string $partial): Response {
         $results = $this->locationService->all($partial);
         
         if ($results) {
@@ -49,11 +49,33 @@ class Location extends Controller {
         
         return new JsonResponse(
             ['message' => 'No match found'],
-            403
+            404
         );
     }
     
-
+    /**
+     * @AltoRoute(
+     *  path="/location/zipcode/[a:zipCode]",
+     *  name="zipcode_location"
+     * )
+     *
+     * Get locations for the given zipCode
+     * @return Response
+     */
+    public function fromZipCode(string $zipCode): Response {
+        $results = $this->locationService->zipCode($zipCode);
+        
+        if ($results) {
+            return new JsonResponse(
+                $results
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'No match found'],
+            404
+         );
+    }
     /**
      * Override
      *
