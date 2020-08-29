@@ -1,0 +1,23 @@
+{
+	"name" : "ideafactory/location-micro-service",
+	"description" : "French cities location micro-service",
+	"type" : "project",
+	"require" : {
+		"prodigyview/prodigyview" : "^0.9.91",
+		"altorouter/altorouter" : "^2.0",
+		"vlucas/phpdotenv" : "^5.1",
+		"doctrine/orm" : "^2.7"
+	},
+	"license" : "ISC",
+	"authors" : [{
+			"name" : "Jean-Luc Aubert",
+			"email" : "jean-luc.a@ideafactory.fr"
+		}
+	],
+	"autoload": {
+		"psr-4": {
+			"IDea\\": "src/"
+		}
+	},
+	"minimum-stability" : "beta"
+}
