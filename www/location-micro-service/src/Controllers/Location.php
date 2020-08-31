@@ -31,8 +31,8 @@ class Location extends Controller {
     
     /**
      * @AltoRoute(
-     *  path="/location/[a:partial]",
-     *  name="partial_location"
+     *  path="/location/name/[a:partial]",
+     *  name="partial_name_location"
      * )
      *
      * Get 20 last location beginning with partial content
@@ -43,7 +43,7 @@ class Location extends Controller {
         
         if ($results) {
             return new JsonResponse(
-                $this->locationService->all($partial)
+                $results
             );
         }
         
@@ -76,6 +76,36 @@ class Location extends Controller {
             404
          );
     }
+
+    /**
+     * @AltoRoute(
+     *  path="/location/[a:partial]",
+     *  name="partial_location"
+     * )
+     *
+     * Get locations for the given zipCode
+     * @return Response
+     */
+    public function nameOrZipLocation(string $partial): Response {
+        if (is_numeric($partial)) {
+            $results = $this->locationService->zipCode($partial);
+        } else {
+            $this->locationService->all($partial);
+        }
+        
+        if ($results) {
+            return new JsonResponse(
+                $results
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'No match found'],
+            404
+            );
+    }
+    
+    
     /**
      * Override
      *

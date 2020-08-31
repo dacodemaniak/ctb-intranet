@@ -28,7 +28,7 @@ class LocationRepository extends EntityRepository
             ->orderBy('l.name')
             ->setFirstResult(0)
             ->setMaxResults(20)
-            ->setParameter('partial', $partial . '%');
+            ->setParameter('partial', '%' . $partial . '%');
         
         $query = $queryBuilder->getQuery();
         

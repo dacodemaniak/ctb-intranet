@@ -6,13 +6,18 @@
 * @abstract Command Line Interface to work with Doctrine ORM
 */
 require_once(__DIR__ . '/../vendor/autoload.php');
-require_once join(DIRECTORY_SEPARATOR, [__DIR__, "/../src/Core/ORM/EntityManager.php"]);
+
 
 // Defines space name from where pick the ConsoleRunner class
+use IDea\Core\ORM\EntityManager;
 use Doctrine\ORM\Tools\Console\ConsoleRunner;
+use IDea\Core\Config\Environment;
+
+// Load environment vars
+new Environment();
 
 // Get the instance of my own EntityManager
-$instance = \IDea\Core\ORM\EntityManager::getEntityManager();
+$instance = EntityManager::getEntityManager();
 
 // Finally returns the Helper that allow Doctrine CLI commands
 return ConsoleRunner::createHelperSet($instance->getManager());

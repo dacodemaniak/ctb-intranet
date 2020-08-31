@@ -78,12 +78,6 @@ class EntityManager {
             join(DIRECTORY_SEPARATOR, [__DIR__, "..", "..", "Entities"])
         ];
         
-        if (!array_key_exists("DB_DRIVER", $_ENV)) {
-            // Load .env configuration
-            $dotenv = Dotenv::createImmutable(__DIR__ . "/../../../");
-            $dotenv->load();
-        }
-        
         $this->dbConfiguration["driver"] = $_ENV["DB_DRIVER"];
         $this->dbConfiguration["host"] = $_ENV["DB_HOST"];
         $this->dbConfiguration["charset"] = $_ENV["DB_CHARSET"];
