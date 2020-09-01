@@ -90,7 +90,7 @@ class Location extends Controller {
         if (is_numeric($partial)) {
             $results = $this->locationService->zipCode($partial);
         } else {
-            $this->locationService->all($partial);
+            $results = $this->locationService->all($partial);
         }
         
         if ($results) {
