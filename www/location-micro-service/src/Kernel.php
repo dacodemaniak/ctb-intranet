@@ -13,7 +13,7 @@ use IDea\Core\Config\Environment;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Reflection\RouteCollector;
 use IDea\Core\Http\Response\Response;
-
+use IDea\Core\Factory\ClassFactory;
 use AltoRouter;
 
 final class Kernel
@@ -57,12 +57,15 @@ final class Kernel
             
             
             // Make an instance of the controller
-            $controller = new $controllerName();
+            //$controller = new $controllerName();
+            $classFactory = new ClassFactory($controllerName);
+            $controller = $classFactory->getInstance();
+            
             // Invoke the correct controller method
             return $controller->invoke(
                 $controllerMethod,
                 array_values($params) // if ever params
-                );
+            );
             
         } else {
             echo "No routes match the request!";

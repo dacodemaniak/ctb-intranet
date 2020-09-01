@@ -20,13 +20,11 @@ class Location extends Controller {
     /**
      * Service for Location entity management
      * @var IDea\Service\LocationService
-     *
-     * @todo Better inject the service in the Constructor method
      */
     private $locationService;
     
-    public function __construct() {
-        $this->locationService = new LocationService();
+    public function __construct(\IDea\Services\LocationService $locationService) {
+        $this->locationService = $locationService;
     }
     
     /**
