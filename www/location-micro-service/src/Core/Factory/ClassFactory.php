@@ -22,6 +22,18 @@ class ClassFactory {
     private $params;
     
     /**
+     * Array of properties of the reflected class
+     * @var array
+     */
+    private $attributes;
+    
+    /**
+     * Values of attributes
+     * @var array
+     */
+    private $attributeValues;
+    
+    /**
      * ReflectionClass object onto class to instanciate
      * @var \RelfectionClass
      */
@@ -33,18 +45,31 @@ class ClassFactory {
             
             // Set params found in constructor
             $this->params = [];
+            $this->attributeValues = [];
+            
             $this->setParams();
         }
     }
     
     public function getInstance() {
-        $args = [];
+        $instance = null;
         
         if (count($this->params)) {
-            return $this->reflectionClass->newInstanceArgs(array_values($this->params));
+            $instance =  $this->reflectionClass->newInstanceArgs(array_values($this->params));
         } else {
-            return $this->reflectionClass->newInstance();
+            $instance = $this->reflectionClass->newInstance();
         }
+        
+        if (count($this->attributeValues)) {
+            foreach($this->attributeValues as $attribute) {
+                if ($attribute->isPrivate() || $attribute->isProtected()) {
+                    $attribute->setAccessible(true);
+                }
+                $attribute->setValue($instance, $this->params[$attribute->getName()]);
+            }
+        }
+        
+        return $instance;
     }
     
     private function setParams() {
@@ -53,6 +78,9 @@ class ClassFactory {
         $constructor = $this->reflectionClass->getMethod('__construct');
         
         if ($constructor) {
+            // Retrieve class properties
+            $this->attributes = $this->reflectionClass->getProperties(\ReflectionProperty::IS_PUBLIC | \ReflectionProperty::IS_PROTECTED | \ReflectionProperty::IS_PRIVATE);
+            
             // Read constructor parameters
             if ($constructor->getNumberOfRequiredParameters()) {
                 $params = $constructor->getParameters();
@@ -62,10 +90,18 @@ class ClassFactory {
                     
                     if ($param->hasType()) {
                         $factory = new ClassFactory($param->getClass()->getName());
-                        $this->params[$param->getName()] = $factory->getInstance();
+                        $instance = $factory->getInstance();
+                        $this->params[$param->getName()] = $instance;
+                        
+                        // Map value to matching property if exists
+                        if ($property = $this->contains($param->getName())) {
+                            $this->attributeValues[$param->getName()] = $property;
+                        }
                     }
                 }
             }
+            
+             
         }
     }
     
@@ -83,6 +119,20 @@ class ClassFactory {
         }
         
         throw new \Exception('Sorry, class ' . $className . ' does not exists');
+    }
+    
+    /**
+     * Returns class property if exists or false
+     * @param string $paramName
+     * @return \ReflectionProperty|NULL
+     */
+    private function contains(string $paramName): ?\ReflectionProperty {
+        foreach($this->attributes as $attribute) {
+            if ($attribute->getName() === $paramName) {
+                return $attribute;
+            }
+        }
+        return false;
     }
 }
 

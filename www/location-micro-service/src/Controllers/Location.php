@@ -23,9 +23,12 @@ class Location extends Controller {
      */
     private $locationService;
     
-    public function __construct(\IDea\Services\LocationService $locationService) {
-        $this->locationService = $locationService;
-    }
+    /**
+     * Controller constructor
+     *  Inject parameter in locationService attribute
+     * @param \IDea\Services\LocationService $locationService
+     */
+    public function __construct(\IDea\Services\LocationService $locationService) {}
     
     /**
      * @AltoRoute(
