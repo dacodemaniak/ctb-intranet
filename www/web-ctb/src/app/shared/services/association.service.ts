@@ -28,4 +28,10 @@ export class AssociationService {
       })
     );
   }
+
+  public fetchCities(zipOrName: string): Observable<any[]> {
+    return this.httpClient.get<any[]>(
+      `${environment.cities}${zipOrName}`
+    );
+  }
 }

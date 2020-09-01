@@ -8,6 +8,7 @@ import { AssociationListComponent } from './association-list/association-list.co
 import { AssociationPanelComponent } from './components/association-panel/association-panel.component';
 import { AssociationAddComponent } from './association-add/association-add.component';
 import { RequiredFieldDirective } from 'src/app/shared/directives/required-field.directive';
+import { CityComponent } from './components/city/city.component';
 
 
 @NgModule({
@@ -15,7 +16,8 @@ import { RequiredFieldDirective } from 'src/app/shared/directives/required-field
     AssociationListComponent,
     AssociationPanelComponent,
     AssociationAddComponent,
-    RequiredFieldDirective
+    RequiredFieldDirective,
+    CityComponent
   ],
   imports: [
     CommonModule,

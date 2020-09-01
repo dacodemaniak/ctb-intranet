@@ -1,0 +1,18 @@
+<form class="row" [formGroup]="searchForm">
+  <mat-form-field class="col xs12">
+    <mat-label>Code postal ou ville</mat-label>
+    <input matInput type="search" formControlName="zipOrName">
+    <mat-hint align="start">Entrez un code postal ou les premières lettres d'une ville</mat-hint>
+  </mat-form-field>
+</form>
+
+<!-- Cities returned -->
+<div class="row" [hidden]="!(results | async)">
+  <div class="col xs12">
+    <ul>
+      <li *ngFor="let city of results | async">
+        {{ city.name }} ({{ city.zipCode }})
+      </li>
+    </ul>
+  </div>
+</div>
