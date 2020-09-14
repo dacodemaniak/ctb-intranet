@@ -14,7 +14,8 @@ import { debounceTime, distinctUntilChanged, tap, switchMap, takeUntil, skip, ca
 
 
 export class CityComponent implements OnInit, OnDestroy {
-  public searchForm: FormGroup;
+  @Input() searchForm: FormGroup;
+
   public noResult: boolean;
   public citySelected: boolean;
   public cityCleared: boolean;
@@ -62,21 +63,7 @@ export class CityComponent implements OnInit, OnDestroy {
     this.citySelected = false;
     this.cityCleared = true;
 
-    this.searchForm = this.formBuilder.group({
-      zipOrName: [
-        '',
-        Validators.compose([
-          Validators.required,
-          Validators.minLength(2)
-        ])
-      ],
-      zipCode: [
-        {value: '', disabled: true},
-      ],
-      name: [
-        {value: '', disabled: true},
-      ]
-    });
+
     this.observeZipOrNameField();
   }
 

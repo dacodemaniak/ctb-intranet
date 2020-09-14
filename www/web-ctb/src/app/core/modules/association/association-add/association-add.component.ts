@@ -20,6 +20,8 @@ export class AssociationAddComponent implements OnInit {
   public cotisations: number[] = [];
   public cotisationDone = false;
 
+  public searchForm: FormGroup;
+
   constructor(
     private formBuilder: FormBuilder
   ) { }
@@ -94,6 +96,22 @@ export class AssociationAddComponent implements OnInit {
     // Map entities to local attributes
     entities.forEach((dataModel: Model<any>, supportField: string) => {
       this[supportField] = dataModel;
+    });
+
+    this.searchForm = this.formBuilder.group({
+      zipOrName: [
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.minLength(2)
+        ])
+      ],
+      zipCode: [
+        {value: '', disabled: true},
+      ],
+      name: [
+        {value: '', disabled: true},
+      ]
     });
   }
 
