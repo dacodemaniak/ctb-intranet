@@ -20,6 +20,8 @@
           </mat-form-field>
         </div>
 
+        <!-- Load domaine and theme -->
+
         <div class="row">
           <mat-form-field class="col m6 xs12">
             <mat-label>Objet</mat-label>
@@ -50,18 +52,6 @@
             <mat-label>Nb. Bénévoles</mat-label>
             <input type="number" min="0" matInput formControlName="AssociationModel-nbBenevoles">
             <mat-hint align="start">Bénévoles au sein de l'Association</mat-hint>
-          </mat-form-field>
-        </div>
-
-        <div class="row">
-          <mat-slide-toggle formControlName="AssociationModel-cotisationBenevoleDemandee" class="col m6 xs12" (change)="toggleMontantCotisation()">
-            Cotisation bénévole demandée
-          </mat-slide-toggle>
-
-          <mat-form-field class="col m6 xs12">
-            <mat-label>Montant de la cotisation bénévole</mat-label>
-            <input type="number" min="0" matInput formControlName="AssociationModel-montantCotisationBenevole">
-            <mat-hint align="start">En €</mat-hint>
           </mat-form-field>
         </div>
       </fieldset>
@@ -123,7 +113,7 @@
             </mat-form-field>
           </div>
           <!-- Code postal et ville -->
-          <app-city></app-city>
+          <app-city [searchForm]="searchForm"></app-city>
         </div>
 
         <!-- Contact Association : copie ou création -->
@@ -215,6 +205,18 @@
     <!-- Cotisations -->
     <mat-tab label="Cotisations">
       <div class="row">
+        <mat-slide-toggle formControlName="AssociationModel-cotisationBenevoleDemandee" class="col m6 xs12" (change)="toggleMontantCotisation()">
+          Cotisation bénévole demandée
+        </mat-slide-toggle>
+
+        <mat-form-field class="col m6 xs12">
+          <mat-label>Montant de la cotisation bénévole</mat-label>
+          <input type="number" min="0" matInput formControlName="AssociationModel-montantCotisationBenevole">
+          <mat-hint align="start">En €</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
         <mat-slide-toggle
           formControlName="AssociationModel-cotisationCTB"
           class="col m6 xs12"
@@ -248,3 +250,5 @@
     <button mat-raised-button color="primary" [disabled]="associationForm.invalid">Valider</button>
   </div>
 </form>
+
+{{ searchForm.value | json }}

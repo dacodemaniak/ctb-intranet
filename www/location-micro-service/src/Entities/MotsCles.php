@@ -1,0 +1,82 @@
+<?php
+
+namespace IDea\Entities;
+
+
+use IDea\Repositories\MotsClesRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Entity(repositoryClass=MotsClesRepository::class)
+ */
+class MotsCles
+{
+    /**
+     * @ORM\Id()
+     * @ORM\GeneratedValue()
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=150)
+     */
+    private $motCle;
+
+    /**
+     * @ORM\ManyToMany(targetEntity=Association::class, mappedBy="motsCles")
+     */
+    private $associations;
+
+    public function __construct()
+    {
+        $this->associations = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getMotCle(): ?string
+    {
+        return $this->motCle;
+    }
+
+    public function setMotCle(string $motCle): self
+    {
+        $this->motCle = $motCle;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Association[]
+     */
+    public function getAssociations(): Collection
+    {
+        return $this->associations;
+    }
+
+    public function addAssociation(Association $association): self
+    {
+        if (!$this->associations->contains($association)) {
+            $this->associations[] = $association;
+            $association->addMotsCle($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAssociation(Association $association): self
+    {
+        if ($this->associations->contains($association)) {
+            $this->associations->removeElement($association);
+            $association->removeMotsCle($this);
+        }
+
+        return $this;
+    }
+}

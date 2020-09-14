@@ -1,0 +1,441 @@
+<?php
+
+namespace IDea\Entities;
+
+use IDea\Repositories\AssociationRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Entity(repositoryClass=AssociationRepository::class)
+ */
+class Association
+{
+    /**
+     * @ORM\Id()
+     * @ORM\GeneratedValue()
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=75)
+     */
+    private $nom;
+
+    /**
+     * @ORM\Column(type="string", length=25, nullable=true)
+     */
+    private $sigle;
+
+    /**
+     * @ORM\Column(type="integer")
+     */
+    private $nbSalarie;
+
+    /**
+     * @ORM\Column(type="integer")
+     */
+    private $nbBenevoles;
+
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $cotisationBenevoleDemandee;
+
+    /**
+     * @ORM\Column(type="float", nullable=true)
+     */
+    private $montantCotisationBenevole;
+
+    /**
+     * @ORM\Column(type="smallint")
+     */
+    private $cotisationCTB;
+
+    /**
+     * @ORM\Column(type="text", nullable=true)
+     */
+    private $objet;
+
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $accepteStagiaire;
+
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $participationForumAssociation;
+
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $associationPartenaire;
+
+    /**
+     * @ORM\Column(type="date")
+     */
+    private $dateCreation;
+
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $isActive;
+
+    /**
+     * @ORM\Column(type="date", nullable=true)
+     */
+    private $dateArchivage;
+
+    /**
+     * @ORM\Column(type="string", length=64, nullable=true)
+     */
+    private $password;
+
+    /**
+     * @ORM\OneToMany(targetEntity=Contact::class, mappedBy="association")
+     */
+    private $contacts;
+
+    /**
+     * @ORM\OneToMany(targetEntity=Poste::class, mappedBy="association")
+     */
+    private $postes;
+
+    /**
+     * @ORM\ManyToMany(targetEntity=MotsCles::class, inversedBy="associations")
+     */
+    private $motsCles;
+
+    /**
+     * @ORM\ManyToOne(targetEntity=Theme::class, inversedBy="associations")
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $theme;
+
+    /**
+     * @ORM\ManyToMany(targetEntity=AnneeCotisation::class)
+     */
+    private $cotisations;
+
+    public function __construct()
+    {
+        $this->contacts = new ArrayCollection();
+        $this->postes = new ArrayCollection();
+        $this->motsCles = new ArrayCollection();
+        $this->cotisations = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getNom(): ?string
+    {
+        return $this->nom;
+    }
+
+    public function setNom(string $nom): self
+    {
+        $this->nom = $nom;
+
+        return $this;
+    }
+
+    public function getSigle(): ?string
+    {
+        return $this->sigle;
+    }
+
+    public function setSigle(?string $sigle): self
+    {
+        $this->sigle = $sigle;
+
+        return $this;
+    }
+
+    public function getNbSalarie(): ?int
+    {
+        return $this->nbSalarie;
+    }
+
+    public function setNbSalarie(int $nbSalarie): self
+    {
+        $this->nbSalarie = $nbSalarie;
+
+        return $this;
+    }
+
+    public function getNbBenevoles(): ?int
+    {
+        return $this->nbBenevoles;
+    }
+
+    public function setNbBenevoles(int $nbBenevoles): self
+    {
+        $this->nbBenevoles = $nbBenevoles;
+
+        return $this;
+    }
+
+    public function getCotisationBenevoleDemandee(): ?bool
+    {
+        return $this->cotisationBenevoleDemandee;
+    }
+
+    public function setCotisationBenevoleDemandee(bool $cotisationBenevoleDemandee): self
+    {
+        $this->cotisationBenevoleDemandee = $cotisationBenevoleDemandee;
+
+        return $this;
+    }
+
+    public function getMontantCotisationBenevole(): ?float
+    {
+        return $this->montantCotisationBenevole;
+    }
+
+    public function setMontantCotisationBenevole(?float $montantCotisationBenevole): self
+    {
+        $this->montantCotisationBenevole = $montantCotisationBenevole;
+
+        return $this;
+    }
+
+    public function getCotisationCTB(): ?int
+    {
+        return $this->cotisationCTB;
+    }
+
+    public function setCotisationCTB(int $cotisationCTB): self
+    {
+        $this->cotisationCTB = $cotisationCTB;
+
+        return $this;
+    }
+
+    public function getObjet(): ?string
+    {
+        return $this->objet;
+    }
+
+    public function setObjet(?string $objet): self
+    {
+        $this->objet = $objet;
+
+        return $this;
+    }
+
+    public function getAccepteStagiaire(): ?bool
+    {
+        return $this->accepteStagiaire;
+    }
+
+    public function setAccepteStagiaire(bool $accepteStagiaire): self
+    {
+        $this->accepteStagiaire = $accepteStagiaire;
+
+        return $this;
+    }
+
+    public function getParticipationForumAssociation(): ?bool
+    {
+        return $this->participationForumAssociation;
+    }
+
+    public function setParticipationForumAssociation(bool $participationForumAssociation): self
+    {
+        $this->participationForumAssociation = $participationForumAssociation;
+
+        return $this;
+    }
+
+    public function getAssociationPartenaire(): ?bool
+    {
+        return $this->associationPartenaire;
+    }
+
+    public function setAssociationPartenaire(bool $associationPartenaire): self
+    {
+        $this->associationPartenaire = $associationPartenaire;
+
+        return $this;
+    }
+
+    public function getDateCreation(): ?\DateTimeInterface
+    {
+        return $this->dateCreation;
+    }
+
+    public function setDateCreation(\DateTimeInterface $dateCreation): self
+    {
+        $this->dateCreation = $dateCreation;
+
+        return $this;
+    }
+
+    public function getIsActive(): ?bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(bool $isActive): self
+    {
+        $this->isActive = $isActive;
+
+        return $this;
+    }
+
+    public function getDateArchivage(): ?\DateTimeInterface
+    {
+        return $this->dateArchivage;
+    }
+
+    public function setDateArchivage(?\DateTimeInterface $dateArchivage): self
+    {
+        $this->dateArchivage = $dateArchivage;
+
+        return $this;
+    }
+
+    public function getPassword(): ?string
+    {
+        return $this->password;
+    }
+
+    public function setPassword(?string $password): self
+    {
+        $this->password = $password;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Contact[]
+     */
+    public function getContacts(): Collection
+    {
+        return $this->contacts;
+    }
+
+    public function addContact(Contact $contact): self
+    {
+        if (!$this->contacts->contains($contact)) {
+            $this->contacts[] = $contact;
+            $contact->setAssociation($this);
+        }
+
+        return $this;
+    }
+
+    public function removeContact(Contact $contact): self
+    {
+        if ($this->contacts->contains($contact)) {
+            $this->contacts->removeElement($contact);
+            // set the owning side to null (unless already changed)
+            if ($contact->getAssociation() === $this) {
+                $contact->setAssociation(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Poste[]
+     */
+    public function getPostes(): Collection
+    {
+        return $this->postes;
+    }
+
+    public function addPoste(Poste $poste): self
+    {
+        if (!$this->postes->contains($poste)) {
+            $this->postes[] = $poste;
+            $poste->setAssociation($this);
+        }
+
+        return $this;
+    }
+
+    public function removePoste(Poste $poste): self
+    {
+        if ($this->postes->contains($poste)) {
+            $this->postes->removeElement($poste);
+            // set the owning side to null (unless already changed)
+            if ($poste->getAssociation() === $this) {
+                $poste->setAssociation(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|MotsCles[]
+     */
+    public function getMotsCles(): Collection
+    {
+        return $this->motsCles;
+    }
+
+    public function addMotsCle(MotsCles $motsCle): self
+    {
+        if (!$this->motsCles->contains($motsCle)) {
+            $this->motsCles[] = $motsCle;
+        }
+
+        return $this;
+    }
+
+    public function removeMotsCle(MotsCles $motsCle): self
+    {
+        if ($this->motsCles->contains($motsCle)) {
+            $this->motsCles->removeElement($motsCle);
+        }
+
+        return $this;
+    }
+
+    public function getTheme(): ?Theme
+    {
+        return $this->theme;
+    }
+
+    public function setTheme(?Theme $theme): self
+    {
+        $this->theme = $theme;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|AnneeCotisation[]
+     */
+    public function getCotisations(): Collection
+    {
+        return $this->cotisations;
+    }
+
+    public function addCotisation(AnneeCotisation $cotisation): self
+    {
+        if (!$this->cotisations->contains($cotisation)) {
+            $this->cotisations[] = $cotisation;
+        }
+
+        return $this;
+    }
+
+    public function removeCotisation(AnneeCotisation $cotisation): self
+    {
+        if ($this->cotisations->contains($cotisation)) {
+            $this->cotisations->removeElement($cotisation);
+        }
+
+        return $this;
+    }
+}

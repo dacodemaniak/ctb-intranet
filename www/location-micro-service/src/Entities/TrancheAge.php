@@ -1,0 +1,98 @@
+<?php
+
+namespace IDea\Entities;
+
+use IDea\Repositories\TrancheAgeRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Entity(repositoryClass=TrancheAgeRepository::class)
+ */
+class TrancheAge
+{
+    /**
+     * @ORM\Id()
+     * @ORM\GeneratedValue()
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="integer")
+     */
+    private $trancheInferieure;
+
+    /**
+     * @ORM\Column(type="integer")
+     */
+    private $trancheSuperieure;
+
+    /**
+     * @ORM\ManyToMany(targetEntity=Poste::class, mappedBy="tranches")
+     */
+    private $postes;
+
+    public function __construct()
+    {
+        $this->postes = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getTrancheInferieure(): ?int
+    {
+        return $this->trancheInferieure;
+    }
+
+    public function setTrancheInferieure(int $trancheInferieure): self
+    {
+        $this->trancheInferieure = $trancheInferieure;
+
+        return $this;
+    }
+
+    public function getTrancheSuperieure(): ?int
+    {
+        return $this->trancheSuperieure;
+    }
+
+    public function setTrancheSuperieure(int $trancheSuperieure): self
+    {
+        $this->trancheSuperieure = $trancheSuperieure;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Poste[]
+     */
+    public function getPostes(): Collection
+    {
+        return $this->postes;
+    }
+
+    public function addPoste(Poste $poste): self
+    {
+        if (!$this->postes->contains($poste)) {
+            $this->postes[] = $poste;
+            $poste->addTranch($this);
+        }
+
+        return $this;
+    }
+
+    public function removePoste(Poste $poste): self
+    {
+        if ($this->postes->contains($poste)) {
+            $this->postes->removeElement($poste);
+            $poste->removeTranch($this);
+        }
+
+        return $this;
+    }
+}

@@ -70,14 +70,7 @@ class Location {
      * @ORM\Column(type="json")
      */
     private $coords;
-    
-    /**
-     * OGC Point
-     * @var GeoIO\Geometry\Point
-     * 
-     * @ORM\Column(type="geometry", options={"geometry_type"="point"})
-     */
-    private $point;
+
     
     
     public function __construct(){}
@@ -174,25 +167,6 @@ class Location {
         $this->coords = json_encode($jsonCoords);
         
         return $this;
-    }
-    
-    /**
-     * Sets OGC Point
-     * @param Point $point
-     * @return self
-     */
-    public function setPoint(Point $point): self {
-        $this->point = $point;
-        
-        return $this->point;
-    }
-    
-    /**
-     * Get OGC Point
-     * @return Point
-     */
-    public function getPoint(): Point {
-        return $this->point;
     }
     
 }
