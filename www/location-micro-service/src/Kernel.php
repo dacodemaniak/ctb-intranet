@@ -13,7 +13,6 @@ use IDea\Core\Config\Environment;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Reflection\RouteCollector;
 use IDea\Core\Http\Response\Response;
-use IDea\Core\Factory\ClassFactory;
 use AltoRouter;
 
 final class Kernel
@@ -35,43 +34,17 @@ final class Kernel
      */
     public function __construct() {
         new Environment(); // Load environment variables
-        
-        $this->request = Request::create(); // Process Client HttpRequest
-        
+
         // Load routes from Controllers
-        
         $collector = new RouteCollector();
-        $this->router = $collector->getRouter();
+        
+        
+        $this->request = Request::create($collector->getRouter()); // Process Client HttpRequest
+        
+
     }
     
     public function handleRequest(): ?Response {
-        $matchingRequest = $this->router->match();
-        
-        if ($matchingRequest) {
-            $parseTarget = explode("#", $matchingRequest["target"]);
-            $controllerName = $parseTarget[0]; // Target found
-            $controllerMethod = $parseTarget[1];
-            $params = $matchingRequest["params"]; // Params to pass to
-            $params["request"] = $this->request;
-            $name = $matchingRequest["name"];
-            
-            
-            // Make an instance of the controller
-            $classFactory = new ClassFactory($controllerName);
-            $controller = $classFactory->getInstance();
-            
-            // Invoke the correct controller method
-            return $controller->invoke(
-                $controllerMethod,
-                array_values($params) // if ever params
-            );
-            
-        } else {
-            echo "No routes match the request!";
-        }
-        
-        return null;
-        
-        // @todo Throw an NoMatchingRouteFound
+        return $this->request->handle();
     }
 }

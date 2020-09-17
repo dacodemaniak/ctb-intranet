@@ -1,0 +1,34 @@
+<?php
+namespace IDea\Services;
+
+/**
+ * @name AssociationService
+ * @author IDea Factory (jean-luc.a@ideafactory.fr) - Sept. 2020
+ * @version 1.0.0
+ * @category Services
+ * @namespace IDea\Services
+ *  Service provider for Association Repository
+ */
+
+use IDea\Core\ORM\EntityManager as EntityManager;
+use IDea\Entities\Association;
+
+class AssociationService {
+    /**
+     * Global Doctrine Entity Manager (persistence and more...)
+     * @var Doctrine\ORM\EntityManager
+     */
+    private $entityManager;
+    
+    /**
+     * Domaine repository (interface between physical database and our own logic)
+     * @var IDea\Repositories\DomaineRepository
+     */
+    private $repository;
+    
+    public function __construct(){
+        $this->entityManager = EntityManager::getEntityManager()->getManager();
+        $this->repository = EntityManager::getEntityManager()->getRepository(Domaine::class);
+    }
+}
+

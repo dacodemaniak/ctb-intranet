@@ -10,7 +10,7 @@ namespace IDea\Core\Http\Response;
  * @abstract Build JSON headers and send JSON response to the server
  *
  */
-
+use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\HttpResponse;
 
 final class JsonResponse extends HttpResponse {

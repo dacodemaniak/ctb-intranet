@@ -39,7 +39,8 @@ class Location extends Controller {
      * Get 20 last location beginning with partial content
      * @return Response
      */
-    public function fromName(string $partial): Response {
+    public function fromName(string $partial, Request $request): Response {
+        
         $results = $this->locationService->all($partial);
         
         if ($results) {

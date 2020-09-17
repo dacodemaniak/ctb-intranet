@@ -3,8 +3,10 @@
 namespace IDea\Repositories;
 
 use IDea\Entities\Association;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 
 /**
  * @method Association|null find($id, $lockMode = null, $lockVersion = null)
@@ -12,39 +14,10 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method Association[]    findAll()
  * @method Association[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class AssociationRepository extends ServiceEntityRepository
+class AssociationRepository extends EntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
-        parent::__construct($registry, Association::class);
+        parent::__construct($em, $class);
     }
-
-    // /**
-    //  * @return Association[] Returns an array of Association objects
-    //  */
-    /*
-    public function findByExampleField($value)
-    {
-        return $this->createQueryBuilder('a')
-            ->andWhere('a.exampleField = :val')
-            ->setParameter('val', $value)
-            ->orderBy('a.id', 'ASC')
-            ->setMaxResults(10)
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-    */
-
-    /*
-    public function findOneBySomeField($value): ?Association
-    {
-        return $this->createQueryBuilder('a')
-            ->andWhere('a.exampleField = :val')
-            ->setParameter('val', $value)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
-    }
-    */
 }

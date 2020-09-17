@@ -4,6 +4,9 @@ namespace IDea\Core\Http\Request;
 use IDea\Core\Http\Request\HttpQueryString;
 use IDea\Core\Http\Request\HttpPost;
 use IDea\Core\Http\Request\HttpBody;
+use IDea\Core\Http\Response\Response;
+use IDea\Core\Factory\ClassFactory;
+use AltoRouter;
 /**
  * @name Request
  * @author IDea Factory (jean-luc.a@ideafactory.fr) - June 2020
@@ -42,13 +45,27 @@ class Request {
     public $body;
     
     /**
+     * Instance of the Router that handle routes
+     * @var \AltoRouter
+     */
+    private $router;
+    
+    /**
+     * Matching route from AltoRouter if ever
+     * @var array | null
+     */
+    private $matchingRoute;
+    
+    /**
      * Private constructor to avoid direct instanciation
      */
-    private function __construct() {
+    private function __construct(\AltoRouter $router) {
        // Gets http request datas
        $this->query = new HttpQueryString;
        $this->post = new HttpPost();
        $this->body = new HttpBody();
+       
+       $this->router = $router;
     }
     
     /**
@@ -56,12 +73,39 @@ class Request {
      * 
      * @return Request
      */
-    public static function create(): Request {
+    public static function create(\AltoRouter $router): Request {
         if (self::$request === null) {
             // Make Request class instanciation
-            self::$request = new Request();
+            self::$request = new Request($router);
         }
         return self::$request;
+    }
+    
+    public function handle(): ?Response {
+        $this->matchingRoute = $this->router->match();
+        
+        if ($this->matchingRoute) {
+            $parseTarget = explode("#", $this->matchingRoute["target"]);
+            $controllerName = $parseTarget[0]; // Target found
+            $controllerMethod = $parseTarget[1];
+            $params = $this->matchingRoute["params"]; // Params to pass to
+            $params["request"] = $this;
+            $name = $this->matchingRoute["name"];
+            
+            
+            // Make an instance of the controller
+            $classFactory = new ClassFactory($controllerName);
+            $controller = $classFactory->getInstance();
+            
+            // Invoke the correct controller method
+            return $controller->invoke(
+                $controllerMethod,
+                array_values($params) // if ever params
+             );
+            
+        }
+        
+        throw new \Exception('No route were found !');
     }
 }
 

@@ -1,7 +1,5 @@
 <?php
 namespace IDea\Core\Http\Response;
 
-interface Response
-{
-}
+interface Response {}
 
