@@ -16,6 +16,16 @@ abstract class Controller  implements CallableInterface {
 
     public function __construct() {}
 
-    abstract public function invoke(string $method, array $args): Response;
+    /**
+     * Override
+     *
+     * @param string $method
+     * @param array $args
+     *
+     * @see Controller, CallableInterface
+     */
+    public function invoke(string $method, array $args): Response {
+        return call_user_func_array([$this, $method], $args);
+    }
 }
 
