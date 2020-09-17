@@ -24,16 +24,7 @@ class Theme
      */
     private $theme;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=Domaine::class, inversedBy="themes")
-     * @ORM\JoinColumn(nullable=false)
-     */
-    private $domaine;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Association::class, mappedBy="theme")
-     */
-    private $associations;
 
     public function __construct()
     {

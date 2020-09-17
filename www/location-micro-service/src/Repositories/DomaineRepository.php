@@ -3,8 +3,10 @@
 namespace IDea\Repositories;
 
 use IDea\Entities\Domaine;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 
 /**
  * @method Domaine|null find($id, $lockMode = null, $lockVersion = null)
@@ -12,39 +14,10 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method Domaine[]    findAll()
  * @method Domaine[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class DomaineRepository extends ServiceEntityRepository
+class DomaineRepository extends EntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
-        parent::__construct($registry, Domaine::class);
+        parent::__construct($em, $class);
     }
-
-    // /**
-    //  * @return Domaine[] Returns an array of Domaine objects
-    //  */
-    /*
-    public function findByExampleField($value)
-    {
-        return $this->createQueryBuilder('d')
-            ->andWhere('d.exampleField = :val')
-            ->setParameter('val', $value)
-            ->orderBy('d.id', 'ASC')
-            ->setMaxResults(10)
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-    */
-
-    /*
-    public function findOneBySomeField($value): ?Domaine
-    {
-        return $this->createQueryBuilder('d')
-            ->andWhere('d.exampleField = :val')
-            ->setParameter('val', $value)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
-    }
-    */
 }

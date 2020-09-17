@@ -157,12 +157,21 @@ class Location {
      * @return self
      */
     public function setCoords(string $coords): self {
-        $coordsParts = explode(',', $coords);
-        
-        $jsonCoords = [
-            'lat' => $coordsParts[0],
-            'lon' => $coordsParts[1]
-        ];
+        if (strlen($coords)) {
+            $coordsParts = explode(',', $coords);
+            
+            $jsonCoords = [
+                'lat' => $coordsParts[0],
+                'lon' => $coordsParts[1]
+            ];
+            
+            
+        } else {
+            $jsonCoords = [
+                'lat' => 0.0,
+                'lon' => 0.0
+            ];
+        }
         
         $this->coords = json_encode($jsonCoords);
         

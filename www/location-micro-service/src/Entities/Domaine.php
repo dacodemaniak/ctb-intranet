@@ -25,9 +25,9 @@ class Domaine
     private $domaine;
 
     /**
-     * @ORM\OneToMany(targetEntity=Theme::class, mappedBy="domaine")
+     * @ORM\OneToMany(targetEntity=Association::class, mappedBy="domaine")
      */
-    private $themes;
+    private $associations;
 
     /**
      * @ORM\Column(type="string", length=3)
@@ -36,7 +36,7 @@ class Domaine
 
     public function __construct()
     {
-        $this->themes = new ArrayCollection();
+        $this->associations = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -57,30 +57,30 @@ class Domaine
     }
 
     /**
-     * @return Collection|Theme[]
+     * @return Collection|Association[]
      */
-    public function getThemes(): Collection
+    public function getAssociationss(): Collection
     {
-        return $this->themes;
+        return $this->associations;
     }
 
-    public function addTheme(Theme $theme): self
+    public function addAssociation(Association $association): self
     {
-        if (!$this->themes->contains($theme)) {
-            $this->themes[] = $theme;
-            $theme->setDomaine($this);
+        if (!$this->associations->contains($association)) {
+            $this->associations[] = $association;
+            $association->setDomaine($this);
         }
 
         return $this;
     }
 
-    public function removeTheme(Theme $theme): self
+    public function removeAssociation(Association $association): self
     {
-        if ($this->themes->contains($theme)) {
-            $this->themes->removeElement($theme);
+        if ($this->associations->contains($association)) {
+            $this->associations->removeElement($association);
             // set the owning side to null (unless already changed)
-            if ($theme->getDomaine() === $this) {
-                $theme->setDomaine(null);
+            if ($association->getDomaine() === $this) {
+                $association->setDomaine(null);
             }
         }
 

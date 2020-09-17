@@ -57,7 +57,6 @@ final class Kernel
             
             
             // Make an instance of the controller
-            //$controller = new $controllerName();
             $classFactory = new ClassFactory($controllerName);
             $controller = $classFactory->getInstance();
             

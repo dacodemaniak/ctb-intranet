@@ -110,10 +110,10 @@ class Association
     private $motsCles;
 
     /**
-     * @ORM\ManyToOne(targetEntity=Theme::class, inversedBy="associations")
+     * @ORM\ManyToOne(targetEntity=Domaine::class, inversedBy="associations")
      * @ORM\JoinColumn(nullable=false)
      */
-    private $theme;
+    private $domaine;
 
     /**
      * @ORM\ManyToMany(targetEntity=AnneeCotisation::class)
@@ -401,14 +401,14 @@ class Association
         return $this;
     }
 
-    public function getTheme(): ?Theme
+    public function getDomaine(): ?Domaine
     {
-        return $this->theme;
+        return $this->domaine;
     }
 
-    public function setTheme(?Theme $theme): self
+    public function setDomaine(?Domaine $domaine): self
     {
-        $this->theme = $theme;
+        $this->domaine = $domaine;
 
         return $this;
     }
