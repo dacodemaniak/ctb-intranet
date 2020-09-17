@@ -20,4 +20,75 @@ class DomaineRepository extends EntityRepository
     {
         parent::__construct($em, $class);
     }
+    
+    /**
+     * Returns all of Domaine
+     * @return array
+     */
+    public function all(): array {
+        $query = $this->domaineQuery()->getQuery();
+        
+        try {
+            return $query->execute();
+        } catch (Doctrine\ORM\Query\QueryException $e) {
+            return [];
+        }
+    }
+    
+    /**
+     * Query database against domaine beginning with partial content
+     * @param string $partial
+     * @return array
+     */
+    public function fromName(string $partial): array {
+        $queryBuilder = $this->domaineQuery()
+        ->where('d.domaine LIKE :partial')
+        ->setParameter('partial', '%' . $partial . '%')
+        ->setFirstResult(0)
+        ->setMaxResults(20);
+        
+        $query = $queryBuilder->getQuery();
+        
+        try {
+            return $query->execute();
+        } catch (Doctrine\ORM\Query\QueryException $e) {
+            return [];
+        }
+    }
+    
+    /**
+     * Get the domain with the given code
+     * @param string $partial
+     * @return array
+     */
+    public function fromCode(string $partial): array {
+        $queryBuilder = $this->domaineQuery()
+        ->where('d.code = :partial')
+        ->setParameter('partial', $partial);
+        
+        $query = $queryBuilder->getQuery();
+        
+        try {
+            return $query->execute();
+        } catch (Doctrine\ORM\Query\QueryException $e) {
+            return [];
+        }
+    }
+    
+    /**
+     * Sets the query prototype to return name and zipCode
+     * @return QueryBuilder
+     */
+    private function domaineQuery(): QueryBuilder {
+        $queryBuilder = $this->_em->createQueryBuilder('d');
+        
+        $queryBuilder
+        ->select('d.domaine, d.code')
+        ->from(Domaine::class, 'd')
+        ->orderBy('d.code');
+
+        
+        return $queryBuilder;
+        
+    }
 }

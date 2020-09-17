@@ -32,6 +32,22 @@ class DomaineService {
     }
     
     /**
+     * Return all of domaine
+     * @return array
+     */
+    public function all(): array {
+        
+        return $this->repository->all();
+    }
+    
+    public function fromName($partial): array {
+        return $this->repository->fromName($partial);
+    }
+
+    public function fromCode($partial): array {
+        return $this->repository->fromCode($partial);
+    }
+    /**
      * Insert or update a location
      *
      * @param Location $location
