@@ -56,7 +56,7 @@ class Domaine extends Controller {
     /**
      * @AltoRoute(
      *  path="/domaine/name/[a:partial]",
-     *  name="partial_domaine_location"
+     *  name="partial_name_domain"
      * )
      *
      * Get domains form the partial content provided
@@ -80,7 +80,7 @@ class Domaine extends Controller {
     /**
      * @AltoRoute(
      *  path="/domaine/code/[a:code]",
-     *  name="code_domaine"
+     *  name="code_domain"
      * )
      *
      * Get domain from the given code
@@ -111,7 +111,7 @@ class Domaine extends Controller {
     /**
      * @AltoRoute(
      *  path="/domaine/[a:partial]",
-     *  name="partial_domaine"
+     *  name="partial_domain"
      * )
      *
      * Get domain from both name or code

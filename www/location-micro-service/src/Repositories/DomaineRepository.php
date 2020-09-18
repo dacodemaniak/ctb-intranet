@@ -7,6 +7,9 @@ use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
+use IDea\Core\Annotations\Readers\ApiReader;
+use IDea\Core\Http\Request\Request;
+use IDea\Kernel;
 
 /**
  * @method Domaine|null find($id, $lockMode = null, $lockVersion = null)
@@ -16,9 +19,17 @@ use Doctrine\ORM\QueryBuilder;
  */
 class DomaineRepository extends EntityRepository
 {
+    /**
+     * Instance of the current Request
+     * @var Request
+     */
+    private $request;
+    
     public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
         parent::__construct($em, $class);
+        
+        $this->request = Kernel::create()->getRequest();
     }
     
     /**
@@ -82,10 +93,23 @@ class DomaineRepository extends EntityRepository
     private function domaineQuery(): QueryBuilder {
         $queryBuilder = $this->_em->createQueryBuilder('d');
         
+        // Read API annotations
+        $apiReader = new ApiReader(Domaine::class);
+        $annotations = $apiReader->read()->getPropertyAnnotations();
+        
+        // Create the select string from annotations
+        foreach ($annotations as $property => $annotation) {
+            if ($annotation !== null) {
+                if (in_array($this->request->getRequestMethod(), $annotation->methods)) {
+                    if (in_array($this->request->getMatchingRoute()["name"], $annotation->routes)) {
+                        $queryBuilder->addSelect('d.' . $property);
+                    }
+                }
+            }
+        }
         $queryBuilder
-        ->select('d.domaine, d.code')
-        ->from(Domaine::class, 'd')
-        ->orderBy('d.code');
+            ->from(Domaine::class, 'd')
+            ->orderBy('d.code');
 
         
         return $queryBuilder;

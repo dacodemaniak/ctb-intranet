@@ -6,6 +6,7 @@ use IDea\Repositories\DomaineRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=DomaineRepository::class)
@@ -16,11 +17,21 @@ class Domaine
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"all_domain","partial_name_domain", "code_domain", "partial_domain"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
 
     /**
      * @ORM\Column(type="string", length=150)
+     * 
+     * @Api(
+     *  routes={"all_domain","partial_name_domain", "code_domain", "partial_domain"},
+     *  methods={"GET"}
+     * )
      */
     private $domaine;
 
@@ -31,6 +42,11 @@ class Domaine
 
     /**
      * @ORM\Column(type="string", length=3)
+     * 
+     * @Api(
+     *  routes={"all_domain","partial_name_domain", "code_domain", "partial_domain"},
+     *  methods={"GET"}
+     * )
      */
     private $code;
 

@@ -1,7 +1,7 @@
 <?php
 namespace IDea\Entities;
 
-use IDea\Core\Annotations\Api as Api;
+
 /**
  * @name Location
  * @author IDea Factory (jean-luc.a@ideafactory.fr) - June 2020
@@ -16,6 +16,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\Index as Index;
 use GeoIO\Geometry\Point;
 use IDea\Repositories\LocationRepository;
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=LocationRepository::class)
