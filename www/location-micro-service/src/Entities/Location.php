@@ -66,6 +66,11 @@ class Location {
      * @var string
      *
      * @ORM\Column(type="string")
+     * 
+     * @Api(
+     *  routes={"partial_name_location","zipcode_location", "partial_location"},
+     *  methods={"GET"}
+     * )
      */
     private $zipCode;
     
