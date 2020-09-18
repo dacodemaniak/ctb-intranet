@@ -51,6 +51,12 @@ class Request {
     private $router;
     
     /**
+     * Http Request Method
+     * @var string
+     */
+    private $requestMethod;
+    
+    /**
      * Matching route from AltoRouter if ever
      * @var array | null
      */
@@ -64,6 +70,8 @@ class Request {
        $this->query = new HttpQueryString;
        $this->post = new HttpPost();
        $this->body = new HttpBody();
+       
+       $this->requestMethod = $_SERVER["REQUEST_METHOD"];
        
        $this->router = $router;
     }
@@ -106,6 +114,18 @@ class Request {
         }
         
         throw new \Exception('No route were found !');
+    }
+    
+    /**
+     * Returns the matching route
+     * @return array
+     */
+    public function getMatchingRoute(): array {
+        return $this->matchingRoute;
+    }
+    
+    public function getRequestMethod(): string {
+        return $this->requestMethod;
     }
 }
 

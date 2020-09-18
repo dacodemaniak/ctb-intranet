@@ -18,6 +18,12 @@ use AltoRouter;
 final class Kernel
 {
     /**
+     * Instance of Kernel
+     * @var Kernel
+     */
+    private static $instance;
+    
+    /**
      * Http Request Object
      * @var IDea\Core\Http\Request\Request
      */
@@ -32,7 +38,7 @@ final class Kernel
     /**
      * Initiate the Kernel class
      */
-    public function __construct() {
+    private function __construct() {
         new Environment(); // Load environment variables
 
         // Load routes from Controllers
@@ -44,7 +50,22 @@ final class Kernel
 
     }
     
+    /**
+     * Return an instance of Kernel
+     * @return Kernel
+     */
+    public static function create(): Kernel {
+        if (!self::$instance) {
+            self::$instance = new Kernel();
+        }
+        return self::$instance;
+    }
+    
     public function handleRequest(): ?Response {
         return $this->request->handle();
+    }
+    
+    public function getRequest(): Request {
+        return $this->request;
     }
 }

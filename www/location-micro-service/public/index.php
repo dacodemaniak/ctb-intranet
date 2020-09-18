@@ -13,7 +13,7 @@ require_once("./../vendor/autoload.php");
 use IDea\Kernel;
 
 // Instanciate a "Kernel" class to load everything we need to process API
-$kernel = new Kernel();
+$kernel = Kernel::create();
 
 // Process the current request
 $response = $kernel->handleRequest();

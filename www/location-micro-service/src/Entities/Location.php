@@ -1,8 +1,9 @@
 <?php
 namespace IDea\Entities;
 
+use IDea\Core\Annotations\Api as Api;
 /**
- * @name Gamer
+ * @name Location
  * @author IDea Factory (jean-luc.a@ideafactory.fr) - June 2020
  * @version 1.0.0
  * @category Entity
@@ -44,6 +45,11 @@ class Location {
      * @var string
      *
      * @ORM\Column(type="string")
+     * 
+     * @Api(
+     *  routes={"partial_name_location","zipcode_location", "partial_location"},
+     *  methods={"GET"}
+     * )
      */
     private $name;
     

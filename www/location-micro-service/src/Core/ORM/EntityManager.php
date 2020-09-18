@@ -13,6 +13,8 @@ namespace IDea\Core\ORM;
 use \Doctrine\ORM\Tools\Setup as Setup;
 use \Doctrine\ORM\EntityManager as DoctrineManager;
 use Dotenv\Dotenv;
+use Doctrine\Common\Annotations\AnnotationRegistry;
+use IDea\Core\Annotations\Api;
 
 class EntityManager {
     
@@ -85,6 +87,8 @@ class EntityManager {
         $this->dbConfiguration["password"] = $_ENV["DB_PASSWORD"];
         $this->dbConfiguration["dbname"] = $_ENV["DB_NAME"];
         
+        // Add Custom Annotations to the main Registry
+        AnnotationRegistry::loadAnnotationClass(Api::class);
         // then... process
         $this->manager = $this->process();
     }
