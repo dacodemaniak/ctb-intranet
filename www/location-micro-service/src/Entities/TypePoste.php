@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * @ORM\Entity(repositoryClass=TypePosteRepository::class)
+ * @ORM\Table(name="types_poste")
  */
 class TypePoste
 {

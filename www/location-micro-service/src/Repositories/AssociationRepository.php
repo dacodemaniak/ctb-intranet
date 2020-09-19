@@ -3,10 +3,15 @@
 namespace IDea\Repositories;
 
 use IDea\Entities\Association;
+use IDea\Entities\Domaine;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
+use Doctrine\ORM\Query\Expr\Join;
+use IDea\Core\Annotations\Readers\ApiReader;
+use IDea\Core\Http\Request\Request;
+use IDea\Kernel;
 
 /**
  * @method Association|null find($id, $lockMode = null, $lockVersion = null)
@@ -16,8 +21,72 @@ use Doctrine\ORM\QueryBuilder;
  */
 class AssociationRepository extends EntityRepository
 {
+    /**
+     * Instance of the current Request
+     * @var Request
+     */
+    private $request;
+    
     public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
         parent::__construct($em, $class);
+        
+        $this->request = Kernel::create()->getRequest();
+    }
+    
+    /**
+     * Extract short list of Association
+     * @return array
+     */
+    public function shortList(): array {
+        $results = $this->findAll();
+        
+        return $results;
+    }
+    
+    /**
+     * Define main columns to return according api definition
+     * @param QueryBuilder $queryBuilder
+     * @return QueryBuilder
+     */
+    private function addAssociationCols(QueryBuilder $queryBuilder): QueryBuilder {
+        // Read API annotations
+        $apiReader = new ApiReader(Association::class);
+        $annotations = $apiReader->read()->getPropertyAnnotations();
+        
+        // Create the select string from annotations
+        foreach ($annotations as $property => $annotation) {
+            if ($annotation !== null) {
+                if (in_array($this->request->getRequestMethod(), $annotation->methods)) {
+                    if (in_array($this->request->getMatchingRoute()["name"], $annotation->routes)) {
+                        $queryBuilder->addSelect('a.' . $property);
+                    }
+                }
+            }
+        }
+        return $queryBuilder;
+    }
+    
+    /**
+     * Define main columns to return according api definition
+     * @param QueryBuilder $queryBuilder
+     * @return QueryBuilder
+     */
+    private function addDomaineCols(QueryBuilder $queryBuilder): QueryBuilder {
+        // Read API annotations
+        $apiReader = new ApiReader(Domaine::class);
+        $annotations = $apiReader->read()->getPropertyAnnotations();
+        
+        // Create the select string from annotations
+        foreach ($annotations as $property => $annotation) {
+            if ($annotation !== null) {
+                if (in_array($this->request->getRequestMethod(), $annotation->methods)) {
+                    if (in_array($this->request->getMatchingRoute()["name"], $annotation->routes)) {
+                        $queryBuilder->addSelect('d.' . $property);
+                    }
+                }
+            }
+        }
+        return $queryBuilder;
     }
 }

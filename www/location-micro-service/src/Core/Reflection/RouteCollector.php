@@ -9,9 +9,8 @@ namespace IDea\Core\Reflection;
  * @abstract Gather all controller routes to sets the router
  */
 use IDea\Core\Reflection\ControllerIterator;
-use Maslosoft\Addendum\Annotation;
 use IDea\Core\Annotations\AltoRoute as AltoRoute;
-
+use IDea\Core\Annotations\Readers\AltoRouteReader;
 use AltoRouter;
 
 final class RouteCollector {
@@ -44,32 +43,21 @@ final class RouteCollector {
     private function process(): void {
         $controllers = (new ControllerIterator())->get();
         foreach ($controllers as $controller) {
-            // Get all public methods for the current controller
-            $reflection = new \ReflectionClass($controller["class"]);
-            $methods = $reflection->getMethods(\ReflectionMethod::IS_PUBLIC);
+            $reader = new AltoRouteReader($controller["class"]);
+            $reader->read();
             
-            foreach ($methods as $method) {
-                if ($method->name === "__construct") continue;
-                
-                $reflectedMethod = new \IDea\Core\Annotations\ReflectedAnnotedMethod($controller["class"], $method->name);
-                
-
-                if ($reflectedMethod->hasAnnotation("AltoRoute")) {
-                    $this->routes[] = $reflectedMethod->getAnnotation("AltoRoute");
+            // Loop over annotations to set AltoRoutes
+            foreach ($reader->getMethodAnnotations() as $method => $annotation) {
+                if ($annotation !== null) {
+                    $this->router->map(
+                        $annotation->method,
+                        $annotation->path,
+                        $controller['class'] . '#' . $method,
+                        $annotation->name
+                    );   
                 }
-                // @todo Replace with NoRouteFoundException
 
             }
-        }
-        // Finally, build routes found
-        
-        foreach($this->routes as $route) {
-            $this->router->map(
-                $route[0]->method,
-                $route[0]->path,
-                $route[0]->className . "#" . $route[0]->classMethod,
-                $route[0]->name
-            );
         }
     }
 }

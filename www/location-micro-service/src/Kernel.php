@@ -9,6 +9,9 @@ namespace IDea;
  * @abstract Application loader
  */
 
+use Doctrine\Common\Annotations\AnnotationRegistry;
+use IDea\Core\Annotations\Api;
+use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Config\Environment;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Reflection\RouteCollector;
@@ -41,9 +44,12 @@ final class Kernel
     private function __construct() {
         new Environment(); // Load environment variables
 
+        // Add Custom Annotations to the main Registry
+        AnnotationRegistry::loadAnnotationClass(Api::class);
+        AnnotationRegistry::loadAnnotationClass(AltoRoute::class);
+        
         // Load routes from Controllers
         $collector = new RouteCollector();
-        
         
         $this->request = Request::create($collector->getRouter()); // Process Client HttpRequest
         

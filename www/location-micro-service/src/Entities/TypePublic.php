@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * @ORM\Entity(repositoryClass=TypePublicRepository::class)
+ * @ORM\Table(name="types_public")
  */
 class TypePublic
 {

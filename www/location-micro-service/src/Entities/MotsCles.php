@@ -10,6 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * @ORM\Entity(repositoryClass=MotsClesRepository::class)
+ * @ORM\Table(name="mots_cles")
  */
 class MotsCles
 {

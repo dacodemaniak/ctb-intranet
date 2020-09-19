@@ -24,6 +24,11 @@ abstract class Reader {
     protected $propertyAnnotations;
     
     /**
+     * Method annotations collection
+     * @var array<ReflectionMethod>
+     */
+    protected $methodAnnotations;
+    /**
      * Reflected class from full class name
      * @var \ReflectionClass
      */
@@ -47,6 +52,13 @@ abstract class Reader {
         return $this->propertyAnnotations;
     }
     
+    /**
+     * Return readed method annotations
+     * @return array
+     */
+    public function getMethodAnnotations(): array {
+        return $this->methodAnnotations;
+    }
     /**
      * Set the reflected class
      */

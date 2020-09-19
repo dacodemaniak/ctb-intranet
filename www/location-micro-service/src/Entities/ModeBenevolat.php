@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * @ORM\Entity(repositoryClass=ModeBenevolatRepository::class)
+ * @ORM\Table(name="modes_benevolat")
  */
 class ModeBenevolat
 {

@@ -14,6 +14,7 @@ use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 use IDea\Services\DomaineService;
 use IDea\Core\Http\Request\Request;
+use IDea\Core\Annotations\AltoRoute;
 
 class Domaine extends Controller {
     
@@ -45,13 +46,13 @@ class Domaine extends Controller {
         if ($results) {
             return new JsonResponse(
                 $results
-                );
+             );
         }
         
         return new JsonResponse(
             ['message' => 'No match found'],
             404
-            );
+        );
     }
     /**
      * @AltoRoute(

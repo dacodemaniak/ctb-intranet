@@ -28,7 +28,20 @@ class AssociationService {
     
     public function __construct(){
         $this->entityManager = EntityManager::getEntityManager()->getManager();
-        $this->repository = EntityManager::getEntityManager()->getRepository(Domaine::class);
+        $this->repository = EntityManager::getEntityManager()->getRepository(Association::class);
+    }
+    
+    /**
+     * Get Association list with few columns
+     * Deserialize results according Api annotations
+     * @return array
+     */
+    public function shortList(): array {
+        $results = $this->repository->shortList();
+        
+        // Deserialize results according Api settings
+        
+        return $results;
     }
 }
 

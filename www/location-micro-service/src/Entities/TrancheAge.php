@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * @ORM\Entity(repositoryClass=TrancheAgeRepository::class)
+ * @ORM\Table(name="tranches_age")
  */
 class TrancheAge
 {

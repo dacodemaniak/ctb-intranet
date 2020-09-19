@@ -6,9 +6,11 @@ use IDea\Repositories\AssociationRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=AssociationRepository::class)
+ * @ORM\Table(name="associations")
  */
 class Association
 {
@@ -21,11 +23,21 @@ class Association
 
     /**
      * @ORM\Column(type="string", length=75)
+     * 
+     * @Api(
+     *  routes={"association_short_list"},
+     *  methods={"GET"}
+     * )
      */
     private $nom;
 
     /**
      * @ORM\Column(type="string", length=25, nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_short_list"},
+     *  methods={"GET"}
+     * )
      */
     private $sigle;
 
@@ -76,6 +88,11 @@ class Association
 
     /**
      * @ORM\Column(type="date")
+     * 
+     * @Api(
+     *  routes={"association_short_list"},
+     *  methods={"GET"}
+     * )
      */
     private $dateCreation;
 

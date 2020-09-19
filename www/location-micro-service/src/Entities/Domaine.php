@@ -10,6 +10,7 @@ use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=DomaineRepository::class)
+ * @ORM\Table(name="domaines")
  */
 class Domaine
 {
@@ -29,7 +30,7 @@ class Domaine
      * @ORM\Column(type="string", length=150)
      * 
      * @Api(
-     *  routes={"all_domain","partial_name_domain", "code_domain", "partial_domain"},
+     *  routes={"association_short_list", "all_domain","partial_name_domain", "code_domain", "partial_domain"},
      *  methods={"GET"}
      * )
      */

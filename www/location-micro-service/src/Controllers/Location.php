@@ -14,6 +14,7 @@ use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 use IDea\Services\LocationService;
 use IDea\Core\Http\Request\Request;
+use IDea\Core\Annotations\AltoRoute;
 
 class Location extends Controller {
     

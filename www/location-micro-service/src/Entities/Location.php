@@ -21,7 +21,7 @@ use IDea\Core\Annotations\Api as Api;
 /**
  * @ORM\Entity(repositoryClass=LocationRepository::class)
  * @ORM\Table(
- *  name="location",
+ *  name="locations",
  *  indexes={
  *      @Index(name="name_idx", columns={"name"}),
  *      @Index(name="zipcode_idx", columns={"zipCode"})

@@ -7,6 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * @ORM\Entity(repositoryClass=AnneeCotisationRepository::class)
+ * @ORM\Table(name="annees_cotisation")
  */
 class AnneeCotisation
 {
