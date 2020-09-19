@@ -14,24 +14,20 @@ export class AssociationService {
 
   public all(): Observable<AssociationModel[]> {
     return this.httpClient.get<any>(
-      `${environment.api}associations`
+      `${environment.api}association/list`
     ).pipe(
       take(1),
       map((response: any) => {
-        if (response['hydra:totalItems'] > 0) {
           return response.map((association) => {
             return new AssociationModel().deserialize(association);
           });
-        } else {
-          return [];
-        }
       })
     );
   }
 
   public fetchCities(zipOrName: string): Observable<any[]> {
     return this.httpClient.get<any[]>(
-      `${environment.cities}${zipOrName}`
+      `${environment.api}location/${zipOrName}`
     );
   }
 }

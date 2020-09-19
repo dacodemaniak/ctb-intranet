@@ -5,8 +5,7 @@
 export const environment = {
   production: false,
   appTitle: 'Centre Toulousain du Bénévolat (CTB)',
-  api: 'http://127.0.0.1:8002/api/v1/',
-  cities: 'http://127.0.0.1:8003/location/'
+  api: 'http://127.0.0.1:8003/',
 };
 
 /*

@@ -94,7 +94,7 @@ export class AssociationModel implements Model<AssociationModel> {
   }
 
   public deserialize(data: any): AssociationModel {
-    const datas: any = data['hydra:member'];
+    const datas: any = data;
     const me: AssociationModel = this;
 
     for (const property in me) {
