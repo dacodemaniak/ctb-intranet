@@ -12,6 +12,7 @@ namespace IDea\Services;
 
 use IDea\Core\ORM\EntityManager as EntityManager;
 use IDea\Entities\Association;
+use IDea\Services\Dto\AssociationDto;
 
 class AssociationService {
     /**
@@ -26,7 +27,13 @@ class AssociationService {
      */
     private $repository;
     
-    public function __construct(){
+    /**
+     * Data Transformation Service for Associations (auto injected)
+     * @var AssociationDto
+     */
+    private $dto;
+    
+    public function __construct(AssociationDto $dto){
         $this->entityManager = EntityManager::getEntityManager()->getManager();
         $this->repository = EntityManager::getEntityManager()->getRepository(Association::class);
     }
@@ -40,6 +47,9 @@ class AssociationService {
         $results = $this->repository->shortList();
         
         // Deserialize results according Api settings
+        if (count($results)) {
+            return $this->dto->transform($results);
+        }
         
         return $results;
     }

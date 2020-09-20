@@ -129,6 +129,11 @@ class Association
     /**
      * @ORM\ManyToOne(targetEntity=Domaine::class, inversedBy="associations")
      * @ORM\JoinColumn(nullable=false)
+     * 
+     * @Api(
+     *  routes={"association_short_list"},
+     *  methods={"GET"}
+     * )
      */
     private $domaine;
 
