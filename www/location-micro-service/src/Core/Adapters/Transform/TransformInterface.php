@@ -2,6 +2,6 @@
 namespace IDea\Core\Adapters\Transform;
 
 interface TransformInterface {
-    public function transform(array $dataset): array;
+    public function transform($dataset): array;
 }
 
