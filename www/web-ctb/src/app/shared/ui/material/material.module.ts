@@ -17,6 +17,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatListModule } from '@angular/material/list';
+import { MatSelectModule } from '@angular/material/select';
 
 @NgModule({
   declarations: [],
@@ -35,6 +36,7 @@ import { MatListModule } from '@angular/material/list';
     MatInputModule,
     MatSlideToggleModule,
     MatListModule,
+    MatSelectModule,
   ],
   exports: [
     MatToolbarModule,
@@ -49,7 +51,8 @@ import { MatListModule } from '@angular/material/list';
     MatExpansionModule,
     MatInputModule,
     MatSlideToggleModule,
-    MatListModule
+    MatListModule,
+    MatSelectModule
   ]
 })
 export class MaterialModule { }

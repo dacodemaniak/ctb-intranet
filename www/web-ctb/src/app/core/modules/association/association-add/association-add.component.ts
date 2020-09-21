@@ -5,6 +5,8 @@ import { AssociationModel } from 'src/app/shared/models/association-model';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from '@angular/forms';
 import { timestamp } from 'rxjs/operators';
+import { DomainService } from 'src/app/shared/services/domain.service';
+import { Domain } from 'src/app/shared/models/domain';
 
 @Component({
   selector: 'app-association-add',
@@ -23,7 +25,8 @@ export class AssociationAddComponent implements OnInit {
   public searchForm: FormGroup;
 
   constructor(
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private domaineService: DomainService
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -67,6 +70,10 @@ export class AssociationAddComponent implements OnInit {
       }
     });
     this.isAssociationContactHidden = true;
+  }
+
+  public get domaines(): Domain[] {
+    return this.domaineService.getDomains();
   }
 
   ngOnInit(): void {

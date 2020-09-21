@@ -72,6 +72,9 @@ export class AssociationModel implements Model<AssociationModel> {
   })
   private associationContact: ContactModel;
 
+  @Field()
+  private domaine: number;
+
   public constructor() {
     this.dateCreation = new Date();
   }
