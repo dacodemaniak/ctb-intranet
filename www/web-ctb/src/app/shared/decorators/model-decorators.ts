@@ -23,7 +23,5 @@ export const Field = (content?: any) => (target: any, propertyKey: string) => {
 
   const property: string = target.constructor.name + '-' + propertyKey;
 
-  console.log(`Add ${property} to map`);
-
   fields.set(property, control);
 };

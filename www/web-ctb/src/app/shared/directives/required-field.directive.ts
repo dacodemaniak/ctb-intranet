@@ -7,7 +7,6 @@ export class RequiredFieldDirective implements OnInit {
   private nativeElement: HTMLElement;
 
   constructor(elementRef: ElementRef) {
-    console.log('RequiredField works!');
     this.nativeElement = elementRef.nativeElement;
   }
 
