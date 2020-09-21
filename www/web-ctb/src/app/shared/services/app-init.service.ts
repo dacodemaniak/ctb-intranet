@@ -1,3 +1,4 @@
+import { DomainService } from './domain.service';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -5,7 +6,7 @@ import { Injectable } from '@angular/core';
 })
 export class AppInitService {
 
-  constructor() { }
+  constructor(private domaineService: DomainService) { }
 
   public init(): Promise<void> {
     return new Promise((resolve) => {
