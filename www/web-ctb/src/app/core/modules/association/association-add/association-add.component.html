@@ -23,7 +23,7 @@
         <!-- Load domaine and theme -->
         <div class="row">
           <mat-form-field class="col m6 xs12" appearance="fill">
-            <mat-label>Domaine</mat-label>
+            <mat-label appRequiredField>Domaine</mat-label>
             <mat-select formControlName="AssociationModel-domaine">
               <mat-option *ngFor="let domaine of domaines" [value]="domaine.getId()">
                 [{{ domaine.getCode() }}] {{ domaine.getDomaine() }}

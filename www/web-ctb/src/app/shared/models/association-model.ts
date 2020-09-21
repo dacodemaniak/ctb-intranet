@@ -72,7 +72,11 @@ export class AssociationModel implements Model<AssociationModel> {
   })
   private associationContact: ContactModel;
 
-  @Field()
+  @Field({
+    validators: [
+      'required'
+    ]
+  })
   private domaine: number;
 
   public constructor() {
