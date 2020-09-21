@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Core\Adapters\Transform;
+namespace IDea\Core\Serializer\Transform;
 
 interface TransformInterface {
     public function transform($dataset): array;

@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Core\Adapters\Strategies;
+namespace IDea\Core\Serializer\Strategies;
 
 interface TransformStrategyInterface {
     public function transform($data): string;

@@ -2,7 +2,7 @@
 namespace IDea\Services\Dto;
 
 use IDea\Kernel;
-use IDea\Core\Adapters\Transform\TransformInterface;
+use IDea\Core\Serializer\Transform\TransformInterface;
 use IDea\Core\Annotations\Readers\ApiReader;
 
 final class AssociationDto implements TransformInterface
@@ -47,7 +47,7 @@ final class AssociationDto implements TransformInterface
                             if ($this->isAnEntity(get_class($data->$getter()))) {
                                 $datas[$property] = $this->transform($data->$getter());
                             } else {
-                                $strategyClass = "\\IDea\\Core\Adapters\\Strategies\\" . get_class($data->$getter()) . 'Strategy';
+                                $strategyClass = "\\IDea\\Core\Serializer\\Strategies\\" . get_class($data->$getter()) . 'Strategy';
                                 $strategy = new $strategyClass();
                                 $datas[$property] = $strategy->transform($data->$getter());
                             }

@@ -1,7 +1,7 @@
 <?php
-namespace IDea\Core\Adapters\Strategies;
+namespace IDea\Core\Serializer\Strategies;
 
-use IDea\Core\Adapters\Strategies\TransformStrategyInterface;
+use IDea\Core\Serializer\Strategies\TransformStrategyInterface;
 
 final class DateTimeStrategy implements TransformStrategyInterface
 {
