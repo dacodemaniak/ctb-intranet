@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Domain } from '../models/domain';
 import { map, take } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -19,8 +20,8 @@ export class DomainService {
     return this.domains;
   }
 
-  private fetch(): void {
-    this.httpClient.get<Domain[]>(
+  public fetch(): Observable<any> {
+    return this.httpClient.get<Domain[]>(
       `${environment.api}domaine`
     ).pipe(
       take(1),
@@ -29,6 +30,6 @@ export class DomainService {
           this.domains.push(new Domain().deserialize(result));
         });
       })
-    ).subscribe();
+    );
   }
 }

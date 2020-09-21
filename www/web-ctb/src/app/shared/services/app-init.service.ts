@@ -10,7 +10,12 @@ export class AppInitService {
 
   public init(): Promise<void> {
     return new Promise((resolve) => {
-      resolve();
+      this.domaineService
+        .fetch()
+        .subscribe(() => {
+          console.log('Initialization done');
+          resolve();
+        });
     });
   }
 }
