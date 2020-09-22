@@ -1,19 +1,28 @@
+import { HttpClient } from '@angular/common/http';
 import { KeywordModel } from './../models/keyword-model';
 import { Observable, of } from 'rxjs';
 import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+import { map, take } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class KeywordService {
   private keywords: KeywordModel[] = [];
-  constructor() {
-    this.hydrate();
-  }
+  constructor(private httpClient: HttpClient) {}
 
-  public fetch(keyword: string): Observable<any[]> {
-    const filter: KeywordModel[] = this.keywords.filter((object) => object.getMotCle().startsWith(keyword));
-    return of(filter);
+  public fetch(searchTerm: string): Observable<any[]> {
+    return this.httpClient.get<any>(
+      `${environment.api}keyword/${searchTerm}`
+    ).pipe(
+      take(1),
+      map((response: any) => {
+          return response.map((keyword: any) => {
+            return new KeywordModel().deserialize(keyword);
+          });
+      })
+    );
   }
 
   private hydrate(): void {

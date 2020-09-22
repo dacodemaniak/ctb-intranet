@@ -87,7 +87,7 @@ export class KeywordsComponent implements OnInit {
           .pipe(
             catchError((error: any) => {
               this.noResult = true;
-              this.addKeyword = false;
+              this.addKeyword = true;
               this.nbKeywords = 0;
               return of(null);
             }),
@@ -96,13 +96,17 @@ export class KeywordsComponent implements OnInit {
       tap((partialResult: KeywordModel[]) => {
         console.log(`${this.editableDiv.nativeElement.innerHTML}`);
         this.noResult = false;
-        this.nbKeywords = partialResult.length;
+        this.nbKeywords = partialResult ? partialResult.length : 0;
       })
     );
   }
 
-  private fetch(term: string): Observable<KeywordModel[]> {
-    return this.keywordService.fetch(term);
+  private fetch(term: string): Observable<KeywordModel[]>{
+    if (term) {
+      return this.keywordService.fetch(term);
+    }
+
+    return of(null);
   }
 
 }
