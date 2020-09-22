@@ -13,6 +13,7 @@ export class KeywordService {
   constructor(private httpClient: HttpClient) {}
 
   public fetch(searchTerm: string): Observable<any[]> {
+    searchTerm = searchTerm.replace(' ', '%20');
     return this.httpClient.get<any>(
       `${environment.api}keyword/${searchTerm}`
     ).pipe(
