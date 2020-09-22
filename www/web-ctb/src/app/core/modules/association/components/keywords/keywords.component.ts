@@ -65,7 +65,6 @@ export class KeywordsComponent implements OnInit {
   }
 
   public remove(keyword: KeywordModel): void {
-    console.log(`About to remove ${keyword.getMotCle()}`);
     this.keywords.splice(this.keywords.indexOf(keyword), 1);
   }
 

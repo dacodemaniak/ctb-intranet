@@ -1,5 +1,15 @@
 import { KeywordModel } from './../../../../shared/models/keyword-model';
-import { ComponentFactoryResolver, ComponentRef, Directive, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, Renderer2, ViewContainerRef } from '@angular/core';
+import { ComponentFactoryResolver,
+  ComponentRef,
+  Directive,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnInit,
+  Output,
+  Renderer2,
+  ViewContainerRef } from '@angular/core';
 
 import { MatIcon } from '@angular/material/icon';
 
