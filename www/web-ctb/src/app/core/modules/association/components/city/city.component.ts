@@ -22,7 +22,6 @@ export class CityComponent implements OnInit, OnDestroy {
   public results: Observable<any>;
 
   constructor(
-    private formBuilder: FormBuilder,
     private associationService: AssociationService
   ) { }
 

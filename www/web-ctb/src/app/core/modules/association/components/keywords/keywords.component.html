@@ -1,0 +1,39 @@
+<p>Mots-clés</p>
+<div id="keywords" class="row">
+  <div #editable contenteditable="true" [formControl]="keywordControl" class="col xs4"></div>
+
+  <div class="col xs1" *ngIf="addKeyword" (click)="add()">
+    <mat-icon>done_outline</mat-icon>
+  </div>
+
+  <ng-container *ngIf="keywords.length">
+      <div class="col xs7">
+        <span *ngFor="let keyword of keywords" appKeyword [value]="keyword" (removeElement)="remove($event)">
+          {{ keyword.getMotCle() }}
+        </span>
+      </div>
+  </ng-container>
+</div>
+
+<div class="row" *ngIf="(results$ | async)?.length">
+  <p class="col xs6">Sélection : {{ keywordSelection.selectedOptions.selected.length }} / {{ (results$ | async)?.length }}</p>
+  <div class="col xs6">
+    <button mat-button (click)="selectAll()">
+      <span *ngIf="(results$ | async)?.length !== keywordSelection.selectedOptions.selected.length">
+        Sélectionner tout
+      </span>
+      <span *ngIf="(results$ | async)?.length === keywordSelection.selectedOptions.selected.length">
+        Déselectionner tout
+      </span>
+    </button>
+  </div>
+  <mat-selection-list class="col xs12" #keywordSelection>
+    <mat-list-option *ngFor="let keyword of results$ | async" [value]="keyword">
+      {{ keyword.motCle }}
+    </mat-list-option>
+  </mat-selection-list>
+  <!-- Add button -->
+  <button mat-button (click)="addSelected()" *ngIf="keywordSelection.selectedOptions.selected.length">
+    Ajouter
+  </button>
+</div>

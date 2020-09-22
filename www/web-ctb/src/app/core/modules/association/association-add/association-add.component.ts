@@ -1,3 +1,4 @@
+import { KeywordModel } from './../../../../shared/models/keyword-model';
 import { Model } from './../../../../shared/models/model';
 import { entities } from './../../../../shared/decorators/many-to-one-decorator';
 import { fields } from './../../../../shared/decorators/model-decorators';
@@ -23,6 +24,8 @@ export class AssociationAddComponent implements OnInit {
   public cotisationDone = false;
 
   public searchForm: FormGroup;
+
+  public keywords: KeywordModel[] = [];
 
   constructor(
     private formBuilder: FormBuilder,
