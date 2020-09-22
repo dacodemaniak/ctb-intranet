@@ -3,8 +3,13 @@
 namespace IDea\Repositories;
 
 use IDea\Entities\MotsCles;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
+use IDea\Core\Annotations\Readers\ApiReader;
+use IDea\Core\Http\Request\Request;
+use IDea\Kernel;
 
 /**
  * @method MotsCles|null find($id, $lockMode = null, $lockVersion = null)
@@ -12,11 +17,20 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method MotsCles[]    findAll()
  * @method MotsCles[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class MotsClesRepository extends ServiceEntityRepository
+class MotsClesRepository extends EntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    
+    /**
+     * Instance of the current Request
+     * @var Request
+     */
+    private $request;
+    
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
-        parent::__construct($registry, MotsCles::class);
+        parent::__construct($em, $class);
+        
+        $this->request = Kernel::create()->getRequest();
     }
 
     // /**
@@ -47,4 +61,55 @@ class MotsClesRepository extends ServiceEntityRepository
         ;
     }
     */
+    
+    /**
+     * Query database against keywords containing partial content
+     * @param string $partial
+     * @return array
+     */
+    public function fromName(string $partial): array {
+        $queryBuilder = $this->query()
+        ->where('m.motCle LIKE :partial')
+        ->setFirstResult(0)
+        ->setMaxResults(20)
+        ->setParameter('partial', '%' . $partial . '%');
+        
+        $query = $queryBuilder->getQuery();
+        
+        try {
+            return $query->execute();
+        } catch (Doctrine\ORM\Query\QueryException $e) {
+            return [];
+        }
+    }
+    
+    /**
+     * Sets the query prototype
+     * @return QueryBuilder
+     */
+    private function query(): QueryBuilder {
+        $queryBuilder = $this->_em->createQueryBuilder('m');
+        
+        // Read API annotations
+        $apiReader = new ApiReader(MotsCles::class);
+        $annotations = $apiReader->read()->getPropertyAnnotations();
+        
+        // Create the select string from annotations
+        foreach ($annotations as $property => $annotation) {
+            if ($annotation !== null) {
+                if (in_array($this->request->getRequestMethod(), $annotation->methods)) {
+                    if (in_array($this->request->getMatchingRoute()["name"], $annotation->routes)) {
+                        $queryBuilder->addSelect('m.' . $property);
+                    }
+                }
+            }
+        }
+        
+        $queryBuilder
+        ->from(MotsCles::class, 'm')
+        ->orderBy('m.motCle');
+        
+        return $queryBuilder;
+        
+    }
 }

@@ -7,6 +7,7 @@ use IDea\Repositories\MotsClesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=MotsClesRepository::class)
@@ -18,11 +19,21 @@ class MotsCles
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"partial_keyword"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
 
     /**
      * @ORM\Column(type="string", length=150)
+     * 
+     * @Api(
+     *  routes={"partial_keyword"},
+     *  methods={"GET"}
+     * )
      */
     private $motCle;
 
