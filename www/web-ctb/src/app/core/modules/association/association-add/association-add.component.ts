@@ -1,3 +1,4 @@
+import { AssociationDto } from './../helpers/association-dto';
 import { KeywordModel } from './../../../../shared/models/keyword-model';
 import { Model } from './../../../../shared/models/model';
 import { entities } from './../../../../shared/decorators/many-to-one-decorator';
@@ -130,10 +131,10 @@ export class AssociationAddComponent implements OnInit {
       const yearField: FormControl = new FormControl();
       yearField.setValidators(Validators.required);
       yearField.setValue(0);
-      this.associationForm.addControl(this.cotisations[0].toString(), yearField);
+      this.associationForm.addControl('year-' + this.cotisations[0].toString(), yearField);
     } else {
       this.cotisations.forEach((cotisationYear: number) => {
-        this.associationForm.removeControl(cotisationYear.toString());
+        this.associationForm.removeControl('year-' + cotisationYear.toString());
         this.cotisations = [new Date().getFullYear()];
       });
     }
@@ -145,7 +146,7 @@ export class AssociationAddComponent implements OnInit {
     const yearField: FormControl = new FormControl();
     yearField.setValidators(Validators.required);
     yearField.setValue(0);
-    this.associationForm.addControl(this.cotisations[this.cotisations.length - 1].toString(), yearField);
+    this.associationForm.addControl('year-' + this.cotisations[this.cotisations.length - 1].toString(), yearField);
     if (this.cotisations.length === 5) {
       this.cotisationDone = true;
     }
@@ -164,6 +165,15 @@ export class AssociationAddComponent implements OnInit {
       }
     });
     return complete;
+  }
+
+  public validate(): void {
+    const dto: AssociationDto = new AssociationDto();
+    dto
+      .addAssociation(this.associationForm)
+      .addKeywords(this.keywords);
+
+    console.log(`About to send : ${JSON.stringify(dto.association)}`);
   }
 
   private dump(): void {}

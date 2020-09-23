@@ -242,7 +242,7 @@
         <div class="row" *ngFor="let cotisation of cotisations">
           <mat-form-field class="col xs12">
             <mat-label>{{ cotisation }} (*)</mat-label>
-            <input matInput type="number" min="0" formControlName="{{ cotisation }}">
+            <input matInput type="number" min="0" formControlName="year-{{ cotisation }}">
             <mat-hint align="start">Cotisation pour l'année {{ cotisation }}</mat-hint>
           </mat-form-field>
         </div>
@@ -260,8 +260,6 @@
     </mat-tab>
   </mat-tab-group>
   <div class="validate">
-    <button mat-raised-button color="primary" [disabled]="associationForm.invalid">Valider</button>
+    <button mat-raised-button color="primary" [disabled]="associationForm.invalid" (click)="validate()">Valider</button>
   </div>
 </form>
-
-{{ searchForm.value | json }}
