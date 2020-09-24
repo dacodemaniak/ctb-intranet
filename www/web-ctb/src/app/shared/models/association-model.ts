@@ -43,15 +43,13 @@ export class AssociationModel implements Model<AssociationModel> {
   private participationForumAssociation = false;
 
   @Field()
-  private assocationPartenaire = false;
+  private associationPartenaire = false;
 
-  @Field()
   private dateCreation: Date;
 
-  @Field()
   private isActive = true;
 
-  @Field()
+
   private dateArchivage: Date;
 
   /**
@@ -74,6 +72,10 @@ export class AssociationModel implements Model<AssociationModel> {
   public constructor() {
     this.dateCreation = new Date();
     this.isActive = true;
+    this.nom = '';
+    this.sigle = '';
+    this.domaine = null;
+    this.objet = '';
   }
 
   public getNom(): string {
@@ -106,7 +108,12 @@ export class AssociationModel implements Model<AssociationModel> {
   }
 
   public deserialize(data: any): AssociationModel {
-    Object.assign(this, data);
+    console.log(`Association datas : ${JSON.stringify(data)}`);
+    for (const property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      }
+    }
     return this;
   }
 }

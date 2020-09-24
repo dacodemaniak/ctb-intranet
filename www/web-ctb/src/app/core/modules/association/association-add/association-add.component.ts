@@ -165,7 +165,7 @@ export class AssociationAddComponent implements OnInit {
       .addAssociationContact(this.associationContactForm)
       .addKeywords(this.keywords);
 
-    this.associationService.save(dto)
+    this.associationService.save(dto.association)
       .subscribe(() => {
 
       });

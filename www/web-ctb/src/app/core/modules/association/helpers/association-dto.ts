@@ -1,3 +1,4 @@
+import { AssociationDtoInterface } from './interface/association-dto-interface';
 import { AssociationModel } from 'src/app/shared/models/association-model';
 import { KeywordModel } from './../../../../shared/models/keyword-model';
 import { AbstractControl, FormGroup } from '@angular/forms';
@@ -5,14 +6,13 @@ import { ContactModel } from 'src/app/shared/models/contact-model';
 
 export class AssociationDto {
 
-  private dto: any;
+  private dto: AssociationDtoInterface;
 
   public constructor() {
     this.dto = {
-      association: {},
-      mainContact: {},
-      associationContact: {},
-      cotisations: [],
+      association: null,
+      mainContact: null,
+      associationContact: null,
       keywords: []
     };
   }
@@ -22,28 +22,20 @@ export class AssociationDto {
   }
 
   public addAssociation(form: FormGroup): AssociationDto {
-    const association: any = new AssociationModel()
-      .deserialize(form)
-      .toData();
-    this.dto.association = association;
+    this.dto.association = new AssociationModel()
+      .deserialize(form.value);
 
     return this;
   }
 
   public addMainContact(form: FormGroup): AssociationDto {
-    const contact: any = new ContactModel()
-      .deserialize(form)
-      .toData();
-    this.dto.mainContact = contact;
+    this.dto.mainContact = this.getContact(form);
 
     return this;
   }
 
   public addAssociationContact(form: FormGroup): AssociationDto {
-    const contact: any = new ContactModel()
-      .deserialize(form)
-      .toData()
-    this.dto.associationContact = contact;
+    this.dto.associationContact = this.getContact(form);
 
     return this;
   }
@@ -52,5 +44,27 @@ export class AssociationDto {
     this.dto.keywords = keywords;
 
     return this;
+  }
+
+  private getContact(form): ContactModel {
+    // Form value destructuration
+    const {
+      nom, prenom, email, telephoneFixe, telephoneMobile, adresse1, adresse2, siteWeb
+    } = form.value;
+    const { zipCode, name } = form.get('searchForm').getRawValue();
+
+    const contact: ContactModel = new ContactModel()
+      .setNom(nom)
+      .setPrenom(prenom)
+      .setEmail(email)
+      .setTelephoneFixe(telephoneFixe)
+      .setTelephoneMobile(telephoneMobile)
+      .setAdresse1(adresse1)
+      .setAdresse2(adresse2)
+      .setSiteWeb(siteWeb)
+      .setCodePostal(zipCode)
+      .setVille(name);
+
+    return contact;
   }
 }
