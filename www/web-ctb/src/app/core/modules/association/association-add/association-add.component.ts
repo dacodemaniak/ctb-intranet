@@ -1,3 +1,4 @@
+import { AssociationService } from './../../../../shared/services/association.service';
 import { AssociationDto } from './../helpers/association-dto';
 import { KeywordModel } from './../../../../shared/models/keyword-model';
 import { Model } from './../../../../shared/models/model';
@@ -32,7 +33,8 @@ export class AssociationAddComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private domaineService: DomainService
+    private domaineService: DomainService,
+    private associationService: AssociationService
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -163,7 +165,10 @@ export class AssociationAddComponent implements OnInit {
       .addAssociationContact(this.associationContactForm)
       .addKeywords(this.keywords);
 
-    
+    this.associationService.save(dto)
+      .subscribe(() => {
+
+      });
   }
 
   private dump(): void {}
