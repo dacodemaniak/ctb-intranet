@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { take, map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
+import { AssociationDto } from 'src/app/core/modules/association/helpers/association-dto';
 
 @Injectable({
   providedIn: 'root'
@@ -22,6 +23,13 @@ export class AssociationService {
             return new AssociationModel().deserialize(association);
           });
       })
+    );
+  }
+
+  public save(dto: AssociationDto): Observable<any> {
+    return this.httpClient.post<AssociationDto>(
+      `${environment.api}association`,
+      dto
     );
   }
 
