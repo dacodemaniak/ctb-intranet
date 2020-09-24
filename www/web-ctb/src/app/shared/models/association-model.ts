@@ -57,19 +57,11 @@ export class AssociationModel implements Model<AssociationModel> {
   /**
    * @todo Explore DI mechanism with TypeScript
    */
-  @ManyToOne({
-    supportField: 'mainContact',
-    model: ContactModel
-  })
   private mainContact: ContactModel;
 
   /**
    * @todo DI for associationContact
    */
-  @ManyToOne({
-    supportField: 'associationContact',
-    model: ContactModel
-  })
   private associationContact: ContactModel;
 
   @Field({

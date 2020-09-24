@@ -25,6 +25,8 @@ export class AssociationAddComponent implements OnInit {
   public cotisationDone = false;
 
   public searchForm: FormGroup;
+  public mainContactForm: FormGroup;
+  public associationContactForm: FormGroup;
 
   public keywords: KeywordModel[] = [];
 
@@ -35,6 +37,17 @@ export class AssociationAddComponent implements OnInit {
 
   public getControl(controlName: string): AbstractControl | null {
     return fields.get(controlName);
+  }
+
+  // Association control getters
+  public get nom(): AbstractControl {
+    return this.associationForm.controls.nom;
+  }
+  public get sigle(): AbstractControl {
+    return this.associationForm.controls.sigle;
+  }
+  public get cotisationCTB(): AbstractControl {
+    return this.associationForm.controls.cotisationCTB;
   }
 
   public toggleMontantCotisation(): void {
@@ -84,18 +97,8 @@ export class AssociationAddComponent implements OnInit {
     this.associationForm = this.formBuilder.group({});
     const model = new AssociationModel();
 
-    // Sets AssociationContact fields
-    const newControl: FormControl = new FormControl();
-    newControl.setValidators(Validators.required);
-
-    fields.set('AssociationContact-nom', newControl);
-    fields.set('AssociationContact-prenom', new FormControl());
-    fields.set('AssociationContact-email', new FormControl());
-    fields.set('AssociationContact-siteWeb', new FormControl());
-    fields.set('AssociationContact-telephoneFixe', new FormControl());
-    fields.set('AssociationContact-telephoneMobile', new FormControl());
-    fields.set('AssociationContact-adresse1', new FormControl());
-    fields.set('AssociationContact-adresse2', new FormControl());
+    this.mainContactForm = this.formBuilder.group({});
+    this.associationContactForm = this.formBuilder.group({});
 
     // Get current year
     this.cotisations.push(new Date().getFullYear());

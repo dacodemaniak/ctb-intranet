@@ -5,17 +5,17 @@
         <div class="row">
           <mat-form-field class="col m6 xs12">
             <mat-label appRequiredField>Nom</mat-label>
-            <input matInput formControlName="AssociationModel-nom">
+            <input matInput formControlName="nom">
             <mat-hint align="start">Nom de l'association</mat-hint>
-            <mat-error *ngIf="getControl('AssociationModel-nom').touched && getControl('AssociationModel-nom').errors">
-              <span class="form-error" *ngIf="getControl('AssociationModel-nom').hasError('required')">
+            <mat-error *ngIf="nom.touched && nom.errors">
+              <span class="form-error" *ngIf="nom.hasError('required')">
                 Le nom de l'association ne peut être vide
               </span>
             </mat-error>
           </mat-form-field>
           <mat-form-field class="col m6 xs12">
             <mat-label>Sigle</mat-label>
-            <input matInput formControlName="AssociationModel-sigle">
+            <input matInput formControlName="sigle">
             <mat-hint align="start">Sigle</mat-hint>
           </mat-form-field>
         </div>
@@ -24,7 +24,7 @@
         <div class="row">
           <mat-form-field class="col m6 xs12" appearance="fill">
             <mat-label appRequiredField>Domaine</mat-label>
-            <mat-select formControlName="AssociationModel-domaine">
+            <mat-select formControlName="domaine">
               <mat-option *ngFor="let domaine of domaines" [value]="domaine.getId()">
                 [{{ domaine.getCode() }}] {{ domaine.getDomaine() }}
               </mat-option>
@@ -36,7 +36,7 @@
         <div class="row">
           <mat-form-field class="col m6 xs12">
             <mat-label>Objet</mat-label>
-            <textarea matInput formControlName="AssociationModel-objet"></textarea>
+            <textarea matInput formControlName="objet"></textarea>
             <mat-hint align="start">Objet</mat-hint>
           </mat-form-field>
 
@@ -44,13 +44,13 @@
         </div>
 
         <div class="row">
-          <mat-slide-toggle formControlName="AssociationModel-accepteStagiaire" class="col m4 xs12">
+          <mat-slide-toggle formControlName="accepteStagiaire" class="col m4 xs12">
             Accepte des stagiaires
           </mat-slide-toggle>
-          <mat-slide-toggle formControlName="AssociationModel-participationForumAssociation" class="col m4 xs12">
+          <mat-slide-toggle formControlName="participationForumAssociation" class="col m4 xs12">
             Participe au Forum des Associations
           </mat-slide-toggle>
-          <mat-slide-toggle formControlName="AssociationModel-assocationPartenaire" class="col m4 xs12">
+          <mat-slide-toggle formControlName="assocationPartenaire" class="col m4 xs12">
             Association partenaire
           </mat-slide-toggle>
         </div>
@@ -58,12 +58,12 @@
         <div class="row">
           <mat-form-field class="col m6 xs12">
             <mat-label>Nb. Salariés</mat-label>
-            <input type="number" min="0" matInput formControlName="AssociationModel-nbSalarie">
+            <input type="number" min="0" matInput formControlName="nbSalarie">
             <mat-hint align="start">Salariés au sein de l'Association</mat-hint>
           </mat-form-field>
           <mat-form-field class="col m6 xs12">
             <mat-label>Nb. Bénévoles</mat-label>
-            <input type="number" min="0" matInput formControlName="AssociationModel-nbBenevoles">
+            <input type="number" min="0" matInput formControlName="nbBenevoles">
             <mat-hint align="start">Bénévoles au sein de l'Association</mat-hint>
           </mat-form-field>
         </div>
@@ -73,118 +73,9 @@
     <!-- Contacts -->
     <mat-tab label="Contacts">
       <div class="row">
-        <div class="col m6 xs12"> <!-- Main column for main contact -->
-          <div class="row">
-            <mat-form-field class="col m6 xs12">
-              <mat-label appRequiredField>Nom</mat-label>
-              <input matInput formControlName="ContactModel-nom">
-              <mat-hint align="start">Nom</mat-hint>
-              <mat-error *ngIf="getControl('ContactModel-nom').touched && getControl('ContactModel-nom').errors">
-                <span class="form-error" *ngIf="getControl('ContactModel-nom').hasError('required')">
-                  Le nom du contact ne peut être vide
-                </span>
-              </mat-error>
-            </mat-form-field>
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Prénom</mat-label>
-              <input matInput formControlName="ContactModel-prenom">
-              <mat-hint align="start">Prénom du contact principal</mat-hint>
-            </mat-form-field>
-          </div>
-          <div class="row">
-            <mat-form-field class="col xs12">
-              <mat-label>E-Mail</mat-label>
-              <input matInput formControlName="ContactModel-email">
-            </mat-form-field>
-          </div>
-          <div class="row">
-            <mat-form-field class="col xs12">
-              <mat-label>Site web</mat-label>
-              <input matInput formControlName="ContactModel-siteWeb">
-            </mat-form-field>
-          </div>
-          <div class="row">
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Téléphone fixe</mat-label>
-              <input matInput formControlName="ContactModel-telephoneFixe">
-            </mat-form-field>
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Téléphone portable</mat-label>
-              <input matInput formControlName="ContactModel-telephoneMobile">
-            </mat-form-field>
-          </div>
-          <div class="row">
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Adresse 1</mat-label>
-              <input matInput formControlName="ContactModel-adresse1">
-              <mat-hint align="start">Ligne d'adresse postale</mat-hint>
-            </mat-form-field>
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Adresse 2</mat-label>
-              <input matInput formControlName="ContactModel-adresse2">
-              <mat-hint align="start">Seconde ligne d'adresse postale</mat-hint>
-            </mat-form-field>
-          </div>
-          <!-- Code postal et ville -->
-          <app-city [searchForm]="searchForm"></app-city>
-        </div>
+        <app-contact [contactForm]="mainContactForm"></app-contact>
 
-        <!-- Contact Association : copie ou création -->
-        <div class="col m6 xs12" [hidden]="isAssociationContactHidden"> <!-- Main column for main contact -->
-          <div class="row">
-            <mat-form-field class="col m6 xs12">
-              <mat-label appRequiredField>Nom</mat-label>
-              <input matInput formControlName="AssociationContact-nom">
-              <mat-hint align="start">Nom</mat-hint>
-              <mat-error *ngIf="getControl('AssociationContact-nom').touched && getControl('AssociationContact-nom').errors">
-                <span class="form-error" *ngIf="getControl('AssociationContact-nom').hasError('required')">
-                  Le nom du contact ne peut être vide
-                </span>
-              </mat-error>
-            </mat-form-field>
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Prénom</mat-label>
-              <input matInput formControlName="AssociationContact-prenom">
-              <mat-hint align="start">Prénom du contact de l'Association</mat-hint>
-            </mat-form-field>
-          </div>
-          <div class="row">
-            <mat-form-field class="col xs12">
-              <mat-label>E-Mail</mat-label>
-              <input matInput formControlName="AssociationContact-email">
-            </mat-form-field>
-          </div>
-          <div class="row">
-            <mat-form-field class="col xs12">
-              <mat-label>Site web</mat-label>
-              <input matInput formControlName="AssociationContact-siteWeb">
-            </mat-form-field>
-          </div>
-          <div class="row">
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Téléphone fixe</mat-label>
-              <input matInput formControlName="AssociationContact-telephoneFixe">
-            </mat-form-field>
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Téléphone portable</mat-label>
-              <input matInput formControlName="AssociationContact-telephoneMobile">
-            </mat-form-field>
-          </div>
-          <div class="row">
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Adresse 1</mat-label>
-              <input matInput formControlName="AssociationContact-adresse1">
-              <mat-hint align="start">Ligne d'adresse postale</mat-hint>
-            </mat-form-field>
-            <mat-form-field class="col m6 xs12">
-              <mat-label>Adresse 2</mat-label>
-              <input matInput formControlName="AssociationContact-adresse2">
-              <mat-hint align="start">Seconde ligne d'adresse postale</mat-hint>
-            </mat-form-field>
-          </div>
-          <!-- Code postal et ville -->
-        </div>
-        <!-- Fin contact Association -->
+        <app-contact [contactForm]="associationContactForm" [hidden]="isAssociationContactHidden"></app-contact>
       </div>
 
       <div class="button-bar row">
@@ -218,27 +109,27 @@
     <!-- Cotisations -->
     <mat-tab label="Cotisations">
       <div class="row">
-        <mat-slide-toggle formControlName="AssociationModel-cotisationBenevoleDemandee" class="col m6 xs12" (change)="toggleMontantCotisation()">
+        <mat-slide-toggle formControlName="cotisationBenevoleDemandee" class="col m6 xs12" (change)="toggleMontantCotisation()">
           Cotisation bénévole demandée
         </mat-slide-toggle>
 
         <mat-form-field class="col m6 xs12">
           <mat-label>Montant de la cotisation bénévole</mat-label>
-          <input type="number" min="0" matInput formControlName="AssociationModel-montantCotisationBenevole">
+          <input type="number" min="0" matInput formControlName="montantCotisationBenevole">
           <mat-hint align="start">En €</mat-hint>
         </mat-form-field>
       </div>
 
       <div class="row">
         <mat-slide-toggle
-          formControlName="AssociationModel-cotisationCTB"
+          formControlName="cotisationCTB"
           class="col m6 xs12"
           (change)="manageCotisationFields()"
         >
             Cotisations CTB
         </mat-slide-toggle>
       </div>
-      <ng-container *ngIf="getControl('AssociationModel-cotisationCTB').value">
+      <ng-container *ngIf="cotisationCTB.value">
         <div class="row" *ngFor="let cotisation of cotisations">
           <mat-form-field class="col xs12">
             <mat-label>{{ cotisation }} (*)</mat-label>
@@ -247,7 +138,7 @@
           </mat-form-field>
         </div>
       </ng-container>
-      <div class="row" *ngIf="getControl('AssociationModel-cotisationCTB').value">
+      <div class="row" *ngIf="cotisationCTB.value">
         <button
           class="col xs12"
           mat-raised-button

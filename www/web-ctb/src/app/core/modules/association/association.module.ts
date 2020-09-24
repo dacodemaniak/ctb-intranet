@@ -11,6 +11,7 @@ import { RequiredFieldDirective } from 'src/app/shared/directives/required-field
 import { CityComponent } from './components/city/city.component';
 import { KeywordsComponent } from './components/keywords/keywords.component';
 import { KeywordDirective } from './directives/keyword.directive';
+import { ContactComponent } from './components/contact/contact.component';
 
 
 @NgModule({
@@ -21,7 +22,8 @@ import { KeywordDirective } from './directives/keyword.directive';
     RequiredFieldDirective,
     CityComponent,
     KeywordsComponent,
-    KeywordDirective
+    KeywordDirective,
+    ContactComponent
   ],
   imports: [
     CommonModule,

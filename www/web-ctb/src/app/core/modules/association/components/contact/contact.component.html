@@ -1,0 +1,60 @@
+<div class="col m6 xs12"> <!-- Main column for main contact -->
+  <!-- Insert here subform : mainContactForm -->
+  <form [formGroup]="contactForm">
+    <div class="row">
+      <mat-form-field class="col m6 xs12">
+        <mat-label appRequiredField>Nom</mat-label>
+        <input matInput formControlName="nom">
+        <mat-hint align="start">Nom</mat-hint>
+        <mat-error *ngIf="nom.touched && nom.errors">
+          <span class="form-error" *ngIf="nom.hasError('required')">
+            Le nom du contact ne peut être vide
+          </span>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field class="col m6 xs12">
+        <mat-label>Prénom</mat-label>
+        <input matInput formControlName="prenom">
+        <mat-hint align="start">Prénom du contact principal</mat-hint>
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <mat-form-field class="col xs12">
+        <mat-label>E-Mail</mat-label>
+        <input matInput formControlName="email">
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <mat-form-field class="col xs12">
+        <mat-label>Site web</mat-label>
+        <input matInput formControlName="siteWeb">
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <mat-form-field class="col m6 xs12">
+        <mat-label>Téléphone fixe</mat-label>
+        <input matInput formControlName="telephoneFixe">
+      </mat-form-field>
+      <mat-form-field class="col m6 xs12">
+        <mat-label>Téléphone portable</mat-label>
+        <input matInput formControlName="telephoneMobile">
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <mat-form-field class="col m6 xs12">
+        <mat-label>Adresse 1</mat-label>
+        <input matInput formControlName="adresse1">
+        <mat-hint align="start">Ligne d'adresse postale</mat-hint>
+      </mat-form-field>
+      <mat-form-field class="col m6 xs12">
+        <mat-label>Adresse 2</mat-label>
+        <input matInput formControlName="adresse2">
+        <mat-hint align="start">Seconde ligne d'adresse postale</mat-hint>
+      </mat-form-field>
+    </div>
+  </form>
+
+  <!-- Code postal et ville -->
+  <app-city [searchForm]="searchForm"></app-city>
+
+</div>
