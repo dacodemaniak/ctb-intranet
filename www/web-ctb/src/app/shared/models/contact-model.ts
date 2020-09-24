@@ -53,7 +53,11 @@ export class ContactModel implements Model<ContactModel> {
   /**
    * @var Ligne d'adresse
    */
-  @Field()
+  @Field({
+    validators: [
+      'required'
+    ]
+  })
   private adresse1: string;
 
   /**
@@ -73,15 +77,20 @@ export class ContactModel implements Model<ContactModel> {
     return me[propertyName];
   }
 
-  public deserialize(data: any): ContactModel {
-    const datas: any = data['hydra:member'];
-    const me: ContactModel = this;
+  public toData(): any {
+    const data: any = {};
 
-    for (const property in me) {
-      if (datas.hasOwnProperty(property) && datas[property] !== undefined) {
-        me[property] = datas[property];
+    for (let property in this) {
+      if (this.hasOwnProperty(property)) {
+        data[property] = this[property];
       }
     }
+
+    return data;
+  }
+
+  public deserialize(data: any): ContactModel {
+    Object.assign(this, data);
 
     return this;
   }

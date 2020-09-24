@@ -1,5 +1,7 @@
+import { AssociationModel } from 'src/app/shared/models/association-model';
 import { KeywordModel } from './../../../../shared/models/keyword-model';
 import { AbstractControl, FormGroup } from '@angular/forms';
+import { ContactModel } from 'src/app/shared/models/contact-model';
 
 export class AssociationDto {
 
@@ -20,31 +22,28 @@ export class AssociationDto {
   }
 
   public addAssociation(form: FormGroup): AssociationDto {
-    Object.keys(form.controls).forEach((key: string) => {
+    const association: any = new AssociationModel()
+      .deserialize(form)
+      .toData();
+    this.dto.association = association;
 
-      const control: AbstractControl = form.controls[key];
-      const attribute: string = key.split('-')[1];
+    return this;
+  }
 
-      if (key.startsWith('AssociationModel')) {
-        this.dto.association[attribute] = control.value;
-      }
+  public addMainContact(form: FormGroup): AssociationDto {
+    const contact: any = new ContactModel()
+      .deserialize(form)
+      .toData();
+    this.dto.mainContact = contact;
 
-      if (key.startsWith('ContactModel')) {
-        this.dto.mainContact[attribute] = control.value;
-      }
+    return this;
+  }
 
-      if (key.startsWith('AssociationContact')) {
-        this.dto.associationContact[attribute] = control.value;
-      }
-
-      if (key.startsWith('year')) {
-        const cotisation: any = {
-          year: key,
-          amount: control.value
-        };
-        this.dto.cotisations.push(cotisation);
-      }
-    });
+  public addAssociationContact(form: FormGroup): AssociationDto {
+    const contact: any = new ContactModel()
+      .deserialize(form)
+      .toData()
+    this.dto.associationContact = contact;
 
     return this;
   }

@@ -73,6 +73,7 @@ export class AssociationModel implements Model<AssociationModel> {
 
   public constructor() {
     this.dateCreation = new Date();
+    this.isActive = true;
   }
 
   public getNom(): string {
@@ -87,21 +88,25 @@ export class AssociationModel implements Model<AssociationModel> {
     return this.dateCreation;
   }
 
+  public toData(): any {
+    const data: any = {};
+
+    for (let property in this) {
+      if (this.hasOwnProperty(property)) {
+        data[property] = this[property];
+      }
+    }
+
+    return data;
+  }
+
   public getValue(propertyName: string): any {
     const me: AssociationModel = this;
     return me[propertyName];
   }
 
   public deserialize(data: any): AssociationModel {
-    const datas: any = data;
-    const me: AssociationModel = this;
-
-    for (const property in me) {
-      if (datas.hasOwnProperty(property) && datas[property] !== undefined) {
-        me[property] = datas[property];
-      }
-    }
-
+    Object.assign(this, data);
     return this;
   }
 }

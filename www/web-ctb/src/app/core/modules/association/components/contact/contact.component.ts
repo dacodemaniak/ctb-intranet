@@ -10,7 +10,6 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class ContactComponent implements OnInit {
   @Input() public contactForm: FormGroup;
-  public searchForm: FormGroup;
 
   constructor(private formBuilder: FormBuilder) { }
 
@@ -19,16 +18,24 @@ export class ContactComponent implements OnInit {
     return this.contactForm.controls.nom;
   }
 
+  public get searchForm(): AbstractControl {
+    return this.contactForm.controls.searchForm;
+  }
+
   ngOnInit(): void {
+
+
     // Load model annotations
     const model: ContactModel = new ContactModel();
 
     fields.forEach((control: FormControl, name: string) => {
-      console.log(`Adding ${name} field`);
-      this.contactForm.addControl(name, control);
+      if (name.startsWith('ContactModel')) {
+        name = name.split('-')[1];
+        this.contactForm.addControl(name, control);
+      }
     });
 
-    this.searchForm = this.formBuilder.group({
+    const searchForm = this.formBuilder.group({
       zipOrName: [
         '',
         Validators.compose([
@@ -43,6 +50,7 @@ export class ContactComponent implements OnInit {
         {value: '', disabled: true},
       ]
     });
+    this.contactForm.addControl('searchForm', searchForm);
   }
 
 }

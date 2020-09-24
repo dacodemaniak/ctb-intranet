@@ -64,14 +64,8 @@ export class AssociationAddComponent implements OnInit {
   public copyContactDatas(): void {
     this.showAssociationContactForm();
 
-    Object.keys(this.associationForm.controls).forEach((key: string) => {
-      // Is a contact field ?
-      if (key.startsWith('ContactModel')) {
-        // Make the AssociationContactKey
-        const keyParts: string[] = key.split('-');
-        const associationKey: string = 'AssociationContact-' + keyParts[1];
-        this.associationForm.controls[associationKey].setValue(this.associationForm.controls[key].value);
-      }
+    Object.keys(this.mainContactForm.controls).forEach((key: string) => {
+        this.associationContactForm.controls[key].setValue(this.mainContactForm.controls[key].value);
     });
   }
 
@@ -80,11 +74,8 @@ export class AssociationAddComponent implements OnInit {
   }
 
   public hideAssociationContactForm(): void {
-    Object.keys(this.associationForm.controls).forEach((key: string) => {
-      // Is a contact field ?
-      if (key.startsWith('AssociationContact')) {
-        this.associationForm.controls[key].setValue('');
-      }
+    Object.keys(this.associationContactForm.controls).forEach((key: string) => {
+      this.associationContactForm.controls[key].setValue('');
     });
     this.isAssociationContactHidden = true;
   }
@@ -104,33 +95,20 @@ export class AssociationAddComponent implements OnInit {
     this.cotisations.push(new Date().getFullYear());
 
     fields.forEach((control: FormControl, name: string) => {
-      this.associationForm.addControl(name, control);
+      if (name.startsWith('AssociationModel')) {
+        name = name.split('-')[1];
+        this.associationForm.addControl(name, control);
+      }
     });
 
     // Map entities to local attributes
     entities.forEach((dataModel: Model<any>, supportField: string) => {
       this[supportField] = dataModel;
     });
-
-    this.searchForm = this.formBuilder.group({
-      zipOrName: [
-        '',
-        Validators.compose([
-          Validators.required,
-          Validators.minLength(2)
-        ])
-      ],
-      zipCode: [
-        {value: '', disabled: true},
-      ],
-      name: [
-        {value: '', disabled: true},
-      ]
-    });
   }
 
   public manageCotisationFields(): void {
-    if (this.getControl('AssociationModel-cotisationCTB').value) {
+    if (this.associationForm.controls.cotisationCTB.value) {
       const yearField: FormControl = new FormControl();
       yearField.setValidators(Validators.required);
       yearField.setValue(0);
@@ -155,28 +133,37 @@ export class AssociationAddComponent implements OnInit {
     }
   }
 
+  /**
+   * Check for mainContactForm completion
+   */
   public isContactComplete(): boolean {
-    let complete = true;
-    // Loop over ContactModel fields to check validity
-    Object.keys(this.associationForm.controls).forEach((key: string) => {
-      // Is a contact field ?
-      if (key.startsWith('ContactModel')) {
-        const control: AbstractControl = this.associationForm.controls[key];
-        if (control.invalid) {
-          complete = false;
+    let isComplete = true;
+
+    Object.keys(this.mainContactForm.controls).forEach((key: string) => {
+      if (key !== 'searchForm') {
+        if (this.mainContactForm.controls[key].invalid) {
+          isComplete = false;
+        }
+      } else {
+        const searchForm: FormGroup = this.mainContactForm.get('searchForm') as FormGroup;
+        const values: any = searchForm.getRawValue();
+        if (searchForm['zipCode'] === '' || searchForm['name'] === '') {
+          isComplete = false;
         }
       }
     });
-    return complete;
+    return isComplete;
   }
 
   public validate(): void {
     const dto: AssociationDto = new AssociationDto();
     dto
       .addAssociation(this.associationForm)
+      .addMainContact(this.mainContactForm)
+      .addAssociationContact(this.associationContactForm)
       .addKeywords(this.keywords);
 
-    console.log(`About to send : ${JSON.stringify(dto.association)}`);
+    
   }
 
   private dump(): void {}
