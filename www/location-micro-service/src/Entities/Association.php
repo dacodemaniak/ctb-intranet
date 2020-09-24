@@ -256,9 +256,9 @@ class Association
         return $this->accepteStagiaire;
     }
 
-    public function setAccepteStagiaire(bool $accepteStagiaire): self
+    public function setAccepteStagiaire(?bool $accepteStagiaire): self
     {
-        $this->accepteStagiaire = $accepteStagiaire;
+        $this->accepteStagiaire = $accepteStagiaire ? $accepteStagiaire : 0;
 
         return $this;
     }

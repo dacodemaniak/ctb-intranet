@@ -26,6 +26,14 @@ class HttpBody implements HttpData
     }
     
     /**
+     * Get full request body
+     * @return array
+     */
+    public function getBody(): array {
+        return $this->datas;
+    }
+    
+    /**
      * @Override
      * 
      * @param string $data

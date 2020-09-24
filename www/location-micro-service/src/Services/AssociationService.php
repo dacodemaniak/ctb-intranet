@@ -13,6 +13,8 @@ namespace IDea\Services;
 use IDea\Core\ORM\EntityManager as EntityManager;
 use IDea\Entities\Association;
 use IDea\Services\Dto\AssociationDto;
+use IDea\Services\Dto\AssociationAddDto;
+use IDea\Kernel;
 
 class AssociationService {
     /**
@@ -52,6 +54,14 @@ class AssociationService {
         }
         
         return $results;
+    }
+    
+    public function save(\Idea\Core\Http\Request\Request $request): array {
+        $dto = new AssociationAddDto();
+        
+        $results = $this->repository->add($dto->transform($request->body->getBody()));
+        
+        return $this->dto->transform($results);
     }
 }
 

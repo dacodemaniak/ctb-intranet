@@ -40,5 +40,23 @@ final class Association  extends Controller {
             404
         );
     }
+    
+    /**
+     * 
+     * @AltoRoute(
+     *  method="POST",
+     *  path="/association",
+     *  name="association_add"
+     * )
+     * 
+     * Call save service method
+     * @return Response
+     */
+    public function save(Request $request): Response {
+        return new JsonResponse(
+            $this->service->save($request),
+            200
+        );
+    }
 }
 
