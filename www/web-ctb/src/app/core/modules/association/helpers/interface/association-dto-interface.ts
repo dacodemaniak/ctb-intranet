@@ -7,4 +7,5 @@ export interface AssociationDtoInterface {
   mainContact: ContactModel;
   associationContact: ContactModel;
   keywords: KeywordModel[];
+  cotisations: any[];
 }

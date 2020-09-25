@@ -46,6 +46,10 @@ export class AssociationDto {
     return this;
   }
 
+  public addCotisations(form: FormGroup): AssociationDto {
+    return this;
+  }
+
   private getContact(form): ContactModel {
     // Form value destructuration
     const {
