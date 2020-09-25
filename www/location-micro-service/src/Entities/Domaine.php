@@ -6,7 +6,7 @@ use IDea\Repositories\DomaineRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use IDea\Core\Annotations\Api as Api;
+use IDea\Core\Annotations\Api;
 
 /**
  * @ORM\Entity(repositoryClass=DomaineRepository::class)

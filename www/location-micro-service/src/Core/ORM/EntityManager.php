@@ -12,6 +12,8 @@ namespace IDea\Core\ORM;
 
 use \Doctrine\ORM\Tools\Setup as Setup;
 use \Doctrine\ORM\EntityManager as DoctrineManager;
+use Doctrine\Common\Annotations\AnnotationRegistry;
+use IDea\Core\Annotations\Api;
 use Dotenv\Dotenv;
 
 
@@ -75,6 +77,10 @@ class EntityManager {
      * Private constructor of EntityManager Singleton
      */
     private function __construct() {
+        
+        // Check for annotation registry
+        AnnotationRegistry::loadAnnotationClass(Api::class);
+        
         $this->entityPathes = [
             join(DIRECTORY_SEPARATOR, [__DIR__, "..", "..", "Entities"])
         ];

@@ -143,7 +143,7 @@ class Association
     private $domaine;
 
     /**
-     * @ORM\ManyToMany(targetEntity=AnneeCotisation::class)
+     * @ORM\OneToMany(targetEntity=CotisationAssociation::class, mappedBy="association")
      */
     private $cotisations;
 
@@ -448,7 +448,7 @@ class Association
         return $this->cotisations;
     }
 
-    public function addCotisation(AnneeCotisation $cotisation): self
+    public function addCotisation(CotisationAssociation $cotisation): self
     {
         if (!$this->cotisations->contains($cotisation)) {
             $this->cotisations[] = $cotisation;
@@ -457,7 +457,7 @@ class Association
         return $this;
     }
 
-    public function removeCotisation(AnneeCotisation $cotisation): self
+    public function removeCotisation(CotisationAssociation $cotisation): self
     {
         if ($this->cotisations->contains($cotisation)) {
             $this->cotisations->removeElement($cotisation);
