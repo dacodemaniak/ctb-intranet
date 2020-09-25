@@ -213,9 +213,9 @@ class Association
         return $this->cotisationBenevoleDemandee;
     }
 
-    public function setCotisationBenevoleDemandee(bool $cotisationBenevoleDemandee): self
+    public function setCotisationBenevoleDemandee(?bool $cotisationBenevoleDemandee): self
     {
-        $this->cotisationBenevoleDemandee = $cotisationBenevoleDemandee;
+        $this->cotisationBenevoleDemandee = $cotisationBenevoleDemandee ? $cotisationBenevoleDemandee : false;
 
         return $this;
     }

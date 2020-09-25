@@ -10,6 +10,9 @@ use IDea\Entities\MotsCles;
 use IDea\Entities\Domaine;
 use IDea\Repositories\DomaineRepository;
 use IDea\Repositories\MotsClesRepository;
+use IDea\Entities\AnneeCotisation;
+use IDea\Entities\CotisationAssociation;
+use IDea\Repositories\AnneeCotisationRepository;
 
 final class AssociationAddDto implements TransformInterface {
     /**
@@ -47,6 +50,12 @@ final class AssociationAddDto implements TransformInterface {
      */
     private $keywords;
     
+    /**
+     * 
+     * @var CotisationAssociation[]
+     */
+    private $cotisations;
+    
     public function __construct() {
         $this->entityManager = \IDea\Core\ORM\EntityManager::getEntityManager()->getManager();
         
@@ -56,6 +65,8 @@ final class AssociationAddDto implements TransformInterface {
         $this->associationContact = new Contact();
         
         $this->keywords = [];
+        
+        $this->cotisations = [];
     }
     
     /**
@@ -96,6 +107,14 @@ final class AssociationAddDto implements TransformInterface {
      */
     public function getKeywords(): array {
         return $this->keywords;
+    }
+    
+    /**
+     * 
+     * @return array
+     */
+    public function getCotisations(): array {
+        return $this->cotisations;
     }
     
     public function transform($dataset): ?array {
@@ -149,6 +168,25 @@ final class AssociationAddDto implements TransformInterface {
             }
         }
         
+        // Cotisations
+        if (array_key_exists('cotisations', $dataset) && count($dataset['cotisations'])) {
+            $anneeCotisationRepo = $this->entityManager->getRepository(AnneeCotisation::class);
+            
+            foreach ($dataset['cotisations'] as $cotisation) {
+                $anneeCotisation = $anneeCotisationRepo->findBy(['annee' => $cotisation['annee']]);
+                if (!$anneeCotisation) {
+                    $anneeCotisation = new AnneeCotisation();
+                    $anneeCotisation->setAnnee($cotisation['annee']);
+                }
+                $cotisationAssociation = new CotisationAssociation();
+                $cotisationAssociation
+                    ->setMontant($cotisation['montant'])
+                    ->setAnneeCotisation($anneeCotisation)
+                    ->setAssociation($this->association);
+                $this->cotisations[] = $cotisationAssociation;
+                $this->association->addCotisation($cotisationAssociation);
+            }
+        }
         return null;
     }
 }

@@ -60,6 +60,7 @@ class AssociationRepository extends EntityRepository
         
         $keywords = $dto->getKeywords();
         
+        $cotisations = $dto->getCotisations();
         
         $association->setDomaine($domaine);
         
@@ -84,6 +85,15 @@ class AssociationRepository extends EntityRepository
         }
         
         $this->_em->persist($association);
+        
+        // Cotisations persistence
+        foreach ($cotisations as $cotisation) {
+            $annee = $cotisation->getAnneeCotisation();
+            if (!$annee->getId()) {
+                $this->_em->persist($annee);
+            }
+            $this->_em->persist($cotisation);
+        }
         
         // Flush datas
         $this->_em->flush();

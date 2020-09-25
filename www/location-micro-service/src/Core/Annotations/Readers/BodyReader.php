@@ -31,7 +31,6 @@ final class BodyReader extends Reader implements MethodReader {
         $method = $this->reflectedClass->getMethod($this->controllerMethodName);
         
         if (($annotation = $this->reader->getMethodAnnotation($method, Body::class))) {
-            var_dump($annotation);
             $this->dto = new $annotation->dto;
         }
         
