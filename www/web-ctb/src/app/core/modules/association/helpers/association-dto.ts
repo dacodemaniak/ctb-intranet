@@ -3,6 +3,7 @@ import { AssociationModel } from 'src/app/shared/models/association-model';
 import { KeywordModel } from './../../../../shared/models/keyword-model';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { ContactModel } from 'src/app/shared/models/contact-model';
+import { Cotisation } from 'src/app/shared/models/cotisation';
 
 export class AssociationDto {
 
@@ -13,7 +14,8 @@ export class AssociationDto {
       association: null,
       mainContact: null,
       associationContact: null,
-      keywords: []
+      keywords: [],
+      cotisations: [],
     };
   }
 
@@ -47,6 +49,15 @@ export class AssociationDto {
   }
 
   public addCotisations(form: FormGroup): AssociationDto {
+    Object.keys(form.controls).forEach((key: string) => {
+      if (key.startsWith('year')) {
+        const cotisation: Cotisation = new Cotisation()
+          .setAnnee(+key.split('-')[1])
+          .setMontant(+form.controls[key].value);
+        this.dto.cotisations.push(cotisation);
+      }
+    });
+
     return this;
   }
 
