@@ -7,11 +7,12 @@ use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
+use IDea\Core\Annotations\Body;
 
 final class Association  extends Controller {
     /**
      * Service for Domaine entity management
-     * @var IDea\Services\AssociationService
+     * @var \IDea\Services\AssociationService
      */
     private $service;
     
@@ -49,12 +50,16 @@ final class Association  extends Controller {
      *  name="association_add"
      * )
      * 
+     * @Body(
+     *  dto=\IDea\Services\Dto\AssociationAddDto::class
+     * )
+     * 
      * Call save service method
      * @return Response
      */
-    public function save(Request $request): Response {
+    public function save(\IDea\Services\Dto\AssociationAddDto $dto, Request $request): Response {
         return new JsonResponse(
-            $this->service->save($request),
+            $this->service->save($dto),
             200
         );
     }

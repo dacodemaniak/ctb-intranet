@@ -12,6 +12,7 @@ namespace IDea;
 use Doctrine\Common\Annotations\AnnotationRegistry;
 use IDea\Core\Annotations\Api;
 use IDea\Core\Annotations\AltoRoute;
+use IDea\Core\Annotations\Body;
 use IDea\Core\Config\Environment;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Reflection\RouteCollector;
@@ -28,7 +29,7 @@ final class Kernel
     
     /**
      * Http Request Object
-     * @var IDea\Core\Http\Request\Request
+     * @var \IDea\Core\Http\Request\Request
      */
     private $request;
     
@@ -47,6 +48,7 @@ final class Kernel
         // Add Custom Annotations to the main Registry
         AnnotationRegistry::loadAnnotationClass(Api::class);
         AnnotationRegistry::loadAnnotationClass(AltoRoute::class);
+        AnnotationRegistry::loadAnnotationClass(Body::class);
         
         // Load routes from Controllers
         $collector = new RouteCollector();

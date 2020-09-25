@@ -18,6 +18,11 @@ class Association
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"association_short_list", "association_add"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
 
@@ -25,7 +30,7 @@ class Association
      * @ORM\Column(type="string", length=75)
      * 
      * @Api(
-     *  routes={"association_short_list"},
+     *  routes={"association_short_list", "association_add"},
      *  methods={"GET"}
      * )
      */
@@ -35,7 +40,7 @@ class Association
      * @ORM\Column(type="string", length=25, nullable=true)
      * 
      * @Api(
-     *  routes={"association_short_list"},
+     *  routes={"association_short_list", "association_add"},
      *  methods={"GET"}
      * )
      */
@@ -90,7 +95,7 @@ class Association
      * @ORM\Column(type="date")
      * 
      * @Api(
-     *  routes={"association_short_list"},
+     *  routes={"association_short_list", "association_add"},
      *  methods={"GET"}
      * )
      */
@@ -131,7 +136,7 @@ class Association
      * @ORM\JoinColumn(nullable=false)
      * 
      * @Api(
-     *  routes={"association_short_list"},
+     *  routes={"association_short_list", "association_add"},
      *  methods={"GET"}
      * )
      */

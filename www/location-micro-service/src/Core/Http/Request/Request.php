@@ -97,13 +97,24 @@ class Request {
             $controllerName = $parseTarget[0]; // Target found
             $controllerMethod = $parseTarget[1];
             $params = $this->matchingRoute["params"]; // Params to pass to
-            $params["request"] = $this;
             $name = $this->matchingRoute["name"];
             
             
             // Make an instance of the controller
             $classFactory = new ClassFactory($controllerName);
             $controller = $classFactory->getInstance();
+            
+            // Check for method annotations
+            $reader = new \IDea\Core\Annotations\Readers\BodyReader($controllerName, $controllerMethod);
+            $dto = $reader->read()->getDto();
+            
+            if ($dto) {
+                $dto->transform($this->body->getBody());
+                $params['dto'] = $dto;
+            }
+            
+            // Pass complete Request to controller
+            $params["request"] = $this;
             
             // Invoke the correct controller method
             return $controller->invoke(

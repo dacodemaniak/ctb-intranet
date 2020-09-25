@@ -9,8 +9,14 @@ use IDea\Entities\Contact;
 use IDea\Entities\MotsCles;
 use IDea\Entities\Domaine;
 use IDea\Repositories\DomaineRepository;
+use IDea\Repositories\MotsClesRepository;
 
 final class AssociationAddDto implements TransformInterface {
+    /**
+     * Doctrine entity Manager
+     * @var Doctrine\ORM\EntityManager
+     */
+    private $entityManager;
     
     /**
      * 
@@ -42,14 +48,62 @@ final class AssociationAddDto implements TransformInterface {
     private $keywords;
     
     public function __construct() {
+        $this->entityManager = \IDea\Core\ORM\EntityManager::getEntityManager()->getManager();
+        
         $this->association = new Association();
         
         $this->mainContact = new Contact();
         $this->associationContact = new Contact();
+        
         $this->keywords = [];
     }
     
-    public function transform($dataset): array {
+    /**
+     * 
+     * @return Association
+     */
+    public function getAssociation(): Association {
+        return $this->association;
+    }
+    
+    /**
+     * 
+     * @return Contact
+     */
+    public function getMainContact(): Contact {
+        return $this->mainContact;
+    }
+    
+    /**
+     * 
+     * @return Contact
+     */
+    public function getAssociationContact(): Contact {
+        return $this->associationContact;
+    }
+    
+    /**
+     * 
+     * @return Domaine
+     */
+    public function getDomaine(): Domaine {
+        return $this->domaine;
+    }
+    
+    /**
+     * 
+     * @return array
+     */
+    public function getKeywords(): array {
+        return $this->keywords;
+    }
+    
+    public function transform($dataset): ?array {
+        
+        $domaineId = $dataset['association']['domaine']['id'];
+        $domaineRepository = $this->entityManager->getRepository(Domaine::class);
+        $this->domaine = $domaineRepository->find($domaineId);
+        
         $association = $dataset['association'];
         
         foreach ($association as $property => $value) {
@@ -84,15 +138,18 @@ final class AssociationAddDto implements TransformInterface {
         
         // Keywords
         $keywords = $dataset['keywords'];
-
+        $keywordRepository = $this->entityManager->getRepository(MotsCles::class);
+        foreach ($keywords as $keyword) {
+            if (array_key_exists('id', $keyword)) {
+                $this->keywords[] = $keywordRepository->find($keyword['id']);
+            } else {
+                $motCle = new MotsCles();
+                $motCle->setMotCle($keyword['motCle']);
+                $this->keywords[] = $motCle;
+            }
+        }
         
-        return [
-            'association' => $this->association,
-            'domaine' => $dataset['association']['domaine'],
-            'mainContact' => $this->mainContact,
-            'associationContact' => $this->associationContact,
-            'keywords' => $keywords
-        ];
+        return null;
     }
 }
 

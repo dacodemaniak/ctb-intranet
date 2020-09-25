@@ -14,6 +14,7 @@ use IDea\Core\Annotations\Readers\ApiReader;
 use IDea\Core\Http\Request\Request;
 use IDea\Repositories\DomaineRepository;
 use IDea\Repositories\MotsClesRepository;
+use IDea\Services\Dto\AssociationAddDto;
 use IDea\Kernel;
 
 /**
@@ -47,14 +48,17 @@ class AssociationRepository extends EntityRepository
         return $results;
     }
     
-    public function add(array $entities): Association {
-        $domaineRepository = $this->_em->getRepository(Domaine::class);
-        $domaine = $domaineRepository->find($entities['domaine']['id']);
+    public function add(AssociationAddDto $dto): Association {
+       
+        $domaine = $dto->getDomaine();
         
-        $association = $entities['association'];
-        $mainContact = $entities['mainContact'];
-        $associationContact = $entities['associationContact'];
-        $keywords = $entities['keywords'];
+        $association = $dto->getAssociation();
+        
+        $mainContact = $dto->getMainContact();
+        
+        $associationContact = $dto->getAssociationContact();
+        
+        $keywords = $dto->getKeywords();
         
         
         $association->setDomaine($domaine);
@@ -71,16 +75,12 @@ class AssociationRepository extends EntityRepository
         $association->addContact($associationContact);
         
         foreach ($keywords as $keyword) {
-            if (array_key_exists('id', $keyword)) {
-                $motCle = $this->_em->getRepository(MotsCles::class)->find($keyword['id']);
-            } else {
-                $motCle = new MotsCles();
-                $motCle->setMotCle($keyword['motCle']);
-                $this->_em->persist($motCle);
+            if (!$keyword->getId()) {
+                $this->_em->persist($keyword);
             }
             
-            $motCle->addAssociation($association);
-            $association->addMotsCle($motCle);
+            $keyword->addAssociation($association);
+            $association->addMotsCle($keyword);
         }
         
         $this->_em->persist($association);

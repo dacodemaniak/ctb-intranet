@@ -56,10 +56,11 @@ class AssociationService {
         return $results;
     }
     
-    public function save(\Idea\Core\Http\Request\Request $request): array {
-        $dto = new AssociationAddDto();
+    public function save(\IDea\Services\Dto\AssociationAddDto $dto): array {
         
-        $results = $this->repository->add($dto->transform($request->body->getBody()));
+        
+        $results = $this->repository->add($dto);
+        
         
         return $this->dto->transform($results);
     }
