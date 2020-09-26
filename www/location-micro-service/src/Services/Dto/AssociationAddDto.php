@@ -173,7 +173,7 @@ final class AssociationAddDto implements TransformInterface {
             $anneeCotisationRepo = $this->entityManager->getRepository(AnneeCotisation::class);
             
             foreach ($dataset['cotisations'] as $cotisation) {
-                $anneeCotisation = $anneeCotisationRepo->findBy(['annee' => $cotisation['annee']]);
+                $anneeCotisation = $anneeCotisationRepo->findOneBy(['annee' => $cotisation['annee']]);
                 if (!$anneeCotisation) {
                     $anneeCotisation = new AnneeCotisation();
                     $anneeCotisation->setAnnee($cotisation['annee']);

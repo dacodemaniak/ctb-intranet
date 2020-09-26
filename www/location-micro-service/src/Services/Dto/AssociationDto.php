@@ -72,30 +72,35 @@ final class AssociationDto implements TransformInterface
                 }
             );
             $class = implode("\\", $parsedClass);
+            
             $reader = new ApiReader($class);
             $annotations = $reader->read()->getPropertyAnnotations();
             
             foreach ($annotations as $property => $annotation) {
-                if ($annotation !== null && in_array($this->requestMethod, $annotation->methods) && in_array($this->routeName, $annotation->routes)) {
-                    $getter = 'get' . $property;
-                    if (is_object($dataset->$getter())) {
-                        if ($this->isAnEntity(get_class($dataset->$getter()))) {
-                            $datas[$property] = $this->transform($dataset->$getter());
-                        } else {
-                            $strategyClass = "\\IDea\\Core\Adapters\\Strategies\\" . get_class($dataset->$getter()) . 'Strategy';
-                            $strategy = new $strategyClass();
-                            $datas[$property] = $strategy->transform($dataset->$getter());
+                if ($annotation !== null) {
+                    if (in_array($this->requestMethod, $annotation->methods)) {
+                        if (in_array($this->routeName, $annotation->routes)) {
+                            $getter = 'get' . $property;
+                            if (is_object($dataset->$getter())) {
+                                if ($this->isAnEntity(get_class($dataset->$getter()))) {
+                                    $datas[$property] = $this->transform($dataset->$getter());
+                                } else {
+                                    $strategyClass = "\\IDea\\Core\Serializer\\Strategies\\" . get_class($dataset->$getter()) . 'Strategy';
+                                    $strategy = new $strategyClass();
+                                    $datas[$property] = $strategy->transform($dataset->$getter());
+                                }
+                                
+                            } else {
+                                // Put value into resultset
+                                $datas[$property] = $dataset->$getter();
+                            }
                         }
-                        
-                    } else {
-                        // Put value into resultset
-                        $datas[$property] = $dataset->$getter();
                     }
                 }
             }
             $dto = $datas;
         }
-
+        
         return $dto;
     }
     
@@ -105,7 +110,7 @@ final class AssociationDto implements TransformInterface
      * @return bool
      */
     private function isAnEntity(string $className): bool {
-        return strpos($className, 'DoctrineProxies') !== false;
+        return strpos($className, 'DoctrineProxies') !== false || strpos($className, 'Entities') !== false;
     }
 }
 

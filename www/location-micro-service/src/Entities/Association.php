@@ -21,7 +21,7 @@ class Association
      * 
      * @Api(
      *  routes={"association_short_list", "association_add"},
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $id;
@@ -31,7 +31,7 @@ class Association
      * 
      * @Api(
      *  routes={"association_short_list", "association_add"},
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $nom;
@@ -41,7 +41,7 @@ class Association
      * 
      * @Api(
      *  routes={"association_short_list", "association_add"},
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $sigle;
@@ -96,7 +96,7 @@ class Association
      * 
      * @Api(
      *  routes={"association_short_list", "association_add"},
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $dateCreation;
@@ -137,7 +137,7 @@ class Association
      * 
      * @Api(
      *  routes={"association_short_list", "association_add"},
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $domaine;

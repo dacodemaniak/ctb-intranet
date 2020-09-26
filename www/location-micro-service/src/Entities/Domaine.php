@@ -30,8 +30,8 @@ class Domaine
      * @ORM\Column(type="string", length=150)
      * 
      * @Api(
-     *  routes={"association_short_list", "all_domain","partial_name_domain", "code_domain", "partial_domain"},
-     *  methods={"GET"}
+     *  routes={"association_short_list", "association_add", "all_domain","partial_name_domain", "code_domain", "partial_domain"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $domaine;
@@ -45,8 +45,8 @@ class Domaine
      * @ORM\Column(type="string", length=3)
      * 
      * @Api(
-     *  routes={"all_domain","partial_name_domain", "code_domain", "partial_domain"},
-     *  methods={"GET"}
+     *  routes={"all_domain","association_add", "partial_name_domain", "code_domain", "partial_domain"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $code;

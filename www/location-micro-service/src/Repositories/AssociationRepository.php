@@ -98,6 +98,7 @@ class AssociationRepository extends EntityRepository
         // Flush datas
         $this->_em->flush();
         
+        
         return $association;
     }
     
