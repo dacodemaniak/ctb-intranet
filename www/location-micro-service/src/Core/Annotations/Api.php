@@ -5,7 +5,7 @@ namespace IDea\Core\Annotations;
  * @Annotation
  * @Target("PROPERTY")
  */
-final class Api {
+final class Api implements CoreAnnotation {
     
     /**
      * 

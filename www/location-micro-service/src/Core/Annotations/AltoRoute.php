@@ -5,7 +5,7 @@ namespace IDea\Core\Annotations;
  * @Annotation
  * @Target("METHOD")
  */
-class AltoRoute {
+class AltoRoute implements CoreAnnotation {
     /**
      * Route name
      * @var string

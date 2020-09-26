@@ -11,32 +11,28 @@ namespace IDea\Core\Reflection;
 use IDea\Core\Reflection\ControllerIterator;
 use IDea\Core\Annotations\AltoRoute as AltoRoute;
 use IDea\Core\Annotations\Readers\AltoRouteReader;
-use AltoRouter;
+use IDea\Core\Router\Router;
+use IDea\Core\Router\Route;
 
 final class RouteCollector {
-    /**
-     * Routes collection to feed AltoRouter class
-     * @var array
-     */
-    private $routes = [];
     
     /**
      * Instance of AltoRouter
-     * @var \AltoRouter
+     * @var \IDea\Core\Router\Router
      */
     private $router;
     
     public function __construct() {
-        $this->router = new \AltoRouter();
+        $this->router = new Router();
         
         $this->process();
     }
     
     /**
      * Return the Router hydrated from Controller annotations
-     * @return \AltoRouter
+     * @return Router
      */
-    public function getRouter(): \AltoRouter {
+    public function getRouter(): Router {
         return $this->router;
     }
     
@@ -49,14 +45,19 @@ final class RouteCollector {
             // Loop over annotations to set AltoRoutes
             foreach ($reader->getMethodAnnotations() as $method => $annotation) {
                 if ($annotation !== null) {
-                    $this->router->map(
-                        $annotation->method,
-                        $annotation->path,
-                        $controller['class'] . '#' . $method,
-                        $annotation->name
-                    );   
+                    try {
+                        $route = new Route();
+                        $route
+                            ->method($annotation->method)
+                            ->route($annotation->path)
+                            ->controllerClass($controller['class'])
+                            ->targetedMethod($method)
+                            ->name($annotation->name);
+                        $this->router->add($route);
+                    } catch(\Exception $e) {
+                        echo $e->getMessage() . "\n";
+                    }
                 }
-
             }
         }
     }

@@ -77,10 +77,8 @@ class LocationRepository extends EntityRepository
         // Create the select string from annotations
         foreach ($annotations as $property => $annotation) {
             if ($annotation !== null) {
-                if (in_array($this->request->getRequestMethod(), $annotation->methods)) {
-                    if (in_array($this->request->getMatchingRoute()["name"], $annotation->routes)) {
-                        $queryBuilder->addSelect('l.' . $property);
-                    }
+                if ($this->request->getMatchingRoute()->check($annotation)) {
+                    $queryBuilder->addSelect('l.' . $property);
                 }
             }
         }

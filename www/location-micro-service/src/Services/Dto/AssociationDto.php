@@ -7,22 +7,14 @@ use IDea\Core\Annotations\Readers\ApiReader;
 
 final class AssociationDto implements TransformInterface
 {
-    
     /**
-     * Current route name
-     * @var string
+     * Current Request
+     * @var \IDea\Core\Http\Request\Request
      */
-    private $routeName;
-    
-    /**
-     * Current HTTP request method
-     * @var string
-     */
-    private $requestMethod;
+    private $request;
     
     public function __construct(){
-        $this->routeName = Kernel::create()->getRequest()->getMatchingRoute()['name'];
-        $this->requestMethod = Kernel::create()->getRequest()->getRequestMethod();
+        $this->request = Kernel::create()->getRequest();
     }
     
     /**
@@ -41,7 +33,7 @@ final class AssociationDto implements TransformInterface
                 $annotations = $reader->read()->getPropertyAnnotations();
                 
                 foreach ($annotations as $property => $annotation) {
-                    if ($annotation !== null && in_array($this->requestMethod, $annotation->methods) && in_array($this->routeName, $annotation->routes)) {
+                    if ($this->request->getMatchingRoute()->check($annotation)) {
                         $getter = 'get' . $property;
                         if (is_object($data->$getter())) {
                             if ($this->isAnEntity(get_class($data->$getter()))) {
@@ -78,22 +70,20 @@ final class AssociationDto implements TransformInterface
             
             foreach ($annotations as $property => $annotation) {
                 if ($annotation !== null) {
-                    if (in_array($this->requestMethod, $annotation->methods)) {
-                        if (in_array($this->routeName, $annotation->routes)) {
-                            $getter = 'get' . $property;
-                            if (is_object($dataset->$getter())) {
-                                if ($this->isAnEntity(get_class($dataset->$getter()))) {
-                                    $datas[$property] = $this->transform($dataset->$getter());
-                                } else {
-                                    $strategyClass = "\\IDea\\Core\Serializer\\Strategies\\" . get_class($dataset->$getter()) . 'Strategy';
-                                    $strategy = new $strategyClass();
-                                    $datas[$property] = $strategy->transform($dataset->$getter());
-                                }
-                                
+                    if ($this->request->getMatchingRoute()->check($annotation)) {
+                        $getter = 'get' . $property;
+                        if (is_object($dataset->$getter())) {
+                            if ($this->isAnEntity(get_class($dataset->$getter()))) {
+                                $datas[$property] = $this->transform($dataset->$getter());
                             } else {
-                                // Put value into resultset
-                                $datas[$property] = $dataset->$getter();
+                                $strategyClass = "\\IDea\\Core\Serializer\\Strategies\\" . get_class($dataset->$getter()) . 'Strategy';
+                                $strategy = new $strategyClass();
+                                $datas[$property] = $strategy->transform($dataset->$getter());
                             }
+                            
+                        } else {
+                            // Put value into resultset
+                            $datas[$property] = $dataset->$getter();
                         }
                     }
                 }

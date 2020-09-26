@@ -6,7 +6,8 @@ use IDea\Core\Http\Request\HttpPost;
 use IDea\Core\Http\Request\HttpBody;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Factory\ClassFactory;
-use AltoRouter;
+use IDea\Core\Router\Router;
+use IDea\Core\Router\Route;
 /**
  * @name Request
  * @author IDea Factory (jean-luc.a@ideafactory.fr) - June 2020
@@ -46,7 +47,7 @@ class Request {
     
     /**
      * Instance of the Router that handle routes
-     * @var \AltoRouter
+     * @var \IDea\Core\Router\Router
      */
     private $router;
     
@@ -65,7 +66,7 @@ class Request {
     /**
      * Private constructor to avoid direct instanciation
      */
-    private function __construct(\AltoRouter $router) {
+    private function __construct(Router $router) {
        // Gets http request datas
        $this->query = new HttpQueryString;
        $this->post = new HttpPost();
@@ -81,7 +82,7 @@ class Request {
      * 
      * @return Request
      */
-    public static function create(\AltoRouter $router): Request {
+    public static function create(Router $router): Request {
         if (self::$request === null) {
             // Make Request class instanciation
             self::$request = new Request($router);
@@ -93,11 +94,10 @@ class Request {
         $this->matchingRoute = $this->router->match();
         
         if ($this->matchingRoute) {
-            $parseTarget = explode("#", $this->matchingRoute["target"]);
-            $controllerName = $parseTarget[0]; // Target found
-            $controllerMethod = $parseTarget[1];
-            $params = $this->matchingRoute["params"]; // Params to pass to
-            $name = $this->matchingRoute["name"];
+            $controllerName = $this->matchingRoute->controllerClass(); // Target found
+            $controllerMethod = $this->matchingRoute->targetedMethod();
+            $params = $this->matchingRoute->params(); // Params to pass to
+            $name = $this->matchingRoute;
             
             
             // Make an instance of the controller
@@ -131,7 +131,7 @@ class Request {
      * Returns the matching route
      * @return array
      */
-    public function getMatchingRoute(): array {
+    public function getMatchingRoute(): Route {
         return $this->matchingRoute;
     }
     

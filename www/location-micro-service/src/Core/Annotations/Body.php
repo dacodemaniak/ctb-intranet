@@ -6,7 +6,7 @@ namespace IDea\Core\Annotations;
  * @Target("METHOD")
  */
 
-final class Body {
+final class Body implements CoreAnnotation {
     /**
      * Transformer class name
      * @var string
