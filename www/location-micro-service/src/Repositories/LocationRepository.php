@@ -1,10 +1,10 @@
 <?php
-namespace IDea\Repositories;
+namespace Ctb\Repositories;
 
 use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManagerInterface;
-use IDea\Entities\Location as Location;
+use Ctb\Entities\Location as Location;
 use Doctrine\ORM\QueryBuilder;
 use IDea\Core\Annotations\Readers\ApiReader;
 use IDea\Core\Http\Request\Request;

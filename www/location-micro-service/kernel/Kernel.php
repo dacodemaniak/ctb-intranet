@@ -17,7 +17,9 @@ use IDea\Core\Config\Environment;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Reflection\RouteCollector;
 use IDea\Core\Http\Response\Response;
-use AltoRouter;
+use \AltoRouter;
+use \Nadar\PhpComposerReader\ComposerReader;
+use \Nadar\PhpComposerReader\AutoloadSection;
 
 final class Kernel
 {
@@ -40,6 +42,13 @@ final class Kernel
     private $router;
     
     /**
+     * Application source folder name
+     * @var string
+     */
+    public static $appSourceFolder;
+    public static $appNameSpace;
+    
+    /**
      * Initiate the Kernel class
      */
     private function __construct() {
@@ -49,6 +58,7 @@ final class Kernel
         AnnotationRegistry::loadAnnotationClass(Api::class);
         AnnotationRegistry::loadAnnotationClass(AltoRoute::class);
         AnnotationRegistry::loadAnnotationClass(Body::class);
+        
         
         // Load routes from Controllers
         $collector = new RouteCollector();
@@ -64,6 +74,13 @@ final class Kernel
      */
     public static function create(): Kernel {
         if (!self::$instance) {
+            $autoloadSection = new AutoloadSection(new ComposerReader(__DIR__ . '/../composer.json'), AutoloadSection::TYPE_PSR4);
+            foreach ($autoloadSection as $autoload) {
+                if ($autoload->namespace !== 'IDea\\') {
+                    self::$appSourceFolder = $autoload->source;
+                    self::$appNameSpace = $autoload->namespace;
+                }
+            }
             self::$instance = new Kernel();
         }
         return self::$instance;
@@ -75,5 +92,13 @@ final class Kernel
     
     public function getRequest(): Request {
         return $this->request;
+    }
+    
+    /**
+     * Get the application source folder
+     * @return string
+     */
+    public function getAppSourceFolder(): string {
+        return $this->appSourceFolder;
     }
 }

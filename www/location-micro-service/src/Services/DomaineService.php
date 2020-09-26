@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Services;
+namespace Ctb\Services;
 
 /**
  * @name DomaineService
@@ -11,7 +11,7 @@ namespace IDea\Services;
  */
 
 use IDea\Core\ORM\EntityManager as EntityManager;
-use IDea\Entities\Domaine;
+use Ctb\Entities\Domaine;
 
 class DomaineService {
     /**

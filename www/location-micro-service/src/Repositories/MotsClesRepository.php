@@ -1,8 +1,8 @@
 <?php
 
-namespace IDea\Repositories;
+namespace Ctb\Repositories;
 
-use IDea\Entities\MotsCles;
+use Ctb\Entities\MotsCles;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManagerInterface;

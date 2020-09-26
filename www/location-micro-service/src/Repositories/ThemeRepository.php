@@ -1,8 +1,8 @@
 <?php
 
-namespace IDea\Repositories;
+namespace Ctb\Repositories;
 
-use IDea\Entities\Theme;
+use Ctb\Entities\Theme;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

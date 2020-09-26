@@ -1,7 +1,7 @@
 <?php
-namespace IDea\Entities;
+namespace Ctb\Entities;
 
-use IDea\Repositories\CotisationAssociationRepository;
+use Ctb\Repositories\CotisationAssociationRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**

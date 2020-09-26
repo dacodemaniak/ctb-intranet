@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Controllers;
+namespace Ctb\Controllers;
 
 /**
  * @name Location
@@ -12,7 +12,7 @@ namespace IDea\Controllers;
 use IDea\Core\Controller\Controller;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
-use IDea\Services\LocationService;
+use Ctb\Services\LocationService;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 
@@ -20,7 +20,7 @@ class Location extends Controller {
     
     /**
      * Service for Location entity management
-     * @var IDea\Service\LocationService
+     * @var Ctb\Service\LocationService
      */
     private $locationService;
     
@@ -29,7 +29,7 @@ class Location extends Controller {
      *  Inject parameter in locationService attribute
      * @param \IDea\Services\LocationService $locationService
      */
-    public function __construct(\IDea\Services\LocationService $locationService) {}
+    public function __construct(\Ctb\Services\LocationService $locationService) {}
     
     /**
      * @AltoRoute(

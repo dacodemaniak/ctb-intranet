@@ -1,8 +1,8 @@
 <?php
 
-namespace IDea\Repository;
+namespace Ctb\Repository;
 
-use IDea\Entities\ModeBenevolat;
+use Ctb\Entities\ModeBenevolat;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

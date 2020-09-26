@@ -1,9 +1,9 @@
 <?php
 
-namespace IDea\Entities;
+namespace Ctb\Entities;
 
 
-use IDea\Repositories\MotsClesRepository;
+use Ctb\Repositories\MotsClesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;

@@ -1,18 +1,18 @@
 <?php
-namespace IDea\Services\Dto;
+namespace Ctb\Services\Dto;
 
 use IDea\Kernel;
 use IDea\Core\Serializer\Transform\TransformInterface;
 
-use IDea\Entities\Association;
-use IDea\Entities\Contact;
-use IDea\Entities\MotsCles;
-use IDea\Entities\Domaine;
-use IDea\Repositories\DomaineRepository;
-use IDea\Repositories\MotsClesRepository;
-use IDea\Entities\AnneeCotisation;
-use IDea\Entities\CotisationAssociation;
-use IDea\Repositories\AnneeCotisationRepository;
+use Ctb\Entities\Association;
+use Ctb\Entities\Contact;
+use Ctb\Entities\MotsCles;
+use Ctb\Entities\Domaine;
+use Ctb\Repositories\DomaineRepository;
+use Ctb\Repositories\MotsClesRepository;
+use Ctb\Entities\AnneeCotisation;
+use Ctb\Entities\CotisationAssociation;
+use Ctb\Repositories\AnneeCotisationRepository;
 
 final class AssociationAddDto implements TransformInterface {
     /**

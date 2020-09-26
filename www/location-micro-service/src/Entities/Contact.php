@@ -1,8 +1,8 @@
 <?php
 
-namespace IDea\Entities;
+namespace Ctb\Entities;
 
-use IDea\Repositories\ContactRepository;
+use Ctb\Repositories\ContactRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**

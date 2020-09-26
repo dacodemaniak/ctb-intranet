@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Controllers;
+namespace Ctb\Controllers;
 
 /**
  * @name Domaine
@@ -12,7 +12,7 @@ namespace IDea\Controllers;
 use IDea\Core\Controller\Controller;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
-use IDea\Services\DomaineService;
+use Ctb\Services\DomaineService;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 
@@ -20,16 +20,16 @@ class Domaine extends Controller {
     
     /**
      * Service for Domaine entity management
-     * @var IDea\Service\LocationService
+     * @var Ctb\Service\LocationService
      */
     private $domaineService;
     
     /**
      * Controller constructor
      *  Inject parameter in domaineService attribute
-     * @param \IDea\Services\DomaineService $locationService
+     * @param \Ctb\Services\DomaineService $locationService
      */
-    public function __construct(\IDea\Services\DomaineService $domaineService) {}
+    public function __construct(\Ctb\Services\DomaineService $domaineService) {}
     
     /**
      * @AltoRoute(

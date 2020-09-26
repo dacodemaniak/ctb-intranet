@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Services\Dto;
+namespace Ctb\Services\Dto;
 
 use IDea\Kernel;
 use IDea\Core\Serializer\Transform\TransformInterface;

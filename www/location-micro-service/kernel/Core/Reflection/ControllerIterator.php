@@ -1,6 +1,9 @@
 <?php
 namespace IDea\Core\Reflection;
 
+use IDea\Kernel;
+use IDea\Core\Helpers\Directory\PathHelper;
+
 /**
  * @name ControllerIterator
  * @author IDea Factory (jean-luc.a@ideafactory.fr) - June 2020
@@ -25,7 +28,8 @@ final class ControllerIterator {
     private $controllers;
     
     public function __construct() {
-        $this->rootDirectory = __DIR__ . "/../../Controllers/";
+
+        $this->rootDirectory = __DIR__ . join('/', PathHelper::relative(__NAMESPACE__)) . '/Controllers/';
         
         $this->controllers = [];
         
@@ -47,7 +51,7 @@ final class ControllerIterator {
             
             $this->controllers[] = [
                 "fileName" => $nodeInfo->getFilename(),
-                "class" => "IDea\\Controllers\\" . $nodeInfo->getBasename(".php")
+                "class" => Kernel::$appNameSpace . "Controllers\\" . $nodeInfo->getBasename(".php")
             ];
         }
     }

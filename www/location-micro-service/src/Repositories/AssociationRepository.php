@@ -1,10 +1,10 @@
 <?php
 
-namespace IDea\Repositories;
+namespace Ctb\Repositories;
 
-use IDea\Entities\Association;
-use IDea\Entities\Domaine;
-use IDea\Entities\MotsCles;
+use Ctb\Entities\Association;
+use Ctb\Entities\Domaine;
+use Ctb\Entities\MotsCles;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManagerInterface;
@@ -12,9 +12,9 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Query\Expr\Join;
 use IDea\Core\Annotations\Readers\ApiReader;
 use IDea\Core\Http\Request\Request;
-use IDea\Repositories\DomaineRepository;
-use IDea\Repositories\MotsClesRepository;
-use IDea\Services\Dto\AssociationAddDto;
+use Ctb\Repositories\DomaineRepository;
+use Ctb\Repositories\MotsClesRepository;
+use Ctb\Services\Dto\AssociationAddDto;
 use IDea\Kernel;
 
 /**

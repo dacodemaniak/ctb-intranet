@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Types;
+namespace Ctb\Types;
 
 /**
  * @name GeometryType

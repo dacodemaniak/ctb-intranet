@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Services;
+namespace Ctb\Services;
 
 /**
  * @name KeywordService
@@ -10,7 +10,7 @@ namespace IDea\Services;
  */
 
 use IDea\Core\ORM\EntityManager as EntityManager;
-use IDea\Entities\MotsCles;
+use Ctb\Entities\MotsCles;
 
 class KeywordService {
     /**

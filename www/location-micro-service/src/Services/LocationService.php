@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Services;
+namespace Ctb\Services;
 
 /**
  * @name LocationService
@@ -10,7 +10,7 @@ namespace IDea\Services;
  */
 
 use IDea\Core\ORM\EntityManager as EntityManager;
-use IDea\Entities\Location;
+use Ctb\Entities\Location;
 
 class LocationService {
     /**

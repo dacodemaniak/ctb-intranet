@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Controllers;
+namespace Ctb\Controllers;
 
 /**
  * @name Keyword
@@ -12,7 +12,7 @@ namespace IDea\Controllers;
 use IDea\Core\Controller\Controller;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
-use IDea\Services\KeywordService;
+use Ctb\Services\KeywordService;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 
@@ -29,7 +29,7 @@ class Keyword extends Controller {
      *  Inject parameter in keywordService attribute
      * @param \IDea\Services\KeywordService $keywordService
      */
-    public function __construct(\IDea\Services\KeywordService $keywordService) {}
+    public function __construct(\Ctb\Services\KeywordService $keywordService) {}
     
     /**
      * @AltoRoute(

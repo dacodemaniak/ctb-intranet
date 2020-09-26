@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Services;
+namespace Ctb\Services;
 
 /**
  * @name AssociationService
@@ -11,9 +11,9 @@ namespace IDea\Services;
  */
 
 use IDea\Core\ORM\EntityManager as EntityManager;
-use IDea\Entities\Association;
-use IDea\Services\Dto\AssociationDto;
-use IDea\Services\Dto\AssociationAddDto;
+use Ctb\Entities\Association;
+use Ctb\Services\Dto\AssociationDto;
+use Ctb\Services\Dto\AssociationAddDto;
 use IDea\Kernel;
 
 class AssociationService {

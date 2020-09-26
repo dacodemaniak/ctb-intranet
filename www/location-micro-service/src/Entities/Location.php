@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Entities;
+namespace Ctb\Entities;
 
 
 /**
@@ -15,7 +15,7 @@ namespace IDea\Entities;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\Index as Index;
 use GeoIO\Geometry\Point;
-use IDea\Repositories\LocationRepository;
+use Ctb\Repositories\LocationRepository;
 use IDea\Core\Annotations\Api as Api;
 
 /**

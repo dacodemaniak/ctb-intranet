@@ -1,9 +1,9 @@
 <?php
-namespace IDea\Fixtures;
+namespace Ctb\Fixtures;
 
 use IDea\Core\ORM\Fixture\DataFixture;
-use IDea\Services\DomaineService;
-use IDea\Entities\Domaine;
+use Ctb\Services\DomaineService;
+use Ctb\Entities\Domaine;
 
 final class DomaineFixture extends DataFixture {
     

@@ -1,8 +1,8 @@
 <?php
 
-namespace IDea\Entities;
+namespace Ctb\Entities;
 
-use IDea\Repositories\AnneeCotisationRepository;
+use Ctb\Repositories\AnneeCotisationRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**

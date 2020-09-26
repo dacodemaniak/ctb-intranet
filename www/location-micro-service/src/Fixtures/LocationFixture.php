@@ -1,5 +1,5 @@
 <?php
-namespace IDea\Fixtures;
+namespace Ctb\Fixtures;
 
 /**
  * @name LocationFixture
@@ -10,8 +10,8 @@ namespace IDea\Fixtures;
  */
 
 use IDea\Core\ORM\Fixture\DataFixture;
-use IDea\Services\LocationService;
-use IDea\Entities\Location;
+use Ctb\Services\LocationService;
+use Ctb\Entities\Location;
 use Keboola\Csv\CsvReader;
 
 final class LocationFixture extends DataFixture {
