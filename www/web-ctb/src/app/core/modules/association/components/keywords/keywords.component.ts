@@ -97,6 +97,15 @@ export class KeywordsComponent implements OnInit {
         console.log(`${this.editableDiv.nativeElement.innerHTML}`);
         this.noResult = false;
         this.nbKeywords = partialResult ? partialResult.length : 0;
+        // Check if editable content belongs to partialResult
+        if (partialResult.length) {
+          const editableContent: string = this.editableDiv.nativeElement.innerHTML;
+          const keyword: KeywordModel = partialResult.find((obj: KeywordModel) => obj.getMotCle() === editableContent);
+          if (keyword) {
+            // Keyword was found, check mark must be removed
+            this.addKeyword = false;
+          }
+        }
       })
     );
   }

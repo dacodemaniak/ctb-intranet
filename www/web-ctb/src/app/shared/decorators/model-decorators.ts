@@ -22,6 +22,6 @@ export const Field = (content?: any) => (target: any, propertyKey: string) => {
   }
 
   const property: string = target.constructor.name + '-' + propertyKey;
-  //const property: string = propertyKey;
+
   fields.set(property, control);
 };
