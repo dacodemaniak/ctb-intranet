@@ -18,6 +18,7 @@ export class AssociationListComponent implements OnInit {
   public displayedColumns: string[] = [
     'nom',
     'sigle',
+    'domaine',
     'dateCreation'
   ];
 

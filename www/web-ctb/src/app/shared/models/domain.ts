@@ -20,16 +20,8 @@ export class Domain implements Model<Domain> {
   }
 
   deserialize(data: any): Domain {
-    const datas: any = data;
-    const me: Domain = this;
 
-    Object.assign(this, datas);
-
-    for (const property in me) {
-      if (datas.hasOwnProperty(property) && datas[property] !== undefined) {
-        me[property] = datas[property];
-      }
-    }
+    Object.assign(this, data);
 
     return this;
   }

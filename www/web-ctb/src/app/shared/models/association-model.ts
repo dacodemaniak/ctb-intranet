@@ -1,3 +1,4 @@
+import { Domain } from 'src/app/shared/models/domain';
 import { ContactModel } from './contact-model';
 import { Model } from './model';
 import { Field } from './../decorators/model-decorators';
@@ -67,7 +68,7 @@ export class AssociationModel implements Model<AssociationModel> {
       'required'
     ]
   })
-  private domaine: number;
+  private domaine: Domain;
 
   public constructor() {
     this.dateCreation = new Date();
@@ -90,10 +91,14 @@ export class AssociationModel implements Model<AssociationModel> {
     return this.dateCreation;
   }
 
+  public getDomaine(): Domain {
+    return this.domaine;
+  }
+
   public toData(): any {
     const data: any = {};
 
-    for (let property in this) {
+    for (const property in this) {
       if (this.hasOwnProperty(property)) {
         data[property] = this[property];
       }
@@ -108,10 +113,13 @@ export class AssociationModel implements Model<AssociationModel> {
   }
 
   public deserialize(data: any): AssociationModel {
-    console.log(`Association datas : ${JSON.stringify(data)}`);
     for (const property in data) {
       if (this.hasOwnProperty(property)) {
-        this[property] = data[property];
+        if (property === 'domaine') {
+          this.domaine = new Domain().deserialize(data[property]);
+        } else {
+          this[property] = data[property];
+        }
       }
     }
     return this;
