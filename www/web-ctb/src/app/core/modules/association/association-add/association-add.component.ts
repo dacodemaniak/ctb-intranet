@@ -149,7 +149,7 @@ export class AssociationAddComponent implements OnInit {
       } else {
         const searchForm: FormGroup = this.mainContactForm.get('searchForm') as FormGroup;
         const values: any = searchForm.getRawValue();
-        if (searchForm['zipCode'] === '' || searchForm['name'] === '') {
+        if (values.zipCode === '' || values.name === '') {
           isComplete = false;
         }
       }
