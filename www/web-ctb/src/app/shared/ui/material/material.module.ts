@@ -10,6 +10,15 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatInputModule } from '@angular/material/input';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatListModule } from '@angular/material/list';
+import { MatSelectModule } from '@angular/material/select';
+
 @NgModule({
   declarations: [],
   imports: [
@@ -20,6 +29,14 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatIconModule,
     MatSidenavModule,
     MatTabsModule,
+    MatProgressSpinnerModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatExpansionModule,
+    MatInputModule,
+    MatSlideToggleModule,
+    MatListModule,
+    MatSelectModule,
   ],
   exports: [
     MatToolbarModule,
@@ -28,6 +45,14 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatIconModule,
     MatSidenavModule,
     MatTabsModule,
+    MatProgressSpinnerModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatExpansionModule,
+    MatInputModule,
+    MatSlideToggleModule,
+    MatListModule,
+    MatSelectModule
   ]
 })
 export class MaterialModule { }

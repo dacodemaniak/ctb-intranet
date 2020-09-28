@@ -1,0 +1,57 @@
+<div class="associations">
+  <div class="spinner-container" *ngIf="dataSource.loading$ | async">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <app-association-panel></app-association-panel>
+
+  <mat-table class="associations-table mat-elevation-z8" [dataSource]="dataSource">
+    <ng-container matColumnDef="nom">
+      <mat-header-cell *matHeaderCellDef>Nom</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        {{ association.getNom()}}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="sigle">
+      <mat-header-cell *matHeaderCellDef>Sigle</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        {{ association.getSigle()}}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="domaine">
+      <mat-header-cell *matHeaderCellDef>Domaine</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        {{ association.getDomaine().getDomaine() }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="dateCreation">
+      <mat-header-cell *matHeaderCellDef>Date de création</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        {{ association.getDateCreation() | date: 'dd-MM-yyyy'}}
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+    <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+  </mat-table>
+
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 15, 20]"
+    showFirstLastButtons
+  >
+  </mat-paginator>
+
+  <div class="button-row container">
+    <div class="button-container-item">
+      <button mat-fab color="primary" (click)="navigateTo('add')">
+        <mat-icon>add-circle</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>
+
+
