@@ -1,0 +1,83 @@
+### Version 0.0.0
+- Initial Commit
+- Add Association and Poste entities scheme
+- Doctrine database migration
+- Update .gitignore to exclude datas folder
+- Angular doc update
+- Add Material and PWA support
+- Add side menu
+- Set app title
+- Add sticky bottom toolbar interface
+- Add Association module
+- Add Association module and routes
+- Update AssociationList component to set title
+- Update interface to make footer inside container
+- Update backend api route
+- Add association service and model
+- Create association datasource and table
+- Add panel and toolbar to association list
+- Add association-add page and update routes
+- Add AppInitService at bootstrap
+- Add data fixture for Domains
+- Add fab button to create new association
+- Add decorator implementation
+- Update decorators and contact checks
+- Add grid flex system
+- Managing contact fieldset
+- Add cotisation management
+- Added location micro-service skeleton
+- fromLocationName implementation
+- Update docker configuration
+- Implements byZipCode query
+- Configure Geometry type
+- Update contact entity to split zipcode and city
+- Refactor LocationRepository to get unique QueryBuilder and fix LocationController
+- Add cities search field
+- Add ClassFactory with Reflection to DI
+- Beautify DI in ClassFactory
+- Add city picker management
+- Move entities to monolithic app
+- Refactor city selection
+- Add Console and Fixtures
+- Refactor core/controller invoke method
+- Fix Location controller
+- Add Domaine controller
+- Refactor Kernel and Request
+- Add Api annotation manager
+- Add annotations to location entity
+- Update Domaine stack
+- Update AltoRoute annotation manager
+- Update association frontend management
+- Add Association DTO as serializer
+- Cosmetic on TransformInterface
+- Refactor classes from Adapter to Serializer namespace
+- Load domains at app startup
+- Remove logs from directive and decorators
+- Load domains before app start
+- Add domain list to associaton add component
+- Add required domain field
+- Add keyword component
+- Cosmetic on keyword component
+- Add keyword backend controller
+- Connect keywords component to api
+- URL encode keyword search term
+- Add Association DTO
+- Refactor contact form
+- Refactor models and association dto
+- Update association service
+- Send association dto to backend
+- Route for associationAdd and stack
+- Association add finalization
+- Refactor association controller to use Body annotation
+- Update Cotisation Association Mapping
+- Update frontend association dto
+- add cotisations management, fix dump
+- Add cotisation model and dto from frontend
+- Fix single association entity return after insert
+- Refactor Router and Route from AltoRoute
+- Refactor Folders and namespaces
+- Update api annotation for domains
+- Update association list
+- Remove json control on contact view
+- Remove check mark if keyword already exists
+- Fix isComplete method for contacts

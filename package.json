@@ -1,0 +1,23 @@
+{
+  "name": "ctb-project",
+  "version": "1.0.0",
+  "description": "Fullstack PHP - Angular application for Centre Toulousain du Bénévolat",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@gitlab.com/dacodemaniak/centre-toulousain-benevolat.git"
+  },
+  "keywords": [
+    "Angular",
+    "PHP"
+  ],
+  "author": "IDea Factory (jean-luc.a@ideafactory.fr)",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/dacodemaniak/centre-toulousain-benevolat/issues"
+  },
+  "homepage": "https://gitlab.com/dacodemaniak/centre-toulousain-benevolat#readme"
+}
