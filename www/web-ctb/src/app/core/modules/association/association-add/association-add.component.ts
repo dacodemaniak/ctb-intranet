@@ -99,6 +99,8 @@ export class AssociationAddComponent implements OnInit {
     fields.forEach((control: FormControl, name: string) => {
       if (name.startsWith('AssociationModel')) {
         name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(model[name]);
         this.associationForm.addControl(name, control);
       }
     });
