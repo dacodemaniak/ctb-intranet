@@ -1,0 +1,156 @@
+<form [formGroup]="associationForm">
+  <mat-tab-group mat-align-tabs="start">
+    <mat-tab label="Identité">
+      <fieldset>
+        <div class="row">
+          <mat-form-field class="col m6 xs12">
+            <mat-label appRequiredField>Nom</mat-label>
+            <input matInput formControlName="nom">
+            <mat-hint align="start">Nom de l'association</mat-hint>
+            <mat-error *ngIf="nom.touched && nom.errors">
+              <span class="form-error" *ngIf="nom.hasError('required')">
+                Le nom de l'association ne peut être vide
+              </span>
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field class="col m6 xs12">
+            <mat-label>Sigle</mat-label>
+            <input matInput formControlName="sigle">
+            <mat-hint align="start">Sigle</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <!-- Load domaine and theme -->
+        <div class="row">
+          <mat-form-field class="col m6 xs12" appearance="fill">
+            <mat-label appRequiredField>Domaine</mat-label>
+            <mat-select formControlName="domaine">
+              <mat-option *ngFor="let domaine of domaines" [value]="domaine">
+                [{{ domaine.getCode() }}] {{ domaine.getDomaine() }}
+              </mat-option>
+            </mat-select>
+            <mat-hint align="start">Sélectionnez le domaine d'activité</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="row">
+          <mat-form-field class="col m6 xs12">
+            <mat-label>Objet</mat-label>
+            <textarea matInput formControlName="objet"></textarea>
+            <mat-hint align="start">Objet</mat-hint>
+          </mat-form-field>
+
+          <app-keywords [keywords]="keywords" class="col m6 xs12"></app-keywords>
+        </div>
+
+        <div class="row">
+          <mat-slide-toggle formControlName="accepteStagiaire" class="col m4 xs12">
+            Accepte des stagiaires
+          </mat-slide-toggle>
+          <mat-slide-toggle formControlName="participationForumAssociation" class="col m4 xs12">
+            Participe au Forum des Associations
+          </mat-slide-toggle>
+          <mat-slide-toggle formControlName="associationPartenaire" class="col m4 xs12">
+            Association partenaire
+          </mat-slide-toggle>
+        </div>
+
+        <div class="row">
+          <mat-form-field class="col m6 xs12">
+            <mat-label>Nb. Salariés</mat-label>
+            <input type="number" min="0" matInput formControlName="nbSalarie">
+            <mat-hint align="start">Salariés au sein de l'Association</mat-hint>
+          </mat-form-field>
+          <mat-form-field class="col m6 xs12">
+            <mat-label>Nb. Bénévoles</mat-label>
+            <input type="number" min="0" matInput formControlName="nbBenevoles">
+            <mat-hint align="start">Bénévoles au sein de l'Association</mat-hint>
+          </mat-form-field>
+        </div>
+      </fieldset>
+    </mat-tab>
+
+    <!-- Contacts -->
+    <mat-tab label="Contacts">
+      <div class="row">
+        <app-contact class="col m6 xs12" [contactForm]="mainContactForm"></app-contact>
+
+        <app-contact class="col m6 xs12" [contactForm]="associationContactForm" [hidden]="isAssociationContactHidden"></app-contact>
+      </div>
+
+      <div class="button-bar row">
+        <button
+          class="col xs12 m6"
+          mat-raised-button
+          color="success"
+          [disabled]="!isContactComplete()"
+          type="button"
+          (click)="copyContactDatas()"
+        >Copier les données</button>
+        <button
+          class="col xs12 m6"
+          mat-raised-button
+          color="warning"
+          type="button"
+          (click)="showAssociationContactForm()"
+          *ngIf="isAssociationContactHidden"
+        >Créer un nouveau contact</button>
+        <button
+          class="col xs12 m6"
+          mat-raised-button
+          color="warning"
+          type="button"
+          (click)="hideAssociationContactForm()"
+          *ngIf="!isAssociationContactHidden"
+        >Abandonner</button>
+      </div>
+    </mat-tab>
+
+    <!-- Cotisations -->
+    <mat-tab label="Cotisations">
+      <div class="row">
+        <mat-slide-toggle formControlName="cotisationBenevoleDemandee" class="col m6 xs12" (change)="toggleMontantCotisation()">
+          Cotisation bénévole demandée
+        </mat-slide-toggle>
+
+        <mat-form-field class="col m6 xs12">
+          <mat-label>Montant de la cotisation bénévole</mat-label>
+          <input type="number" min="0" matInput formControlName="montantCotisationBenevole">
+          <mat-hint align="start">En €</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <mat-slide-toggle
+          formControlName="cotisationCTB"
+          class="col m6 xs12"
+          (change)="manageCotisationFields()"
+        >
+            Cotisations CTB
+        </mat-slide-toggle>
+      </div>
+      <ng-container *ngIf="cotisationCTB.value">
+        <div class="row" *ngFor="let cotisation of cotisations">
+          <mat-form-field class="col xs12">
+            <mat-label>{{ cotisation }} (*)</mat-label>
+            <input matInput type="number" min="0" formControlName="year-{{ cotisation }}">
+            <mat-hint align="start">Cotisation pour l'année {{ cotisation }}</mat-hint>
+          </mat-form-field>
+        </div>
+      </ng-container>
+      <div class="row" *ngIf="cotisationCTB.value">
+        <button
+          class="col xs12"
+          mat-raised-button
+          color="warning"
+          type="button"
+          (click)="addCotisationYear()"
+          [disabled]="cotisationDone"
+        >Ajouter une année</button>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+  <div class="validate">
+    <button mat-raised-button color="primary" [disabled]="associationForm.invalid || !isContactComplete()" (click)="validate()">Valider</button>
+  </div>
+</form>

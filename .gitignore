@@ -7,5 +7,15 @@ logs
 # Specific development
 www/api-ctb/vendor
 www/api-ctb/var
+www/location-micro-service/vendor
 
+# Eclipse configurations
+www/location-micro-service/.buildpath
+www/location-micro-service/.project
+www/location-micro-service/.settings
+
+# Front development
 www/web-ctb/node_modules
+
+# Docker local database
+datas

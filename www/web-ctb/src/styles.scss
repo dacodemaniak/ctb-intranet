@@ -1,1 +1,385 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@import '~@angular/material/theming';
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat-core();
+
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+$web-ctb-primary: mat-palette($mat-indigo);
+$web-ctb-accent: mat-palette($mat-pink, A200, A100, A400);
+
+// The warn palette is optional (defaults to red).
+$web-ctb-warn: mat-palette($mat-red);
+
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+$web-ctb-theme: mat-light-theme((
+  color: (
+    primary: $web-ctb-primary,
+    accent: $web-ctb-accent,
+    warn: $web-ctb-warn,
+  )
+));
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@include angular-material-theme($web-ctb-theme);
+
+
+/**
+* Helpers
+**/
+@mixin col-basis($basis) {
+  flex : $basis / 12;
+}
+
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.ctb-spacer {
+  flex: 1 1 auto;
+}
+
+.mat-icon-button {
+  &.ctb-icon {
+    height: inherit;
+    .material-icons {
+      font-size: 2.5em;
+    }
+  }
+}
+
+/**
+* Flex grid system
+**/
+.container {
+  width: 100%;
+}
+
+@media screen and (min-width: 36em) {
+  .container {
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 48em) {
+  .container {
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 62em) {
+  .container {
+    width: 62em;
+    margin: 0 auto;
+
+    &.fluid {
+      width: 100%;
+      margin: 0;
+    }
+  }
+}
+
+@media screen and (min-width: 75em) {
+  .container {
+    width: 75em;
+    margin: 0 auto;
+    &.fluid {
+      width: 100%;
+      margin: 0;
+    }
+  }
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 1em;
+
+  .col {
+    flex-basis: 100%;
+    margin-right: .5em;
+    margin-left: .5em;
+
+    /**
+    * Mobile first grid
+    **/
+    &.xs-hidden {
+      display: none;
+    }
+    &.xs12 {
+      @include col-basis(12);
+    }
+    &.xs11 {
+      @include col-basis(11);
+    }
+    &.xs10 {
+      @include col-basis(10);
+    }
+
+    &.xs9 {
+      @include col-basis(9);
+    }
+
+    &.xs8 {
+      @include col-basis(8);
+    }
+
+    &.xs7 {
+      @include col-basis(7);
+    }
+
+    &.xs6 {
+      @include col-basis(6);
+    }
+
+    &.xs5 {
+      @include col-basis(5);
+    }
+
+    &.xs4 {
+      @include col-basis(4);
+    }
+
+    &.xs3 {
+      @include col-basis(3);
+    }
+
+    &.xs2 {
+      @include col-basis(1);
+    }
+
+    &.xs1 {
+      @include col-basis(1);
+    }
+
+    /**
+    * Small screens min-width: 36em
+    **/
+    @media screen and (min-width: 36em) {
+      &.s-hidden {
+        display: none;
+      }
+      &.s12 {
+        @include col-basis(12);
+      }
+      &.s11 {
+        @include col-basis(11);
+      }
+      &.s10 {
+        @include col-basis(10);
+      }
+
+      &.s9 {
+        @include col-basis(9);
+      }
+
+      &.s8 {
+        @include col-basis(8);
+      }
+
+      &.s7 {
+        @include col-basis(7);
+      }
+
+      &.s6 {
+        @include col-basis(6);
+      }
+
+      &.s5 {
+        @include col-basis(5);
+      }
+
+      &.s4 {
+        @include col-basis(4);
+      }
+
+      &.s3 {
+        @include col-basis(3);
+      }
+
+      &.s2 {
+        @include col-basis(1);
+      }
+
+      &.s1 {
+        @include col-basis(1);
+      }
+    }
+
+    /**
+    * Medium screens min-width: 48 em
+    **/
+    @media screen and (min-width: 48em) {
+      &.m-hidden {
+        display: none;
+      }
+      &.m12 {
+        @include col-basis(12);
+      }
+      &.m11 {
+        @include col-basis(11);
+      }
+      &.m10 {
+        @include col-basis(10);
+      }
+
+      &.m9 {
+        @include col-basis(9);
+      }
+
+      &.m8 {
+        @include col-basis(8);
+      }
+
+      &.m7 {
+        @include col-basis(7);
+      }
+
+      &.m6 {
+        @include col-basis(6);
+      }
+
+      &.m5 {
+        @include col-basis(5);
+      }
+
+      &.m4 {
+        @include col-basis(4);
+      }
+
+      &.m3 {
+        @include col-basis(3);
+      }
+
+      &.m2 {
+        @include col-basis(1);
+      }
+
+      &.m1 {
+        @include col-basis(1);
+      }
+    }
+
+    /**
+    * Large devices up-to 992px
+    */
+    @media screen and (min-width: 62em) {
+      &.l-hidden {
+        display: none;
+      }
+      &.l12 {
+        @include col-basis(12);
+      }
+      &.l11 {
+        @include col-basis(11);
+      }
+      &.l10 {
+        @include col-basis(10);
+      }
+
+      &.l9 {
+        @include col-basis(9);
+      }
+
+      &.l8 {
+        @include col-basis(8);
+      }
+
+      &.l7 {
+        @include col-basis(7);
+      }
+
+      &.l6 {
+        @include col-basis(6);
+      }
+
+      &.l5 {
+        @include col-basis(5);
+      }
+
+      &.l4 {
+        @include col-basis(4);
+      }
+
+      &.l3 {
+        @include col-basis(3);
+      }
+
+      &.l2 {
+        @include col-basis(1);
+      }
+
+      &.l1 {
+        @include col-basis(1);
+      }
+    }
+
+    /**
+    * Extra large devices more than 75 em
+    */
+    @media screen and (min-width: 75em) {
+      &.xl-hidden {
+        display: none;
+      }
+      &.xl12 {
+        @include col-basis(12);
+      }
+      &.xl11 {
+        @include col-basis(11);
+      }
+      &.xl10 {
+        @include col-basis(10);
+      }
+
+      &.xl9 {
+        @include col-basis(9);
+      }
+
+      &.xl8 {
+        @include col-basis(8);
+      }
+
+      &.xl7 {
+        @include col-basis(7);
+      }
+
+      &.xl6 {
+        @include col-basis(6);
+      }
+
+      &.xl5 {
+        @include col-basis(5);
+      }
+
+      &.xl4 {
+        @include col-basis(4);
+      }
+
+      &.xl3 {
+        @include col-basis(3);
+      }
+
+      &.xl2 {
+        @include col-basis(1);
+      }
+
+      &.xl1 {
+        @include col-basis(1);
+      }
+    }
+  }
+}
+
+

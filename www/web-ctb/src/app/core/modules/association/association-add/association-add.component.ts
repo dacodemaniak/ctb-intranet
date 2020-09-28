@@ -1,0 +1,176 @@
+import { AssociationService } from './../../../../shared/services/association.service';
+import { AssociationDto } from './../helpers/association-dto';
+import { KeywordModel } from './../../../../shared/models/keyword-model';
+import { Model } from './../../../../shared/models/model';
+import { entities } from './../../../../shared/decorators/many-to-one-decorator';
+import { fields } from './../../../../shared/decorators/model-decorators';
+import { AssociationModel } from 'src/app/shared/models/association-model';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from '@angular/forms';
+import { timestamp } from 'rxjs/operators';
+import { DomainService } from 'src/app/shared/services/domain.service';
+import { Domain } from 'src/app/shared/models/domain';
+
+@Component({
+  selector: 'app-association-add',
+  templateUrl: './association-add.component.html',
+  styleUrls: ['./association-add.component.scss']
+})
+export class AssociationAddComponent implements OnInit {
+
+  public associationForm: FormGroup;
+
+  public isAssociationContactHidden = true;
+
+  public cotisations: number[] = [];
+  public cotisationDone = false;
+
+  public searchForm: FormGroup;
+  public mainContactForm: FormGroup;
+  public associationContactForm: FormGroup;
+
+  public keywords: KeywordModel[] = [];
+
+  constructor(
+    private formBuilder: FormBuilder,
+    private domaineService: DomainService,
+    private associationService: AssociationService
+  ) { }
+
+  public getControl(controlName: string): AbstractControl | null {
+    return fields.get(controlName);
+  }
+
+  // Association control getters
+  public get nom(): AbstractControl {
+    return this.associationForm.controls.nom;
+  }
+  public get sigle(): AbstractControl {
+    return this.associationForm.controls.sigle;
+  }
+  public get cotisationCTB(): AbstractControl {
+    return this.associationForm.controls.cotisationCTB;
+  }
+
+  public toggleMontantCotisation(): void {
+    if (this.getControl('AssociationModel-cotisationBenevoleDemandee').value) {
+      this.getControl('AssociationModel-montantCotisationBenevole').enable();
+      this.getControl('AssociationModel-montantCotisationBenevole').setValidators(Validators.required);
+    } else {
+      this.getControl('AssociationModel-montantCotisationBenevole').disable();
+      this.getControl('AssociationModel-montantCotisationBenevole').setValue(0);
+      this.getControl('AssociationModel-montantCotisationBenevole').clearValidators();
+    }
+  }
+
+  public copyContactDatas(): void {
+    this.showAssociationContactForm();
+
+    Object.keys(this.mainContactForm.controls).forEach((key: string) => {
+        this.associationContactForm.controls[key].setValue(this.mainContactForm.controls[key].value);
+    });
+  }
+
+  public showAssociationContactForm(): void {
+    this.isAssociationContactHidden = false;
+  }
+
+  public hideAssociationContactForm(): void {
+    Object.keys(this.associationContactForm.controls).forEach((key: string) => {
+      this.associationContactForm.controls[key].setValue('');
+    });
+    this.isAssociationContactHidden = true;
+  }
+
+  public get domaines(): Domain[] {
+    return this.domaineService.getDomains();
+  }
+
+  ngOnInit(): void {
+    this.associationForm = this.formBuilder.group({});
+    const model = new AssociationModel();
+
+    this.mainContactForm = this.formBuilder.group({});
+    this.associationContactForm = this.formBuilder.group({});
+
+    // Get current year
+    this.cotisations.push(new Date().getFullYear());
+
+    fields.forEach((control: FormControl, name: string) => {
+      if (name.startsWith('AssociationModel')) {
+        name = name.split('-')[1];
+        this.associationForm.addControl(name, control);
+      }
+    });
+
+    // Map entities to local attributes
+    entities.forEach((dataModel: Model<any>, supportField: string) => {
+      this[supportField] = dataModel;
+    });
+  }
+
+  public manageCotisationFields(): void {
+    if (this.associationForm.controls.cotisationCTB.value) {
+      const yearField: FormControl = new FormControl();
+      yearField.setValidators(Validators.required);
+      yearField.setValue(0);
+      this.associationForm.addControl('year-' + this.cotisations[0].toString(), yearField);
+    } else {
+      this.cotisations.forEach((cotisationYear: number) => {
+        this.associationForm.removeControl('year-' + cotisationYear.toString());
+        this.cotisations = [new Date().getFullYear()];
+      });
+    }
+  }
+
+  public addCotisationYear(): void {
+    this.cotisations.push(this.cotisations[this.cotisations.length - 1] - 1);
+    // Add a new field
+    const yearField: FormControl = new FormControl();
+    yearField.setValidators(Validators.required);
+    yearField.setValue(0);
+    this.associationForm.addControl('year-' + this.cotisations[this.cotisations.length - 1].toString(), yearField);
+    if (this.cotisations.length === 5) {
+      this.cotisationDone = true;
+    }
+  }
+
+  /**
+   * Check for mainContactForm completion
+   */
+  public isContactComplete(): boolean {
+    let isComplete = true;
+
+    Object.keys(this.mainContactForm.controls).forEach((key: string) => {
+      if (key !== 'searchForm') {
+        if (this.mainContactForm.controls[key].invalid) {
+          isComplete = false;
+        }
+      } else {
+        const searchForm: FormGroup = this.mainContactForm.get('searchForm') as FormGroup;
+        const values: any = searchForm.getRawValue();
+        if (values.zipCode === '' || values.name === '') {
+          isComplete = false;
+        }
+      }
+    });
+    return isComplete;
+  }
+
+  public validate(): void {
+    const dto: AssociationDto = new AssociationDto();
+    dto
+      .addAssociation(this.associationForm)
+      .addMainContact(this.mainContactForm)
+      .addAssociationContact(this.associationContactForm)
+      .addKeywords(this.keywords)
+      .addCotisations(this.associationForm);
+
+    this.associationService.save(dto.association)
+      .subscribe(() => {
+
+      });
+  }
+
+  private dump(): void {}
+}
