@@ -20,6 +20,7 @@ export class ContactModel implements Model<ContactModel> {
    * @var Contact name
    */
   @Field({
+    placeholder: 'ContactModel',
     validators: [
       'required'
     ]
@@ -29,31 +30,40 @@ export class ContactModel implements Model<ContactModel> {
   /**
    * @var Contact firstname
    */
-  @Field()
+  @Field({
+    placeholder: 'ContactModel'
+  })
   private prenom: string;
 
   /**
    * @var Contact email
    */
-  @Field()
+  @Field({
+    placeholder: 'ContactModel'
+  })
   private email: string;
 
   /**
    * @var Fixed phone number
    */
-  @Field()
+  @Field({
+    placeholder: 'ContactModel'
+  })
   private telephoneFixe: string;
 
   /**
    * @var Cell phone number
    */
-  @Field()
+  @Field({
+    placeholder: 'ContactModel'
+  })
   private telephoneMobile: string;
 
   /**
    * @var Ligne d'adresse
    */
   @Field({
+    placeholder: 'ContactModel',
     validators: [
       'required'
     ]
@@ -63,13 +73,17 @@ export class ContactModel implements Model<ContactModel> {
   /**
    * @var Ligne d'adresse
    */
-  @Field()
+  @Field({
+    placeholder: 'ContactModel'
+  })
   private adresse2: string;
 
   /**
    * @var Site web
    */
-  @Field()
+  @Field({
+    placeholder: 'ContactModel'
+  })
   private siteWeb: string;
 
   private codePostal: string;

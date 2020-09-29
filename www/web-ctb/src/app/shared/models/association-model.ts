@@ -5,45 +5,66 @@ import { Field } from './../decorators/model-decorators';
 import { ManyToOne } from './../decorators/many-to-one-decorator';
 
 export class AssociationModel implements Model<AssociationModel> {
+
   private id?: number;
 
   @Field({
+    placeholder: 'AssociationModel',
     validators: [
       'required'
     ]
   })
   private nom: string;
 
-  @Field()
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private sigle: string;
 
-  @Field()
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private nbSalarie = 0;
 
-  @Field()
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private nbBenevoles = 0;
 
-  @Field()
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private cotisationBenevoleDemandee = false;
 
   @Field({
+    placeholder: 'AssociationModel',
     isDisabled: true
   })
   private montantCotisationBenevole = 0;
 
-  @Field()
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private cotisationCTB = false;
 
-  @Field()
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private objet: string;
 
-  @Field()
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private accepteStagiaire = false;
 
-  @Field()
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private participationForumAssociation = false;
 
-  @Field()
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private associationPartenaire = false;
 
   private dateCreation: Date;
@@ -64,6 +85,7 @@ export class AssociationModel implements Model<AssociationModel> {
   private associationContact: ContactModel;
 
   @Field({
+    placeholder: 'AssociationModel',
     validators: [
       'required'
     ]
