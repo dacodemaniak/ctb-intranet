@@ -26,7 +26,6 @@ export const Field = (content?: any) => (target: any, propertyKey: string) => {
     placeholder = content.placeholder;
   }
 
-  console.log(`Placeholder found : ${placeholder}`);
   const property: string = placeholder + '-' + propertyKey;
 
   fields.set(property, control);
