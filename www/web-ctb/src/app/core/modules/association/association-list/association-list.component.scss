@@ -1,3 +1,42 @@
+/**
+* Columns width setter mixin
+**/
+@mixin mat-table-columns($columns)
+{
+    .mat-column-
+    {
+        @each $colName, $props in $columns {
+
+            $width: map-get($props, 'width');
+
+            &#{$colName}
+            {
+                flex: $width;
+                min-width: $width;
+
+                @if map-has-key($props, 'color')
+                {
+                    color: map-get($props, 'color');
+                }
+            }
+        }
+    }
+}
+
+
+/**
+* Sets columns width
+**/
+@include mat-table-columns((
+
+    nom: (width: 10rem, color: gray),
+    sigle: (width: 3rem),
+    domaine: (width: 10rem),
+    dateCreation: (width: 3rem),
+    action: (width: 8rem)
+
+));
+
 .button-row {
   &.container {
     display: flex;

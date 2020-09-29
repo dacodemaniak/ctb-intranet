@@ -19,7 +19,8 @@ export class AssociationListComponent implements OnInit {
     'nom',
     'sigle',
     'domaine',
-    'dateCreation'
+    'dateCreation',
+    'action'
   ];
 
   private navigationLinks: Map<string, Array<string>> = new Map<string, Array<string>>();
