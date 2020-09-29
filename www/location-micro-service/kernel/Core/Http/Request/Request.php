@@ -72,7 +72,7 @@ class Request {
        $this->post = new HttpPost();
        $this->body = new HttpBody();
        
-       $this->requestMethod = $_SERVER["REQUEST_METHOD"];
+       $this->requestMethod = array_key_exists('REQUEST_METHOD', $_SERVER) ? $_SERVER["REQUEST_METHOD"] : 'GET';
        
        $this->router = $router;
     }

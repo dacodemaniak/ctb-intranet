@@ -1,6 +1,7 @@
 <?php
 namespace IDea\Core\Console\Fixtures;
 
+use IDea\Kernel;
 use IDea\Core\Console\Console;
 use IDea\Core\Console\Argument\DryRun;
 use IDea\Core\Console\Argument\File;
@@ -72,7 +73,8 @@ class FixtureConsole extends Console {
             $this->canRun = false;
         }
         
-        $class = "\\IDea\\" . $folder . "\\" . $this->runnableClassName;
+        
+        $class = "\\" . Kernel::create()::$appNameSpace . $folder . "\\" . $this->runnableClassName;
         
         if ($this->canRun) {
             if (($this->runnableInstance = $this->isRunnable($class)) === false) {

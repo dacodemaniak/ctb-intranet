@@ -144,7 +144,7 @@ abstract class Console {
     
     protected function runnableClassExists() {
         foreach ($this->folders as $folder) {
-            $filename = __DIR__ . '/../../' . $folder . '/' . $this->runnableClassName . '.php';
+            $filename = __DIR__ . '/../../../src/' . $folder . '/' . $this->runnableClassName . '.php';
             if (file_exists($filename)) {
                 return $folder;
             }

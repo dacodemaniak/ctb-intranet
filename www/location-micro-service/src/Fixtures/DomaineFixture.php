@@ -9,7 +9,7 @@ final class DomaineFixture extends DataFixture {
     
     /**
      * Location service to handle database
-     * @var IDea\Services\DomaineService
+     * @var \Ctb\Services\DomaineService
      */
     private $domaineService;
     
@@ -147,13 +147,13 @@ final class DomaineFixture extends DataFixture {
         $domain = new Domaine();
         $domain
         ->setCode("D28")
-        ->setDomaine("Entreprises");
+        ->setDomaine("Sports / Loisirs");
         $this->domaineService->save($domain);
         
         $domain = new Domaine();
         $domain
         ->setCode("D29")
-        ->setDomaine("Sports / Loisirs");
+        ->setDomaine("Aide à l'emploi / Insertion professionnelle");
         $this->domaineService->save($domain);
         
         $domain = new Domaine();
