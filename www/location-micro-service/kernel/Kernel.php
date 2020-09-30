@@ -14,6 +14,7 @@ use IDea\Core\Annotations\Api;
 use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
 use IDea\Core\Config\Environment;
+use IDea\Core\Http\Cors\Cors;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Reflection\RouteCollector;
 use IDea\Core\Http\Response\Response;
@@ -59,13 +60,15 @@ final class Kernel
         AnnotationRegistry::loadAnnotationClass(AltoRoute::class);
         AnnotationRegistry::loadAnnotationClass(Body::class);
         
+        Cors::preflight();
+        Cors::security();
         
         // Load routes from Controllers
         $collector = new RouteCollector();
         
         $this->request = Request::create($collector->getRouter()); // Process Client HttpRequest
         
-
+        
     }
     
     /**
