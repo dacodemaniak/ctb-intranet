@@ -94,11 +94,11 @@ export class KeywordsComponent implements OnInit {
           )
       ),
       tap((partialResult: KeywordModel[]) => {
-        console.log(`${this.editableDiv.nativeElement.innerHTML}`);
         this.noResult = false;
         this.nbKeywords = partialResult ? partialResult.length : 0;
+        console.log(`Keywords retrieved : ${this.nbKeywords}`);
         // Check if editable content belongs to partialResult
-        if (partialResult.length) {
+        if (this.nbKeywords) {
           const editableContent: string = this.editableDiv.nativeElement.innerHTML;
           const keyword: KeywordModel = partialResult.find((obj: KeywordModel) => obj.getMotCle() === editableContent);
           if (keyword) {
