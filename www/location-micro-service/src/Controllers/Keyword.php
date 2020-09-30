@@ -20,20 +20,20 @@ class Keyword extends Controller {
     
     /**
      * Service for Location entity management
-     * @var IDea\Service\KeywordService
+     * @var \Ctb\Service\KeywordService
      */
     private $keywordService;
     
     /**
      * Controller constructor
      *  Inject parameter in keywordService attribute
-     * @param \IDea\Services\KeywordService $keywordService
+     * @param \Ctb\Services\KeywordService $keywordService
      */
     public function __construct(\Ctb\Services\KeywordService $keywordService) {}
     
     /**
      * @AltoRoute(
-     *  path="/keyword/[a:partial]",
+     *  path="/keyword/[aa:partial]",
      *  name="partial_keyword"
      * )
      *

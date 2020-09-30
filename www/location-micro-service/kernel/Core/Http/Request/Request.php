@@ -58,6 +58,12 @@ class Request {
     private $requestMethod;
     
     /**
+     * URI called
+     * @var string
+     */
+    private $requestURI;
+    
+    /**
      * Matching route from AltoRouter if ever
      * @var array | null
      */
@@ -73,6 +79,8 @@ class Request {
        $this->body = new HttpBody();
        
        $this->requestMethod = array_key_exists('REQUEST_METHOD', $_SERVER) ? $_SERVER["REQUEST_METHOD"] : 'GET';
+       
+       $this->requestURI = array_key_exists('REQUEST_URI', $_SERVER) ? urldecode($_SERVER["REQUEST_URI"]) : '/';
        
        $this->router = $router;
     }
@@ -91,7 +99,7 @@ class Request {
     }
     
     public function handle(): ?Response {
-        $this->matchingRoute = $this->router->match();
+        $this->matchingRoute = $this->router->match($this->requestURI, $this->requestMethod);
         
         if ($this->matchingRoute) {
             $controllerName = $this->matchingRoute->controllerClass(); // Target found
