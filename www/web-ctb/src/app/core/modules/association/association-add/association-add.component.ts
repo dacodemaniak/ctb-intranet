@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { AssociationService } from './../../../../shared/services/association.service';
 import { AssociationDto } from './../helpers/association-dto';
 import { KeywordModel } from './../../../../shared/models/keyword-model';
@@ -7,9 +8,15 @@ import { fields } from './../../../../shared/decorators/model-decorators';
 import { AssociationModel } from 'src/app/shared/models/association-model';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from '@angular/forms';
-import { timestamp } from 'rxjs/operators';
 import { DomainService } from 'src/app/shared/services/domain.service';
 import { Domain } from 'src/app/shared/models/domain';
+import {
+  MatSnackBar,
+  MatSnackBarHorizontalPosition,
+  MatSnackBarRef,
+  MatSnackBarVerticalPosition
+} from '@angular/material/snack-bar';
+import { toBase64String } from '@angular/compiler/src/output/source_map';
 
 @Component({
   selector: 'app-association-add',
@@ -34,7 +41,9 @@ export class AssociationAddComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private domaineService: DomainService,
-    private associationService: AssociationService
+    private associationService: AssociationService,
+    private snackBar: MatSnackBar,
+    private router: Router
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -169,9 +178,22 @@ export class AssociationAddComponent implements OnInit {
       .addCotisations(this.associationForm);
 
     this.associationService.save(dto.association)
-      .subscribe(() => {
-
+      .subscribe((response: any) => {
+        const toast: MatSnackBarRef<any> = this.snackBar.open(
+          `L'Association ${this.nom} a bien été enregistrée`,
+          null,
+          {
+            horizontalPosition: 'center',
+            verticalPosition: 'bottom',
+            duration: 3000
+          }
+        );
+        toast.afterDismissed().subscribe(() => {
+          this.router.navigate(['..', '/', 'association']);
+        });
       });
+
+
   }
 
   private dump(): void {}
