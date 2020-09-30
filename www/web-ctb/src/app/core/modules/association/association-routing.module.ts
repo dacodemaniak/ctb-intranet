@@ -1,3 +1,4 @@
+import { AssociationResolver } from './resolvers/association-resolver';
 import { AssociationAddComponent } from './association-add/association-add.component';
 import { AssociationListComponent } from './association-list/association-list.component';
 import { NgModule } from '@angular/core';
@@ -16,7 +17,17 @@ const routes: Routes = [
   },
   {
     path: 'add',
-    component: AssociationAddComponent
+    component: AssociationAddComponent,
+    resolve: {
+      association: AssociationResolver
+    }
+  },
+  {
+    path: ':id',
+    component: AssociationAddComponent,
+    resolve: {
+      association: AssociationResolver
+    }
   }
 ];
 

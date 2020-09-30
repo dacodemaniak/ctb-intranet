@@ -1,4 +1,5 @@
-import { Router } from '@angular/router';
+import { map } from 'rxjs/operators';
+import { Router, ActivatedRoute } from '@angular/router';
 import { AssociationService } from './../../../../shared/services/association.service';
 import { AssociationDto } from './../helpers/association-dto';
 import { KeywordModel } from './../../../../shared/models/keyword-model';
@@ -43,7 +44,8 @@ export class AssociationAddComponent implements OnInit {
     private domaineService: DomainService,
     private associationService: AssociationService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -96,28 +98,33 @@ export class AssociationAddComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.associationForm = this.formBuilder.group({});
-    const model = new AssociationModel();
-
-    this.mainContactForm = this.formBuilder.group({});
-    this.associationContactForm = this.formBuilder.group({});
-
     // Get current year
     this.cotisations.push(new Date().getFullYear());
 
-    fields.forEach((control: FormControl, name: string) => {
-      if (name.startsWith('AssociationModel')) {
-        name = name.split('-')[1];
-        // Sets the default value from the model
-        control.setValue(model[name]);
-        this.associationForm.addControl(name, control);
-      }
-    });
+    this.route.data
+      .subscribe(
+        (data: {association: any}) => {
 
-    // Map entities to local attributes
-    entities.forEach((dataModel: Model<any>, supportField: string) => {
-      this[supportField] = dataModel;
-    });
+          this.associationForm = this.formBuilder.group({});
+          this.mainContactForm = this.formBuilder.group({});
+          this.associationContactForm = this.formBuilder.group({});
+
+          const model = new AssociationModel().deserialize(data.association);
+
+          fields.forEach((control: FormControl, name: string) => {
+            if (name.startsWith('AssociationModel')) {
+              name = name.split('-')[1];
+              // Sets the default value from the model
+              control.setValue(model[name]);
+              this.associationForm.addControl(name, control);
+            }
+          });
+
+          // Map entities to local attributes
+          entities.forEach((dataModel: Model<any>, supportField: string) => {
+            this[supportField] = dataModel;
+          });
+        });
   }
 
   public manageCotisationFields(): void {

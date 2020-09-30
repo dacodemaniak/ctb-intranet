@@ -26,6 +26,19 @@ export class AssociationService {
     );
   }
 
+  public byId(id: number): Observable<AssociationModel> {
+    return this.httpClient.get<any>(
+      `${environment.api}association/${id}`
+    ).pipe(
+      take(1),
+      map((response: any) => {
+          return response.map((association) => {
+            return new AssociationModel().deserialize(association);
+          });
+      })
+    );
+  }
+
   public save(dto: AssociationDto): Observable<any> {
     return this.httpClient.post<AssociationDto>(
       `${environment.api}association`,
