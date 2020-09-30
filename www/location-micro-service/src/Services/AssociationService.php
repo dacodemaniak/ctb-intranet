@@ -25,7 +25,7 @@ class AssociationService {
     
     /**
      * Domaine repository (interface between physical database and our own logic)
-     * @var IDea\Repositories\DomaineRepository
+     * @var \Ctb\Repositories\DomaineRepository
      */
     private $repository;
     
@@ -56,7 +56,7 @@ class AssociationService {
         return $results;
     }
     
-    public function save(\IDea\Services\Dto\AssociationAddDto $dto): array {
+    public function save(AssociationAddDto $dto): array {
         
         
         $results = $this->repository->add($dto);
