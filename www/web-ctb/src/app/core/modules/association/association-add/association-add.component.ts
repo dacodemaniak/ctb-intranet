@@ -180,7 +180,7 @@ export class AssociationAddComponent implements OnInit {
     this.associationService.save(dto.association)
       .subscribe((response: any) => {
         const toast: MatSnackBarRef<any> = this.snackBar.open(
-          `L'Association ${this.nom} a bien été enregistrée`,
+          `L'Association ${response.nom} a bien été enregistrée`,
           null,
           {
             horizontalPosition: 'center',
