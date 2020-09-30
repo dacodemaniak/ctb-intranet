@@ -1,6 +1,7 @@
 <?php
 namespace IDea\Core\Http\Request;
 
+
 use IDea\Core\Http\Request\HttpQueryString;
 use IDea\Core\Http\Request\HttpPost;
 use IDea\Core\Http\Request\HttpBody;
@@ -64,6 +65,12 @@ class Request {
     private $requestURI;
     
     /**
+     * Http Request origin (client requesting)
+     * @var string
+     */
+    private $requestOrigin;
+    
+    /**
      * Matching route from AltoRouter if ever
      * @var array | null
      */
@@ -82,6 +89,8 @@ class Request {
        
        $this->requestURI = array_key_exists('REQUEST_URI', $_SERVER) ? urldecode($_SERVER["REQUEST_URI"]) : '/';
        
+       $this->requestOrigin = array_key_exists('HTTP_ORIGIN', $_SERVER) ? urldecode($_SERVER["HTTP_ORIGIN"]) : '*';
+       
        $this->router = $router;
     }
     
@@ -94,6 +103,8 @@ class Request {
         if (self::$request === null) {
             // Make Request class instanciation
             self::$request = new Request($router);
+            
+            
         }
         return self::$request;
     }
@@ -102,6 +113,8 @@ class Request {
         $this->matchingRoute = $this->router->match($this->requestURI, $this->requestMethod);
         
         if ($this->matchingRoute) {
+            
+            
             $controllerName = $this->matchingRoute->controllerClass(); // Target found
             $controllerMethod = $this->matchingRoute->targetedMethod();
             $params = $this->matchingRoute->params(); // Params to pass to
@@ -145,6 +158,10 @@ class Request {
     
     public function getRequestMethod(): string {
         return $this->requestMethod;
+    }
+    
+    public function getRequestOrigin(): string {
+        return $this->requestOrigin;
     }
 }
 

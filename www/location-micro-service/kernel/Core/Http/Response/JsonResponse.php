@@ -42,8 +42,6 @@ final class JsonResponse extends HttpResponse {
      *  Sets the headers to pass through CORS restriction and to send the correct MIME type
      */
     protected function setHeaders(): void {
-        //$this->headers["Access-Control-Origin"] = "*";
-        $this->headers["Access-Control-Allow-Origin"] = "*";
         $this->headers["Content-Type"] = "application/json; charset=utf-8";
     }
 }
