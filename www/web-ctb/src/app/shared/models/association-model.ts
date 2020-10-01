@@ -103,7 +103,9 @@ export class AssociationModel implements Model<AssociationModel> {
     this.isActive = true;
     this.nom = '';
     this.sigle = '';
-    this.domaine = null;
+    this.domaine = new Domain();
+    this.mainContact = new ContactModel();
+    this.associationContact = new ContactModel();
     this.objet = '';
   }
 
