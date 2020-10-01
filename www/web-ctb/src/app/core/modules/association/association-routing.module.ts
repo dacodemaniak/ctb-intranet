@@ -23,7 +23,7 @@ const routes: Routes = [
     }
   },
   {
-    path: ':id',
+    path: 'update/:id',
     component: AssociationAddComponent,
     resolve: {
       association: AssociationResolver

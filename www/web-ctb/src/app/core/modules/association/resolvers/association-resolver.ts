@@ -17,9 +17,8 @@ export class AssociationResolver implements Resolve<AssociationModel>{
   ) { }
 
   public resolve(snapshot: ActivatedRouteSnapshot): Observable<AssociationModel> {
-    if (snapshot.data.id) {
-      console.log(`Fetching association : ${+snapshot.data.id}`);
-      return this.associationService.byId(+snapshot.data.id);
+    if (snapshot.params.id) {
+      return this.associationService.byId(+snapshot.params.id);
     }
 
     return of(new AssociationModel());
