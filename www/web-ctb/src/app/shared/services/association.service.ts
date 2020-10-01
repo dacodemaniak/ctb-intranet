@@ -32,9 +32,7 @@ export class AssociationService {
     ).pipe(
       take(1),
       map((response: any) => {
-          return response.map((association) => {
-            return new AssociationModel().deserialize(association);
-          });
+            return new AssociationModel().deserialize(response);
       })
     );
   }
