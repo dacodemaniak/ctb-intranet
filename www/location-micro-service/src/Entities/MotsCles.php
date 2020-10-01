@@ -21,7 +21,7 @@ class MotsCles
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"partial_keyword"},
+     *  routes={"partial_keyword", "association_find_byid"},
      *  methods={"GET"}
      * )
      */
