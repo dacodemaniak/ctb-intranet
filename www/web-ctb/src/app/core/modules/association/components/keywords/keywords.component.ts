@@ -12,7 +12,7 @@ import { MatSelectionList } from '@angular/material/list';
   styleUrls: ['./keywords.component.scss']
 })
 export class KeywordsComponent implements OnInit {
-  @Input() keywords: KeywordModel[];
+  @Input() public keywords: KeywordModel[];
   @ViewChild('editable') editableDiv;
   @ViewChild('keywordSelection', {static: false}) public keywordsSelection: MatSelectionList;
 
@@ -51,7 +51,7 @@ export class KeywordsComponent implements OnInit {
   }
 
   public addSelected(): void {
-    for (let keyword of this.keywordsSelection.selectedOptions.selected) {
+    for (const keyword of this.keywordsSelection.selectedOptions.selected) {
       this.keywords.push(keyword.value);
     }
     this.results$ = of(null);
@@ -96,7 +96,6 @@ export class KeywordsComponent implements OnInit {
       tap((partialResult: KeywordModel[]) => {
         this.noResult = false;
         this.nbKeywords = partialResult ? partialResult.length : 0;
-        console.log(`Keywords retrieved : ${this.nbKeywords}`);
         // Check if editable content belongs to partialResult
         if (this.nbKeywords) {
           const editableContent: string = this.editableDiv.nativeElement.innerHTML;

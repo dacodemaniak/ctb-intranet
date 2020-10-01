@@ -1,3 +1,4 @@
+import { KeywordModel } from './keyword-model';
 import { Domain } from 'src/app/shared/models/domain';
 import { ContactModel } from './contact-model';
 import { Model } from './model';
@@ -98,6 +99,8 @@ export class AssociationModel implements Model<AssociationModel> {
   })
   private domaine: Domain;
 
+  private motsCles: KeywordModel[];
+
   public constructor() {
     this.dateCreation = new Date();
     this.isActive = true;
@@ -107,6 +110,7 @@ export class AssociationModel implements Model<AssociationModel> {
     this.mainContact = new ContactModel();
     this.associationContact = new ContactModel();
     this.objet = '';
+    this.motsCles = [];
   }
 
   public getNom(): string {
@@ -123,6 +127,10 @@ export class AssociationModel implements Model<AssociationModel> {
 
   public getDomaine(): Domain {
     return this.domaine;
+  }
+
+  public getMotsCles(): KeywordModel[] {
+    return this.motsCles;
   }
 
   public getMainContact(): ContactModel {
@@ -155,6 +163,11 @@ export class AssociationModel implements Model<AssociationModel> {
       if (this.hasOwnProperty(property)) {
         if (property === 'domaine') {
           this.domaine = new Domain().deserialize(data[property]);
+        } else if (property === 'motsCles') {
+          const keywords: KeywordModel[] = data[property];
+          keywords.forEach((keyword) => {
+            this.motsCles.push(new KeywordModel().deserialize(keyword));
+          });
         } else {
           this[property] = data[property];
         }

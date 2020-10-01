@@ -122,6 +122,8 @@ export class AssociationAddComponent implements OnInit {
 
           this.model = data.association;
 
+          this.keywords = this.model.getMotsCles();
+
           fields.forEach((control: FormControl, name: string) => {
             if (name.startsWith('AssociationModel')) {
               name = name.split('-')[1];
