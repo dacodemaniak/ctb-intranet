@@ -77,11 +77,17 @@ export class AssociationModel implements Model<AssociationModel> {
   /**
    * @todo Explore DI mechanism with TypeScript
    */
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private mainContact: ContactModel;
 
   /**
    * @todo DI for associationContact
    */
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private associationContact: ContactModel;
 
   @Field({
@@ -117,6 +123,13 @@ export class AssociationModel implements Model<AssociationModel> {
     return this.domaine;
   }
 
+  public getMainContact(): ContactModel {
+    return this.mainContact;
+  }
+
+  public getAssociationContact(): ContactModel {
+    return this.associationContact;
+  }
   public toData(): any {
     const data: any = {};
 
@@ -141,6 +154,14 @@ export class AssociationModel implements Model<AssociationModel> {
           this.domaine = new Domain().deserialize(data[property]);
         } else {
           this[property] = data[property];
+        }
+      } else {
+        if (property === 'contacts') {
+          // Deserialize contacts
+          const contacts: any[] = data.contacts;
+
+          this.mainContact = new ContactModel().deserialize(contacts[0]);
+          this.associationContact = new ContactModel().deserialize(contacts[1]);
         }
       }
     }

@@ -39,6 +39,8 @@ export class AssociationAddComponent implements OnInit {
 
   public keywords: KeywordModel[] = [];
 
+  public model: AssociationModel;
+
   constructor(
     private formBuilder: FormBuilder,
     private domaineService: DomainService,
@@ -103,19 +105,19 @@ export class AssociationAddComponent implements OnInit {
 
     this.route.data
       .subscribe(
-        (data: {association: any}) => {
+        (data: {association: AssociationModel}) => {
 
           this.associationForm = this.formBuilder.group({});
           this.mainContactForm = this.formBuilder.group({});
           this.associationContactForm = this.formBuilder.group({});
 
-          const model = new AssociationModel().deserialize(data.association);
+          this.model = data.association;
 
           fields.forEach((control: FormControl, name: string) => {
             if (name.startsWith('AssociationModel')) {
               name = name.split('-')[1];
               // Sets the default value from the model
-              control.setValue(model[name]);
+              control.setValue(this.model[name]);
               this.associationForm.addControl(name, control);
             }
           });
