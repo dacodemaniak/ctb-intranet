@@ -19,6 +19,7 @@ import {
 } from '@angular/material/snack-bar';
 import { toBase64String } from '@angular/compiler/src/output/source_map';
 
+
 @Component({
   selector: 'app-association-add',
   templateUrl: './association-add.component.html',
@@ -40,6 +41,8 @@ export class AssociationAddComponent implements OnInit {
   public keywords: KeywordModel[] = [];
 
   public model: AssociationModel;
+
+  public compareDomain: ((d1: Domain, d2: Domain) => boolean) | null = this.compareByCode;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -65,6 +68,11 @@ export class AssociationAddComponent implements OnInit {
     return this.associationForm.controls.cotisationCTB;
   }
 
+
+
+  private compareByCode(d1: Domain, d2: Domain): boolean {
+    return d1 && d2 && d1.getCode() === d2.getCode();
+  }
   public toggleMontantCotisation(): void {
     if (this.getControl('AssociationModel-cotisationBenevoleDemandee').value) {
       this.getControl('AssociationModel-montantCotisationBenevole').enable();
@@ -98,6 +106,7 @@ export class AssociationAddComponent implements OnInit {
   public get domaines(): Domain[] {
     return this.domaineService.getDomains();
   }
+
 
   ngOnInit(): void {
     // Get current year

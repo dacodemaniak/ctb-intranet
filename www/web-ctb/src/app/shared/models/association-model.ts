@@ -132,6 +132,7 @@ export class AssociationModel implements Model<AssociationModel> {
   public getAssociationContact(): ContactModel {
     return this.associationContact;
   }
+
   public toData(): any {
     const data: any = {};
 
