@@ -56,6 +56,17 @@ class AssociationService {
         return $results;
     }
     
+    /**
+     * Get a complete Association from its "id"
+     * @param int $id
+     * @return array
+     */
+    public function byId(int $id): array {
+        $results = $this->repository->find($id);
+        
+        return $this->dto->transform($results);
+    }
+    
     public function save(AssociationAddDto $dto): array {
         
         

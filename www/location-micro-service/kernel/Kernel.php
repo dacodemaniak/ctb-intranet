@@ -90,7 +90,11 @@ final class Kernel
     }
     
     public function handleRequest(): ?Response {
-        return $this->request->handle();
+        try {
+            return $this->request->handle();
+        } catch (\IDea\Core\Http\Request\Exceptions\RouteNotFoundException $e) {
+            return $e->fallback();
+        }
     }
     
     public function getRequest(): Request {

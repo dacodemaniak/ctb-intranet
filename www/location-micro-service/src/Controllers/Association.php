@@ -63,5 +63,22 @@ final class Association  extends Controller {
             200
         );
     }
+    
+    /**
+     * @AltoRoute(
+     *  method="GET",
+     *  path="/association/[i:id]",
+     *  name="association_find_byid"
+     * )
+     * 
+     * @param int $id
+     * @return Response
+     */
+    public function byId(int $id): Response {
+        return new JsonResponse(
+            $this->service->byId($id),
+            200
+        );
+    }
 }
 

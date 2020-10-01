@@ -20,7 +20,7 @@ class Association
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"association_short_list", "association_add"},
+     *  routes={"association_short_list", "association_find_byid", "association_add"},
      *  methods={"GET", "POST"}
      * )
      */
@@ -30,7 +30,7 @@ class Association
      * @ORM\Column(type="string", length=75)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_add"},
+     *  routes={"association_short_list", "association_find_byid", "association_add"},
      *  methods={"GET", "POST"}
      * )
      */
@@ -40,7 +40,7 @@ class Association
      * @ORM\Column(type="string", length=25, nullable=true)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_add"},
+     *  routes={"association_short_list", "association_find_byid", "association_add"},
      *  methods={"GET", "POST"}
      * )
      */
@@ -48,46 +48,91 @@ class Association
 
     /**
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $nbSalarie;
 
     /**
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $nbBenevoles;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $cotisationBenevoleDemandee;
 
     /**
      * @ORM\Column(type="float", nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $montantCotisationBenevole;
 
     /**
      * @ORM\Column(type="smallint")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $cotisationCTB;
 
     /**
      * @ORM\Column(type="text", nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $objet;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $accepteStagiaire;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $participationForumAssociation;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $associationPartenaire;
 
@@ -118,6 +163,11 @@ class Association
 
     /**
      * @ORM\OneToMany(targetEntity=Contact::class, mappedBy="association")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $contacts;
 
@@ -128,6 +178,11 @@ class Association
 
     /**
      * @ORM\ManyToMany(targetEntity=MotsCles::class, inversedBy="associations")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $motsCles;
 
@@ -136,7 +191,7 @@ class Association
      * @ORM\JoinColumn(nullable=false)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_add"},
+     *  routes={"association_short_list", "association_find_byid", "association_add"},
      *  methods={"GET", "POST"}
      * )
      */
@@ -144,6 +199,11 @@ class Association
 
     /**
      * @ORM\OneToMany(targetEntity=CotisationAssociation::class, mappedBy="association")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $cotisations;
 
