@@ -3,17 +3,27 @@ import { environment } from './../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { take, map } from 'rxjs/operators';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { AssociationDto } from 'src/app/core/modules/association/helpers/association-dto';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AssociationService {
+  /**
+   * Keep association id for using into components
+   */
+  private associationId: number = null;
 
   constructor(private httpClient: HttpClient) { }
 
+  public getId(): number {
+    return this.associationId;
+  }
+
   public all(): Observable<AssociationModel[]> {
+    this.associationId = null;
+
     return this.httpClient.get<any>(
       `${environment.api}association/list`
     ).pipe(
@@ -32,6 +42,7 @@ export class AssociationService {
     ).pipe(
       take(1),
       map((response: any) => {
+            this.associationId = response.id;
             return new AssociationModel().deserialize(response);
       })
     );
@@ -42,6 +53,24 @@ export class AssociationService {
       `${environment.api}association`,
       dto
     );
+  }
+
+  public removeKeyword(keywordId: number): void {
+    const dto: any = {
+      associationId: this.associationId,
+      keywordId
+    };
+    const options: any = {
+      headers: new HttpHeaders(
+        { 'Content-Type': 'application/json' }
+      ),
+      body: dto
+    };
+
+    this.httpClient.delete(
+      `${environment.api}association`,
+      options
+    ).subscribe(() => true);
   }
 
   public fetchCities(zipOrName: string): Observable<any[]> {

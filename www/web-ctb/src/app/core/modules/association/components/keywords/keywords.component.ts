@@ -1,3 +1,4 @@
+import { AssociationService } from './../../../../../shared/services/association.service';
 import { FormControl, AbstractControl } from '@angular/forms';
 import { KeywordService } from './../../../../../shared/services/keyword.service';
 import { catchError, debounceTime, skip, switchMap, takeUntil, tap } from 'rxjs/operators';
@@ -24,7 +25,9 @@ export class KeywordsComponent implements OnInit {
 
   public results$: Observable<KeywordModel[]>;
 
-  constructor(private keywordService: KeywordService) { }
+  constructor(
+    private keywordService: KeywordService,
+    private associationService: AssociationService) { }
 
 
   ngOnInit(): void {
@@ -66,6 +69,9 @@ export class KeywordsComponent implements OnInit {
 
   public remove(keyword: KeywordModel): void {
     this.keywords.splice(this.keywords.indexOf(keyword), 1);
+    if (this.associationService.getId() && keyword.getId()) {
+      this.associationService.removeKeyword(keyword.getId());
+    }
   }
 
   private observe(): void {
