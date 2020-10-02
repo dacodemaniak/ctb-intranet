@@ -13,16 +13,16 @@ export class AssociationService {
   /**
    * Keep association id for using into components
    */
-  private associationId: number = null;
+  private association: AssociationModel = null;
 
   constructor(private httpClient: HttpClient) { }
 
   public getId(): number {
-    return this.associationId;
+    return this.association.getId();
   }
 
   public all(): Observable<AssociationModel[]> {
-    this.associationId = null;
+    this.association = null;
 
     return this.httpClient.get<any>(
       `${environment.api}association/list`
@@ -42,8 +42,8 @@ export class AssociationService {
     ).pipe(
       take(1),
       map((response: any) => {
-            this.associationId = response.id;
-            return new AssociationModel().deserialize(response);
+            this.association = new AssociationModel().deserialize(response);
+            return this.association;
       })
     );
   }
@@ -57,7 +57,7 @@ export class AssociationService {
 
   public removeKeyword(keywordId: number): void {
     const dto: any = {
-      associationId: this.associationId,
+      associationId: this.getId(),
       keywordId
     };
     const options: any = {

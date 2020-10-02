@@ -113,6 +113,10 @@ export class AssociationModel implements Model<AssociationModel> {
     this.motsCles = [];
   }
 
+  public getId(): number {
+    return this.id;
+  }
+
   public getNom(): string {
     return this.nom;
   }
