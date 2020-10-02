@@ -25,10 +25,6 @@ export class ContactComponent implements OnInit {
 
   ngOnInit(): void {
 
-
-    // Load model annotations
-    //const model: ContactModel = new ContactModel();
-
     fields.forEach((control: FormControl, name: string) => {
       if (name.startsWith('ContactModel')) {
         name = name.split('-')[1];

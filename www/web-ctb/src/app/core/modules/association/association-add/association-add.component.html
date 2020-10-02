@@ -73,9 +73,9 @@
     <!-- Contacts -->
     <mat-tab label="Contacts">
       <div class="row">
-        <app-contact class="col m6 xs12" [contactForm]="mainContactForm" [model]="model.getMainContact()"></app-contact>
+        <app-contact class="col m6 xs12" [contactForm]="mainContactForm" [(model)]="mainContact"></app-contact>
 
-        <app-contact class="col m6 xs12" [contactForm]="associationContactForm"  [model]="model.getAssociationContact()" [hidden]="isAssociationContactHidden"></app-contact>
+        <app-contact class="col m6 xs12" [contactForm]="associationContactForm"  [(model)]="associationContact" [hidden]="isAssociationContactHidden"></app-contact>
       </div>
 
       <div class="button-bar row">

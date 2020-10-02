@@ -1,3 +1,4 @@
+import { ContactModel } from 'src/app/shared/models/contact-model';
 import { map } from 'rxjs/operators';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AssociationService } from './../../../../shared/services/association.service';
@@ -36,7 +37,9 @@ export class AssociationAddComponent implements OnInit {
 
   public searchForm: FormGroup;
   public mainContactForm: FormGroup;
+  public mainContact: ContactModel;
   public associationContactForm: FormGroup;
+  public associationContact: ContactModel;
 
   public keywords: KeywordModel[] = [];
 
@@ -121,6 +124,13 @@ export class AssociationAddComponent implements OnInit {
           this.associationContactForm = this.formBuilder.group({});
 
           this.model = data.association;
+
+          this.mainContact = this.model.getMainContact();
+          this.associationContact = this.model.getAssociationContact();
+
+          if (this.model.getMainContact().getId() && this.model.getAssociationContact().getId()) {
+            this.isAssociationContactHidden = false;
+          }
 
           this.keywords = this.model.getMotsCles();
 
