@@ -15,6 +15,7 @@ use Ctb\Entities\Association;
 use Ctb\Services\Dto\AssociationDto;
 use Ctb\Services\Dto\AssociationAddDto;
 use IDea\Kernel;
+use Ctb\Entities\MotsCles;
 
 class AssociationService {
     /**
@@ -65,6 +66,30 @@ class AssociationService {
         $results = $this->repository->find($id);
         
         return $this->dto->transform($results);
+    }
+    
+    /**
+     * Removes a keyword instance from the Association keywords list
+     * 
+     * @return array
+     */
+    public function removeKeyword(\Ctb\Services\Dto\AssociationKeywordDto $dto): array {
+        
+        $association = $dto->getAssociation();
+        $keyword = $dto->getKeyword();
+        
+        if ($association && $keyword) {
+            $association->removeMotsCle($keyword);
+            //EntityManager::getEntityManager()->persist($association);
+            return [
+                'content' => ['message' => 'Keyword was removed from Association keywords list'],
+                'status' => 200
+            ];
+        }
+        return [
+            'content' => ['message' => 'Association or Keyword was not found'],
+            'status' => 404
+        ];
     }
     
     public function save(AssociationAddDto $dto): array {

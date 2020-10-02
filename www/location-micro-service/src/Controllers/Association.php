@@ -80,5 +80,31 @@ final class Association  extends Controller {
             200
         );
     }
+    
+    /**
+     * Remove a keyword from the keywords list
+     * 
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/association",
+     *  name="association_remove_keyword"
+     * )
+     * 
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AssociationKeywordDto::class
+     * )
+     * 
+     * @param int $id
+     * @param int $keywordId
+     * @return Response
+     */
+    public function removeKeyword(\Ctb\Services\Dto\AssociationKeywordDto $dto): Response {
+        $result = $this->service->removeKeyword($dto);
+        
+        return new JsonResponse(
+            $result['content'],
+            $result['status']
+        );
+    }
 }
 
