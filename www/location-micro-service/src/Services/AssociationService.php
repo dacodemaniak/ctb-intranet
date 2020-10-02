@@ -80,7 +80,8 @@ class AssociationService {
         
         if ($association && $keyword) {
             $association->removeMotsCle($keyword);
-            //EntityManager::getEntityManager()->persist($association);
+            EntityManager::getEntityManager()->persist($association);
+            EntityManager::getEntityManager()->flush();
             return [
                 'content' => ['message' => 'Keyword was removed from Association keywords list'],
                 'status' => 200
