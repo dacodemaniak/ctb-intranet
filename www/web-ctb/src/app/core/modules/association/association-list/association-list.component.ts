@@ -37,12 +37,23 @@ export class AssociationListComponent implements OnInit {
     this.dataSource = new AssocationDataSource(this.associationService);
     this.dataSource.loadAssociations();
 
-    this.navigationLinks.set('add', ['association', 'add']);
+    this.navigationLinks
+      .set('add', ['association', 'add'])
+      .set('update', ['association', 'update']);
   }
 
-  public navigateTo(target: string): void {
+  public navigateTo(target: string, ...args): void {
+
+
     if (this.navigationLinks.has(target)) {
-      this.router.navigate(this.navigationLinks.get(target));
+      const routeParams: any[] = this.navigationLinks.get(target);
+      if (args) {
+        args.forEach((arg) => {
+          routeParams.push(arg);
+        });
+      }
+      console.log(routeParams);
+      this.router.navigate(routeParams);
     }
   }
 

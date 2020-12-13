@@ -102,6 +102,7 @@ export class AssociationModel implements Model<AssociationModel> {
   private motsCles: KeywordModel[];
 
   public constructor() {
+    this.id = 0;
     this.dateCreation = new Date();
     this.isActive = true;
     this.nom = '';
