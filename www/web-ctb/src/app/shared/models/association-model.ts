@@ -1,3 +1,4 @@
+import { KeywordModel } from './keyword-model';
 import { Domain } from 'src/app/shared/models/domain';
 import { ContactModel } from './contact-model';
 import { Model } from './model';
@@ -77,11 +78,17 @@ export class AssociationModel implements Model<AssociationModel> {
   /**
    * @todo Explore DI mechanism with TypeScript
    */
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private mainContact: ContactModel;
 
   /**
    * @todo DI for associationContact
    */
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private associationContact: ContactModel;
 
   @Field({
@@ -92,13 +99,23 @@ export class AssociationModel implements Model<AssociationModel> {
   })
   private domaine: Domain;
 
+  private motsCles: KeywordModel[];
+
   public constructor() {
+    this.id = 0;
     this.dateCreation = new Date();
     this.isActive = true;
     this.nom = '';
     this.sigle = '';
-    this.domaine = null;
+    this.domaine = new Domain();
+    this.mainContact = new ContactModel();
+    this.associationContact = new ContactModel();
     this.objet = '';
+    this.motsCles = [];
+  }
+
+  public getId(): number {
+    return this.id;
   }
 
   public getNom(): string {
@@ -115,6 +132,18 @@ export class AssociationModel implements Model<AssociationModel> {
 
   public getDomaine(): Domain {
     return this.domaine;
+  }
+
+  public getMotsCles(): KeywordModel[] {
+    return this.motsCles;
+  }
+
+  public getMainContact(): ContactModel {
+    return this.mainContact;
+  }
+
+  public getAssociationContact(): ContactModel {
+    return this.associationContact;
   }
 
   public toData(): any {
@@ -139,8 +168,21 @@ export class AssociationModel implements Model<AssociationModel> {
       if (this.hasOwnProperty(property)) {
         if (property === 'domaine') {
           this.domaine = new Domain().deserialize(data[property]);
+        } else if (property === 'motsCles') {
+          const keywords: KeywordModel[] = data[property];
+          keywords.forEach((keyword) => {
+            this.motsCles.push(new KeywordModel().deserialize(keyword));
+          });
         } else {
           this[property] = data[property];
+        }
+      } else {
+        if (property === 'contacts') {
+          // Deserialize contacts
+          const contacts: any[] = data.contacts;
+
+          this.mainContact = new ContactModel().deserialize(contacts[0]);
+          this.associationContact = new ContactModel().deserialize(contacts[1]);
         }
       }
     }

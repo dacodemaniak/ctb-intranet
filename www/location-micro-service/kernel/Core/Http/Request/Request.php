@@ -145,7 +145,7 @@ class Request {
             
         }
         
-        throw new \Exception('No route were found !');
+        throw new Exceptions\RouteNotFoundException('No route were found !');
     }
     
     /**
@@ -162,6 +162,10 @@ class Request {
     
     public function getRequestOrigin(): string {
         return $this->requestOrigin;
+    }
+    
+    public function getRequestURI(): string {
+        return $this->requestURI;
     }
 }
 

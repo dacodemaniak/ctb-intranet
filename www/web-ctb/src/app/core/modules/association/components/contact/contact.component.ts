@@ -10,6 +10,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class ContactComponent implements OnInit {
   @Input() public contactForm: FormGroup;
+  @Input() private model: ContactModel;
 
   constructor(private formBuilder: FormBuilder) { }
 
@@ -24,13 +25,11 @@ export class ContactComponent implements OnInit {
 
   ngOnInit(): void {
 
-
-    // Load model annotations
-    const model: ContactModel = new ContactModel();
-
     fields.forEach((control: FormControl, name: string) => {
       if (name.startsWith('ContactModel')) {
         name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(this.model[name]);
         this.contactForm.addControl(name, control);
       }
     });

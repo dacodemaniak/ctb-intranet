@@ -90,6 +90,10 @@ export class ContactModel implements Model<ContactModel> {
 
   private ville: string;
 
+  public getId(): number {
+    return this.id;
+  }
+
   public setNom(nom: string): ContactModel {
     this.nom = nom;
     return this;

@@ -63,5 +63,48 @@ final class Association  extends Controller {
             200
         );
     }
+    
+    /**
+     * @AltoRoute(
+     *  method="GET",
+     *  path="/association/[i:id]",
+     *  name="association_find_byid"
+     * )
+     * 
+     * @param int $id
+     * @return Response
+     */
+    public function byId(int $id): Response {
+        return new JsonResponse(
+            $this->service->byId($id),
+            200
+        );
+    }
+    
+    /**
+     * Remove a keyword from the keywords list
+     * 
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/association",
+     *  name="association_remove_keyword"
+     * )
+     * 
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AssociationKeywordDto::class
+     * )
+     * 
+     * @param int $id
+     * @param int $keywordId
+     * @return Response
+     */
+    public function removeKeyword(\Ctb\Services\Dto\AssociationKeywordDto $dto): Response {
+        $result = $this->service->removeKeyword($dto);
+        
+        return new JsonResponse(
+            $result['content'],
+            $result['status']
+        );
+    }
 }
 

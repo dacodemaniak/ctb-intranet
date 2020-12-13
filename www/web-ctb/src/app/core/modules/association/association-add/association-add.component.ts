@@ -1,4 +1,6 @@
-import { Router } from '@angular/router';
+import { ContactModel } from 'src/app/shared/models/contact-model';
+import { map } from 'rxjs/operators';
+import { Router, ActivatedRoute } from '@angular/router';
 import { AssociationService } from './../../../../shared/services/association.service';
 import { AssociationDto } from './../helpers/association-dto';
 import { KeywordModel } from './../../../../shared/models/keyword-model';
@@ -18,6 +20,7 @@ import {
 } from '@angular/material/snack-bar';
 import { toBase64String } from '@angular/compiler/src/output/source_map';
 
+
 @Component({
   selector: 'app-association-add',
   templateUrl: './association-add.component.html',
@@ -34,16 +37,23 @@ export class AssociationAddComponent implements OnInit {
 
   public searchForm: FormGroup;
   public mainContactForm: FormGroup;
+  public mainContact: ContactModel;
   public associationContactForm: FormGroup;
+  public associationContact: ContactModel;
 
   public keywords: KeywordModel[] = [];
+
+  public model: AssociationModel;
+
+  public compareDomain: ((d1: Domain, d2: Domain) => boolean) | null = this.compareByCode;
 
   constructor(
     private formBuilder: FormBuilder,
     private domaineService: DomainService,
     private associationService: AssociationService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -61,6 +71,11 @@ export class AssociationAddComponent implements OnInit {
     return this.associationForm.controls.cotisationCTB;
   }
 
+
+
+  private compareByCode(d1: Domain, d2: Domain): boolean {
+    return d1 && d2 && d1.getCode() === d2.getCode();
+  }
   public toggleMontantCotisation(): void {
     if (this.getControl('AssociationModel-cotisationBenevoleDemandee').value) {
       this.getControl('AssociationModel-montantCotisationBenevole').enable();
@@ -95,29 +110,44 @@ export class AssociationAddComponent implements OnInit {
     return this.domaineService.getDomains();
   }
 
+
   ngOnInit(): void {
-    this.associationForm = this.formBuilder.group({});
-    const model = new AssociationModel();
-
-    this.mainContactForm = this.formBuilder.group({});
-    this.associationContactForm = this.formBuilder.group({});
-
     // Get current year
     this.cotisations.push(new Date().getFullYear());
 
-    fields.forEach((control: FormControl, name: string) => {
-      if (name.startsWith('AssociationModel')) {
-        name = name.split('-')[1];
-        // Sets the default value from the model
-        control.setValue(model[name]);
-        this.associationForm.addControl(name, control);
-      }
-    });
+    this.route.data
+      .subscribe(
+        (data: {association: AssociationModel}) => {
 
-    // Map entities to local attributes
-    entities.forEach((dataModel: Model<any>, supportField: string) => {
-      this[supportField] = dataModel;
-    });
+          this.associationForm = this.formBuilder.group({});
+          this.mainContactForm = this.formBuilder.group({});
+          this.associationContactForm = this.formBuilder.group({});
+
+          this.model = data.association;
+
+          this.mainContact = this.model.getMainContact();
+          this.associationContact = this.model.getAssociationContact();
+
+          if (this.model.getMainContact().getId() && this.model.getAssociationContact().getId()) {
+            this.isAssociationContactHidden = false;
+          }
+
+          this.keywords = this.model.getMotsCles();
+
+          fields.forEach((control: FormControl, name: string) => {
+            if (name.startsWith('AssociationModel')) {
+              name = name.split('-')[1];
+              // Sets the default value from the model
+              control.setValue(this.model[name]);
+              this.associationForm.addControl(name, control);
+            }
+          });
+
+          // Map entities to local attributes
+          entities.forEach((dataModel: Model<any>, supportField: string) => {
+            this[supportField] = dataModel;
+          });
+        });
   }
 
   public manageCotisationFields(): void {

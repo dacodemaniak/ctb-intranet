@@ -53,6 +53,7 @@ final class Kernel
      * Initiate the Kernel class
      */
     private function __construct() {
+        
         new Environment(); // Load environment variables
 
         // Add Custom Annotations to the main Registry
@@ -60,8 +61,8 @@ final class Kernel
         AnnotationRegistry::loadAnnotationClass(AltoRoute::class);
         AnnotationRegistry::loadAnnotationClass(Body::class);
         
-        Cors::preflight();
-        Cors::security();
+
+
         
         // Load routes from Controllers
         $collector = new RouteCollector();
@@ -86,11 +87,19 @@ final class Kernel
             }
             self::$instance = new Kernel();
         }
+        
+        Cors::preflight();
+        Cors::security();
+        
         return self::$instance;
     }
     
     public function handleRequest(): ?Response {
-        return $this->request->handle();
+        try {
+            return $this->request->handle();
+        } catch (\IDea\Core\Http\Request\Exceptions\RouteNotFoundException $e) {
+            return $e->fallback();
+        }
     }
     
     public function getRequest(): Request {
