@@ -8,6 +8,7 @@ export class Cotisation implements Model<Cotisation> {
   private montant: number;
 
   public constructor() {
+    this.id = 0;
     this.annee = 0;
     this.montant = 0;
   }
@@ -39,6 +40,10 @@ export class Cotisation implements Model<Cotisation> {
     for (const property in data) {
       if (this.hasOwnProperty(property)) {
         this[property] = data[property];
+      } else {
+        if (property === 'anneeCotisation') {
+          this.deserialize(data[property]);
+        }
       }
     }
 

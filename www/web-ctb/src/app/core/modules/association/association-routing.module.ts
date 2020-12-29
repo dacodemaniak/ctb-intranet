@@ -1,3 +1,4 @@
+import { AssociationUpdComponent } from './association-upd/association-upd.component';
 import { AssociationResolver } from './resolvers/association-resolver';
 import { AssociationAddComponent } from './association-add/association-add.component';
 import { AssociationListComponent } from './association-list/association-list.component';
@@ -24,7 +25,7 @@ const routes: Routes = [
   },
   {
     path: 'update/:id',
-    component: AssociationAddComponent,
+    component: AssociationUpdComponent,
     resolve: {
       association: AssociationResolver
     }

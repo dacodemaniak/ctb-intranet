@@ -8,6 +8,7 @@ import { Cotisation } from 'src/app/shared/models/cotisation';
 export class AssociationDto {
 
   private dto: AssociationDtoInterface;
+  private id: number;
 
   public constructor() {
     this.dto = {
@@ -23,7 +24,13 @@ export class AssociationDto {
     return this.dto;
   }
 
+  public setId(id: number): AssociationDto {
+    this.id = id;
+    return this;
+  }
+
   public addAssociation(form: FormGroup): AssociationDto {
+    form.value.id = this.id;
     this.dto.association = new AssociationModel()
       .deserialize(form.value);
 
