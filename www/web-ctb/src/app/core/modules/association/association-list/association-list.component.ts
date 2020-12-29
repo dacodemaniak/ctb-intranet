@@ -44,8 +44,7 @@ export class AssociationListComponent implements OnInit {
     this.contextualMenu
       .set('update', {label: 'Mettre à jour', path: ['association', 'update']})
       .set('delete', {label: 'Supprimer', path: ['association', 'delete']})
-      .set('main-contact', {label: 'Contact principal', path: ['contact', 'update']})
-      .set('association-contact', {label: 'Contact association', path: ['contact', 'update']});
+      .set('contact', {label: 'Voir les contacts', path: ['association', 'contact']});
   }
 
   /**

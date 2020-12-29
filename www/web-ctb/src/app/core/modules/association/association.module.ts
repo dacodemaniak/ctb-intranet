@@ -13,6 +13,7 @@ import { KeywordsComponent } from './components/keywords/keywords.component';
 import { KeywordDirective } from './directives/keyword.directive';
 import { ContactComponent } from './components/contact/contact.component';
 import { AssociationUpdComponent } from './association-upd/association-upd.component';
+import { AssociationContactListComponent } from './association-contact-list/association-contact-list.component';
 
 
 @NgModule({
@@ -25,7 +26,8 @@ import { AssociationUpdComponent } from './association-upd/association-upd.compo
     KeywordsComponent,
     KeywordDirective,
     ContactComponent,
-    AssociationUpdComponent
+    AssociationUpdComponent,
+    AssociationContactListComponent
   ],
   imports: [
     CommonModule,
