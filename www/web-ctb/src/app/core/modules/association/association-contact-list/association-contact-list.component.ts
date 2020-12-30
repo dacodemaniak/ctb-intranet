@@ -22,40 +22,50 @@ export class AssociationContactListComponent implements OnInit {
   ngOnInit(): void {
     this.route.data
       .subscribe((data: {contacts: ContactModel[]}) => {
-        console.log(`Contacts : ${JSON.stringify(data.contacts)}`);
         this.contacts = data.contacts;
       });
 
     this.contactForm = this.formBuilder.group({
-      id: [],
-      nom: [],
-      prenom: [],
-      email: [],
-      telephoneFixe: [],
-      telephoneMobile: [],
-      adresse1: [],
-      adresse2: [],
-      siteWeb: [],
-      codePostal: [],
-      ville: []
-    });
-
-    const searchForm = this.formBuilder.group({
-      zipOrName: [
+      id: [
         '',
-        Validators.compose([
-          Validators.required,
-          Validators.minLength(2)
-        ])
+        [
+          Validators.required
+        ]
       ],
-      zipCode: [
-        {value: '', disabled: true},
+      nom: [
+        '',
+        [
+          Validators.required
+        ]
       ],
-      name: [
-        {value: '', disabled: true},
+      prenom: [
+        ''
+      ],
+      email: [
+        ''
+      ],
+      telephoneFixe: [
+        ''
+      ],
+      telephoneMobile: [
+        ''
+      ],
+      adresse1: [
+        ''
+      ],
+      adresse2: [
+        ''
+      ],
+      siteWeb: [
+        ''
+      ],
+      codePostal: [
+        ''
+      ],
+      ville: [
+        ''
       ]
     });
-    this.contactForm.addControl('searchForm', searchForm);
   }
 
   public hydrateForm(contact: ContactModel): void {
@@ -66,4 +76,8 @@ export class AssociationContactListComponent implements OnInit {
     });
   }
 
+  public updateContact(contact: any): void {
+    const index: number = this.contacts.findIndex((obj: any) => obj.id === contact.id);
+    this.contacts[index] = contact;
+  }
 }

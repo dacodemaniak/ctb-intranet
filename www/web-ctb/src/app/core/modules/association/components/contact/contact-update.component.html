@@ -1,5 +1,8 @@
   <!-- Insert here subform : mainContactForm -->
-  <form [formGroup]="contactForm">
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+
+    <input type="hidden" formControlName="id">
+
     <div class="row">
       <mat-form-field class="col m6 xs12">
         <mat-label appRequiredField>Nom</mat-label>
@@ -64,6 +67,13 @@
         <mat-hint align="start">Ville</mat-hint>
       </mat-form-field>
     </div>
+
+    <div class="row">
+      <button
+        class="col xs12"
+        mat-raised-button
+        color="primary"
+        [disabled]="contactForm.invalid"
+      >Mettre à jour</button>
+    </div>
   </form>
-  <!-- Code postal et ville -->
-  <app-city [searchForm]="searchForm"></app-city>
