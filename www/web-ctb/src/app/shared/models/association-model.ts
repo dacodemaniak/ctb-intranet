@@ -4,6 +4,7 @@ import { ContactModel } from './contact-model';
 import { Model } from './model';
 import { Field } from './../decorators/model-decorators';
 import { ManyToOne } from './../decorators/many-to-one-decorator';
+import { Cotisation } from './cotisation';
 
 export class AssociationModel implements Model<AssociationModel> {
 
@@ -101,6 +102,8 @@ export class AssociationModel implements Model<AssociationModel> {
 
   private motsCles: KeywordModel[];
 
+  private cotisations: Cotisation[];
+
   public constructor() {
     this.id = 0;
     this.dateCreation = new Date();
@@ -112,6 +115,7 @@ export class AssociationModel implements Model<AssociationModel> {
     this.associationContact = new ContactModel();
     this.objet = '';
     this.motsCles = [];
+    this.cotisations = [];
   }
 
   public getId(): number {
@@ -136,6 +140,10 @@ export class AssociationModel implements Model<AssociationModel> {
 
   public getMotsCles(): KeywordModel[] {
     return this.motsCles;
+  }
+
+  public getCotisations(): Cotisation[] {
+    return this.cotisations;
   }
 
   public getMainContact(): ContactModel {
@@ -173,6 +181,11 @@ export class AssociationModel implements Model<AssociationModel> {
           keywords.forEach((keyword) => {
             this.motsCles.push(new KeywordModel().deserialize(keyword));
           });
+        } else if (property === 'cotisations') {
+          data.cotisations.forEach((cotisation: any) => {
+            this.cotisations.push(new Cotisation().deserialize(cotisation));
+          });
+
         } else {
           this[property] = data[property];
         }

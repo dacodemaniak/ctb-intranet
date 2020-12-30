@@ -37,13 +37,16 @@
     <ng-container matColumnDef="action">
       <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
       <mat-cell *matCellDef="let association">
-        <ul>
-          <li>
-            <button (click)="navigateTo('update', association.getId())">
-              Mettre à jour [{{ association.getId() }}]
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
+            <button mat-menu-item (click)="navigateTo(menuOption.key, association.getId())">
+              <span>{{ menuOption.value.label }}</span>
             </button>
-          </li>
-        </ul>
+          </ng-container>
+        </mat-menu>
       </mat-cell>
     </ng-container>
 

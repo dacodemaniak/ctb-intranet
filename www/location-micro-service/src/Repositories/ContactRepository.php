@@ -2,9 +2,14 @@
 
 namespace Ctb\Repositories;
 
+
+use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\ORM\EntityManagerInterface;
+
 use Ctb\Entities\Contact;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use Ctb\Entities\Association;
+use Doctrine\Common\Collections\Collection;
 
 /**
  * @method Contact|null find($id, $lockMode = null, $lockVersion = null)
@@ -12,13 +17,19 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method Contact[]    findAll()
  * @method Contact[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class ContactRepository extends ServiceEntityRepository
+class ContactRepository extends EntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
-    {
-        parent::__construct($registry, Contact::class);
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class) {
+        parent::__construct($em, $class);
     }
 
+    public function fromAssociation(int $id): Collection {
+        // Get the Association
+        $association = $this->_em->getRepository(Association::class)->find($id);
+        return $association->getContacts();
+        
+    }
+    
     // /**
     //  * @return Contact[] Returns an array of Contact objects
     //  */

@@ -53,6 +53,11 @@ class CotisationAssociation {
     /**
      * @ORM\ManyToOne(targetEntity="AnneeCotisation")
      * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
+     * 
      * @var AnneeCotisation
      */
     private $anneeCotisation;

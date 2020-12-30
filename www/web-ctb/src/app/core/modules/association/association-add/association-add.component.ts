@@ -1,5 +1,4 @@
 import { ContactModel } from 'src/app/shared/models/contact-model';
-import { map } from 'rxjs/operators';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AssociationService } from './../../../../shared/services/association.service';
 import { AssociationDto } from './../helpers/association-dto';
@@ -7,18 +6,17 @@ import { KeywordModel } from './../../../../shared/models/keyword-model';
 import { Model } from './../../../../shared/models/model';
 import { entities } from './../../../../shared/decorators/many-to-one-decorator';
 import { fields } from './../../../../shared/decorators/model-decorators';
-import { AssociationModel } from 'src/app/shared/models/association-model';
+import { AssociationModel } from './../../../../shared/models/association-model';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from '@angular/forms';
-import { DomainService } from 'src/app/shared/services/domain.service';
-import { Domain } from 'src/app/shared/models/domain';
+import { DomainService } from './../../../../shared/services/domain.service';
+import { Domain } from './../../../../shared/models/domain';
 import {
   MatSnackBar,
   MatSnackBarHorizontalPosition,
   MatSnackBarRef,
   MatSnackBarVerticalPosition
 } from '@angular/material/snack-bar';
-import { toBase64String } from '@angular/compiler/src/output/source_map';
 
 
 @Component({
@@ -76,6 +74,7 @@ export class AssociationAddComponent implements OnInit {
   private compareByCode(d1: Domain, d2: Domain): boolean {
     return d1 && d2 && d1.getCode() === d2.getCode();
   }
+
   public toggleMontantCotisation(): void {
     if (this.getControl('AssociationModel-cotisationBenevoleDemandee').value) {
       this.getControl('AssociationModel-montantCotisationBenevole').enable();

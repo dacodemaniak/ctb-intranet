@@ -23,7 +23,8 @@ export class AssociationListComponent implements OnInit {
     'action'
   ];
 
-  private navigationLinks: Map<string, Array<string>> = new Map<string, Array<string>>();
+  private navigationLinks: Map<string, Array<string>> = new Map();
+  private contextualMenu: Map<string, any> = new Map();
 
   constructor(
     private titleService: Title,
@@ -38,23 +39,38 @@ export class AssociationListComponent implements OnInit {
     this.dataSource.loadAssociations();
 
     this.navigationLinks
-      .set('add', ['association', 'add'])
-      .set('update', ['association', 'update']);
+      .set('add', ['association', 'add']);
+
+    this.contextualMenu
+      .set('update', {label: 'Mettre à jour', path: ['association', 'update']})
+      .set('delete', {label: 'Supprimer', path: ['association', 'delete']})
+      .set('contact', {label: 'Voir les contacts', path: ['association', 'contact']});
   }
 
+  /**
+   * Navigate to some routes with some params
+   */
   public navigateTo(target: string, ...args): void {
-
+    let routeParams: any[] = [];
 
     if (this.navigationLinks.has(target)) {
-      const routeParams: any[] = this.navigationLinks.get(target);
+      routeParams = this.navigationLinks.get(target);
       if (args) {
         args.forEach((arg) => {
           routeParams.push(arg);
         });
       }
-      console.log(routeParams);
-      this.router.navigate(routeParams);
+    } else {
+      if (this.contextualMenu.has(target)) {
+        routeParams = this.contextualMenu.get(target).path;
+        if (args) {
+          args.forEach((arg) => {
+            routeParams.push(arg);
+          });
+        }
+      }
     }
+    this.router.navigate(routeParams);
   }
 
 }
