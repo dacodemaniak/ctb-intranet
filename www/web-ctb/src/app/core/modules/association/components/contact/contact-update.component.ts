@@ -4,7 +4,7 @@ import { fields } from '../../../../../shared/decorators/model-decorators';
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-contact',
+  selector: 'app-upd-contact',
   templateUrl: './contact-update.component.html',
   styleUrls: ['./contact-update.component.scss']
 })
