@@ -12,6 +12,7 @@ import { CityComponent } from './components/city/city.component';
 import { KeywordsComponent } from './components/keywords/keywords.component';
 import { KeywordDirective } from './directives/keyword.directive';
 import { ContactUpdateComponent } from './components/contact/contact-update.component';
+import { ContactComponent } from './components/contact/contact.component';
 import { AssociationUpdComponent } from './association-upd/association-upd.component';
 import { AssociationContactListComponent } from './association-contact-list/association-contact-list.component';
 
@@ -25,6 +26,7 @@ import { AssociationContactListComponent } from './association-contact-list/asso
     CityComponent,
     KeywordsComponent,
     KeywordDirective,
+    ContactComponent,
     ContactUpdateComponent,
     AssociationUpdComponent,
     AssociationContactListComponent
