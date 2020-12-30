@@ -40,5 +40,27 @@ class ContactService {
         
         return $this->dto->transform($results);
     }
+    
+    public function save($contact): array {
+        try {
+            $this->entityManager->persist($contact);
+            $this->entityManager->flush();
+            return [
+                "status" => 200,
+                "message" => $this->dto->transform($contact)
+            ];
+        } catch (\Doctrine\ORM\ORMInvalidArgumentException $e) {
+            return [
+                "status" => 500,
+                "message" => $e->getMessage()
+            ];
+            
+        } catch (\Doctrine\ORM\ORMException $e) {
+            return [
+                "status" => 500,
+                "message" => $e->getMessage()
+            ];
+        }
+    }
 }
 

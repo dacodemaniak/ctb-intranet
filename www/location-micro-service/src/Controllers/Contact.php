@@ -37,5 +37,28 @@ final class Contact extends Controller{
             200
         );
     }
+    
+    /**
+     * @AltoRoute(
+     *  method="POST",
+     *  path="/contact/association",
+     *  name="contact_association_update"
+     * )
+     *
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\ContactUpdDto::class
+     * )
+     * 
+     * @param $contact Contact Entity from frontend
+     * @return Response
+     */
+    public function save(\Ctb\Services\Dto\ContactUpdDto $dto): Response {
+        $response = $this->service->save($dto->getContact());
+        return new JsonResponse(
+            $response["message"],
+            $response["status"]
+        );
+    }
 }
 

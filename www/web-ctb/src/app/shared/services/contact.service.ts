@@ -29,4 +29,11 @@ export class ContactService {
       })
     );
   }
+
+  public save(contact: ContactModel): Observable<any> {
+    return this.httpClient.post<ContactModel>(
+      `${environment.api}contact/association`,
+      contact
+    );
+  }
 }

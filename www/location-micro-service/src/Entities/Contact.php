@@ -18,8 +18,8 @@ class Contact
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $id;
@@ -28,8 +28,8 @@ class Contact
      * @ORM\Column(type="string", length=75)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $nom;
@@ -38,8 +38,8 @@ class Contact
      * @ORM\Column(type="string", length=75, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $prenom;
@@ -48,8 +48,8 @@ class Contact
      * @ORM\Column(type="string", length=150, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $email;
@@ -58,8 +58,8 @@ class Contact
      * @ORM\Column(type="string", length=20, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $telephoneFixe;
@@ -68,8 +68,8 @@ class Contact
      * @ORM\Column(type="string", length=20, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $telephoneMobile;
@@ -78,8 +78,8 @@ class Contact
      * @ORM\Column(type="string", length=60, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $adresse1;
@@ -88,8 +88,8 @@ class Contact
      * @ORM\Column(type="string", length=60, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $adresse2;
@@ -98,8 +98,8 @@ class Contact
      * @ORM\Column(type="string", length=150, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $siteWeb;
@@ -114,8 +114,8 @@ class Contact
      * @ORM\Column(type="string", length=5)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $codePostal;
@@ -124,8 +124,8 @@ class Contact
      * @ORM\Column(type="string", length=75)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id"},
-     *  methods={"GET"}
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
      * )
      */
     private $ville;
