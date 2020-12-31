@@ -62,9 +62,16 @@ export class AssociationDto {
   public addCotisations(form: FormGroup): AssociationDto {
     Object.keys(form.controls).forEach((key: string) => {
       if (key.startsWith('year')) {
+        const keySplit: string[] = key.split('-');
+        const yearIndex: number = keySplit.length === 3 ? 2 : 1;
+        const idIndex: number = 1;
+
         const cotisation: Cotisation = new Cotisation()
-          .setAnnee(+key.split('-')[1])
+          .setAnnee(+keySplit[yearIndex])
           .setMontant(+form.controls[key].value);
+        if (keySplit.length === 3) {
+          cotisation.setId(+keySplit[idIndex]);
+        }
         this.dto.cotisations.push(cotisation);
       }
     });

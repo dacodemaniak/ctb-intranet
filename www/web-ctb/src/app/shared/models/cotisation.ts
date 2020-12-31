@@ -17,6 +17,11 @@ export class Cotisation implements Model<Cotisation> {
     return this.id;
   }
 
+  public setId(id: number): Cotisation {
+    this.id = id;
+    return this;
+  }
+
   public getAnnee(): number {
     return this.annee;
   }
@@ -42,7 +47,8 @@ export class Cotisation implements Model<Cotisation> {
         this[property] = data[property];
       } else {
         if (property === 'anneeCotisation') {
-          this.deserialize(data[property]);
+          // @todo : Deserialize anneeCotisation will be better
+          this.annee = data.anneeCotisation.annee;
         }
       }
     }
