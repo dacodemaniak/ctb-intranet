@@ -26,7 +26,7 @@ export class AssociationUpdComponent implements OnInit {
   public associationForm: FormGroup;
   public model: AssociationModel;
 
-  public cotisations: number[] = [];
+  public cotisations: string[] = [];
   private cotisationDto: any[] = [];
 
   public cotisationDone = false;
@@ -45,7 +45,7 @@ export class AssociationUpdComponent implements OnInit {
 
   ngOnInit(): void {
     // Get current year
-    this.cotisations.push(new Date().getFullYear());
+    this.cotisations.push('0-' + new Date().getFullYear());
 
     this.route.data
       .subscribe(
@@ -111,28 +111,29 @@ export class AssociationUpdComponent implements OnInit {
     if (this.associationForm.controls.cotisationCTB.value) {
       this.cotisations.splice(0, 1);
       this.model.getCotisations().forEach((cotisation: Cotisation) => {
-        console.log(`Cotisation pour l'année : ${cotisation.getAnnee()}`);
         const yearField: FormControl = new FormControl();
         yearField.setValidators(Validators.required);
         yearField.setValue(cotisation.getMontant());
-        this.associationForm.addControl('year-' + cotisation.getAnnee(), yearField);
-        this.cotisations.push(cotisation.getAnnee());
+        this.associationForm.addControl('year-' + cotisation.getId() + '-' + cotisation.getAnnee(), yearField);
+        this.cotisations.push(cotisation.getId() + '-' + cotisation.getAnnee());
       });
     } else {
-      this.cotisations.forEach((cotisationYear: number) => {
+      this.cotisations.forEach((cotisationYear: string) => {
         this.associationForm.removeControl('year-' + cotisationYear.toString());
-        this.cotisations = [new Date().getFullYear()];
+        this.cotisations = ['0' + new Date().getFullYear()];
       });
     }
   }
 
   public addCotisationYear(): void {
-    this.cotisations.push(this.cotisations[this.cotisations.length - 1] - 1);
+    const lastEntry: string = this.cotisations[this.cotisations.length - 1];
+    const onlyYear: number = +lastEntry.split('-')[1] - 1;
+    this.cotisations.push('0-' + onlyYear);
     // Add a new field
     const yearField: FormControl = new FormControl();
     yearField.setValidators(Validators.required);
     yearField.setValue(0);
-    this.associationForm.addControl('year-' + this.cotisations[this.cotisations.length - 1].toString(), yearField);
+    this.associationForm.addControl('year-0-' + this.cotisations[this.cotisations.length - 1].toString(), yearField);
     if (this.cotisations.length === 5) {
       this.cotisationDone = true;
     }
@@ -146,7 +147,7 @@ export class AssociationUpdComponent implements OnInit {
       .addKeywords(this.keywords)
       .addCotisations(this.associationForm);
 
-    this.associationService.save(dto.association)
+    this.associationService.update(dto)
       .subscribe((response: any) => {
           this.router.navigate(['..', '/', 'association']);
       });

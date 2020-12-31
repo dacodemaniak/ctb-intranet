@@ -29,6 +29,10 @@ export class AssociationDto {
     return this;
   }
 
+  public getId(): number {
+    return this.id;
+  }
+
   public addAssociation(form: FormGroup): AssociationDto {
     form.value.id = this.id;
     this.dto.association = new AssociationModel()
