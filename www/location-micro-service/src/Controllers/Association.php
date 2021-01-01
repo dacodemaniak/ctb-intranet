@@ -63,7 +63,27 @@ final class Association  extends Controller {
             200
         );
     }
-    
+    /**
+     *
+     * @AltoRoute(
+     *  method="PUT",
+     *  path="/association/[i:id]",
+     *  name="association_update"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AssociationUpdDto::class
+     * )
+     *
+     * Call save service method
+     * @return Response
+     */
+    public function update(int $id, \Ctb\Services\Dto\AssociationUpdDto $dto, Request $request): Response {
+        return new JsonResponse(
+            $this->service->update($dto),
+            200
+        );
+    }
     /**
      * @AltoRoute(
      *  method="GET",

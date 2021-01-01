@@ -16,6 +16,7 @@ use Ctb\Services\Dto\AssociationDto;
 use Ctb\Services\Dto\AssociationAddDto;
 use IDea\Kernel;
 use Ctb\Entities\MotsCles;
+use Ctb\Services\Dto\AssociationUpdDto;
 
 class AssociationService {
     /**
@@ -97,6 +98,13 @@ class AssociationService {
         
         
         $results = $this->repository->add($dto);
+        
+        
+        return $this->dto->transform($results);
+    }
+    
+    public function update(AssociationUpdDto $dto): array {
+        $results = $this->repository->update($dto);
         
         
         return $this->dto->transform($results);
