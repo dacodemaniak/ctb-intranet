@@ -109,5 +109,18 @@ class AssociationService {
         
         return $this->dto->transform($results);
     }
+    
+    public function removeCotisations(int $id, array $cotisations): void {
+        $association = $this->repository->find($id);
+        
+        foreach ($cotisations as $cotisation) {
+            $association->removeCotisation($cotisation);
+            $this->entityManager->remove($cotisation);
+        }
+        $this->entityManager->persist($association);
+        
+        $this->entityManager->flush();
+        
+    }
 }
 

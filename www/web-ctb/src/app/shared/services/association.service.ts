@@ -81,6 +81,20 @@ export class AssociationService {
     ).subscribe(() => true);
   }
 
+  public removeCotisations(id: number, cotisations: number[]): void {
+    const options: any = {
+      headers: new HttpHeaders(
+        { 'Content-Type': 'application/json' }
+      ),
+      body: cotisations
+    };
+
+    this.httpClient.delete(
+      `${environment.api}association/cotisation/${id}`,
+      options
+    ).subscribe(() => true);
+  }
+
   public fetchCities(zipOrName: string): Observable<any[]> {
     return this.httpClient.get<any[]>(
       `${environment.api}location/${zipOrName}`

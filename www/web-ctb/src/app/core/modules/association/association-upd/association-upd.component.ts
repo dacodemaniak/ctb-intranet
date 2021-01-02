@@ -118,10 +118,17 @@ export class AssociationUpdComponent implements OnInit {
         this.cotisations.push(cotisation.getId() + '-' + cotisation.getAnnee());
       });
     } else {
+      const asyncDelete: number[] = [];
       this.cotisations.forEach((cotisationYear: string) => {
+        if (+cotisationYear.split('-')[0] !== 0) {
+          asyncDelete.push(+cotisationYear.split('-')[0]);
+        }
         this.associationForm.removeControl('year-' + cotisationYear.toString());
-        this.cotisations = ['0' + new Date().getFullYear()];
+        this.cotisations = ['0-' + new Date().getFullYear()];
       });
+      if (asyncDelete.length) {
+        this.associationService.removeCotisations(this.model.getId(), asyncDelete);
+      }
     }
   }
 
