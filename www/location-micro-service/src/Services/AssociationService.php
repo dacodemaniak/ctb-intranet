@@ -16,6 +16,7 @@ use Ctb\Services\Dto\AssociationDto;
 use Ctb\Services\Dto\AssociationAddDto;
 use IDea\Kernel;
 use Ctb\Entities\MotsCles;
+use Ctb\Services\Dto\AssociationUpdDto;
 
 class AssociationService {
     /**
@@ -100,6 +101,26 @@ class AssociationService {
         
         
         return $this->dto->transform($results);
+    }
+    
+    public function update(AssociationUpdDto $dto): array {
+        $results = $this->repository->update($dto);
+        
+        
+        return $this->dto->transform($results);
+    }
+    
+    public function removeCotisations(int $id, array $cotisations): void {
+        $association = $this->repository->find($id);
+        
+        foreach ($cotisations as $cotisation) {
+            $association->removeCotisation($cotisation);
+            $this->entityManager->remove($cotisation);
+        }
+        $this->entityManager->persist($association);
+        
+        $this->entityManager->flush();
+        
     }
 }
 

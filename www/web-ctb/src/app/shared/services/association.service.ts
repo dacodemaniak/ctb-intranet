@@ -55,6 +55,14 @@ export class AssociationService {
     );
   }
 
+  public update(dto: AssociationDto): Observable<any> {
+    console.log(`${environment.api}association/${dto.getId()}`);
+    return this.httpClient.put<AssociationDto>(
+      `${environment.api}association/${dto.getId()}`,
+      dto.association
+    );
+  }
+
   public removeKeyword(keywordId: number): void {
     const dto: any = {
       associationId: this.getId(),
@@ -69,6 +77,20 @@ export class AssociationService {
 
     this.httpClient.delete(
       `${environment.api}association`,
+      options
+    ).subscribe(() => true);
+  }
+
+  public removeCotisations(id: number, cotisations: number[]): void {
+    const options: any = {
+      headers: new HttpHeaders(
+        { 'Content-Type': 'application/json' }
+      ),
+      body: cotisations
+    };
+
+    this.httpClient.delete(
+      `${environment.api}association/cotisation/${id}`,
       options
     ).subscribe(() => true);
   }

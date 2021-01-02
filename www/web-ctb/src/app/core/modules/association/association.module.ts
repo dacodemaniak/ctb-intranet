@@ -1,3 +1,4 @@
+import { HelperModule } from './../../../shared/modules/helper/helper.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MaterialModule } from './../../../shared/ui/material/material.module';
 import { NgModule } from '@angular/core';
@@ -36,7 +37,8 @@ import { AssociationContactListComponent } from './association-contact-list/asso
     AssociationRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
-    ContenteditableModule
+    ContenteditableModule,
+    HelperModule
   ]
 })
 export class AssociationModule { }

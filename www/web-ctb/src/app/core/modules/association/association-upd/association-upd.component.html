@@ -96,7 +96,7 @@
       <ng-container *ngIf="cotisationCTB.value">
         <div class="row" *ngFor="let cotisation of cotisations">
           <mat-form-field class="col xs12">
-            <mat-label>{{ cotisation }} (*)</mat-label>
+            <mat-label>{{ cotisation | split: {part: 'last'} }} (*)</mat-label>
             <input matInput type="number" min="0" formControlName="year-{{ cotisation }}">
             <mat-hint align="start">Cotisation pour l'année {{ cotisation }}</mat-hint>
           </mat-form-field>
