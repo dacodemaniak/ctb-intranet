@@ -3,7 +3,7 @@ import { environment } from './../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { take, map } from 'rxjs/operators';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { AssociationDto } from 'src/app/core/modules/association/helpers/association-dto';
 
 @Injectable({
@@ -32,6 +32,29 @@ export class AssociationService {
           return response.map((association) => {
             return new AssociationModel().deserialize(association);
           });
+      })
+    );
+  }
+
+  public findAssociations(
+    sortOrder = 'asc',
+    pageNumber = 0,
+    pageSize = 5
+  ): Observable<AssociationModel[]> {
+    const params: HttpParams = new HttpParams()
+      .set('sortOrder', sortOrder)
+      .set('pageIndex', pageNumber.toString())
+      .set('pageSize', pageSize.toString());
+
+    return this.httpClient.get<AssociationModel[]>(
+      `${environment.api}association/shortlist`,
+      {params}
+    ).pipe(
+      take(1),
+      map((response: any) => {
+        return response.map((association) => {
+          return new AssociationModel().deserialize(association);
+        });
       })
     );
   }
