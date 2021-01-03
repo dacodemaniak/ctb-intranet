@@ -4,8 +4,10 @@ import { AssociationModel } from './../../../../shared/models/association-model'
 import { AssociationService } from './../../../../shared/services/association.service';
 import { environment } from './../../../../../environments/environment';
 import { Title } from '@angular/platform-browser';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Observable } from 'rxjs';
+import { MatPaginator } from '@angular/material/paginator';
+import { tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-association-list',
@@ -13,6 +15,8 @@ import { Observable } from 'rxjs';
   styleUrls: ['./association-list.component.scss']
 })
 export class AssociationListComponent implements OnInit {
+
+  @ViewChild(MatPaginator) paginator: MatPaginator;
 
   public dataSource: AssocationDataSource;
   public displayedColumns: string[] = [
@@ -45,6 +49,13 @@ export class AssociationListComponent implements OnInit {
       .set('update', {label: 'Mettre à jour', path: ['association', 'update']})
       .set('delete', {label: 'Supprimer', path: ['association', 'delete']})
       .set('contact', {label: 'Voir les contacts', path: ['association', 'contact']});
+  }
+
+  public ngAfterViewInit(): void {
+    this.paginator.page
+      .pipe(
+        tap(() => this.dataSource.loadAssociations('asc', this.paginator.pageIndex, this.paginator.pageSize))
+      ).subscribe();
   }
 
   /**

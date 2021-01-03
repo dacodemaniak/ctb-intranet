@@ -43,6 +43,30 @@ final class Association  extends Controller {
             404
         );
     }
+
+    /**
+     * @AltoRoute(
+     *  path="/association/shortlist",
+     *  name="association_list"
+     * )
+     *
+     * Get the association list only with few datas
+     * @return Response
+     */
+    public function list(Request $request): Response {       
+        $results = $this->service->list($request->query->get('sortOrder'), $request->query->get('pageIndex'), $request->query->get('pageSize'));
+        
+        if ($results) {
+            return new JsonResponse(
+                $results
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'No match found'],
+            404
+            );
+    }
     
     /**
      * 

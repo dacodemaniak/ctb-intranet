@@ -59,6 +59,22 @@ class AssociationService {
     }
     
     /**
+     * Get Association list with few columns
+     * Deserialize results according Api annotations
+     * @return array
+     */
+    public function list(string $sortOrder, int $pageIndex, int $pageSize): array {
+        $results = $this->repository->list($sortOrder, $pageIndex, $pageSize);
+        
+        // Deserialize results according Api settings
+        if (count($results)) {
+            return $this->dto->transform($results);
+        }
+        
+        return $results;
+    }
+    
+    /**
      * Get a complete Association from its "id"
      * @param int $id
      * @return array
