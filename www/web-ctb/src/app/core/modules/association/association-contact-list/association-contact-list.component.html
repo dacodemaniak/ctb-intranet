@@ -1,0 +1,15 @@
+<div class="row">
+  <ng-container *ngIf="contacts">
+    <mat-selection-list #contactList [multiple]="false"  class="col m6 xs12">
+      <mat-list-option *ngFor="let contact of contacts" [value]="contact" (click)="hydrateForm(contact)">
+        {{ contact.getValue('nom')}} {{ contact.getValue('prenom')}}
+      </mat-list-option>
+    </mat-selection-list>
+  </ng-container>
+
+  <ng-container>
+    <app-upd-contact [contactForm]="contactForm" (updatedContact)="updateContact($event)"></app-upd-contact>
+  </ng-container>
+
+</div>
+

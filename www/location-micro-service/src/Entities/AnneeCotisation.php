@@ -4,6 +4,7 @@ namespace Ctb\Entities;
 
 use Ctb\Repositories\AnneeCotisationRepository;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=AnneeCotisationRepository::class)
@@ -15,11 +16,21 @@ class AnneeCotisation
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
 
     /**
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      */
     private $annee;
 

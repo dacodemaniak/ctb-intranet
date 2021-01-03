@@ -8,6 +8,8 @@ use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
+use Ctb\Services\Dto\AssociationCotisationsDto;
+use Doctrine\ORM\Mapping\Id;
 
 final class Association  extends Controller {
     /**
@@ -41,6 +43,30 @@ final class Association  extends Controller {
             404
         );
     }
+
+    /**
+     * @AltoRoute(
+     *  path="/association/shortlist",
+     *  name="association_list"
+     * )
+     *
+     * Get the association list only with few datas
+     * @return Response
+     */
+    public function list(Request $request): Response {       
+        $results = $this->service->list($request->query->get('sortOrder'), $request->query->get('pageIndex'), $request->query->get('pageSize'));
+        
+        if ($results) {
+            return new JsonResponse(
+                $results
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'No match found'],
+            404
+            );
+    }
     
     /**
      * 
@@ -60,6 +86,88 @@ final class Association  extends Controller {
     public function save(\Ctb\Services\Dto\AssociationAddDto $dto, Request $request): Response {
         return new JsonResponse(
             $this->service->save($dto),
+            200
+        );
+    }
+    /**
+     *
+     * @AltoRoute(
+     *  method="PUT",
+     *  path="/association/[i:id]",
+     *  name="association_update"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AssociationUpdDto::class
+     * )
+     *
+     * Call save service method
+     * @return Response
+     */
+    public function update(int $id, \Ctb\Services\Dto\AssociationUpdDto $dto, Request $request): Response {
+        return new JsonResponse(
+            $this->service->update($dto),
+            200
+        );
+    }
+    /**
+     * @AltoRoute(
+     *  method="GET",
+     *  path="/association/[i:id]",
+     *  name="association_find_byid"
+     * )
+     * 
+     * @param int $id
+     * @return Response
+     */
+    public function byId(int $id): Response {
+        return new JsonResponse(
+            $this->service->byId($id),
+            200
+        );
+    }
+    
+    /**
+     * Remove a keyword from the keywords list
+     * 
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/association",
+     *  name="association_remove_keyword"
+     * )
+     * 
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AssociationKeywordDto::class
+     * )
+     * 
+     * @param int $id
+     * @param int $keywordId
+     * @return Response
+     */
+    public function removeKeyword(\Ctb\Services\Dto\AssociationKeywordDto $dto): Response {
+        $result = $this->service->removeKeyword($dto);
+        
+        return new JsonResponse(
+            $result['content'],
+            $result['status']
+        );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/association/cotisation/[i:id]",
+     *  name="association_cotisations_remove"
+     * )
+     *
+     * @param int $id Association Id
+     * @param array int CotisationAssociation ids
+     * @return Response
+     */
+    public function removeCotisations(int $associationId, AssociationCotisationsDto $dto): Response {
+        $this->service->removeCotisations($associationId, $dto->getCotisations());
+        return new JsonResponse(
+            "Cotisations were removed",
             200
         );
     }

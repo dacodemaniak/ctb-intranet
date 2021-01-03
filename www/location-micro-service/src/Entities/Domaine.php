@@ -20,7 +20,7 @@ class Domaine
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"association_short_list", "association_add", "all_domain","partial_name_domain", "code_domain", "partial_domain"},
+     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "all_domain","partial_name_domain", "code_domain", "partial_domain"},
      *  methods={"GET", "POST"}
      * )
      * )
@@ -31,7 +31,7 @@ class Domaine
      * @ORM\Column(type="string", length=150)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_add", "all_domain","partial_name_domain", "code_domain", "partial_domain"},
+     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "all_domain","partial_name_domain", "code_domain", "partial_domain"},
      *  methods={"GET", "POST"}
      * )
      */
@@ -46,7 +46,7 @@ class Domaine
      * @ORM\Column(type="string", length=3)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_add", "all_domain","partial_name_domain", "code_domain", "partial_domain"},
+     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "all_domain","partial_name_domain", "code_domain", "partial_domain"},
      *  methods={"GET", "POST"}
      * )
      */

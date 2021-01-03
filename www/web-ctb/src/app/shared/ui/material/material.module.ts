@@ -18,25 +18,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatListModule } from '@angular/material/list';
 import { MatSelectModule } from '@angular/material/select';
-
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 @NgModule({
   declarations: [],
   imports: [
     CommonModule,
-    MatToolbarModule,
-    MatMenuModule,
-    MatButtonModule,
-    MatIconModule,
-    MatSidenavModule,
-    MatTabsModule,
-    MatProgressSpinnerModule,
-    MatTableModule,
-    MatPaginatorModule,
-    MatExpansionModule,
-    MatInputModule,
-    MatSlideToggleModule,
-    MatListModule,
-    MatSelectModule,
   ],
   exports: [
     MatToolbarModule,
@@ -52,7 +38,8 @@ import { MatSelectModule } from '@angular/material/select';
     MatInputModule,
     MatSlideToggleModule,
     MatListModule,
-    MatSelectModule
+    MatSelectModule,
+    MatSnackBarModule
   ]
 })
 export class MaterialModule { }

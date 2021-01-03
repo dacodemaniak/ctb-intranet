@@ -3,17 +3,27 @@ import { environment } from './../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { take, map } from 'rxjs/operators';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { AssociationDto } from 'src/app/core/modules/association/helpers/association-dto';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AssociationService {
+  /**
+   * Keep association id for using into components
+   */
+  private association: AssociationModel = null;
 
   constructor(private httpClient: HttpClient) { }
 
+  public getId(): number {
+    return this.association.getId();
+  }
+
   public all(): Observable<AssociationModel[]> {
+    this.association = null;
+
     return this.httpClient.get<any>(
       `${environment.api}association/list`
     ).pipe(
@@ -26,11 +36,86 @@ export class AssociationService {
     );
   }
 
+  public findAssociations(
+    sortOrder = 'asc',
+    pageNumber = 0,
+    pageSize = 5
+  ): Observable<AssociationModel[]> {
+    const params: HttpParams = new HttpParams()
+      .set('sortOrder', sortOrder)
+      .set('pageIndex', pageNumber.toString())
+      .set('pageSize', pageSize.toString());
+
+    return this.httpClient.get<AssociationModel[]>(
+      `${environment.api}association/shortlist`,
+      {params}
+    ).pipe(
+      take(1),
+      map((response: any) => {
+        return response.map((association) => {
+          return new AssociationModel().deserialize(association);
+        });
+      })
+    );
+  }
+
+  public byId(id: number): Observable<AssociationModel> {
+    return this.httpClient.get<any>(
+      `${environment.api}association/${id}`
+    ).pipe(
+      take(1),
+      map((response: any) => {
+            this.association = new AssociationModel().deserialize(response);
+            return this.association;
+      })
+    );
+  }
+
   public save(dto: AssociationDto): Observable<any> {
     return this.httpClient.post<AssociationDto>(
       `${environment.api}association`,
       dto
     );
+  }
+
+  public update(dto: AssociationDto): Observable<any> {
+    console.log(`${environment.api}association/${dto.getId()}`);
+    return this.httpClient.put<AssociationDto>(
+      `${environment.api}association/${dto.getId()}`,
+      dto.association
+    );
+  }
+
+  public removeKeyword(keywordId: number): void {
+    const dto: any = {
+      associationId: this.getId(),
+      keywordId
+    };
+    const options: any = {
+      headers: new HttpHeaders(
+        { 'Content-Type': 'application/json' }
+      ),
+      body: dto
+    };
+
+    this.httpClient.delete(
+      `${environment.api}association`,
+      options
+    ).subscribe(() => true);
+  }
+
+  public removeCotisations(id: number, cotisations: number[]): void {
+    const options: any = {
+      headers: new HttpHeaders(
+        { 'Content-Type': 'application/json' }
+      ),
+      body: cotisations
+    };
+
+    this.httpClient.delete(
+      `${environment.api}association/cotisation/${id}`,
+      options
+    ).subscribe(() => true);
   }
 
   public fetchCities(zipOrName: string): Observable<any[]> {

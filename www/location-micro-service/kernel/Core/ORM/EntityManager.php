@@ -82,7 +82,7 @@ class EntityManager {
         AnnotationRegistry::loadAnnotationClass(Api::class);
         
         $this->entityPathes = [
-            join(DIRECTORY_SEPARATOR, [__DIR__, "..", "..", "Entities"])
+            join(DIRECTORY_SEPARATOR, [__DIR__, "..", "..", "..", "src", "Entities"])
         ];
         
         $this->dbConfiguration["driver"] = $_ENV["DB_DRIVER"];

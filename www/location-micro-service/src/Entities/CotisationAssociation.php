@@ -3,6 +3,7 @@ namespace Ctb\Entities;
 
 use Ctb\Repositories\CotisationAssociationRepository;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity
@@ -20,12 +21,23 @@ class CotisationAssociation {
      * @ORM\GeneratedValue
      * @ORM\Column(type="integer")
      * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
+     * 
      * @var integer
+     * 
      */
     private $id;
     
     /**
      * @ORM\Column(type="float")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      * 
      * @var float
      */
@@ -40,6 +52,11 @@ class CotisationAssociation {
     
     /**
      * @ORM\ManyToOne(targetEntity="AnneeCotisation")
+     * 
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
      * 
      * @var AnneeCotisation
      */

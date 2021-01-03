@@ -5,7 +5,12 @@
     mode="side"
     [(opened)]="isSidenavOpened"
   >
-    Here goes the menu
+      <mat-list role="list">
+        <mat-list-item role="listitem">
+          <mat-icon>list</mat-icon>
+          <span [routerLink]="['association']">Liste des Associations</span>
+        </mat-list-item>
+      </mat-list>
   </mat-sidenav>
 
   <!-- Content -->
@@ -25,10 +30,10 @@
       <span class="ctb-spacer"></span>
 
       <button mat-icon-button class="ctb-icon favorite-icon">
-        <mat-icon>favorite</mat-icon>
+        <mat-icon>list</mat-icon>
       </button>
       <button mat-icon-button class="ctb-icon">
-        <mat-icon>share</mat-icon>
+        <mat-icon>person_outline</mat-icon>
       </button>
 
     </mat-toolbar>

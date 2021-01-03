@@ -14,6 +14,7 @@ use IDea\Core\Annotations\Api;
 use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
 use IDea\Core\Config\Environment;
+use IDea\Core\Http\Cors\Cors;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Reflection\RouteCollector;
 use IDea\Core\Http\Response\Response;
@@ -52,6 +53,7 @@ final class Kernel
      * Initiate the Kernel class
      */
     private function __construct() {
+        
         new Environment(); // Load environment variables
 
         // Add Custom Annotations to the main Registry
@@ -59,13 +61,15 @@ final class Kernel
         AnnotationRegistry::loadAnnotationClass(AltoRoute::class);
         AnnotationRegistry::loadAnnotationClass(Body::class);
         
+
+
         
         // Load routes from Controllers
         $collector = new RouteCollector();
         
         $this->request = Request::create($collector->getRouter()); // Process Client HttpRequest
         
-
+        
     }
     
     /**
@@ -83,11 +87,19 @@ final class Kernel
             }
             self::$instance = new Kernel();
         }
+        
+        Cors::preflight();
+        Cors::security();
+        
         return self::$instance;
     }
     
     public function handleRequest(): ?Response {
-        return $this->request->handle();
+        try {
+            return $this->request->handle();
+        } catch (\IDea\Core\Http\Request\Exceptions\RouteNotFoundException $e) {
+            return $e->fallback();
+        }
     }
     
     public function getRequest(): Request {

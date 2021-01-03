@@ -23,6 +23,7 @@ final class AssociationDto implements TransformInterface
      * @return array
      */
     public function transform($dataset): array {
+        
         $dto = [];
         $datas = [];
         
@@ -37,7 +38,11 @@ final class AssociationDto implements TransformInterface
                         $getter = 'get' . $property;
                         if (is_object($data->$getter())) {
                             if ($this->isAnEntity(get_class($data->$getter()))) {
-                                $datas[$property] = $this->transform($data->$getter());
+                                if (!$this->isAPersistentCollection(get_class($data->$getter()))) {
+                                    $datas[$property] = $this->transform($data->$getter());
+                                } else {
+                                    $datas[$property] = $this->transform($data->$getter()->getValues());
+                                }
                             } else {
                                 $strategyClass = "\\IDea\\Core\Serializer\\Strategies\\" . get_class($data->$getter()) . 'Strategy';
                                 $strategy = new $strategyClass();
@@ -53,6 +58,7 @@ final class AssociationDto implements TransformInterface
                 $dto[] = $datas;
             }   
         } else {
+            
             // Not an array... single entity maybe
             $parsedClass = array_filter(
                 explode("\\",get_class($dataset)),
@@ -70,11 +76,16 @@ final class AssociationDto implements TransformInterface
             
             foreach ($annotations as $property => $annotation) {
                 if ($annotation !== null) {
+                    
                     if ($this->request->getMatchingRoute()->check($annotation)) {
                         $getter = 'get' . $property;
                         if (is_object($dataset->$getter())) {
                             if ($this->isAnEntity(get_class($dataset->$getter()))) {
-                                $datas[$property] = $this->transform($dataset->$getter());
+                                if (!$this->isAPersistentCollection(get_class($dataset->$getter()))) {
+                                    $datas[$property] = $this->transform($dataset->$getter());
+                                } else {
+                                    $datas[$property] = $this->transform($dataset->$getter()->getValues());
+                                }
                             } else {
                                 $strategyClass = "\\IDea\\Core\Serializer\\Strategies\\" . get_class($dataset->$getter()) . 'Strategy';
                                 $strategy = new $strategyClass();
@@ -100,7 +111,19 @@ final class AssociationDto implements TransformInterface
      * @return bool
      */
     private function isAnEntity(string $className): bool {
-        return strpos($className, 'DoctrineProxies') !== false || strpos($className, 'Entities') !== false;
+        return 
+            strpos($className, 'DoctrineProxies') !== false || 
+            strpos($className, 'Entities') !== false ||
+            strpos($className, 'PersistentCollection');
+    }
+    
+    /**
+     * Check if the class is a PersistentCollection Doctrine class
+     * @param string $className
+     * @return bool
+     */
+    private function isAPersistentCollection(string $className): bool {
+        return strpos($className, 'PersistentCollection');
     }
 }
 

@@ -4,6 +4,7 @@ namespace Ctb\Entities;
 
 use Ctb\Repositories\ContactRepository;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api;
 
 /**
  * @ORM\Entity(repositoryClass=ContactRepository::class)
@@ -15,46 +16,91 @@ class Contact
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $id;
 
     /**
      * @ORM\Column(type="string", length=75)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $nom;
 
     /**
      * @ORM\Column(type="string", length=75, nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $prenom;
 
     /**
      * @ORM\Column(type="string", length=150, nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $email;
 
     /**
      * @ORM\Column(type="string", length=20, nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $telephoneFixe;
 
     /**
      * @ORM\Column(type="string", length=20, nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $telephoneMobile;
 
     /**
      * @ORM\Column(type="string", length=60, nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $adresse1;
 
     /**
      * @ORM\Column(type="string", length=60, nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $adresse2;
 
     /**
      * @ORM\Column(type="string", length=150, nullable=true)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $siteWeb;
 
@@ -66,11 +112,21 @@ class Contact
 
     /**
      * @ORM\Column(type="string", length=5)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $codePostal;
     
     /**
      * @ORM\Column(type="string", length=75)
+     * 
+     * @Api(
+     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  methods={"GET", "POST"}
+     * )
      */
     private $ville;
 

@@ -15,6 +15,7 @@ use IDea\Core\Http\Request\Request;
 use Ctb\Repositories\DomaineRepository;
 use Ctb\Repositories\MotsClesRepository;
 use Ctb\Services\Dto\AssociationAddDto;
+use Ctb\Services\Dto\AssociationUpdDto;
 use IDea\Kernel;
 
 /**
@@ -48,6 +49,27 @@ class AssociationRepository extends EntityRepository
         return $results;
     }
     
+    /**
+     * Extract short list of Association
+     * @return array
+     */
+    public function list(string $sortOrder, int $pageIndex, int $pageSize): array {
+        $results = $this->findAll();
+        
+        $pager = [];
+        $start = $pageIndex * $pageSize;
+        $stop = $start + $pageSize;
+        
+        if (count($results)){
+            for ($i = $start; $i < $stop; $i++) {
+                $pager[] = $results[$i];
+            }
+        }
+        
+        
+        return $pager;
+    }
+    
     public function add(AssociationAddDto $dto): Association {
        
         $domaine = $dto->getDomaine();
@@ -74,6 +96,49 @@ class AssociationRepository extends EntityRepository
         
         $association->addContact($mainContact);
         $association->addContact($associationContact);
+        
+        foreach ($keywords as $keyword) {
+            if (!$keyword->getId()) {
+                $this->_em->persist($keyword);
+            }
+            
+            $keyword->addAssociation($association);
+            $association->addMotsCle($keyword);
+        }
+        
+        $this->_em->persist($association);
+        
+        // Cotisations persistence
+        foreach ($cotisations as $cotisation) {
+            $annee = $cotisation->getAnneeCotisation();
+            if (!$annee->getId()) {
+                $this->_em->persist($annee);
+            }
+            $this->_em->persist($cotisation);
+        }
+        
+        // Flush datas
+        $this->_em->flush();
+        
+        
+        return $association;
+    }
+    
+    public function update(AssociationUpdDto $dto): Association {
+        
+        $domaine = $dto->getDomaine();
+        
+        $association = $dto->getAssociation();
+
+        
+        $keywords = $dto->getKeywords();
+        
+        $cotisations = $dto->getCotisations();
+        
+        $association->setDomaine($domaine);
+        
+        $domaine->addAssociation($association);
+        
         
         foreach ($keywords as $keyword) {
             if (!$keyword->getId()) {

@@ -1,6 +1,7 @@
 <?php
 namespace IDea\Core\Http\Request;
 
+
 use IDea\Core\Http\Request\HttpQueryString;
 use IDea\Core\Http\Request\HttpPost;
 use IDea\Core\Http\Request\HttpBody;
@@ -8,6 +9,7 @@ use IDea\Core\Http\Response\Response;
 use IDea\Core\Factory\ClassFactory;
 use IDea\Core\Router\Router;
 use IDea\Core\Router\Route;
+
 /**
  * @name Request
  * @author IDea Factory (jean-luc.a@ideafactory.fr) - June 2020
@@ -58,6 +60,18 @@ class Request {
     private $requestMethod;
     
     /**
+     * URI called
+     * @var string
+     */
+    private $requestURI;
+    
+    /**
+     * Http Request origin (client requesting)
+     * @var string
+     */
+    private $requestOrigin;
+    
+    /**
      * Matching route from AltoRouter if ever
      * @var array | null
      */
@@ -72,7 +86,11 @@ class Request {
        $this->post = new HttpPost();
        $this->body = new HttpBody();
        
-       $this->requestMethod = $_SERVER["REQUEST_METHOD"];
+       $this->requestMethod = array_key_exists('REQUEST_METHOD', $_SERVER) ? $_SERVER["REQUEST_METHOD"] : 'GET';
+       
+       $this->requestURI = array_key_exists('REQUEST_URI', $_SERVER) ? urldecode($_SERVER["REQUEST_URI"]) : '/';
+       
+       $this->requestOrigin = array_key_exists('HTTP_ORIGIN', $_SERVER) ? urldecode($_SERVER["HTTP_ORIGIN"]) : '*';
        
        $this->router = $router;
     }
@@ -86,14 +104,18 @@ class Request {
         if (self::$request === null) {
             // Make Request class instanciation
             self::$request = new Request($router);
+            
+            
         }
         return self::$request;
     }
     
     public function handle(): ?Response {
-        $this->matchingRoute = $this->router->match();
+        $this->matchingRoute = $this->router->match($this->requestURI, $this->requestMethod);
         
         if ($this->matchingRoute) {
+            
+            
             $controllerName = $this->matchingRoute->controllerClass(); // Target found
             $controllerMethod = $this->matchingRoute->targetedMethod();
             $params = $this->matchingRoute->params(); // Params to pass to
@@ -124,7 +146,7 @@ class Request {
             
         }
         
-        throw new \Exception('No route were found !');
+        throw new Exceptions\RouteNotFoundException('No route were found !');
     }
     
     /**
@@ -137,6 +159,14 @@ class Request {
     
     public function getRequestMethod(): string {
         return $this->requestMethod;
+    }
+    
+    public function getRequestOrigin(): string {
+        return $this->requestOrigin;
+    }
+    
+    public function getRequestURI(): string {
+        return $this->requestURI;
     }
 }
 

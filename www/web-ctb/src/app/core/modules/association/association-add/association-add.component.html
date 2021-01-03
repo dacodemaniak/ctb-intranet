@@ -1,4 +1,4 @@
-<form [formGroup]="associationForm">
+<form [formGroup]="associationForm" *ngIf="associationForm">
   <mat-tab-group mat-align-tabs="start">
     <mat-tab label="Identité">
       <fieldset>
@@ -24,7 +24,7 @@
         <div class="row">
           <mat-form-field class="col m6 xs12" appearance="fill">
             <mat-label appRequiredField>Domaine</mat-label>
-            <mat-select formControlName="domaine">
+            <mat-select formControlName="domaine" [compareWith]="compareDomain">
               <mat-option *ngFor="let domaine of domaines" [value]="domaine">
                 [{{ domaine.getCode() }}] {{ domaine.getDomaine() }}
               </mat-option>
@@ -73,9 +73,9 @@
     <!-- Contacts -->
     <mat-tab label="Contacts">
       <div class="row">
-        <app-contact class="col m6 xs12" [contactForm]="mainContactForm"></app-contact>
+        <app-contact class="col m6 xs12" [contactForm]="mainContactForm" [(model)]="mainContact"></app-contact>
 
-        <app-contact class="col m6 xs12" [contactForm]="associationContactForm" [hidden]="isAssociationContactHidden"></app-contact>
+        <app-contact class="col m6 xs12" [contactForm]="associationContactForm"  [(model)]="associationContact" [hidden]="isAssociationContactHidden"></app-contact>
       </div>
 
       <div class="button-bar row">

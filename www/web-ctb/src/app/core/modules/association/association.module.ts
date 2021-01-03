@@ -1,3 +1,4 @@
+import { HelperModule } from './../../../shared/modules/helper/helper.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MaterialModule } from './../../../shared/ui/material/material.module';
 import { NgModule } from '@angular/core';
@@ -11,7 +12,10 @@ import { RequiredFieldDirective } from 'src/app/shared/directives/required-field
 import { CityComponent } from './components/city/city.component';
 import { KeywordsComponent } from './components/keywords/keywords.component';
 import { KeywordDirective } from './directives/keyword.directive';
+import { ContactUpdateComponent } from './components/contact/contact-update.component';
 import { ContactComponent } from './components/contact/contact.component';
+import { AssociationUpdComponent } from './association-upd/association-upd.component';
+import { AssociationContactListComponent } from './association-contact-list/association-contact-list.component';
 
 
 @NgModule({
@@ -23,14 +27,18 @@ import { ContactComponent } from './components/contact/contact.component';
     CityComponent,
     KeywordsComponent,
     KeywordDirective,
-    ContactComponent
+    ContactComponent,
+    ContactUpdateComponent,
+    AssociationUpdComponent,
+    AssociationContactListComponent
   ],
   imports: [
     CommonModule,
     AssociationRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
-    ContenteditableModule
+    ContenteditableModule,
+    HelperModule
   ]
 })
 export class AssociationModule { }

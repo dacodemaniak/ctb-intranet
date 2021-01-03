@@ -4,8 +4,10 @@ import { AssociationModel } from './../../../../shared/models/association-model'
 import { AssociationService } from './../../../../shared/services/association.service';
 import { environment } from './../../../../../environments/environment';
 import { Title } from '@angular/platform-browser';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Observable } from 'rxjs';
+import { MatPaginator } from '@angular/material/paginator';
+import { tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-association-list',
@@ -14,15 +16,19 @@ import { Observable } from 'rxjs';
 })
 export class AssociationListComponent implements OnInit {
 
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+
   public dataSource: AssocationDataSource;
   public displayedColumns: string[] = [
     'nom',
     'sigle',
     'domaine',
-    'dateCreation'
+    'dateCreation',
+    'action'
   ];
 
-  private navigationLinks: Map<string, Array<string>> = new Map<string, Array<string>>();
+  private navigationLinks: Map<string, Array<string>> = new Map();
+  private contextualMenu: Map<string, any> = new Map();
 
   constructor(
     private titleService: Title,
@@ -36,13 +42,46 @@ export class AssociationListComponent implements OnInit {
     this.dataSource = new AssocationDataSource(this.associationService);
     this.dataSource.loadAssociations();
 
-    this.navigationLinks.set('add', ['association', 'add']);
+    this.navigationLinks
+      .set('add', ['association', 'add']);
+
+    this.contextualMenu
+      .set('update', {label: 'Mettre à jour', path: ['association', 'update']})
+      .set('delete', {label: 'Supprimer', path: ['association', 'delete']})
+      .set('contact', {label: 'Voir les contacts', path: ['association', 'contact']});
   }
 
-  public navigateTo(target: string): void {
+  public ngAfterViewInit(): void {
+    this.paginator.page
+      .pipe(
+        tap(() => this.dataSource.loadAssociations('asc', this.paginator.pageIndex, this.paginator.pageSize))
+      ).subscribe();
+  }
+
+  /**
+   * Navigate to some routes with some params
+   */
+  public navigateTo(target: string, ...args): void {
+    let routeParams: any[] = [];
+
     if (this.navigationLinks.has(target)) {
-      this.router.navigate(this.navigationLinks.get(target));
+      routeParams = this.navigationLinks.get(target);
+      if (args) {
+        args.forEach((arg) => {
+          routeParams.push(arg);
+        });
+      }
+    } else {
+      if (this.contextualMenu.has(target)) {
+        routeParams = this.contextualMenu.get(target).path;
+        if (args) {
+          args.forEach((arg) => {
+            routeParams.push(arg);
+          });
+        }
+      }
     }
+    this.router.navigate(routeParams);
   }
 
 }

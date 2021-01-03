@@ -18,19 +18,19 @@ export class AssocationDataSource implements DataSource<AssociationModel> {
     private associationService: AssociationService
   ) {}
 
-  public connect(): Observable<AssociationModel[]> {
+  public connect(collectionViewer: CollectionViewer): Observable<AssociationModel[]> {
     return this.associationsSubject.asObservable();
   }
 
-  public disconnect(): void {
+  public disconnect(collectionViewer: CollectionViewer): void {
     this.associationsSubject.complete();
     this.loadingSubject.complete();
   }
 
-  public loadAssociations(): void {
+  public loadAssociations(sortDirection = 'asc', pageIndex = 0, pageSize = 5): void {
     this.loadingSubject.next(true);
 
-    this.associationService.all()
+    this.associationService.findAssociations(sortDirection, pageIndex, pageSize)
       .pipe(
         catchError(() => of([])),
         finalize(() => this.loadingSubject.next(false))

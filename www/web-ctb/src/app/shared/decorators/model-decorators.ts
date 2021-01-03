@@ -1,9 +1,12 @@
+import { Model } from './../models/model';
 import 'reflect-metadata';
 import { FormControl, Validators } from '@angular/forms';
 
 export const fields: Map<string, FormControl> = new Map<string, FormControl>();
 
 export const Field = (content?: any) => (target: any, propertyKey: string) => {
+  let placeholder: string;
+
   const control: FormControl = new FormControl();
   if (content) {
     if (content.hasOwnProperty('validators')) {
@@ -19,9 +22,11 @@ export const Field = (content?: any) => (target: any, propertyKey: string) => {
     if (content.hasOwnProperty('isDisabled') && content.isDisabled) {
       control.disable();
     }
+
+    placeholder = content.placeholder;
   }
 
-  const property: string = target.constructor.name + '-' + propertyKey;
+  const property: string = placeholder + '-' + propertyKey;
 
   fields.set(property, control);
 };

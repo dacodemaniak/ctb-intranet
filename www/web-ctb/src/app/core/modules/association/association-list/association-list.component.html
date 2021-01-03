@@ -34,13 +34,31 @@
       </mat-cell>
     </ng-container>
 
+    <ng-container matColumnDef="action">
+      <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
+            <button mat-menu-item (click)="navigateTo(menuOption.key, association.getId())">
+              <span>{{ menuOption.value.label }}</span>
+            </button>
+          </ng-container>
+        </mat-menu>
+      </mat-cell>
+    </ng-container>
+
     <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
 
     <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
   </mat-table>
 
   <mat-paginator
+    [length]="27"
     [pageSizeOptions]="[5, 10, 15, 20]"
+    [pageSize]="5"
     showFirstLastButtons
   >
   </mat-paginator>

@@ -15,6 +15,8 @@ use Ctb\Entities\Association;
 use Ctb\Services\Dto\AssociationDto;
 use Ctb\Services\Dto\AssociationAddDto;
 use IDea\Kernel;
+use Ctb\Entities\MotsCles;
+use Ctb\Services\Dto\AssociationUpdDto;
 
 class AssociationService {
     /**
@@ -25,7 +27,7 @@ class AssociationService {
     
     /**
      * Domaine repository (interface between physical database and our own logic)
-     * @var IDea\Repositories\DomaineRepository
+     * @var \Ctb\Repositories\DomaineRepository
      */
     private $repository;
     
@@ -56,13 +58,85 @@ class AssociationService {
         return $results;
     }
     
-    public function save(\IDea\Services\Dto\AssociationAddDto $dto): array {
+    /**
+     * Get Association list with few columns
+     * Deserialize results according Api annotations
+     * @return array
+     */
+    public function list(string $sortOrder, int $pageIndex, int $pageSize): array {
+        $results = $this->repository->list($sortOrder, $pageIndex, $pageSize);
+        
+        // Deserialize results according Api settings
+        if (count($results)) {
+            return $this->dto->transform($results);
+        }
+        
+        return $results;
+    }
+    
+    /**
+     * Get a complete Association from its "id"
+     * @param int $id
+     * @return array
+     */
+    public function byId(int $id): array {
+        $results = $this->repository->find($id);
+        
+        return $this->dto->transform($results);
+    }
+    
+    /**
+     * Removes a keyword instance from the Association keywords list
+     * 
+     * @return array
+     */
+    public function removeKeyword(\Ctb\Services\Dto\AssociationKeywordDto $dto): array {
+        
+        $association = $dto->getAssociation();
+        $keyword = $dto->getKeyword();
+        
+        if ($association && $keyword) {
+            $association->removeMotsCle($keyword);
+            EntityManager::getEntityManager()->getManager()->persist($association);
+            EntityManager::getEntityManager()->getManager()->flush();
+            return [
+                'content' => ['message' => 'Keyword was removed from Association keywords list'],
+                'status' => 200
+            ];
+        }
+        return [
+            'content' => ['message' => 'Association or Keyword was not found'],
+            'status' => 404
+        ];
+    }
+    
+    public function save(AssociationAddDto $dto): array {
         
         
         $results = $this->repository->add($dto);
         
         
         return $this->dto->transform($results);
+    }
+    
+    public function update(AssociationUpdDto $dto): array {
+        $results = $this->repository->update($dto);
+        
+        
+        return $this->dto->transform($results);
+    }
+    
+    public function removeCotisations(int $id, array $cotisations): void {
+        $association = $this->repository->find($id);
+        
+        foreach ($cotisations as $cotisation) {
+            $association->removeCotisation($cotisation);
+            $this->entityManager->remove($cotisation);
+        }
+        $this->entityManager->persist($association);
+        
+        $this->entityManager->flush();
+        
     }
 }
 

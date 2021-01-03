@@ -13,6 +13,11 @@ final class Router extends \AltoRouter {
     
     public function __construct() {
         parent::__construct();
+        
+        // Add accented match type
+        $this->addMatchTypes([
+            'aa' => '[0-9A-Za-zÀ-ÿ]++'
+        ]);
     }
     
     /**
@@ -41,6 +46,7 @@ final class Router extends \AltoRouter {
      * @return Route instance instead of array from AltoRoute
      */
     public function match($requestUrl = null, $requestMethod = null) {
+        
         $matchingRoute = parent::match($requestUrl, $requestMethod);
         
         if ($matchingRoute) {
