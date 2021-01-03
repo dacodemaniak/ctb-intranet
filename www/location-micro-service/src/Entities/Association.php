@@ -20,7 +20,7 @@ class Association
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"association_short_list", "association_find_byid", "association_add", "association_update"},
+     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "association_update"},
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -30,7 +30,7 @@ class Association
      * @ORM\Column(type="string", length=75)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_find_byid", "association_add", "association_update"},
+     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "association_update"},
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -40,7 +40,7 @@ class Association
      * @ORM\Column(type="string", length=25, nullable=true)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_find_byid", "association_add", "association_update"},
+     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "association_update"},
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -140,7 +140,7 @@ class Association
      * @ORM\Column(type="date")
      * 
      * @Api(
-     *  routes={"association_short_list", "association_add", "association_update"},
+     *  routes={"association_short_list", "association_list", "association_add", "association_update"},
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -191,7 +191,7 @@ class Association
      * @ORM\JoinColumn(nullable=false)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_find_byid", "association_add"},
+     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add"},
      *  methods={"GET", "POST"}
      * )
      */

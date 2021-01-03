@@ -49,6 +49,21 @@ class AssociationRepository extends EntityRepository
         return $results;
     }
     
+    /**
+     * Extract short list of Association
+     * @return array
+     */
+    public function list(string $sortOrder, int $pageIndex, int $pageSize): array {
+        $results = $this->findBy(
+            [],
+            ["nom" => $sortOrder],
+            $pageSize,
+            $pageIndex
+        );
+        
+        return $results;
+    }
+    
     public function add(AssociationAddDto $dto): Association {
        
         $domaine = $dto->getDomaine();
