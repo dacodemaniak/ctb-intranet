@@ -1,3 +1,59 @@
+### Version 1.0.1
+- Merge tag 'v-1.0.0' into devel
+- Add default value from model
+- Sets association columns width
+- Fix Console and fixtures classes
+- Update production environment
+- Update ModelDecorator
+- Remove console messages in decorator
+- Fix AssociationService after repackaging
+- Update Request URI management and route matchers
+- Update keyword front end management
+- Refactor PSR application and kernel
+- Add toast after association insertion
+- Remove src from kernel/Core/Http
+- Add Cors in Kernel
+- Update toast after insertion
+- Add resolver to add or update association
+- Update route and association resolver
+- Update AssociationDto for ById route
+- Retreive an Association by id
+- Load Association Contact Datas
+- Update initialization Association Model
+- Use of compareWith attribute for Domain selection
+- Retrieve keywords from Association Model
+- Add keyword id from backend
+- Refactor Cors checked at Kernel create
+- Update comment for TransformInterface
+- Add remove keyword for an Association
+- Manage keywords for association
+- Persist Association after keyword was removed
+- Fix getManager from EntityManager for removeKeyword method
+- Refactor Association service and model
+- Show 2 contactForms if Model are hydrated
+- Update Association Model and action
+- Add contextual menu
+- Change association update form
+- Return cotisation full data from api
+- Add contacts from Association api route
+- Add Association Contact List
+- Rename contact.component to contact-update
+- Update association module to contact update
+- Update route to contact list
+- Rename contact update selector
+- Restore contact add form
+- Contact update from api
+- Update contact frontend and service
+- Update cotisation fields management
+- Add helper module with split pipe
+- Refactor cotisation frontend deserialization
+- Api Update association
+- Update association entity annotation
+- Remove cotisations as association update
+- Create paginate association loader
+- Connect Association List to paginator
+- Update domaine Entity to get it from short_list
+
 ### Version 0.0.0
 - Initial Commit
 - Add Association and Poste entities scheme
