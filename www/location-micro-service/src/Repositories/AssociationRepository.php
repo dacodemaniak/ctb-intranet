@@ -54,14 +54,20 @@ class AssociationRepository extends EntityRepository
      * @return array
      */
     public function list(string $sortOrder, int $pageIndex, int $pageSize): array {
-        $results = $this->findBy(
-            [],
-            ["nom" => $sortOrder],
-            $pageSize,
-            $pageIndex
-        );
+        $results = $this->findAll();
         
-        return $results;
+        $pager = [];
+        $start = $pageIndex * $pageSize;
+        $stop = $start + $pageSize;
+        
+        if (count($results)){
+            for ($i = $start; $i < $stop; $i++) {
+                $pager[] = $results[$i];
+            }
+        }
+        
+        
+        return $pager;
     }
     
     public function add(AssociationAddDto $dto): Association {

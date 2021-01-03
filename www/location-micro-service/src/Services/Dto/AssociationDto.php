@@ -23,6 +23,7 @@ final class AssociationDto implements TransformInterface
      * @return array
      */
     public function transform($dataset): array {
+        
         $dto = [];
         $datas = [];
         
@@ -57,6 +58,7 @@ final class AssociationDto implements TransformInterface
                 $dto[] = $datas;
             }   
         } else {
+            
             // Not an array... single entity maybe
             $parsedClass = array_filter(
                 explode("\\",get_class($dataset)),
@@ -74,6 +76,7 @@ final class AssociationDto implements TransformInterface
             
             foreach ($annotations as $property => $annotation) {
                 if ($annotation !== null) {
+                    
                     if ($this->request->getMatchingRoute()->check($annotation)) {
                         $getter = 'get' . $property;
                         if (is_object($dataset->$getter())) {

@@ -59,7 +59,7 @@ final class Association  extends Controller {
         if ($results) {
             return new JsonResponse(
                 $results
-                );
+            );
         }
         
         return new JsonResponse(

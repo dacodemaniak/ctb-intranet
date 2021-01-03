@@ -163,6 +163,7 @@ final class Route {
         if ($annotation === null) {
             return false;
         }
+        
         return
             in_array($this->method, $annotation->methods) &&
             in_array($this->name, $annotation->routes);
