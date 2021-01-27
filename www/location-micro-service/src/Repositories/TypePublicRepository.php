@@ -3,8 +3,9 @@
 namespace Ctb\Repositories;
 
 use Ctb\Entities\TypePublic;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\ORM\EntityManagerInterface;
 
 /**
  * @method TypePublic|null find($id, $lockMode = null, $lockVersion = null)
@@ -12,11 +13,11 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method TypePublic[]    findAll()
  * @method TypePublic[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class TypePublicRepository extends ServiceEntityRepository
+class TypePublicRepository extends EntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
-        parent::__construct($registry, TypePublic::class);
+        parent::__construct($em, $class);
     }
 
     // /**

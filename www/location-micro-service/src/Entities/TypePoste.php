@@ -3,6 +3,8 @@
 namespace Ctb\Entities;
 
 use Ctb\Repositories\TypePosteRepository;
+use Ctb\Entities\Traits\ParametrableEntityTrait;
+
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -13,6 +15,8 @@ use Doctrine\ORM\Mapping as ORM;
  */
 class TypePoste
 {
+    use ParametrableEntityTrait;
+    
     /**
      * @ORM\Id()
      * @ORM\GeneratedValue()
@@ -20,10 +24,7 @@ class TypePoste
      */
     private $id;
 
-    /**
-     * @ORM\Column(type="string", length=150)
-     */
-    private $type;
+
 
     /**
      * @ORM\OneToMany(targetEntity=Poste::class, mappedBy="type")
@@ -38,18 +39,6 @@ class TypePoste
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getType(): ?string
-    {
-        return $this->type;
-    }
-
-    public function setType(string $type): self
-    {
-        $this->type = $type;
-
-        return $this;
     }
 
     /**

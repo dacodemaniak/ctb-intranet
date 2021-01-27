@@ -3,8 +3,9 @@
 namespace Ctb\Repository;
 
 use Ctb\Entities\ModeBenevolat;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\ORM\EntityManagerInterface;
 
 /**
  * @method ModeBenevolat|null find($id, $lockMode = null, $lockVersion = null)
@@ -12,11 +13,11 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method ModeBenevolat[]    findAll()
  * @method ModeBenevolat[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class ModeBenevolatRepository extends ServiceEntityRepository
+class ModeBenevolatRepository extends EntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
-        parent::__construct($registry, ModeBenevolat::class);
+        parent::__construct($em, $class);
     }
 
     // /**
