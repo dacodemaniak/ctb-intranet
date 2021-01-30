@@ -1,5 +1,5 @@
 import { AssociationUpdComponent } from './association-upd/association-upd.component';
-import { AssociationResolver } from './resolvers/association-resolver';
+import { AssociationResolver } from '../../../shared/resolvers/association-resolver';
 import { AssociationContactResolver } from './resolvers/association-contact-resolver';
 import { AssociationAddComponent } from './association-add/association-add.component';
 import { AssociationListComponent } from './association-list/association-list.component';
