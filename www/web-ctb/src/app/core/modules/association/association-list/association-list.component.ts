@@ -48,7 +48,8 @@ export class AssociationListComponent implements OnInit {
     this.contextualMenu
       .set('update', {label: 'Mettre à jour', path: ['association', 'update']})
       .set('delete', {label: 'Supprimer', path: ['association', 'delete']})
-      .set('contact', {label: 'Voir les contacts', path: ['association', 'contact']});
+      .set('contact', {label: 'Voir les contacts', path: ['association', 'contact']})
+      .set('addPoste', {label: 'Ajouter un poste', path: ['poste', 'add']});
   }
 
   public ngAfterViewInit(): void {
@@ -81,6 +82,7 @@ export class AssociationListComponent implements OnInit {
         }
       }
     }
+    console.log(`Navigate to ${routeParams}`);
     this.router.navigate(routeParams);
   }
 

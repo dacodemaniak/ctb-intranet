@@ -1,16 +1,21 @@
-import { AddPosteComponent } from './add-poste/add-poste.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
+import { ListComponent } from './list/list.component';
+import { AddPosteComponent } from './add-poste/add-poste.component';
 
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'add',
+    redirectTo: 'list',
     pathMatch: 'full'
   },
   {
-    path: 'add',
+    path: 'list/:id',
+    component: ListComponent
+  },
+  {
+    path: 'add/:id',
     component: AddPosteComponent,
   },
 ];
