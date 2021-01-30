@@ -25,11 +25,26 @@ class DomaineRepository extends EntityRepository
      */
     private $request;
     
+    /**
+     * Current class
+     * @var string
+     */
+    private $class;
+    
+    /**
+     * Query table Alias
+     * @var string
+     */
+    private $alias;
+    
     public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
         parent::__construct($em, $class);
         
         $this->request = Kernel::create()->getRequest();
+        
+        $this->class = Domaine::class;
+        $this->alias = 'd';
     }
     
     /**
@@ -37,7 +52,7 @@ class DomaineRepository extends EntityRepository
      * @return array
      */
     public function all(): array {
-        $query = $this->domaineQuery()->getQuery();
+        $query = $this->setQuery()->getQuery();
         
         try {
             return $query->execute();
@@ -52,7 +67,7 @@ class DomaineRepository extends EntityRepository
      * @return array
      */
     public function fromName(string $partial): array {
-        $queryBuilder = $this->domaineQuery()
+        $queryBuilder = $this->setQuery()
         ->where('d.domaine LIKE :partial')
         ->setParameter('partial', '%' . $partial . '%')
         ->setFirstResult(0)
@@ -73,7 +88,7 @@ class DomaineRepository extends EntityRepository
      * @return array
      */
     public function fromCode(string $partial): array {
-        $queryBuilder = $this->domaineQuery()
+        $queryBuilder = $this->setQuery()
         ->where('d.code = :partial')
         ->setParameter('partial', $partial);
         
@@ -90,24 +105,24 @@ class DomaineRepository extends EntityRepository
      * Sets the query prototype to return name and zipCode
      * @return QueryBuilder
      */
-    private function domaineQuery(): QueryBuilder {
-        $queryBuilder = $this->_em->createQueryBuilder('d');
+    private function setQuery(): QueryBuilder {
+        $queryBuilder = $this->_em->createQueryBuilder($this->alias);
         
         // Read API annotations
-        $apiReader = new ApiReader(Domaine::class);
+        $apiReader = new ApiReader($this->class);
         $annotations = $apiReader->read()->getPropertyAnnotations();
         
         // Create the select string from annotations
         foreach ($annotations as $property => $annotation) {
             if ($annotation !== null) {
                 if ($this->request->getMatchingRoute()->check($annotation)) {
-                    $queryBuilder->addSelect('d.' . $property);
+                    $queryBuilder->addSelect($this->alias . '.' . $property);
                 }
             }
         }
         $queryBuilder
-            ->from(Domaine::class, 'd')
-            ->orderBy('d.code');
+            ->from($this->class, $this->alias)
+            ->orderBy($this->alias . '.code');
 
         
         return $queryBuilder;
