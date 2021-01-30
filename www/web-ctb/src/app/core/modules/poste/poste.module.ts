@@ -11,12 +11,14 @@ import { AddPosteComponent } from './add-poste/add-poste.component';
 
 import { HelperModule } from './../../../shared/modules/helper/helper.module';
 import { ListComponent } from './list/list.component';
+import { AssociationPanelComponent } from './components/association-panel/association-panel.component';
 
 
 @NgModule({
   declarations: [
     AddPosteComponent,
-    ListComponent
+    ListComponent,
+    AssociationPanelComponent
   ],
   imports: [
     CommonModule,

@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { ListComponent } from './list/list.component';
 import { AddPosteComponent } from './add-poste/add-poste.component';
+import { AssociationResolver } from './../../../shared/resolvers/association-resolver';
 
 const routes: Routes = [
   {
@@ -12,7 +13,10 @@ const routes: Routes = [
   },
   {
     path: 'list/:id',
-    component: ListComponent
+    component: ListComponent,
+    resolve: {
+      association: AssociationResolver
+    }
   },
   {
     path: 'add/:id',
