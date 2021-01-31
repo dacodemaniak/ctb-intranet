@@ -18,29 +18,28 @@ final class TypePosteFixture extends DataFixture {
     }
     
     public function loadData(): array {
+        echo 'Loading data from Fixture';
         $entity = new TypePoste();
-        $entity
-            ->setCode("001")
-            ->setLibelle("Visites, Accompagnement");
+        $entity->setCode('001');
+        $entity->setLibelle('Visites, Accompagnement');
+        $this->service->save($entity);
+
+        
+        $entity = new TypePoste();
+        $entity->setCode("002");
+        $entity->setLibelle("Accueil, Permanences");
         $this->service->save($entity);
         
         $entity = new TypePoste();
-        $entity
-            ->setCode("002")
-            ->setLibelle("Accueil, Permanences");
-        $this->service->save($entity);
-        
-        $entity = new TypePoste();
-        $entity
-            ->setCode("003")
-            ->setLibelle("Administration, Comptabilité");
+        $entity->setCode("003");
+        $entity->setLibelle("Administration, Comptabilité");
         $this->service->save($entity);
 
         $entity = new TypePoste();
-        $entity
-            ->setCode("004")
-            ->setLibelle("Animation");
+        $entity->setCode("004");
+        $entity->setLibelle("Animation");
         $this->service->save($entity);
+        
         
         if (!$this->noCommit) {
             $this->service->commit();
@@ -50,7 +49,7 @@ final class TypePosteFixture extends DataFixture {
         }
         
         return [
-            ['Domaine datas was updated', 'colored'],
+            ['Datas was updated', 'colored'],
             $info
         ];
     }
