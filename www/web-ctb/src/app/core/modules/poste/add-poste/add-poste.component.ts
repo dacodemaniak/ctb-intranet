@@ -61,8 +61,8 @@ export class AddPosteComponent implements OnInit {
     });
   }
 
-  public getTypesPoste(): Observable<TypePosteModel[]> {
-    return this.typePosteService.all();
+  public validate(): void {
+    console.log(`${JSON.stringify(this.posteForm.value)}`);
   }
 
   public toggleTypePermis(): void {

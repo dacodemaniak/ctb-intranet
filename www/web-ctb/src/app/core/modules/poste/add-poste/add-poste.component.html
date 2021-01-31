@@ -28,25 +28,39 @@
   </div>
 
   <div class="row">
-    <div class="col m6 xs-12">
+    <div class="col m4 xs-12">
       <mat-label appRequiredField>Tranches d'âge</mat-label>
       <mat-selection-list formControlName="tranches" class="col m6 xs12">
-        <mat-list-option *ngFor="let tranche of tranchesAge" [value]="tranche.getId()">
+        <mat-list-option *ngFor="let tranche of tranchesAge" [value]="tranche">
           [{{ tranche.getCode() }}] {{ tranche.getLibelle() }}
         </mat-list-option>
       </mat-selection-list>
     </div>
 
-    <div class="col m6 xs-12">
+    <div class="col m4 xs-12">
       <mat-label appRequiredField>Type de public</mat-label>
       <mat-selection-list formControlName="publics" class="col m6 xs12">
-        <mat-list-option *ngFor="let public of typesPublic" [value]="public.getId()">
+        <mat-list-option *ngFor="let public of typesPublic" [value]="public">
           [{{ public.getCode() }}] {{ public.getLibelle() }}
         </mat-list-option>
       </mat-selection-list>
     </div>
-  </div>
 
+    <div class="col m4 xs12">
+      <mat-label appRequiredField>Genre</mat-label>
+      <mat-radio-group formControlName="sexe" class="col-direction">
+        <mat-radio-button class="radio-button" [value]=0>
+          Sans distinction
+        </mat-radio-button>
+        <mat-radio-button class="radio-button" [value]=1>
+          Féminin
+        </mat-radio-button>
+        <mat-radio-button class="radio-button" [value]=2>
+          Masculin
+        </mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
 
   <div class="row">
     <mat-slide-toggle formControlName="contactPublic" class="col m4 xs12">
@@ -110,5 +124,9 @@
       <textarea matInput formControlName="accesTransport"></textarea>
       <mat-hint align="start">Transports en commun, ...</mat-hint>
     </mat-form-field>
+  </div>
+
+  <div class="validate">
+    <button mat-raised-button color="primary" [disabled]="posteForm.invalid" (click)="validate()">Valider</button>
   </div>
 </form>
