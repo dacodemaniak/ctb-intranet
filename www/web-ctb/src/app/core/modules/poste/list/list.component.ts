@@ -1,6 +1,9 @@
+import { AssociationPosteService } from './../../../../shared/services/association-poste.service';
+import { Title } from '@angular/platform-browser';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AssociationModel } from './../../../../shared/models/association-model';
+import { environment } from './../../../../../environments/environment';
 
 @Component({
   selector: 'app-list',
@@ -12,14 +15,16 @@ export class ListComponent implements OnInit {
   public associationModel: AssociationModel;
 
   constructor(
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private titleService: Title,
+    private associationPosteService: AssociationPosteService
   ) { }
 
   ngOnInit(): void {
     this.route.data
       .subscribe((data: { association: AssociationModel}) => {
         this.associationModel = data.association;
-        console.log(`Association was resolved : ${this.associationModel.getNom()}`)
+        this.titleService.setTitle(`${this.associationModel.getNom()} - Liste des Postes - ${environment.appTitle}`);
       });
   }
 
