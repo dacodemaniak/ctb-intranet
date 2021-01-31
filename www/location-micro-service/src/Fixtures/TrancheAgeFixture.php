@@ -19,10 +19,12 @@ final class TrancheAgeFixture extends DataFixture {
     
     public function loadData(): array {
         $entity = new TrancheAge();
+        
         $entity
-            ->setCode("001")
-            ->setLibelle("Moins de 25 ans")
-            ->setTrancheInferieure(0)
+            ->setCode("001");
+
+        $entity->setLibelle("Moins de 25 ans");
+        $entity->setTrancheInferieure(0)
             ->setTrancheSuperieure(25);
         $this->service->save($entity);
         
