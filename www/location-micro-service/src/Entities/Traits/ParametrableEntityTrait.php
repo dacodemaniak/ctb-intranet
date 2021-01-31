@@ -11,7 +11,7 @@ trait ParametrableEntityTrait {
      * @var string
      * 
      * @Api(
-     *  routes={"all_type_poste", "all_tranche_age"},
+     *  routes={"all_type_poste", "all_tranche_age", "all_typepublic_age"},
      *  methods={"GET"}
      * )
      */
@@ -23,7 +23,7 @@ trait ParametrableEntityTrait {
      * @var string
      * 
      * @Api(
-     *  routes={"all_type_poste", "all_tranche_age"},
+     *  routes={"all_type_poste", "all_tranche_age", "all_typepublic_age"},
      *  methods={"GET"}
      * )
      */
