@@ -1,7 +1,8 @@
+import { TypePublicService } from './../../../../shared/services/type-public.service';
+import { TypePublicModel } from './../../../../shared/models/type-public-model';
 import { TrancheAgeModel } from './../../../../shared/models/tranche-age-model';
 import { TrancheAgeService } from './../../../../shared/services/tranche-age-service';
 import { TypePosteService } from './../../../../shared/services/type-poste.service';
-
 import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { PosteModel } from './../../../../shared/models/poste-model';
 import { Component, OnInit } from '@angular/core';
@@ -18,12 +19,15 @@ export class AddPosteComponent implements OnInit {
   public posteForm: FormGroup;
   public typesPoste: TypePosteModel[];
   public tranchesAge: TrancheAgeModel[];
+  public typesPublic: TypePublicModel[];
+
   private model: PosteModel;
 
   constructor(
     private formBuilder: FormBuilder,
     private typePosteService: TypePosteService,
-    private trancheAgeService: TrancheAgeService
+    private trancheAgeService: TrancheAgeService,
+    private typePublicService: TypePublicService
   ) { }
 
   public get c(): any {
@@ -41,6 +45,10 @@ export class AddPosteComponent implements OnInit {
 
     this.trancheAgeService.all().subscribe((tranchesAge: TrancheAgeModel[]) => {
       this.tranchesAge = tranchesAge;
+    });
+
+    this.typePublicService.all().subscribe((typesPublic: TypePublicModel[]) => {
+      this.typesPublic = typesPublic;
     });
 
     fields.forEach((control: FormControl, name: string) => {
