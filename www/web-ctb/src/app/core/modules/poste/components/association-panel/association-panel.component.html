@@ -1,3 +1,13 @@
+<mat-toolbar>
+  <span>Actions</span>
+
+  <span class="ctb-spacer"></span>
+
+  <button mat-icon-button class="add-icon ctb-icon" (click)="goToAdd()">
+    <mat-icon >add_circle</mat-icon>
+  </button>
+</mat-toolbar>
+
 <mat-accordion [ngClass]="{'headers-align': true}">
   <mat-expansion-panel>
     <mat-expansion-panel-header>

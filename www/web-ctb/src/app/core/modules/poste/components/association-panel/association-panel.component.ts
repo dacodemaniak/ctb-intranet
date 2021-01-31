@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AssociationModel } from './../../../../../shared/models/association-model';
 
 @Component({
@@ -9,9 +10,17 @@ import { AssociationModel } from './../../../../../shared/models/association-mod
 export class AssociationPanelComponent implements OnInit {
   @Input() public association: AssociationModel;
 
-  constructor() { }
+  constructor(
+    private router: Router,
+  ) { }
 
   ngOnInit(): void {
+  }
+
+  public goToAdd(): void {
+    this.router.navigate(['poste', 'add', this.association.getId()]).then((result) => {
+      console.log(result ? 'Let me go to add' : 'breaking bad');
+    });
   }
 
 }
