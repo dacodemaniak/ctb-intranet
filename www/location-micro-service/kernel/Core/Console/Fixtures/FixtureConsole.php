@@ -58,6 +58,7 @@ class FixtureConsole extends Console {
                 $this->runnableInstance->setImportFilename($arg->value());
             }
         }
+        
         $result = $this->runnableInstance->loadData();
         
         InOut::info($result);
@@ -96,7 +97,7 @@ class FixtureConsole extends Console {
             ['About to process', 'normal'],
             [$this->runnableClassName, 'colored']
         ]);
-        if (count($this->args)) {
+        if (is_array($this->args) && count($this->args)) {
             foreach ($this->args as $arg) {
                 if ($arg instanceof DryRun) {
                     InOut::info([

@@ -124,6 +124,7 @@ abstract class Console {
      * @return self
      */
     private function parseArgs() {
+        $this->args = [];
         if ($this->argsNumber > 1) {
             for ($i = 2; $i < count($_SERVER['argv']); $i++) {
                 if (ArgsHelper::isAnArg($_SERVER['argv'][$i])) {
