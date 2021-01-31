@@ -7,7 +7,9 @@ export class TypePosteModel extends ParametreModel implements Model<TypePosteMod
   private postes: PosteModel[];
 
   deserialize(data: any): TypePosteModel {
-    throw new Error('Method not implemented.');
+    Object.assign(this, data);
+
+    return this;
   }
 
 }

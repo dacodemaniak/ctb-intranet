@@ -1,7 +1,13 @@
+import { TrancheAgeModel } from './../../../../shared/models/tranche-age-model';
+import { TrancheAgeService } from './../../../../shared/services/tranche-age-service';
+import { TypePosteService } from './../../../../shared/services/type-poste.service';
+
+import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { PosteModel } from './../../../../shared/models/poste-model';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, FormControl, AbstractControl, Validators } from '@angular/forms';
 import { fields } from './../../../../shared/decorators/model-decorators';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-add-poste',
@@ -10,11 +16,14 @@ import { fields } from './../../../../shared/decorators/model-decorators';
 })
 export class AddPosteComponent implements OnInit {
   public posteForm: FormGroup;
-
+  public typesPoste: TypePosteModel[];
+  public tranchesAge: TrancheAgeModel[];
   private model: PosteModel;
 
   constructor(
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private typePosteService: TypePosteService,
+    private trancheAgeService: TrancheAgeService
   ) { }
 
   public get c(): any {
@@ -26,6 +35,14 @@ export class AddPosteComponent implements OnInit {
 
     this.model = new PosteModel();
 
+    this.typePosteService.all().subscribe((typesPostes: TypePosteModel[]) => {
+      this.typesPoste = typesPostes;
+    });
+
+    this.trancheAgeService.all().subscribe((tranchesAge: TrancheAgeModel[]) => {
+      this.tranchesAge = tranchesAge;
+    });
+
     fields.forEach((control: FormControl, name: string) => {
       if (name.startsWith('PosteModel')) {
         name = name.split('-')[1];
@@ -34,6 +51,10 @@ export class AddPosteComponent implements OnInit {
         this.posteForm.addControl(name, control);
       }
     });
+  }
+
+  public getTypesPoste(): Observable<TypePosteModel[]> {
+    return this.typePosteService.all();
   }
 
   public toggleTypePermis(): void {

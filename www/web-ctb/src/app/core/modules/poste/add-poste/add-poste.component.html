@@ -16,6 +16,29 @@
   </div>
 
   <div class="row">
+    <mat-form-field class="col m12" appearance="fill">
+      <mat-label appRequiredField>Type de Poste</mat-label>
+      <mat-select formControlName="type">
+        <mat-option *ngFor="let type of typesPoste" [value]="type.getId()">
+          [{{ type.getCode() }}] {{ type.getLibelle() }}
+        </mat-option>
+      </mat-select>
+      <mat-hint align="start">Sélectionnez le type de poste</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-label appRequiredField>Tranches d'âge</mat-label>
+    <mat-selection-list formControlName="tranches" class="col m6 xs12">
+      <mat-list-option *ngFor="let tranche of tranchesAge" [value]="tranche.getId()">
+        [{{ tranche.getCode() }}] {{ tranche.getLibelle() }}
+      </mat-list-option>
+    </mat-selection-list>
+    <mat-hint align="start">Sélectionnez le type de poste</mat-hint>
+  </div>
+
+
+  <div class="row">
     <mat-slide-toggle formControlName="contactPublic" class="col m4 xs12">
       Poste au contact du public
     </mat-slide-toggle>

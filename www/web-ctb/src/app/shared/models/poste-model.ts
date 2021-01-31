@@ -94,6 +94,12 @@ export class PosteModel implements Model<PosteModel> {
    * Tranches d'âge
    * @todo Move any to TrancheAgeModel
    */
+  @Field({
+    placeholder: 'PosteModel',
+    validators: [
+      'required'
+    ]
+  })
   private tranches: any[];
 
   /**
