@@ -1,1 +1,81 @@
-<p>add-poste works!</p>
+<form [formGroup]="posteForm" *ngIf="posteForm">
+  <div class="row">
+    <mat-form-field class="col m12">
+      <mat-label>Objet</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+      <mat-hint align="start">Objet</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-form-field class="col m12">
+      <mat-label>Nombre de postes</mat-label>
+      <input type="number" min="1" matInput formControlName="nbPoste">
+      <mat-hint align="start">Nombre de postes proposés</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-slide-toggle formControlName="contactPublic" class="col m4 xs12">
+      Poste au contact du public
+    </mat-slide-toggle>
+    <mat-slide-toggle formControlName="competenceProSouhaitee" class="col m4 xs12">
+      Nécessite des compétences professionnelles particulières
+    </mat-slide-toggle>
+    <mat-slide-toggle formControlName="formationAssuree" class="col m4 xs12">
+      Formation assurée
+    </mat-slide-toggle>
+  </div>
+
+  <div class="row">
+    <mat-slide-toggle formControlName="vehiculePersonnel" class="col m6 xs12">
+      Nécessite un véhicule personnel
+    </mat-slide-toggle>
+    <mat-slide-toggle formControlName="fraisRembourses" class="col m6 xs12">
+      Frais remboursés
+    </mat-slide-toggle>
+  </div>
+
+  <div class="row">
+    <mat-slide-toggle formControlName="permisConduire" class="col m2 xs6" (change)="toggleTypePermis()">
+      Nécessite un permis de conduire
+    </mat-slide-toggle>
+    <mat-radio-group
+      formControlName="typePermis"
+      class="col m8 xs6 col-direction"
+    >
+      <mat-radio-button
+        class="radio-button"
+        [value]=0
+      >
+        Permis B
+      </mat-radio-button>
+      <mat-radio-button
+      class="radio-button"
+      [value]=1
+    >
+      Permis C
+    </mat-radio-button>
+    <mat-radio-button
+    class="radio-button"
+    [value]=2
+  >
+    Permis D
+  </mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <div class="row">
+    <mat-form-field class="col m6 xs12">
+      <mat-label>Planning</mat-label>
+      <textarea matInput formControlName="planning"></textarea>
+      <mat-hint align="start">Jours, horaires</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field class="col m6 xs12">
+      <mat-label>Transports</mat-label>
+      <textarea matInput formControlName="accesTransport"></textarea>
+      <mat-hint align="start">Transports en commun, ...</mat-hint>
+    </mat-form-field>
+  </div>
+</form>

@@ -1,20 +1,73 @@
+import { TypePosteModel } from './type-poste-model';
 import { AssociationModel } from "./association-model";
 import { Model } from "./model";
+import { Field } from './../decorators/model-decorators';
 
 export class PosteModel implements Model<PosteModel> {
 
   private id?: number;
+  @Field({
+    placeholder: 'PosteModel',
+    validators: [
+      'required'
+    ]
+  })
   private description: string;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private contactPublic: boolean;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private sexe: number;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private competenceProSouhaitee: boolean;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private permisConduire: boolean;
+
+  @Field({
+    placeholder: 'PosteModel',
+    isDisabled: true
+  })
   private typePermis: number;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private nbPoste: number;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private formationAssuree: boolean;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private vehiculePersonnel: boolean;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private fraisRembourses: boolean;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private planning: string;
+
+  @Field({
+    placeholder: 'PosteModel'
+  })
   private accesTransport: string;
 
   private association: AssociationModel;
@@ -29,7 +82,13 @@ export class PosteModel implements Model<PosteModel> {
    * Type de poste
    * @todo Move any to TypePosteModel
    */
-  private type: any;
+  @Field({
+    placeholder: 'PosteModel',
+    validators: [
+      'required'
+    ]
+  })
+  private type: TypePosteModel;
 
   /**
    * Tranches d'âge
@@ -43,105 +102,120 @@ export class PosteModel implements Model<PosteModel> {
    */
   private publics: any[];
 
-    public getId(): number {
-        return this.id;
-    }
+  public constructor() {
+    this.description = '';
+    this.contactPublic = false;
+    this.sexe = 0; // 0 means All
+    this.competenceProSouhaitee = false;
+    this.permisConduire = false;
+    this.typePermis = 0; // 0 means B
+    this.nbPoste = 1;
+    this.formationAssuree = false;
+    this.vehiculePersonnel = false;
+    this.fraisRembourses = false;
+    this.planning = '';
+    this.accesTransport = '';
+  }
 
-    public getDescription(): string {
-        return this.description;
-    }
+  public getId(): number {
+    return this.id;
+  }
 
-    public setDescription(description: string): void {
-        this.description = description;
-    }
+  public getDescription(): string {
+    return this.description;
+  }
 
-    public isContactPublic(): boolean {
-        return this.contactPublic;
-    }
+  public setDescription(description: string): void {
+    this.description = description;
+  }
 
-    public setContactPublic(contactPublic: boolean): void {
-        this.contactPublic = contactPublic;
-    }
+  public isContactPublic(): boolean {
+    return this.contactPublic;
+  }
 
-    public getSexe(): number {
-        return this.sexe;
-    }
+  public setContactPublic(contactPublic: boolean): void {
+    this.contactPublic = contactPublic;
+  }
 
-    public setSexe(sexe: number): void {
-        this.sexe = sexe;
-    }
+  public getSexe(): number {
+    return this.sexe;
+  }
 
-    public isCompetenceProSouhaitee(): boolean {
-        return this.competenceProSouhaitee;
-    }
+  public setSexe(sexe: number): void {
+    this.sexe = sexe;
+  }
 
-    public setCompetenceProSouhaitee(competenceProSouhaitee: boolean): void {
-        this.competenceProSouhaitee = competenceProSouhaitee;
-    }
+  public isCompetenceProSouhaitee(): boolean {
+    return this.competenceProSouhaitee;
+  }
 
-    public isPermisConduire(): boolean {
-        return this.permisConduire;
-    }
+  public setCompetenceProSouhaitee(competenceProSouhaitee: boolean): void {
+    this.competenceProSouhaitee = competenceProSouhaitee;
+  }
 
-    public setPermisConduire(permisConduire: boolean): void {
-        this.permisConduire = permisConduire;
-    }
+  public isPermisConduire(): boolean {
+    return this.permisConduire;
+  }
 
-    public getTypePermis(): number {
-        return this.typePermis;
-    }
+  public setPermisConduire(permisConduire: boolean): void {
+    this.permisConduire = permisConduire;
+  }
 
-    public setTypePermis(typePermis: number): void {
-        this.typePermis = typePermis;
-    }
+  public getTypePermis(): number {
+    return this.typePermis;
+  }
 
-    public getNbPoste(): number {
-        return this.nbPoste;
-    }
+  public setTypePermis(typePermis: number): void {
+    this.typePermis = typePermis;
+  }
 
-    public setNbPoste(nbPoste: number): void {
-        this.nbPoste = nbPoste;
-    }
+  public getNbPoste(): number {
+    return this.nbPoste;
+  }
 
-    public isFormationAssuree(): boolean {
-        return this.formationAssuree;
-    }
+  public setNbPoste(nbPoste: number): void {
+    this.nbPoste = nbPoste;
+  }
 
-    public setFormationAssuree(formationAssuree: boolean): void {
-        this.formationAssuree = formationAssuree;
-    }
+  public isFormationAssuree(): boolean {
+    return this.formationAssuree;
+  }
 
-    public isVehiculePersonnel(): boolean {
-        return this.vehiculePersonnel;
-    }
+  public setFormationAssuree(formationAssuree: boolean): void {
+    this.formationAssuree = formationAssuree;
+  }
 
-    public setVehiculePersonnel(vehiculePersonnel: boolean): void {
-        this.vehiculePersonnel = vehiculePersonnel;
-    }
+  public isVehiculePersonnel(): boolean {
+    return this.vehiculePersonnel;
+  }
 
-    public isFraisRembourses(): boolean {
-        return this.fraisRembourses;
-    }
+  public setVehiculePersonnel(vehiculePersonnel: boolean): void {
+    this.vehiculePersonnel = vehiculePersonnel;
+  }
 
-    public setFraisRembourses(fraisRembourses: boolean): void {
-        this.fraisRembourses = fraisRembourses;
-    }
+  public isFraisRembourses(): boolean {
+    return this.fraisRembourses;
+  }
 
-    public getPlanning(): string {
-        return this.planning;
-    }
+  public setFraisRembourses(fraisRembourses: boolean): void {
+    this.fraisRembourses = fraisRembourses;
+  }
 
-    public setPlanning(planning: string): void {
-        this.planning = planning;
-    }
+  public getPlanning(): string {
+    return this.planning;
+  }
 
-    public getAccesTransport(): string {
-        return this.accesTransport;
-    }
+  public setPlanning(planning: string): void {
+    this.planning = planning;
+  }
 
-    public setAccesTransport(accesTransport: string): void {
-        this.accesTransport = accesTransport;
-    }
+  public getAccesTransport(): string {
+    return this.accesTransport;
+  }
+
+  public setAccesTransport(accesTransport: string): void {
+    this.accesTransport = accesTransport;
+  }
 
 
 
