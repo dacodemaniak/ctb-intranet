@@ -38,6 +38,7 @@ class TypePoste
     public function __construct()
     {
         $this->postes = new ArrayCollection();
+        $this->isActive = true;
     }
 
     public function getId(): ?int
