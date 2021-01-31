@@ -19,7 +19,7 @@
     <mat-form-field class="col m12" appearance="fill">
       <mat-label appRequiredField>Type de Poste</mat-label>
       <mat-select formControlName="type">
-        <mat-option *ngFor="let type of typesPoste" [value]="type.getId()">
+        <mat-option *ngFor="let type of typesPoste" [value]="type">
           [{{ type.getCode() }}] {{ type.getLibelle() }}
         </mat-option>
       </mat-select>

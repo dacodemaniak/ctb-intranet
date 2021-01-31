@@ -1,3 +1,4 @@
+import { AddPosteDto } from './../helpers/add-poste-dto';
 import { TypePublicService } from './../../../../shared/services/type-public.service';
 import { TypePublicModel } from './../../../../shared/models/type-public-model';
 import { TrancheAgeModel } from './../../../../shared/models/tranche-age-model';
@@ -5,10 +6,13 @@ import { TrancheAgeService } from './../../../../shared/services/tranche-age-ser
 import { TypePosteService } from './../../../../shared/services/type-poste.service';
 import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { PosteModel } from './../../../../shared/models/poste-model';
+import { PosteService } from './../../../../shared/services/poste.service';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, FormControl, AbstractControl, Validators } from '@angular/forms';
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { Observable } from 'rxjs';
+import { AssociationModel } from './../../../../shared/models/association-model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-add-poste',
@@ -21,13 +25,17 @@ export class AddPosteComponent implements OnInit {
   public tranchesAge: TrancheAgeModel[];
   public typesPublic: TypePublicModel[];
 
+  public associationModel: AssociationModel;
+
   private model: PosteModel;
 
   constructor(
     private formBuilder: FormBuilder,
     private typePosteService: TypePosteService,
     private trancheAgeService: TrancheAgeService,
-    private typePublicService: TypePublicService
+    private typePublicService: TypePublicService,
+    private posteService: PosteService,
+    private route: ActivatedRoute,
   ) { }
 
   public get c(): any {
@@ -59,10 +67,22 @@ export class AddPosteComponent implements OnInit {
         this.posteForm.addControl(name, control);
       }
     });
+
+    this.route.data
+      .subscribe((data: { association: AssociationModel}) => {
+        this.associationModel = data.association;
+      });
   }
 
   public validate(): void {
     console.log(`${JSON.stringify(this.posteForm.value)}`);
+    const dto: AddPosteDto = new AddPosteDto(this.posteForm)
+      .addPoste()
+      .addAssociation(this.associationModel)
+      .addType()
+      .addTranchesAge()
+      .addTypePublic();
+    this.posteService.save(dto).subscribe();
   }
 
   public toggleTypePermis(): void {

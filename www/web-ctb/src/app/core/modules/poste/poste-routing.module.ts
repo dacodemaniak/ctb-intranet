@@ -21,6 +21,9 @@ const routes: Routes = [
   {
     path: 'add/:id',
     component: AddPosteComponent,
+    resolve: {
+      association: AssociationResolver
+    }
   },
 ];
 

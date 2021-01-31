@@ -1,7 +1,7 @@
 import { Cotisation } from './../../../../../shared/models/cotisation';
 import { KeywordModel } from './../../../../../shared/models/keyword-model';
-import { AssociationModel } from 'src/app/shared/models/association-model';
-import { ContactModel } from 'src/app/shared/models/contact-model';
+import { AssociationModel } from './../../../../../shared/models/association-model';
+import { ContactModel } from './../../../../../shared/models/contact-model';
 
 export interface AssociationDtoInterface {
   association: AssociationModel;
