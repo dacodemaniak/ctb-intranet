@@ -2,12 +2,18 @@
 namespace Ctb\Entities\Traits;
 
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
 
 trait ParametrableEntityTrait {
     /**
      * @ORM\Column(type="string", length=3)
      * 
      * @var string
+     * 
+     * @Api(
+     *  routes={"all_type_poste"},
+     *  methods={"GET"}
+     * )
      */
     private $code;
     
@@ -15,6 +21,11 @@ trait ParametrableEntityTrait {
      * @ORM\Column(type="string", length=150)
      * 
      * @var string
+     * 
+     * @Api(
+     *  routes={"all_type_poste"},
+     *  methods={"GET"}
+     * )
      */
     private $libelle;
     
@@ -30,28 +41,24 @@ trait ParametrableEntityTrait {
      */
     private $isActive;
     
-    public function setLibelle(string $libelle): self {
+    public function setLibelle(string $libelle) {
         $this->setLibelle($libelle);
-        return this;
     }
     
     public function getLibelle(): ?string {
         return $this->libelle;
     }
     
-    public function setCode(string $code): self {
+    public function setCode(string $code) {
         $this->code = $code;
-        return $this;
     }
     
     public function getCode(): ?string {
         return $this->code;
     }
     
-    public function setDescription(string $description): self {
+    public function setDescription(string $description) {
         $this->description = $description;
-        
-        return $this;
     }
     
     public function getDescription(): ?string {
