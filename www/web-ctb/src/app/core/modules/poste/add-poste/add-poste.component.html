@@ -28,13 +28,14 @@
   </div>
 
   <div class="row">
-    <mat-label appRequiredField>Tranches d'âge</mat-label>
-    <mat-selection-list formControlName="tranches" class="col m6 xs12">
-      <mat-list-option *ngFor="let tranche of tranchesAge" [value]="tranche.getId()">
-        [{{ tranche.getCode() }}] {{ tranche.getLibelle() }}
-      </mat-list-option>
-    </mat-selection-list>
-    <mat-hint align="start">Sélectionnez le type de poste</mat-hint>
+    <div class="col m6 xs-12">
+      <mat-label appRequiredField>Tranches d'âge</mat-label>
+      <mat-selection-list formControlName="tranches" class="col m6 xs12">
+        <mat-list-option *ngFor="let tranche of tranchesAge" [value]="tranche.getId()">
+          [{{ tranche.getCode() }}] {{ tranche.getLibelle() }}
+        </mat-list-option>
+      </mat-selection-list>
+    </div>
   </div>
 
 

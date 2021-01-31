@@ -106,6 +106,12 @@ export class PosteModel implements Model<PosteModel> {
    * Types de publics
    * @todo Move any to TypePublicModel
    */
+  @Field({
+    placeholder: 'PosteModel',
+    validators: [
+      'required'
+    ]
+  })
   private publics: any[];
 
   public constructor() {
