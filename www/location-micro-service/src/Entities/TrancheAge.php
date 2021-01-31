@@ -25,7 +25,7 @@ class TrancheAge
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"all_type_poste"},
+     *  routes={"all_tranche_age"},
      *  methods={"GET"}
      * )
      */

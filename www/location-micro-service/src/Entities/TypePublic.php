@@ -9,6 +9,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
+use IDea\Core\Annotations\Api as Api;
 /**
  * @ORM\Entity(repositoryClass=TypePublicRepository::class)
  * @ORM\Table(name="types_public")
@@ -21,6 +22,11 @@ class TypePublic
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"all_typepublic_age"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
 
