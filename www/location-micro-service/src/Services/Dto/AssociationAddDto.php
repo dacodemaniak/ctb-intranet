@@ -136,7 +136,10 @@ final class AssociationAddDto implements TransformInterface {
                         $value = new \DateTime();
                     }
                 }
-                $this->association->$setter($value);
+                if (method_exists($this->association, $setter)) {
+                    $this->association->$setter($value);
+                }
+                
             }
         }
 
