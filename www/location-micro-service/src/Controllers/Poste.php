@@ -1,0 +1,47 @@
+<?php
+namespace Ctb\Controllers;
+
+use IDea\Core\Controller\Controller;
+use IDea\Core\Http\Request\Request;
+use IDea\Core\Http\Response\Response;
+use IDea\Core\Http\Response\JsonResponse;
+use Ctb\Services\Dto\PosteAddDto;
+use Ctb\Services\PosteService;
+use IDea\Core\Annotations\AltoRoute;
+use IDea\Core\Annotations\Body;
+
+final class Poste extends Controller
+{
+    /**
+     * Service for Poste entity management
+     * @var \Ctb\Services\PosteService
+     */
+    private $service;
+
+    public function __construct(PosteService $service) {
+        
+    }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  method="POST",
+     *  path="/poste",
+     *  name="poste_add"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\PosteAddDto::class
+     * )
+     *
+     * Call save service method
+     * @return Response
+     */
+    public function save(PosteAddDto $dto, Request $request): Response {
+        return new JsonResponse(
+            $this->service->save($dto),
+            200
+        );
+    }
+}
+

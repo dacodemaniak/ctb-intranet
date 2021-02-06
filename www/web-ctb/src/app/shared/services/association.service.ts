@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { take, map } from 'rxjs/operators';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { AssociationDto } from 'src/app/core/modules/association/helpers/association-dto';
+import { AssociationDto } from './../../core/modules/association/helpers/association-dto';
 
 @Injectable({
   providedIn: 'root'

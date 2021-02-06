@@ -8,6 +8,7 @@ use Ctb\Entities\Traits\ParametrableEntityTrait;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=TypePosteRepository::class)
@@ -21,10 +22,13 @@ class TypePoste
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"all_type_poste"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
-
-
 
     /**
      * @ORM\OneToMany(targetEntity=Poste::class, mappedBy="type")
@@ -34,6 +38,7 @@ class TypePoste
     public function __construct()
     {
         $this->postes = new ArrayCollection();
+        $this->isActive = true;
     }
 
     public function getId(): ?int
