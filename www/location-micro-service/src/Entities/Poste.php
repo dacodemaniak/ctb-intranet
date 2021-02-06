@@ -7,6 +7,7 @@ use Ctb\Repositories\PosteRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=PosteRepository::class)
@@ -18,11 +19,21 @@ class Poste
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"poste_list", "poste_add", "poste_update"},
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $id;
 
     /**
      * @ORM\Column(type="text")
+     * 
+     * @Api(
+     *  routes={"poste_list", "poste_add", "poste_update"},
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $description;
 
@@ -53,6 +64,11 @@ class Poste
 
     /**
      * @ORM\Column(type="smallint")
+     * 
+     * @Api(
+     *  routes={"poste_list", "poste_add", "poste_update"},
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $nbPoste;
 
@@ -105,6 +121,11 @@ class Poste
     /**
      * @ORM\ManyToOne(targetEntity=TypePoste::class, inversedBy="postes")
      * @ORM\JoinColumn(nullable=false)
+     * 
+     * @Api(
+     *  routes={"poste_list", "poste_add", "poste_update"},
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $type;
 
