@@ -25,6 +25,20 @@ final class Poste extends Controller
     /**
      *
      * @AltoRoute(
+     *  method="GET",
+     *  path="/poste/[i:id]",
+     *  name="poste_association_list"
+     * )
+     */
+    public function associationPostes(int $id): Response {
+        return new JsonResponse(
+            $this->service->byAssociation($id)
+        );
+    }
+    
+    /**
+     *
+     * @AltoRoute(
      *  method="POST",
      *  path="/poste",
      *  name="poste_add"

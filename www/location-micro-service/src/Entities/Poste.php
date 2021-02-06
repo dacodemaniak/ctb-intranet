@@ -21,7 +21,7 @@ class Poste
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"poste_list", "poste_add", "poste_update"},
+     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -31,7 +31,7 @@ class Poste
      * @ORM\Column(type="text")
      * 
      * @Api(
-     *  routes={"poste_list", "poste_add", "poste_update"},
+     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -99,6 +99,11 @@ class Poste
 
     /**
      * @ORM\Column(type="date")
+     * 
+     * @Api(
+     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $dateCreation;
 
@@ -123,7 +128,7 @@ class Poste
      * @ORM\JoinColumn(nullable=false)
      * 
      * @Api(
-     *  routes={"poste_list", "poste_add", "poste_update"},
+     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
      *  methods={"GET", "POST", "PUT"}
      * )
      */
