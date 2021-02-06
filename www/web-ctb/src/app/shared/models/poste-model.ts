@@ -232,6 +232,11 @@ export class PosteModel implements Model<PosteModel> {
 
 
   deserialize(data: any): PosteModel {
-    throw new Error("Method not implemented.");
+    for (let property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      }
+    }
+    return this;
   }
 }
