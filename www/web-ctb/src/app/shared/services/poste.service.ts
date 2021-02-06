@@ -4,6 +4,9 @@ import { Injectable } from '@angular/core';
 import { environment } from './../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { PosteModel } from '../models/poste-model';
+import { map, take } from 'rxjs/operators';
+import { AssociationModel } from '../models/association-model';
 
 @Injectable({
   providedIn: 'root'
@@ -18,6 +21,17 @@ export class PosteService {
     return this.httpClient.post<AddPosteInterface>(
       `${environment.api}/poste`,
       dto.poste
+    );
+  }
+
+  public all(association: AssociationModel): Observable<PosteModel[]> {
+    return this.httpClient.get<any[]>(
+      `${environment.api}/poste/${association.getId()}`,
+    ).pipe(
+      take(1),
+      map((postes: any) => {
+        return postes.map((poste: any) => new PosteModel().deserialize(poste));
+      })
     );
   }
 }
