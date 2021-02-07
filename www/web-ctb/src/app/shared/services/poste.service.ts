@@ -26,7 +26,7 @@ export class PosteService {
 
   public all(association: AssociationModel): Observable<PosteModel[]> {
     return this.httpClient.get<any[]>(
-      `${environment.api}/poste/${association.getId()}`,
+      `${environment.api}poste/${association.getId()}`,
     ).pipe(
       take(1),
       map((postes: any) => {
