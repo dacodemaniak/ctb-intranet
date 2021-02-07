@@ -124,9 +124,10 @@ class Poste
     private $association;
 
     /**
-     * @ORM\ManyToMany(targetEntity=ModeBenevolat::class, inversedBy="postes")
+     * @ORM\ManyToOne(targetEntity=ModeBenevolat::class, inversedBy="postes")
+     * * @ORM\JoinColumn(nullable=false)
      */
-    private $modes;
+    private $mode;
 
     /**
      * @ORM\ManyToOne(targetEntity=TypePoste::class, inversedBy="postes")
