@@ -20,6 +20,7 @@ export class ListComponent implements OnInit {
   public displayedColumns: string[] = [
     'description',
     'typePoste',
+    'modeBenevolat',
     'dateCreation',
     'isActive',
     'action'

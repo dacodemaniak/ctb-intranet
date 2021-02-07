@@ -1,3 +1,4 @@
+import { ModeBenevolatModel } from './mode-benevolat-model';
 import { TypePosteModel } from './type-poste-model';
 import { AssociationModel } from "./association-model";
 import { Model } from "./model";
@@ -76,7 +77,13 @@ export class PosteModel implements Model<PosteModel> {
    * Modes de bénévolats
    * @todo Move any to ModeBenevolatModel
    */
-  private modes: any[];
+  @Field({
+    placeholder: 'PosteModel',
+    validators: [
+      'required'
+    ]
+  })
+  private mode: ModeBenevolatModel;
 
   /**
    * Type de poste
@@ -247,6 +254,10 @@ export class PosteModel implements Model<PosteModel> {
     return this.type;
   }
 
+  public getMode(): ModeBenevolatModel {
+    return this.mode;
+  }
+
   deserialize(data: any): PosteModel {
     for (let property in data) {
       if (this.hasOwnProperty(property)) {
@@ -256,6 +267,10 @@ export class PosteModel implements Model<PosteModel> {
 
     if (data.hasOwnProperty('type')) {
       this.type = new TypePosteModel().deserialize(data['type']);
+    }
+
+    if (data.hasOwnProperty('mode')) {
+      this.mode = new ModeBenevolatModel().deserialize(data['mode']);
     }
     return this;
   }

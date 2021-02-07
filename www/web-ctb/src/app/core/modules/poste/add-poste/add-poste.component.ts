@@ -1,3 +1,5 @@
+import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
+import { ModeBenevolatService } from './../../../../shared/services/mode-benevolat.service';
 import { AddPosteDto } from './../helpers/add-poste-dto';
 import { TypePublicService } from './../../../../shared/services/type-public.service';
 import { TypePublicModel } from './../../../../shared/models/type-public-model';
@@ -24,7 +26,7 @@ export class AddPosteComponent implements OnInit {
   public typesPoste: TypePosteModel[];
   public tranchesAge: TrancheAgeModel[];
   public typesPublic: TypePublicModel[];
-
+  public modeBenevolat: ModeBenevolatModel[];
   public associationModel: AssociationModel;
 
   private model: PosteModel;
@@ -34,6 +36,7 @@ export class AddPosteComponent implements OnInit {
     private typePosteService: TypePosteService,
     private trancheAgeService: TrancheAgeService,
     private typePublicService: TypePublicService,
+    private modeBenevolatService: ModeBenevolatService,
     private posteService: PosteService,
     private route: ActivatedRoute,
     private router: Router
@@ -60,6 +63,10 @@ export class AddPosteComponent implements OnInit {
       this.typesPublic = typesPublic;
     });
 
+    this.modeBenevolatService.all().subscribe((modeBenevolat: ModeBenevolatModel[]) => {
+      this.modeBenevolat = modeBenevolat;
+    });
+
     fields.forEach((control: FormControl, name: string) => {
       if (name.startsWith('PosteModel')) {
         name = name.split('-')[1];
@@ -80,6 +87,7 @@ export class AddPosteComponent implements OnInit {
       .addPoste()
       .addAssociation(this.associationModel)
       .addType()
+      .addMode()
       .addTranchesAge()
       .addTypePublic();
     this.posteService.save(dto).subscribe(() => {

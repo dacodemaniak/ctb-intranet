@@ -1,3 +1,4 @@
+import { ModeBenevolatModel } from './../../../../../shared/models/mode-benevolat-model';
 import { PosteModel } from './../../../../../shared/models/poste-model';
 import { TrancheAgeModel } from './../../../../../shared/models/tranche-age-model';
 import { TypePublicModel } from './../../../../../shared/models/type-public-model';
@@ -9,5 +10,6 @@ export interface AddPosteInterface {
   typePoste: TypePosteModel;
   typesPublic: TypePublicModel[];
   tranchesAge: TrancheAgeModel[];
+  modeBenevolat: ModeBenevolatModel;
 
 }

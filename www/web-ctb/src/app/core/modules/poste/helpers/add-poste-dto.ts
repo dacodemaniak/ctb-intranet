@@ -1,3 +1,4 @@
+import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
 import { TrancheAgeModel } from './../../../../shared/models/tranche-age-model';
 import { FormGroup } from '@angular/forms';
 import { AssociationModel } from '../../../../shared/models/association-model';
@@ -14,6 +15,7 @@ export class AddPosteDto {
       poste: null,
       association: null,
       typePoste: null,
+      modeBenevolat: null,
       tranchesAge: [],
       typesPublic: []
     };
@@ -39,6 +41,11 @@ export class AddPosteDto {
   public addType(): AddPosteDto {
     this.dto.typePoste = new TypePosteModel().deserialize(this.form.controls.type.value);
 
+    return this;
+  }
+
+  public addMode(): AddPosteDto {
+    this.dto.modeBenevolat = new ModeBenevolatModel().deserialize(this.form.controls.mode.value);
     return this;
   }
 
