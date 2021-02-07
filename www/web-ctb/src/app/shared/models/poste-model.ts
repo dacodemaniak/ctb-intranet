@@ -114,6 +114,10 @@ export class PosteModel implements Model<PosteModel> {
   })
   private publics: any[];
 
+  private dateCreation: Date;
+
+  private isActive: boolean;
+
   public constructor() {
     this.description = '';
     this.contactPublic = false;
@@ -127,6 +131,8 @@ export class PosteModel implements Model<PosteModel> {
     this.fraisRembourses = false;
     this.planning = '';
     this.accesTransport = '';
+    this.dateCreation = new Date();
+    this.isActive = true;
   }
 
   public getId(): number {
@@ -229,13 +235,27 @@ export class PosteModel implements Model<PosteModel> {
     this.accesTransport = accesTransport;
   }
 
+  public getDateCreation(): Date {
+    return this.dateCreation;
+  }
 
+  public getIsActive(): boolean {
+    return this.isActive;
+  }
+
+  public getType(): TypePosteModel {
+    return this.type;
+  }
 
   deserialize(data: any): PosteModel {
     for (let property in data) {
       if (this.hasOwnProperty(property)) {
         this[property] = data[property];
       }
+    }
+
+    if (data.hasOwnProperty('type')) {
+      this.type = new TypePosteModel().deserialize(data['type']);
     }
     return this;
   }

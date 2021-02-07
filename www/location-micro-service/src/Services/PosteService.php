@@ -6,13 +6,14 @@ use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Entities\Poste;
 use Ctb\Services\Dto\Dto;
 use Ctb\Services\Dto\PosteDto;
+use Ctb\Entities\Association;
 
 
 final class PosteService
 {
     /**
      * Global Doctrine Entity Manager (persistence and more...)
-     * @var Doctrine\ORM\EntityManager
+     * @var \Doctrine\ORM\EntityManager
      */
     private $entityManager;
     
@@ -31,6 +32,12 @@ final class PosteService
     public function __construct(PosteDto $dto)
     {
         $this->repository = EntityManager::getEntityManager()->getRepository(Poste::class);
+    }
+    
+    public function byAssociation(int $associationId): array {
+        return $this->dto->transform(
+            $this->repository->getAssociationPostes($associationId)    
+        );    
     }
     
     public function save(PosteAddDto $dto) {

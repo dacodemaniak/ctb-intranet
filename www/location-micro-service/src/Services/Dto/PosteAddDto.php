@@ -20,6 +20,15 @@ final class PosteAddDto implements TransformInterface
 
     private $dto;
     
+    private $relations = [
+        'association',
+        'type',
+        'typePoste',
+        'tranchesAge',
+        'typesPublic'
+        
+    ];
+    
     public function __construct()
     {
         $this->entityManager = \IDea\Core\ORM\EntityManager::getEntityManager()->getManager();
@@ -35,23 +44,25 @@ final class PosteAddDto implements TransformInterface
         $posteData = $dataset['poste'];
         $poste = new Poste();
         foreach ($posteData as $property => $value) {
-            $setter = 'set' . ucfirst($property);
-            // Reflect the method
-            $method = new \ReflectionMethod($this->association, $setter);
-            $parameters = $method->getParameters();
-            if ($parameters[0]->getClass() !== null) {
-                if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
-                    $value = new \DateTime();
+            if ($this->notInRelations($property)) {
+                $setter = 'set' . ucfirst($property);
+                // Reflect the method
+                $method = new \ReflectionMethod($poste, $setter);
+                $parameters = $method->getParameters();
+                if ($parameters[0]->getClass() !== null) {
+                    if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
+                        $value = new \DateTime();
+                    }
                 }
+                $poste->$setter($value);
             }
-            $poste->$setter($value);
         }
         
         $poste->setAssociation($this->entityManager->getRepository(Association::class)->find($dataset['association']['id']));
         $poste->setType($this->entityManager->getRepository(TypePoste::class)->find($dataset['typePoste']['id']));
         
         
-        forEach($dataset['trancheAge'] as $tranche) {
+        forEach($dataset['tranchesAge'] as $tranche) {
             $poste->addTranch($this->entityManager->getRepository(TrancheAge::class)->find($tranche['id']));
         }
         
@@ -62,6 +73,12 @@ final class PosteAddDto implements TransformInterface
 
         $this->dto = $poste;
         
+        return null;
+        
+    }
+    
+    private function notInRelations(string $property): bool {
+        return !in_array($property, $this->relations);
     }
 }
 

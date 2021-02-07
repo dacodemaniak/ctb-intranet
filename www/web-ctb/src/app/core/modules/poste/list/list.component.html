@@ -1,5 +1,58 @@
-<app-association-panel
-  [association]="associationModel"
-></app-association-panel>
+<div class="associations">
+  <div class="spinner-container" *ngIf="dataSource.loading$ | async">
+    <mat-spinner></mat-spinner>
+  </div>
 
-<p>list works!</p>
+  <app-association-panel
+    [association]="associationModel"
+  ></app-association-panel>
+
+  <mat-table class="postes-table mat-elevation-z8" [dataSource]="dataSource">
+    <ng-container matColumnDef="description">
+      <mat-header-cell *matHeaderCellDef>Description</mat-header-cell>
+      <mat-cell *matCellDef="let poste">
+        {{ poste.getDescription()}}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="typePoste">
+      <mat-header-cell *matHeaderCellDef>Type de poste</mat-header-cell>
+      <mat-cell *matCellDef="let poste">
+        {{ poste.getType().getLibelle()}}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="dateCreation">
+      <mat-header-cell *matHeaderCellDef>Date de création</mat-header-cell>
+      <mat-cell *matCellDef="let poste">
+        {{ poste.getDateCreation() | date: 'dd-MM-yyyy'}}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="isActive">
+      <mat-header-cell *matHeaderCellDef>Poste actif</mat-header-cell>
+      <mat-cell *matCellDef="let poste">
+        {{ poste.getIsActive() }}
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="action">
+      <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
+            <button mat-menu-item (click)="navigateTo(menuOption.key, association.getId())">
+              <span>{{ menuOption.value.label }}</span>
+            </button>
+          </ng-container>
+        </mat-menu>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+    <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+  </mat-table>

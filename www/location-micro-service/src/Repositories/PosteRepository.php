@@ -9,6 +9,7 @@ use Doctrine\Persistence\Mapping\ClassMetadata;
 use IDea\Core\Http\Request\Request;
 use IDea\Kernel;
 use Ctb\Services\Dto\PosteAddDto;
+use Ctb\Entities\Association;
 
 /**
  * @method Poste|null find($id, $lockMode = null, $lockVersion = null)
@@ -39,6 +40,18 @@ class PosteRepository extends EntityRepository
         return $dto;
     }
     
+    public function getAssociationPostes(int $associationId) {
+        $queryStatement = "SELECT p, tp 
+            FROM \Ctb\Entities\Poste p JOIN p.type tp JOIN p.association a
+            WHERE a.id = :associationId
+        ";
+        
+        $query = $this->_em->createQuery($queryStatement);
+        $query->setParameter('associationId', $associationId);
+        
+        return $query->getResult();
+        
+    }
     // /**
     //  * @return Poste[] Returns an array of Poste objects
     //  */
