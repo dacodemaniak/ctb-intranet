@@ -88,7 +88,7 @@ class Poste
     private $fraisRembourses;
 
     /**
-     * @ORM\Column(type="text")
+     * @ORM\Column(type="text", nullable=true)
      */
     private $planning;
 
