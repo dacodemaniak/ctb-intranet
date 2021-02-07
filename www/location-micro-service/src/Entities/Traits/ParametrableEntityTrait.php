@@ -38,6 +38,11 @@ trait ParametrableEntityTrait {
     
     /**
      * @ORM\Column(type="boolean", name="is_active")
+     * 
+     * @Api(
+     *  routes={"poste_association_list"},
+     *  methods={"GET"}
+     * )
      */
     private $isActive;
     
@@ -66,6 +71,15 @@ trait ParametrableEntityTrait {
     
     public function getDescription(): ?string {
         return $this->description;
+    }
+    
+    public function getIsActive(): bool {
+        return $this->isActive;
+    }
+    
+    public function setIsActive(bool $isActive): self {
+        $this->isActive = $isActive;
+        return $this;
     }
 }
 

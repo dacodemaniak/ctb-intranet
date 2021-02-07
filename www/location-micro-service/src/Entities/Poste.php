@@ -109,6 +109,11 @@ class Poste
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $isActive;
 
