@@ -126,6 +126,11 @@ class Poste
     /**
      * @ORM\ManyToOne(targetEntity=ModeBenevolat::class, inversedBy="postes")
      * * @ORM\JoinColumn(nullable=false)
+     * 
+     * @Api(
+     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $mode;
 
@@ -345,28 +350,18 @@ class Poste
     /**
      * @return Collection|ModeBenevolat[]
      */
-    public function getModes(): Collection
+    public function getMode(): ModeBenevolat
     {
-        return $this->modes;
+        return $this->mode;
     }
 
-    public function addMode(ModeBenevolat $mode): self
+    public function setMode(ModeBenevolat $mode): self
     {
-        if (!$this->modes->contains($mode)) {
-            $this->modes[] = $mode;
-        }
-
+        $this->mode = $mode;
         return $this;
     }
 
-    public function removeMode(ModeBenevolat $mode): self
-    {
-        if ($this->modes->contains($mode)) {
-            $this->modes->removeElement($mode);
-        }
-
-        return $this;
-    }
+    
 
     public function getType(): ?TypePoste
     {

@@ -8,6 +8,7 @@ use Ctb\Entities\TypePoste;
 use Ctb\Entities\TrancheAge;
 use Ctb\Entities\TypePublic;
 use Ctb\Entities\Poste;
+use Ctb\Entities\ModeBenevolat;
 
 final class PosteAddDto implements TransformInterface
 {
@@ -25,7 +26,8 @@ final class PosteAddDto implements TransformInterface
         'type',
         'typePoste',
         'tranchesAge',
-        'typesPublic'
+        'typesPublic',
+        'modeBenevolat'
         
     ];
     
@@ -60,7 +62,7 @@ final class PosteAddDto implements TransformInterface
         
         $poste->setAssociation($this->entityManager->getRepository(Association::class)->find($dataset['association']['id']));
         $poste->setType($this->entityManager->getRepository(TypePoste::class)->find($dataset['typePoste']['id']));
-        
+        $poste->setMode($this->entityManager->getRepository(ModeBenevolat::class)->find($dataset['modeBenevolat']['id']));
         
         forEach($dataset['tranchesAge'] as $tranche) {
             $poste->addTranch($this->entityManager->getRepository(TrancheAge::class)->find($tranche['id']));

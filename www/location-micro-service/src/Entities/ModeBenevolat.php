@@ -22,6 +22,11 @@ class ModeBenevolat
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"all_mode_benevolat"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
 

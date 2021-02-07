@@ -43,7 +43,7 @@ class ModeBenevolatRepository extends EntityRepository
         
         $this->request = Kernel::create()->getRequest();
         
-        $this->class = TypePoste::class;
+        $this->class = ModeBenevolat::class;
         $this->alias = 'mb';
     }
 

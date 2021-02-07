@@ -23,7 +23,7 @@ class ModeBenevolatService {
     
     /**
      * Domaine repository (interface between physical database and our own logic)
-     * @var IDea\Repositories\DomaineRepository
+     * @var IDea\Repositories\ModeBenevolatRepository
      */
     private $repository;
     
