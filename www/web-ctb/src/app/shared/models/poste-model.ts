@@ -243,11 +243,19 @@ export class PosteModel implements Model<PosteModel> {
     return this.isActive;
   }
 
+  public getType(): TypePosteModel {
+    return this.type;
+  }
+
   deserialize(data: any): PosteModel {
     for (let property in data) {
       if (this.hasOwnProperty(property)) {
         this[property] = data[property];
       }
+    }
+
+    if (data.hasOwnProperty('type')) {
+      this.type = new TypePosteModel().deserialize(data['type']);
     }
     return this;
   }

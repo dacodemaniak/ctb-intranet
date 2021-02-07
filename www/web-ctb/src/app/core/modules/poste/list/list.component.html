@@ -18,7 +18,7 @@
     <ng-container matColumnDef="typePoste">
       <mat-header-cell *matHeaderCellDef>Type de poste</mat-header-cell>
       <mat-cell *matCellDef="let poste">
-        Get the poste type
+        {{ poste.getType().getLibelle()}}
       </mat-cell>
     </ng-container>
 
