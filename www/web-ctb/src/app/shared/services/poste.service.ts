@@ -18,8 +18,9 @@ export class PosteService {
   ) { }
 
   public save(dto: AddPosteDto): Observable<any> {
+    console.log(`${JSON.stringify(dto.poste)}`);
     return this.httpClient.post<AddPosteInterface>(
-      `${environment.api}/poste`,
+      `${environment.api}poste`,
       dto.poste
     );
   }
