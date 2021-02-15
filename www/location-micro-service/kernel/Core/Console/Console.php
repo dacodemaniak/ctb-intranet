@@ -150,6 +150,7 @@ abstract class Console {
                 return $folder;
             }
         }
+        
         return false;
     }
     

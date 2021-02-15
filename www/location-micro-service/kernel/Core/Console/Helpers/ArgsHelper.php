@@ -21,5 +21,23 @@ final class ArgsHelper {
         }
         return false;
     }
+    
+    public static function toPascalCase(string $arg): string {
+        return ucfirst(str_replace(' ', '', ucwords(str_replace('-', ' ', $arg))));
+    }
+    
+    public static function toInitials(string $arg): string {
+        $words = explode('-', $arg);
+        
+        if (count($words) === 1) {
+            return substr($words[0], 0, 1);
+        }
+        
+        $initials = '';
+        foreach($words as $word) {
+            $initials .= substr($word, 0, 1);
+        }
+        return $initials;
+    }
 }
 

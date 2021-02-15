@@ -48,6 +48,7 @@ final class Kernel
      */
     public static $appSourceFolder;
     public static $appNameSpace;
+    public static $coreNameSpace = 'IDea\\';
     
     /**
      * Initiate the Kernel class
