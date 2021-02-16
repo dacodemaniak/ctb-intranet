@@ -1,5 +1,5 @@
 <?php
-namespace Ctb\Entities;
+namespace Ctb\Fixtures;
 
 /**
  * @name CategorieProfessionnelleFixture

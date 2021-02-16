@@ -33,8 +33,8 @@ class CategorieProfessionnelle extends Controller {
 
 	/**
 	 * @AltoRoute(
-	 *  path="/"categorieprofessionnelle",
-	 *  name="all_niveau"
+	 *  path="/categorieprofessionnelle",
+	 *  name="all_categorie_professionnelle"
 	 * )
 	 * @return Response
 	 */

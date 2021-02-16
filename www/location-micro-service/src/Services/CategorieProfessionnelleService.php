@@ -25,4 +25,20 @@ class CategorieProfessionnelleService {
 	public function all(): array {
 		return $this->repository->all();
 	}
+	
+	/**
+	 * Insert or update an entity
+	 *
+	 * @param CategorieProfessionnelle $entity
+	 */
+	public function save(CategorieProfessionnelle $entity) {
+	    $this->entityManager->persist($entity);
+	}
+	
+	/**
+	 * Commit the transaction
+	 */
+	public function commit() {
+	    $this->entityManager->flush();
+	}
 }

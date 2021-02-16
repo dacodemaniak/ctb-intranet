@@ -265,6 +265,25 @@ class StackConsole extends Console {
         $fileContent .= "\t\t" . 'return $this->repository->all();' . $this->ln;
         $fileContent .= "\t" . '}' . $this->ln; // End of standard all method
         
+        // Save method
+        $fileContent .= "\t" . '/**' . $this->ln;
+        $fileContent .= "\t" . ' * Insert or update an ' . $this->entityClassName . 'entity' . $this->ln;
+        $fileContent .= "\t" . ' *' . $this->ln;
+        $fileContent .= "\t" . ' * @param ' . $this->entityClassName . '$entity' . $this->ln;
+        $fileContent .= "\t" . '*/' . $this->ln;
+        $fileContent .= "\t" . 'public function save(' . $this->entityClassName . ' $entity) {' . $this->ln;
+        $fileContent .= $this->tab . $this->tab . '$this->entityManager->persist($entity);' . $this->ln;
+        $fileContent .= "\t" . '}' . $this->dln;
+        
+        
+        // Commit method
+        $fileContent .= $this->tab . '/**' . $this->ln;
+        $fileContent .= $this->tab . ' * Commit the transaction' . $this->ln;
+        $fileContent .= $this->tab . ' */' . $this->ln;
+        $fileContent .= $this->tab . 'public function commit() {' . $this->ln;
+        $fileContent .= $this->tab . $this->tab . '$this->entityManager->flush();' . $this->ln;
+        $fileContent .= $this->tab . '}' . $this->ln;
+        
         $fileContent .= '}'; // End of Class
         
         $info = [];
