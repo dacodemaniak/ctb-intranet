@@ -26,4 +26,20 @@ class SituationSocialeService {
 	public function all(): array {
 		return $this->repository->all();
 	}
+	
+	/**
+	 * Insert or update an entity
+	 *
+	 * @param SituationSociale $entity
+	 */
+	public function save(SituationSociale $entity) {
+	    $this->entityManager->persist($entity);
+	}
+	
+	/**
+	 * Commit the transaction
+	 */
+	public function commit() {
+	    $this->entityManager->flush();
+	}
 }
