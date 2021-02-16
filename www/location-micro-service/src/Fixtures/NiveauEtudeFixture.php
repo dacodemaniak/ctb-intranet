@@ -9,7 +9,7 @@ final class NiveauEtudeFixture extends DataFixture {
     
     /**
      * Location service to handle database
-     * @var \Ctb\Services\ModeBenevolatService
+     * @var \Ctb\Services\NiveauEtudeService
      */
     private $service;
     

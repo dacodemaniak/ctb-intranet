@@ -25,4 +25,20 @@ class NiveauEtudeService {
 	public function all(): array {
 		return $this->repository->all();
 	}
+	
+	/**
+	 * Insert or update an entity
+	 *
+	 * @param NiveauEtude $entity
+	 */
+	public function save(NiveauEtude $entity) {
+	    $this->entityManager->persist($entity);
+	}
+	
+	/**
+	 * Commit the transaction
+	 */
+	public function commit() {
+	    $this->entityManager->flush();
+	}
 }

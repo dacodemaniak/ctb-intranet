@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 use IDea\Core\Annotations\Api as Api;
 /**
- * @ORM\Entity(repositoryClass=SituationSocialeRepository::class)
+ * @ORM\Entity(repositoryClass=NiveauEtudeRepository::class)
  * @ORM\Table(name="niveau_etude")
  */
 class NiveauEtude
