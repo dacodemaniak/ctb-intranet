@@ -212,6 +212,18 @@ class Benevole {
      */
     private $typesPoste;
     
+    /**
+     * @ORM\ManyToOne(targetEntity=SituationSociale::class)
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $situationSociale;
+    
+    /**
+     * @ORM\ManyToOne(targetEntity=NiveauEtude::class)
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $niveauEtude;
+    
     public function __construct() {
         
     }

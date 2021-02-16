@@ -6,9 +6,9 @@ use IDea\Kernel;
 use IDea\Core\Console\Argument\DryRun;
 use IDea\Core\Console\Helpers\ArgsHelper;
 use IDea\Core\Console\Helpers\InOut;
-use IDea\Core\Console\Runnable;
+use IDea\Core\Console\Argument\ClassName;
 
-class StackConsole extends Console implements Runnable {
+class StackConsole extends Console {
     
     /**
      * Entity class name to make files
@@ -30,21 +30,20 @@ class StackConsole extends Console implements Runnable {
     
     private $ln = "\n";
     
-    public function __construct() {
-        parent::__construct();
-        
-        $this->availableArgs = [
-            new DryRun(),
-        ];
+    protected function __construct() {
+
         
         $this->folders = [
             'StackBuilder'
         ];
         
+        parent::__construct();
         
         $this->runnableClassName = ArgsHelper::toPascalCase($_SERVER['argv'][1]) . 'Stack';
-        $this->entityClassName = ArgsHelper::toPascalCase($_SERVER['argv'][1]);
-        $this->entityAlias = ArgsHelper::toInitials($_SERVER['argv'][1]);
+        
+        // Sets entity class name and alias from Class arg
+        $this->entityClassName = $this->getArg(ClassName::class);
+        $this->entityAlias = ArgsHelper::toInitials(ArgsHelper::toCamelCase($this->entityClassName));
         
     }
 
@@ -84,7 +83,7 @@ class StackConsole extends Console implements Runnable {
             }
         }
         
-        $result = $this->runnableInstance->makeFiles();
+        $result = $this->runnableInstance->makeFiles($this);
         
         InOut::info($result);
     }
@@ -114,6 +113,13 @@ class StackConsole extends Console implements Runnable {
                         ['Mean files were not created', 37]
                     ]);
                 }
+                
+                if ($arg instanceof ClassName) {
+                    InOut::info([
+                        ['Generating stack for ', 'normal'],
+                        [$arg->value(), 'colored']
+                    ]);
+                }
             }
         } else {
             InOut::info([
@@ -122,18 +128,18 @@ class StackConsole extends Console implements Runnable {
         }
     }
     
-    protected function makeRepository(string $filePath) {
+    public function makeRepository(string $filePath) {
         $realFilePath = __DIR__ . '/../../../../src/' . $filePath;
         $fileName = $this->entityClassName . 'Repository.php';
         
         $fileContent = '<?php' . $this->ln;
         
-        $fileContent .= 'namespace ' . Kernel::create()::$appNameSpace . 'Repositories' . $this->ln;
+        $fileContent .= 'namespace ' . Kernel::create()::$appNameSpace . 'Repositories;' . $this->ln;
         
         // Use statements
-        $fileContent .= 'use Doctrine\Persistence\Mapping\ClassMetadata' . $this->ln;
-        $fileContent .= 'use Doctrine\ORM\EntityManagerInterface' . $this->ln;
-        $fileContent .= 'use ' . Kernel::create()::$coreNameSpace . 'Core\\ORM\\Repository|\CommonRepository;' . $this->ln;
+        $fileContent .= 'use Doctrine\Persistence\Mapping\ClassMetadata;' . $this->ln;
+        $fileContent .= 'use Doctrine\ORM\EntityManagerInterface;' . $this->ln;
+        $fileContent .= 'use ' . Kernel::create()::$coreNameSpace . 'Core\\ORM\\Repository\CommonRepository;' . $this->ln;
         
         $fileContent .= 'use ' . Kernel::create()::$appNameSpace . 'Entities\\' . $this->entityClassName . ';' . $this->ln;
         
@@ -188,13 +194,13 @@ class StackConsole extends Console implements Runnable {
 
     }
     
-    protected function makeService(string $filePath) {
+    public function makeService(string $filePath) {
         $realFilePath = __DIR__ . '/../../../../src/' . $filePath;
         $fileName = $this->entityClassName . 'Service.php';
         
         $fileContent = '<?php' . $this->ln;
         
-        $fileContent .= 'namespace ' . Kernel::create()::$appNameSpace . 'Services' . $this->ln;
+        $fileContent .= 'namespace ' . Kernel::create()::$appNameSpace . 'Services;' . $this->ln;
         
         // Use statements
         $fileContent .= 'use ' . Kernel::create()::$coreNameSpace . 'Core\ORM\EntityManager as EntityManager;' . $this->ln;
@@ -206,15 +212,15 @@ class StackConsole extends Console implements Runnable {
         // Private instance members
         $fileContent .= "\t" . '/**' . $this->ln;
         $fileContent .= "\t" . ' * Global Doctrine Entity Manager (persistence and more...)' . $this->ln;
-        $fileContent .= "\t" . ' * @var Doctrine\ORM\EntityManager' . $this->ln;
+        $fileContent .= "\t" . ' * @var \Doctrine\ORM\EntityManager' . $this->ln;
         $fileContent .= "\t" . ' */' . $this->ln;
-        $fileContent .= "\t" . 'private $entityManager;' . $this->ln;
+        $fileContent .= "\t" . 'private $entityManager;' . $this->ln . $this->ln;
         
         $fileContent .= "\t" . '/**' . $this->ln;
         $fileContent .= "\t" . ' * ' . $this->entityClassName . ' repository (interface between physical database and our own logic)' . $this->ln;
-        $fileContent .= "\t" . ' * @var ' . Kernel::create()::$appNameSpace . 'Repositories\\' . $this->entityClassName . 'Repository' . $this->ln;
+        $fileContent .= "\t" . ' * @var \\' . Kernel::create()::$appNameSpace . 'Repositories\\' . $this->entityClassName . 'Repository' . $this->ln;
         $fileContent .= "\t" . ' */' . $this->ln;
-        $fileContent .= "\t" . 'private $repository;' . $this->ln;
+        $fileContent .= "\t" . 'private $repository;' . $this->ln . $this->ln;
         
         
         // Constructor

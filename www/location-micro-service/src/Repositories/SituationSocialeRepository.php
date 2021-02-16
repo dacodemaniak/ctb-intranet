@@ -1,9 +1,12 @@
 <?php
-namespace Ctb\Repositories
-use Doctrine\Persistence\Mapping\ClassMetadata
-use Doctrine\ORM\EntityManagerInterface
-use IDea\Core\ORM\Repository|\CommonRepository;
+namespace Ctb\Repositories;
+
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\ORM\EntityManagerInterface;
+use IDea\Core\ORM\Repository\CommonRepository;
+
 use Ctb\Entities\SituationSociale;
+
 class SituationSocialeRepository extends CommonRepository {
 	public function __construct(EntityManagerInterface $em, ClassMetadata $class) {
 		parent::__construct($em, $class);
@@ -20,7 +23,7 @@ class SituationSocialeRepository extends CommonRepository {
 		$query = $this->setQuery()->getQuery();
 		try {
 			return $query->execute();
-		} catch (Doctrine\ORM\Query\QueryException $e) {
+		} catch (\Doctrine\ORM\Query\QueryException $e) {
 			return [];
 		}
 	}

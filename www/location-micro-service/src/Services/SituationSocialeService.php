@@ -1,16 +1,17 @@
 <?php
-namespace Ctb\Services
+namespace Ctb\Services;
+
 use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Entities\SituationSociale;
 class SituationSocialeService {
 	/**
 	 * Global Doctrine Entity Manager (persistence and more...)
-	 * @var Doctrine\ORM\EntityManager
+	 * @var \Doctrine\ORM\EntityManager
 	 */
 	private $entityManager;
 	/**
 	 * SituationSociale repository (interface between physical database and our own logic)
-	 * @var Ctb\Repositories\SituationSocialeRepository
+	 * @var \Ctb\Repositories\SituationSocialeRepository
 	 */
 	private $repository;
 	public function __construct() {

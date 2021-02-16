@@ -26,6 +26,16 @@ final class ArgsHelper {
         return ucfirst(str_replace(' ', '', ucwords(str_replace('-', ' ', $arg))));
     }
     
+    public static function toCamelCase(string $arg): string {
+        preg_match_all('!([A-Z][A-Z0-9]*(?=$|[A-Z][a-z0-9])|[A-Za-z][a-z0-9]+)!', $arg, $matches);
+        $output = $matches[0];
+        foreach ($output as &$match) {
+            $match = $match == strtoupper($match) ? strtolower($match) : lcfirst($match);
+        }
+        return implode('-', $output);
+    }
+    
+    
     public static function toInitials(string $arg): string {
         $words = explode('-', $arg);
         
