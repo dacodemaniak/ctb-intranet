@@ -28,9 +28,24 @@ class CategorieProfessionnelleFixture extends DataFixture {
 	public function loadData(): array {
 		$entity = new CategorieProfessionnelle();
 		$entity->setCode('001');
-		$entity->setLibelle('Label goes here');
+		$entity->setLibelle('Cadre');
 		$this->service->save($entity);
 
+		$entity = new CategorieProfessionnelle();
+		$entity->setCode('002');
+		$entity->setLibelle('Employé');
+		$this->service->save($entity);
+		
+		$entity = new CategorieProfessionnelle();
+		$entity->setCode('003');
+		$entity->setLibelle('Ouvrier');
+		$this->service->save($entity);
+		
+		$entity = new CategorieProfessionnelle();
+		$entity->setCode('004');
+		$entity->setLibelle('Profession libérale');
+		$this->service->save($entity);
+		
 		if (!$this->noCommit) {
 			$this->service->commit();
 			$info = ['Database was sync', 'colored'];

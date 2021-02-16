@@ -35,16 +35,6 @@ class TypePoste
      */
     private $postes;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=ModeBenevolat::class, inversedBy="typesPoste")
-     * * @ORM\JoinColumn(nullable=false)
-     *
-     * @Api(
-     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
-     *  methods={"GET", "POST", "PUT"}
-     * )
-     */
-    private $benevoles;
     
     public function __construct()
     {

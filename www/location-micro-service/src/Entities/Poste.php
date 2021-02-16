@@ -124,8 +124,8 @@ class Poste
     private $association;
 
     /**
-     * @ORM\ManyToOne(targetEntity=ModeBenevolat::class, inversedBy="postes")
-     * * @ORM\JoinColumn(nullable=false)
+     * @ORM\OneToMany(targetEntity=ModeBenevolat::class, mappedBy="postes")
+     * @ORM\JoinColumn(nullable=false)
      * 
      * @Api(
      *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},

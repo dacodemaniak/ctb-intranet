@@ -21,7 +21,7 @@ use Ctb\Entities\Traits\ParametrableEntityTrait;
  * @ORM\Entity(repositoryClass=CategorieProfessionnelleRepository::class)
  * @ORM\Table(name="categorie_professionnelle")
  */
-class CategorieProfessionnelle{
+class CategorieProfessionnelle {
 	use ParametrableEntityTrait;
 
 	/**

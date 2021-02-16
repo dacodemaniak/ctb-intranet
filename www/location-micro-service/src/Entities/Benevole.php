@@ -54,7 +54,7 @@ class Benevole {
     
 
     /**
-     * @ORM\Column(name="date_naissance", type="date", nullable="false")
+     * @ORM\Column(name="date_naissance", type="date", nullable=false)
      * 
      * @var DateType
      */
@@ -193,7 +193,7 @@ class Benevole {
     private $diffusionFiche;
     
     /**
-     * @ORM\ManyToMany(targetEntity=ModeBenevolat::class, inversedBy="benevoles")
+     * @ORM\ManyToMany(targetEntity=ModeBenevolat::class)
      *
      * @Api(
      *  routes={"association_find_byid"},
@@ -203,7 +203,7 @@ class Benevole {
     private $modes;
     
     /**
-     * @ORM\ManyToMany(targetEntity=TypePoste::class, inversedBy="benevoles")
+     * @ORM\ManyToMany(targetEntity=TypePoste::class)
      *
      * @Api(
      *  routes={"association_find_byid"},
@@ -223,6 +223,12 @@ class Benevole {
      * @ORM\JoinColumn(nullable=false)
      */
     private $niveauEtude;
+    
+    /**
+     * @ORM\ManyToOne(targetEntity=CategorieProfessionnelle::class)
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $categorieProfessionnelle;
     
     public function __construct() {
         
