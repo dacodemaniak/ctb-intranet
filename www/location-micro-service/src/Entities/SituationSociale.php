@@ -2,17 +2,18 @@
 
 namespace Ctb\Entities;
 
-use Ctb\Repositories\SituationSocialeRepository;
-use Ctb\Entities\Traits\ParametrableEntityTrait;
 
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 use IDea\Core\Annotations\Api as Api;
+
+use Ctb\Repositories\SituationSocialeRepository;
+use Ctb\Entities\Traits\ParametrableEntityTrait;
+
+
 /**
  * @ORM\Entity(repositoryClass=SituationSocialeRepository::class)
- * @ORM\Table(name="types_public")
+ * @ORM\Table(name="situation_sociale")
  */
 class SituationSociale
 {
@@ -32,13 +33,11 @@ class SituationSociale
     
     
     
-    public function __construct()
-    {
+    public function __construct() {
         $this->isActive = true;
     }
     
-    public function getId(): ?int
-    {
+    public function getId(): ?int {
         return $this->id;
     }
 }

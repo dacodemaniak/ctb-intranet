@@ -2,19 +2,20 @@
 namespace Ctb\Controllers;
 
 /**
- * @name TrancheAge
+ * @name NiveauEtude
  * @author IDea Factory (jean-luc.a@ideafactory.fr) - Jan. 2021
  * @version 1.0.0
  * @category Controller
- * @abstract Handle routes for TrancheAge management
+ * @abstract Handle routes for NiveauEtude management
  */
 
 use IDea\Core\Controller\Controller;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
-use Ctb\Services\NiveauEtudeService;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
+
+use Ctb\Services\NiveauEtudeService;
 
 class NiveauEtude extends Controller {
     
@@ -26,8 +27,8 @@ class NiveauEtude extends Controller {
     
     /**
      * Controller constructor
-     *  Inject parameter in sService attribute
-     * @param \Ctb\Services\TypePublicService $service
+     *  Inject parameter in $service attribute
+     * @param \Ctb\Services\NiveauEtudeService $service
      */
     public function __construct(\Ctb\Services\NiveauEtudeService $service) {}
     

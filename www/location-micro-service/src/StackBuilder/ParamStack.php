@@ -13,16 +13,20 @@ final class ParamStack implements Runnable {
     private $targetFolders = [
         'Repositories',
         'Services',
+        'Controllers',
         'Entities',
         'Fixtures',
-        'Controllers'
+        
     ];
     
     public function makeFiles(Console $console): array {
         $repositoryResult = $console->makeRepository($this->targetFolders[0]);
         $serviceResult = $console->makeService($this->targetFolders[1]);
+        $controllerResult = $console->makeController($this->targetFolders[2]);
+        $entityResult = $console->makeEntity($this->targetFolders[3]);
+        $fixtureResult = $console->makeFixture($this->targetFolders[4]);
         
-        return array_merge($repositoryResult, $serviceResult);
+        return array_merge($repositoryResult, $serviceResult, $controllerResult, $entityResult, $fixtureResult);
     }
 }
 

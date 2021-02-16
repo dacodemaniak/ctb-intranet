@@ -2,6 +2,7 @@
 namespace Ctb\Fixtures;
 
 use IDea\Core\ORM\Fixture\DataFixture;
+
 use Ctb\Services\SituationSocialeService;
 use Ctb\Entities\SituationSociale;
 
