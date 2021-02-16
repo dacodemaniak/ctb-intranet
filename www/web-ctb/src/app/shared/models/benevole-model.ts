@@ -1,0 +1,272 @@
+import { TypePosteModel } from './type-poste-model';
+import { ModeBenevolatModel } from './mode-benevolat-model';
+import { Model } from './model';
+import { Field } from './../decorators/model-decorators';
+import { CategorieProfessionnelleModel } from './categorie-professionnelle-model';
+import { NiveauEtudeModel } from './niveau-etude-model';
+import { SituationSocialeModel } from './situation-sociale-model';
+
+export class BenevoleModel implements Model<BenevoleModel> {
+
+  private id?: number;
+
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    validators: [
+      'required'
+    ]
+  })
+  private nom: string;
+
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private prenom: string;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private genre: number;
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    validators: [
+      'required'
+    ]
+  })
+  private dateNaissance: Date;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private email: string;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private telephoneFixe: string;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private telephoneMobile: string;
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    validators: [
+      'required'
+    ]
+  })
+  private adresse1: string;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private adresse2: string;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private permisConduire: boolean;
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    isDisabled: true
+  })
+  private typePermis: number;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private vehiculePersonnel: boolean;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private experienceProfessionnelle: string;
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    validators: [
+      'required'
+    ]
+  })
+  private dateAccueil: Date;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private dejaPratique: boolean;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private experienceBenevolat: string;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private diffusionFiche: boolean;
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    validators: [
+      'required'
+    ]
+  })
+  private situationSociale: SituationSocialeModel;
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    validators: [
+      'required'
+    ]
+  })
+  private niveauEtude: NiveauEtudeModel;
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    validators: [
+      'required'
+    ]
+  })
+  private categorieProfessionnelle: CategorieProfessionnelleModel;
+
+  private codePostal: string;
+
+  private ville: string;
+
+  private modes: ModeBenevolatModel[];
+
+  private typesPoste: TypePosteModel[];
+
+  public constructor() {
+    this.nom = '';
+    this.prenom = '';
+    this.genre = 0;
+    this.dateNaissance = null;
+    this.telephoneFixe = '';
+    this.telephoneMobile = '';
+    this.email = '';
+    this.experienceProfessionnelle = '';
+    this.adresse1 = '';
+    this.adresse2 = '';
+    this.codePostal = '';
+    this.ville = '';
+    this.dateAccueil = null;
+    this.permisConduire = false;
+    this.typePermis = 0;
+    this.vehiculePersonnel = false;
+    this.dejaPratique = false;
+    this.experienceBenevolat = '';
+    this.diffusionFiche = false;
+    this.situationSociale = null;
+    this.categorieProfessionnelle = null;
+    this.niveauEtude = null;
+  }
+
+
+  public getId(): number {
+    return this.id;
+  }
+
+  public getNom(): string {
+    return this.nom;
+  }
+
+  public getPrenom(): string {
+    return this.prenom;
+  }
+
+  public getGenre(): number {
+    return this.genre;
+  }
+
+  public getDateNaissance(): Date {
+    return this.dateNaissance;
+  }
+
+  public getTelephoneFixe(): string {
+    return this.telephoneFixe;
+  }
+
+  public getTelephoneMobile(): string {
+    return this.telephoneMobile;
+  }
+
+  public getEmail(): string {
+    return this.email;
+  }
+
+  public getExperienceProfessionnelle(): string {
+    return this.experienceProfessionnelle;
+  }
+
+  public getAdresse1(): string {
+    return this.adresse1;
+  }
+
+  public getAdresse2(): string {
+    return this.adresse2;
+  }
+
+  public getCodePostal(): string {
+    return this.codePostal;
+  }
+
+  public getVille(): string {
+    return this.ville;
+  }
+
+  public getDateAccueil(): Date {
+    return this.dateAccueil;
+  }
+
+  public getPermisConduire(): boolean {
+    return this.permisConduire;
+  }
+
+  public getTypePermis(): number {
+    return this.typePermis;
+  }
+
+  public getVehiculePersonnel(): boolean {
+    return this.vehiculePersonnel;
+  }
+
+  public getDejaPratique(): boolean {
+    return this.dejaPratique;
+  }
+
+  public getExperienceBenevolat(): string {
+    return this.experienceBenevolat;
+  }
+
+
+  public getModes(): ModeBenevolatModel[] {
+    return this.modes;
+  }
+
+  public getTypesPoste(): TypePosteModel[] {
+    return this.typesPoste;
+  }
+
+  public getSituationSociale(): SituationSocialeModel {
+    return this.situationSociale;
+  }
+
+  public getNiveauEtude(): NiveauEtudeModel {
+    return this.niveauEtude;
+  }
+
+  public getCategorieProfessionnelle(): CategorieProfessionnelleModel {
+    return this.categorieProfessionnelle;
+  }
+  public deserialize(data: any): BenevoleModel {
+    return this;
+  }
+
+
+}

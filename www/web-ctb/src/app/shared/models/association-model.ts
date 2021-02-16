@@ -1,5 +1,5 @@
 import { KeywordModel } from './keyword-model';
-import { Domain } from 'src/app/shared/models/domain';
+import { Domain } from './../models/domain';
 import { ContactModel } from './contact-model';
 import { Model } from './model';
 import { Field } from './../decorators/model-decorators';
