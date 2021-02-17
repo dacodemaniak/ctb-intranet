@@ -230,6 +230,12 @@ class Benevole {
      */
     private $categorieProfessionnelle;
     
+    /**
+     * @ORM\ManyToOne(targetEntity=Prescripteur::class)
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $prescripteur;
+    
     public function __construct() {
         
     }
