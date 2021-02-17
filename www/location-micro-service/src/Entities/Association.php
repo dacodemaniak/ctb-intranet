@@ -20,7 +20,14 @@ class Association
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "association_update"},
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_find_byid",
+     *      "association_add",
+     *      "association_update",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -30,7 +37,14 @@ class Association
      * @ORM\Column(type="string", length=75)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "association_update"},
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_find_byid",
+     *      "association_add",
+     *      "association_update",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -40,7 +54,14 @@ class Association
      * @ORM\Column(type="string", length=25, nullable=true)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "association_update"},
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_find_byid",
+     *      "association_add",
+     *      "association_update",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -60,7 +81,10 @@ class Association
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -70,7 +94,10 @@ class Association
      * @ORM\Column(type="boolean")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -80,7 +107,10 @@ class Association
      * @ORM\Column(type="float", nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "all_poste"
+     * },
      *  methods={"GET"}
      * )
      */
@@ -100,7 +130,10 @@ class Association
      * @ORM\Column(type="text", nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -110,7 +143,10 @@ class Association
      * @ORM\Column(type="boolean")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -165,7 +201,10 @@ class Association
      * @ORM\OneToMany(targetEntity=Contact::class, mappedBy="association")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -180,7 +219,10 @@ class Association
      * @ORM\ManyToMany(targetEntity=MotsCles::class, inversedBy="associations")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -191,7 +233,13 @@ class Association
      * @ORM\JoinColumn(nullable=false)
      * 
      * @Api(
-     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add"},
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_find_byid",
+     *      "association_add",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */

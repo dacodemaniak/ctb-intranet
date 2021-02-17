@@ -39,6 +39,20 @@ final class Poste extends Controller
     /**
      *
      * @AltoRoute(
+     *  method="GET",
+     *  path="/poste",
+     *  name="all_poste"
+     * )
+     */
+    public function postes(): Response {
+        return new JsonResponse(
+            $this->service->all()
+        );    
+    }
+    
+    /**
+     *
+     * @AltoRoute(
      *  method="POST",
      *  path="/poste",
      *  name="poste_add"
