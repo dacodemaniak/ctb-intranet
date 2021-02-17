@@ -98,8 +98,25 @@ export class AddBenevoleComponent implements OnInit {
         control.setValue(this.model[name]);
         this.typePosteForm.addControl(name, control);
       }
-
     });
+
+    // Add city search component
+    const searchForm = this.formBuilder.group({
+      zipOrName: [
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.minLength(2)
+        ])
+      ],
+      zipCode: [
+        {value: '', disabled: true},
+      ],
+      name: [
+        {value: '', disabled: true},
+      ]
+    });
+    this.identityForm.addControl('searchForm', searchForm);
   }
 
     public toggleTypePermis(): void {

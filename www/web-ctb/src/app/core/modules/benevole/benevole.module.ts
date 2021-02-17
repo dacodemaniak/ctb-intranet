@@ -1,3 +1,4 @@
+import { HelperModule } from './../../../shared/modules/helper/helper.module';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgModule } from '@angular/core';
@@ -12,6 +13,7 @@ import { MaterialModule } from './../../../shared/ui/material/material.module';
   imports: [
     CommonModule,
     MaterialModule,
+    HelperModule,
     BenevoleRoutingModule,
     ReactiveFormsModule,
     HttpClientModule
