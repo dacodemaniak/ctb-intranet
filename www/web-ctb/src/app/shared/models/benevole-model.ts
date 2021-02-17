@@ -6,6 +6,7 @@ import { CategorieProfessionnelleModel } from './categorie-professionnelle-model
 import { NiveauEtudeModel } from './niveau-etude-model';
 import { SituationSocialeModel } from './situation-sociale-model';
 
+import * as moment from 'moment';
 export class BenevoleModel implements Model<BenevoleModel> {
 
   private id?: number;
@@ -93,7 +94,7 @@ export class BenevoleModel implements Model<BenevoleModel> {
       'required'
     ]
   })
-  private dateAccueil: Date;
+  private dateAccueil: moment.Moment;
 
   @Field({
     placeholder: 'Step4'
@@ -155,7 +156,7 @@ export class BenevoleModel implements Model<BenevoleModel> {
     this.adresse2 = '';
     this.codePostal = '';
     this.ville = '';
-    this.dateAccueil = null;
+    this.dateAccueil = moment();
     this.permisConduire = false;
     this.typePermis = 0;
     this.vehiculePersonnel = false;
@@ -216,11 +217,21 @@ export class BenevoleModel implements Model<BenevoleModel> {
     return this.codePostal;
   }
 
+  public setCodePostal(codePostal: string): BenevoleModel {
+    this.codePostal = codePostal;
+    return this;
+  }
+
   public getVille(): string {
     return this.ville;
   }
 
-  public getDateAccueil(): Date {
+  public setVille(ville: string): BenevoleModel {
+    this.ville = ville;
+    return this;
+  }
+
+  public getDateAccueil(): moment.Moment {
     return this.dateAccueil;
   }
 
