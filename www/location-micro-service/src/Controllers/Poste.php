@@ -5,10 +5,12 @@ use IDea\Core\Controller\Controller;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
-use Ctb\Services\Dto\PosteAddDto;
-use Ctb\Services\PosteService;
 use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
+
+use Ctb\Services\Dto\PosteAddDto;
+use Ctb\Services\PosteService;
+use Ctb\Services\Reducers\PosteReducer;
 
 final class Poste extends Controller
 {
@@ -46,7 +48,7 @@ final class Poste extends Controller
      */
     public function postes(): Response {
         return new JsonResponse(
-            $this->service->all()
+            array_filter($this->service->all(), [new PosteReducer(), 'isActive'])
         );    
     }
     

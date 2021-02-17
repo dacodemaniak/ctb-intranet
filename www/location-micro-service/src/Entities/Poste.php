@@ -185,7 +185,13 @@ class Poste
      * @ORM\Column(type="boolean")
      * 
      * @Api(
-     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "poste_association_list",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
