@@ -23,7 +23,7 @@
       </div>
 
       <div class="row">
-        <div class="xs12">
+        <div class="col m6 xs12">
           <label id="example-radio-group-label">Sexe</label>
           <mat-radio-group
             formControlName="genre">
@@ -34,6 +34,15 @@
               Féminin
             </mat-radio-button>
           </mat-radio-group>
+        </div>
+
+        <div class="col m6 xs12">
+          <mat-form-field appearance="fill">
+            <mat-label>Date de naissance</mat-label>
+            <input matInput [matDatepicker]="birthDate" formControlName="dateNaissance">
+            <mat-datepicker-toggle matSuffix [for]="birthDate"></mat-datepicker-toggle>
+            <mat-datepicker #birthDate></mat-datepicker>
+          </mat-form-field>
         </div>
       </div>
 
@@ -68,12 +77,16 @@
         </mat-form-field>
       </div>
 
+      <!-- Code postal et ville -->
+      <app-city [searchForm]="i.searchForm"></app-city>
+
       <div class="row">
         <button class="xs4" mat-button matStepperNext>Etape suivante</button>
       </div>
+
+      {{ identityForm.value | json }}
     </form>
-      <!-- Code postal et ville -->
-      <app-city [searchForm]="i.searchForm"></app-city>
+
   </mat-step>
 
   <mat-step [stepControl]="vehicleForm" [editable]="true">
