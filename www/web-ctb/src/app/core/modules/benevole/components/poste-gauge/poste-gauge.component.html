@@ -1,9 +1,25 @@
-<mwl-gauge
-  [max]="100"
-  [dialStartAngle]="-90"
-  [dialEndAngle]="-90.001"
-  [value]="50"
-  [animated]="true"
-  [animationDuration]="1"
+<mat-expansion-panel
+  (opened)="panelOpenState = true"
+  (closed)="panelOpenState = false"
 >
-</mwl-gauge>
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        Postes correspondants
+      </mat-panel-title>
+
+      <mat-panel-description>
+        <mwl-gauge
+          [max]="100"
+          [dialStartAngle]="-90"
+          [dialEndAngle]="-90.001"
+          [value]="50"
+          [animated]="true"
+          [animationDuration]="1"
+        >
+        </mwl-gauge>
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+    <div>
+      n Postes sur m
+    </div>
+</mat-expansion-panel>

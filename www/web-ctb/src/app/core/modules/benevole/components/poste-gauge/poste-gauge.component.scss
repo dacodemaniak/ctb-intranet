@@ -1,6 +1,18 @@
+.mat-expansion-panel {
+
+}
+
+.mat-expansion-panel-header {
+  height: 7em;
+  height: auto;
+}
+.mat-expansion-panel-header-title {
+  height: 4em;
+  align-items:center;
+}
 mwl-gauge {
-  width: 150px;
-  height: 150px;
+  width: 6em;
+  height: 6em;
   display: block;
   padding: 10px;
 }

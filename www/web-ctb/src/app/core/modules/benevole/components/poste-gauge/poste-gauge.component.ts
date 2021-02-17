@@ -7,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
 })
 export class PosteGaugeComponent implements OnInit {
 
+  public panelOpenState = false;
+
   constructor() { }
 
   ngOnInit(): void {
