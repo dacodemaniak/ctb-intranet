@@ -33,7 +33,7 @@ class Prescripteur extends Controller {
 
 	/**
 	 * @AltoRoute(
-	 *  path="/"prescripteur",
+	 *  path="/prescripteur",
 	 *  name="all_prescripteur"
 	 * )
 	 * @return Response

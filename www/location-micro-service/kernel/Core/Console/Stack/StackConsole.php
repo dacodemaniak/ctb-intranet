@@ -358,8 +358,8 @@ class StackConsole extends Console {
         // All method
         $fileContent .= $this->tab . '/**' . $this->ln;
         $fileContent .= $this->tab . ' * @AltoRoute(' . $this->ln;
-        $fileContent .= $this->tab . ' *  path="/"' . strtolower($this->entityClassName) . '",' . $this->ln;
-        $fileContent .= $this->tab . ' *  name="all_' . niveau . '"' . $this->ln;
+        $fileContent .= $this->tab . ' *  path="' . strtolower($this->entityClassName) . '",' . $this->ln;
+        $fileContent .= $this->tab . ' *  name="all_' . strtolower($this->entityClassName) . '"' . $this->ln;
         $fileContent .= $this->tab . ' * )' . $this->ln;
         $fileContent .= $this->tab . ' * @return Response' . $this->ln;
         $fileContent .= $this->tab . ' */' . $this->ln;
@@ -496,7 +496,7 @@ class StackConsole extends Console {
         
         $fileContent = '<?php' . $this->ln;
         
-        $fileContent .= 'namespace ' . Kernel::create()::$appNameSpace . 'Entities;' . $this->dln;
+        $fileContent .= 'namespace ' . Kernel::create()::$appNameSpace . 'Fixtures;' . $this->dln;
         
         $fileContent .= '/**' . $this->ln;
         $fileContent .= ' * @name ' . $this->entityClassName . 'Fixture' . $this->ln;
