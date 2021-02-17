@@ -119,18 +119,24 @@ export class AddBenevoleComponent implements OnInit {
     this.identityForm.addControl('searchForm', searchForm);
   }
 
-    public toggleTypePermis(): void {
-      if (this.v.permisConduire.value) {
-        this.v.typePermis.enable();
-        this.v.typePermis.setValidators(Validators.required);
-      } else {
-        this.v.typePermis.disable();
-        this.v.typePermis.setValue(0);
-        this.v.typePermis.clearValidators();
-      }
-    }
+  public receiveCity(cityValue: any): void {
+    this.model
+      .setVille(cityValue.name)
+      .setCodePostal(cityValue.zipCode);
+  }
 
-    private compareByCode(m1: any, m2: any): boolean {
-      return m1 && m2 && m1.getCode() === m2.getCode();
+  public toggleTypePermis(): void {
+    if (this.v.permisConduire.value) {
+      this.v.typePermis.enable();
+      this.v.typePermis.setValidators(Validators.required);
+    } else {
+      this.v.typePermis.disable();
+      this.v.typePermis.setValue(0);
+      this.v.typePermis.clearValidators();
     }
+  }
+
+  private compareByCode(m1: any, m2: any): boolean {
+    return m1 && m2 && m1.getCode() === m2.getCode();
+  }
 }

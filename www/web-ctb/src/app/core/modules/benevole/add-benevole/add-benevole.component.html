@@ -78,10 +78,15 @@
       </div>
 
       <!-- Code postal et ville -->
-      <app-city [searchForm]="i.searchForm"></app-city>
+      <app-city [searchForm]="i.searchForm" (cityValue)="receiveCity($event)"></app-city>
 
       <div class="row">
-        <button class="xs4" mat-button matStepperNext>Etape suivante</button>
+        <mat-slide-toggle formControlName="diffusionFiche" class="col m2 xs6">
+          Diffusion de la fiche autorisée
+        </mat-slide-toggle>
+      </div>
+      <div class="row">
+        <button class="xs4" mat-button matStepperNext [disabled]="identityForm.invalid">Etape suivante</button>
       </div>
 
       {{ identityForm.value | json }}
@@ -126,6 +131,11 @@
           Véhicule personnel
         </mat-slide-toggle>
       </div>
+
+      <div class="row">
+        <button class="xs4" mat-button matStepperPrevious>Etape précédente</button>
+        <button class="xs4" mat-button matStepperNext>Etape suivante</button>
+      </div>
     </form>
   </mat-step>
 
@@ -138,7 +148,7 @@
           <mat-label appRequiredField>Catégorie Professionnelle</mat-label>
           <mat-select formControlName="categorieProfessionnelle" [compareWith]="compareCategorie">
             <mat-option *ngFor="let categorie of categories" [value]="categorie">
-              [{{ categorie.getCode() }}] {{ categorie.getDomaine() }}
+              [{{ categorie.getCode() }}] {{ categorie.getLibelle() }}
             </mat-option>
           </mat-select>
           <mat-hint align="start">Sélectionnez la catégorie professionnelle</mat-hint>
