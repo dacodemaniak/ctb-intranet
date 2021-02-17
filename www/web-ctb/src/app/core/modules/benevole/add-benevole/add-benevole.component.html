@@ -182,12 +182,54 @@
           <mat-hint align="start">Sélectionnez la situation sociale</mat-hint>
         </mat-form-field>
       </div>
+
+      <div class="row">
+        <button class="xs4" mat-button matStepperPrevious>Etape précédente</button>
+        <button class="xs4" mat-button matStepperNext>Etape suivante</button>
+      </div>
     </form>
   </mat-step>
 
   <mat-step [stepControl]="typePosteForm" [editable]="true">
     <form [formGroup]="typePosteForm">
       <ng-template matStepLabel>Recherche</ng-template>
+
+
+      <div class="row">
+        <div class="col m6 xs-12">
+          <mat-label appRequiredField>Types de postes souhaités</mat-label>
+          <mat-selection-list formControlName="typesPoste">
+            <mat-list-option *ngFor="let type of typesPoste" [value]="type">
+              [{{ type.getCode() }}] {{ type.getLibelle() }}
+            </mat-list-option>
+          </mat-selection-list>
+        </div>
+        <div class="col m6 xs-12">
+          <mat-label appRequiredField>Modes de bénévolat souhaités</mat-label>
+          <mat-selection-list formControlName="modes">
+            <mat-list-option *ngFor="let mode of modesBenevolat" [value]="mode">
+              [{{ mode.getCode() }}] {{ mode.getLibelle() }}
+            </mat-list-option>
+          </mat-selection-list>
+        </div>
+      </div>
+
+      <div class="row">
+        <mat-slide-toggle formControlName="dejaPratique" class="col md6 xs12" (change)="toggleExperience()">
+          Expérience dans le bénévolat
+        </mat-slide-toggle>
+        <mat-form-field class="col m6 xs12">
+          <mat-label>Expérience professionnelle</mat-label>
+          <textarea matInput formControlName="experienceBenevolat"></textarea>
+          <mat-hint align="start">Expérience</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <button class="xs4" mat-button matStepperPrevious>Etape précédente</button>
+        <button mat-button class="xs4" color="primary" [disabled]="typePosteForm.invalid">Valider</button>
+      </div>
+
     </form>
   </mat-step>
 

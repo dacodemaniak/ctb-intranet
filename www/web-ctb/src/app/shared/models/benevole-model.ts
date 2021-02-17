@@ -102,7 +102,8 @@ export class BenevoleModel implements Model<BenevoleModel> {
   private dejaPratique: boolean;
 
   @Field({
-    placeholder: 'Step4'
+    placeholder: 'Step4',
+    isDisabled: true
   })
   private experienceBenevolat: string;
 
@@ -139,8 +140,20 @@ export class BenevoleModel implements Model<BenevoleModel> {
 
   private ville: string;
 
+  @Field({
+    placeholder: 'Step4',
+    validators: [
+      'required'
+    ]
+  })
   private modes: ModeBenevolatModel[];
 
+  @Field({
+    placeholder: 'Step4',
+    validators: [
+      'required'
+    ]
+  })
   private typesPoste: TypePosteModel[];
 
   public constructor() {

@@ -1,3 +1,5 @@
+import { ModeBenevolatService } from './../../../../shared/services/mode-benevolat.service';
+import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { NiveauEtudeService } from './../services/niveau-etude.service';
 import { SituationSocialeService } from './../services/situation-sociale.service';
 import { CategorieProfessionnelleService } from './../services/categorie-professionnelle.service';
@@ -9,6 +11,8 @@ import { BenevoleModel } from './../../../../shared/models/benevole-model';
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { fields } from './../../../../shared/decorators/model-decorators';
+import { TypePosteService } from './../../../../shared/services/type-poste.service';
+import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
 
 @Component({
   selector: 'app-add-benevole',
@@ -24,6 +28,9 @@ export class AddBenevoleComponent implements OnInit {
 
   private model: BenevoleModel;
 
+  public typesPoste: TypePosteModel[];
+  public modesBenevolat: ModeBenevolatModel[];
+
   public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
   public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
   public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
@@ -33,7 +40,9 @@ export class AddBenevoleComponent implements OnInit {
     private formBuilder: FormBuilder,
     private categorieService: CategorieProfessionnelleService,
     private situationService: SituationSocialeService,
-    private niveauService: NiveauEtudeService
+    private niveauService: NiveauEtudeService,
+    private typePosteService: TypePosteService,
+    private modeBenevolatService: ModeBenevolatService
   ) { }
 
 
@@ -43,6 +52,10 @@ export class AddBenevoleComponent implements OnInit {
 
   public get v(): any {
     return this.vehicleForm.controls;
+  }
+
+  public get t(): any {
+    return this.typePosteForm.controls;
   }
 
   public get nom(): AbstractControl {
@@ -69,6 +82,14 @@ export class AddBenevoleComponent implements OnInit {
     this.typePosteForm = this.formBuilder.group({});
 
     this.model = new BenevoleModel();
+
+    this.typePosteService.all().subscribe((typesPostes: TypePosteModel[]) => {
+      this.typesPoste = typesPostes;
+    });
+
+    this.modeBenevolatService.all().subscribe((modeBenevolat: ModeBenevolatModel[]) => {
+      this.modesBenevolat = modeBenevolat;
+    });
 
     fields.forEach((control: FormControl, name: string) => {
       if (name.startsWith('BenevoleModel')) {
@@ -117,6 +138,17 @@ export class AddBenevoleComponent implements OnInit {
       ]
     });
     this.identityForm.addControl('searchForm', searchForm);
+  }
+
+  public toggleExperience(): void {
+    if (this.t.dejaPratique.value) {
+      this.t.experienceBenevolat.enable();
+      this.t.experienceBenevolat.setValidators(Validators.required);
+    } else {
+      this.t.experienceBenevolat.disable();
+      this.t.experienceBenevolat.setValue('');
+      this.t.experienceBenevolat.clearValidators();
+    }
   }
 
   public receiveCity(cityValue: any): void {
