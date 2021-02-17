@@ -8,15 +8,18 @@ import { BenevoleRoutingModule } from './benevole-routing.module';
 import { AddBenevoleComponent } from './add-benevole/add-benevole.component';
 import { MaterialModule } from './../../../shared/ui/material/material.module';
 
+import { GaugeModule } from 'angular-gauge';
+import { PosteGaugeComponent } from './components/poste-gauge/poste-gauge.component';
 @NgModule({
-  declarations: [AddBenevoleComponent],
+  declarations: [AddBenevoleComponent, PosteGaugeComponent],
   imports: [
     CommonModule,
     MaterialModule,
     HelperModule,
     BenevoleRoutingModule,
     ReactiveFormsModule,
-    HttpClientModule
+    HttpClientModule,
+    GaugeModule.forRoot(),
   ]
 })
 export class BenevoleModule { }

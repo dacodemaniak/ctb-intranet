@@ -24,6 +24,7 @@
     "@angular/router": "~10.0.0",
     "@angular/service-worker": "~10.0.0",
     "@ng-stack/contenteditable": "^1.1.0",
+    "angular-gauge": "^4.0.0",
     "moment": "^2.29.1",
     "rxjs": "~6.5.5",
     "tslib": "^2.0.0",
