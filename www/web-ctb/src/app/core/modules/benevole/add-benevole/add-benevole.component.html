@@ -84,12 +84,20 @@
         <mat-slide-toggle formControlName="diffusionFiche" class="col m2 xs6">
           Diffusion de la fiche autorisée
         </mat-slide-toggle>
+
+        <mat-form-field class="col m6 xs12" appearance="fill">
+          <mat-label appRequiredField>Comment avez-vous connu le CTB ?</mat-label>
+          <mat-select formControlName="prescripteur" [compareWith]="comparePrescripteur">
+            <mat-option *ngFor="let prescripteur of prescripteurs" [value]="prescripteur">
+              [{{ prescripteur.getCode() }}] {{ prescripteur.getLibelle() }}
+            </mat-option>
+          </mat-select>
+          <mat-hint align="start">Sélectionnez...</mat-hint>
+        </mat-form-field>
       </div>
       <div class="row">
         <button class="xs4" mat-button matStepperNext [disabled]="identityForm.invalid">Etape suivante</button>
       </div>
-
-      {{ identityForm.value | json }}
     </form>
 
   </mat-step>

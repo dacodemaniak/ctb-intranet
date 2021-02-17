@@ -1,3 +1,4 @@
+import { PrescripteurModel } from './prescripteur-model';
 import { TypePosteModel } from './type-poste-model';
 import { ModeBenevolatModel } from './mode-benevolat-model';
 import { Model } from './model';
@@ -61,6 +62,14 @@ export class BenevoleModel implements Model<BenevoleModel> {
     ]
   })
   private adresse1: string;
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    validators: [
+      'required'
+    ]
+  })
+  private prescripteur: PrescripteurModel;
 
   @Field({
     placeholder: 'BenevoleModel'
@@ -179,6 +188,7 @@ export class BenevoleModel implements Model<BenevoleModel> {
     this.situationSociale = null;
     this.categorieProfessionnelle = null;
     this.niveauEtude = null;
+    this.prescripteur = null;
   }
 
 
@@ -288,6 +298,11 @@ export class BenevoleModel implements Model<BenevoleModel> {
   public getCategorieProfessionnelle(): CategorieProfessionnelleModel {
     return this.categorieProfessionnelle;
   }
+
+  public getPrescripteur(): PrescripteurModel {
+    return this.prescripteur;
+  }
+
   public deserialize(data: any): BenevoleModel {
     return this;
   }

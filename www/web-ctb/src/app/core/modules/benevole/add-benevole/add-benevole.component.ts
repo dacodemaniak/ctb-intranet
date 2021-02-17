@@ -1,3 +1,4 @@
+import { PrescripteurModel } from './../../../../shared/models/prescripteur-model';
 import { ModeBenevolatService } from './../../../../shared/services/mode-benevolat.service';
 import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { NiveauEtudeService } from './../services/niveau-etude.service';
@@ -13,7 +14,7 @@ import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { TypePosteService } from './../../../../shared/services/type-poste.service';
 import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
-
+import { PrescripteurService } from './../services/prescripteur.service';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -34,6 +35,7 @@ export class AddBenevoleComponent implements OnInit {
   public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
   public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
   public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
+  public comparePrescripteur: ((p1: PrescripteurModel, p2: PrescripteurModel) => boolean) | null = this.compareByCode;
 
 
   constructor(
@@ -42,7 +44,8 @@ export class AddBenevoleComponent implements OnInit {
     private situationService: SituationSocialeService,
     private niveauService: NiveauEtudeService,
     private typePosteService: TypePosteService,
-    private modeBenevolatService: ModeBenevolatService
+    private modeBenevolatService: ModeBenevolatService,
+    private prescripteurService: PrescripteurService
   ) { }
 
 
@@ -72,6 +75,10 @@ export class AddBenevoleComponent implements OnInit {
 
   public get categories(): CategorieProfessionnelleModel[] {
     return this.categorieService.getAll();
+  }
+
+  public get prescripteurs(): PrescripteurModel[] {
+    return this.prescripteurService.getAll();
   }
 
   ngOnInit(): void {
