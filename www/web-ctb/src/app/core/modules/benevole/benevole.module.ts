@@ -5,12 +5,13 @@ import { CommonModule } from '@angular/common';
 
 import { BenevoleRoutingModule } from './benevole-routing.module';
 import { AddBenevoleComponent } from './add-benevole/add-benevole.component';
-
+import { MaterialModule } from './../../../shared/ui/material/material.module';
 
 @NgModule({
   declarations: [AddBenevoleComponent],
   imports: [
     CommonModule,
+    MaterialModule,
     BenevoleRoutingModule,
     ReactiveFormsModule,
     HttpClientModule
