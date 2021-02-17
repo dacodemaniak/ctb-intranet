@@ -62,7 +62,6 @@ export class CityComponent implements OnInit, OnDestroy {
     this.citySelected = false;
     this.cityCleared = true;
 
-
     this.observeZipOrNameField();
   }
 
@@ -79,21 +78,18 @@ export class CityComponent implements OnInit, OnDestroy {
         debounceTime(500),
         distinctUntilChanged(),
         tap(() => {
-          console.log('Change noResult to true');
           this.noResult = true;
         }),
         switchMap(
           (result: any) => this.fetch(result)
             .pipe(
               catchError((error: any) => {
-                console.log('HttpErrors was intercepted');
                 this.noResult = true;
                 return of([]);
               }),
             )
         ),
         tap(() => {
-          console.log('Change noResult to false');
           this.noResult = false;
         })
       );
