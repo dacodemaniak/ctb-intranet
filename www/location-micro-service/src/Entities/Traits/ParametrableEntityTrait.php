@@ -19,7 +19,8 @@ trait ParametrableEntityTrait {
      *      "poste_association_list",
      *      "all_categorie_professionnelle",
      *      "all_niveau",
-     *      "all_situation"
+     *      "all_situation",
+     *      "all_prescripteur"
      *  },
      *  methods={"GET"}
      * )
@@ -40,7 +41,8 @@ trait ParametrableEntityTrait {
      *      "poste_association_list",
      *      "all_categorie_professionnelle",
      *      "all_niveau",
-     *      "all_situation"
+     *      "all_situation",
+     *      "all_prescripteur"
      *  },
      *  methods={"GET"}
      * )
