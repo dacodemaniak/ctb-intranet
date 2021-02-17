@@ -16,7 +16,7 @@ export class CategorieProfessionnelleService {
   private categories: CategorieProfessionnelleModel[] = [];
 
   constructor(private httpClient: HttpClient) {
-    this.fetch();
+    this.fetch().subscribe();
   }
 
   public getAll(): CategorieProfessionnelleModel[] {

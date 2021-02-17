@@ -16,7 +16,7 @@ export class NiveauEtudeService {
   private niveaux: NiveauEtudeModel[] = [];
 
   constructor(private httpClient: HttpClient) {
-    this.fetch();
+    this.fetch().subscribe();
   }
 
   public getAll(): NiveauEtudeModel[] {
@@ -25,7 +25,7 @@ export class NiveauEtudeService {
 
   public fetch(): Observable<any> {
     return this.httpClient.get<NiveauEtudeModel[]>(
-      `${environment.api}categorieprofessionnelle`
+      `${environment.api}niveau`
     ).pipe(
       take(1),
       map((results) => {

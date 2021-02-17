@@ -16,7 +16,7 @@ export class SituationSocialeService {
   private situations: SituationSocialeModel[] = [];
 
   constructor(private httpClient: HttpClient) {
-    this.fetch();
+    this.fetch().subscribe();
   }
 
   public getAll(): SituationSocialeModel[] {
