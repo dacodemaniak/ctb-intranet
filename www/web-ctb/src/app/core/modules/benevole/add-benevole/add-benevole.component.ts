@@ -1,4 +1,14 @@
+import { NiveauEtudeService } from './../services/niveau-etude.service';
+import { SituationSocialeService } from './../services/situation-sociale.service';
+import { CategorieProfessionnelleService } from './../services/categorie-professionnelle.service';
+import { SituationSocialeModel } from './../../../../shared/models/situation-sociale-model';
+import { NiveauEtudeModel } from './../../../../shared/models/niveau-etude-model';
+import { CategorieProfessionnelleModel } from './../../../../shared/models/categorie-professionnelle-model';
+import { Model } from './../../../../shared/models/model';
+import { BenevoleModel } from './../../../../shared/models/benevole-model';
 import { Component, OnInit } from '@angular/core';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { fields } from './../../../../shared/decorators/model-decorators';
 
 @Component({
   selector: 'app-add-benevole',
@@ -7,9 +17,103 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AddBenevoleComponent implements OnInit {
 
-  constructor() { }
+  public identityForm: FormGroup;
+  public vehicleForm: FormGroup;
+  public situationForm: FormGroup;
+  public typePosteForm: FormGroup;
 
-  ngOnInit(): void {
+  private model: BenevoleModel;
+
+  public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
+  public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
+  public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
+
+
+  constructor(
+    private formBuilder: FormBuilder,
+    private categorieService: CategorieProfessionnelleService,
+    private situationService: SituationSocialeService,
+    private niveauService: NiveauEtudeService
+  ) { }
+
+
+  public get i(): any {
+    return this.identityForm.controls;
   }
 
+  public get v(): any {
+    return this.vehicleForm.controls;
+  }
+
+  public get nom(): AbstractControl {
+    return this.identityForm.controls.nom;
+  }
+
+  public get situations(): SituationSocialeModel[] {
+    return this.situationService.getAll();
+  }
+
+  public get niveaux(): NiveauEtudeModel[] {
+    return this.niveauService.getAll();
+  }
+
+  public get categories(): CategorieProfessionnelleModel[] {
+    return this.categorieService.getAll();
+  }
+
+  ngOnInit(): void {
+
+    this.identityForm = this.formBuilder.group({});
+    this.vehicleForm = this.formBuilder.group({});
+    this.situationForm = this.formBuilder.group({});
+    this.typePosteForm = this.formBuilder.group({});
+
+    this.model = new BenevoleModel();
+
+    fields.forEach((control: FormControl, name: string) => {
+      if (name.startsWith('BenevoleModel')) {
+        name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(this.model[name]);
+        this.identityForm.addControl(name, control);
+      }
+
+      if (name.startsWith('Step2')) {
+        name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(this.model[name]);
+        this.vehicleForm.addControl(name, control);
+      }
+
+      if (name.startsWith('Step3')) {
+        name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(this.model[name]);
+        this.situationForm.addControl(name, control);
+      }
+
+      if (name.startsWith('Step4')) {
+        name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(this.model[name]);
+        this.typePosteForm.addControl(name, control);
+      }
+
+    });
+  }
+
+    public toggleTypePermis(): void {
+      if (this.v.permisConduire.value) {
+        this.v.typePermis.enable();
+        this.v.typePermis.setValidators(Validators.required);
+      } else {
+        this.v.typePermis.disable();
+        this.v.typePermis.setValue(0);
+        this.v.typePermis.clearValidators();
+      }
+    }
+
+    private compareByCode(m1: any, m2: any): boolean {
+      return m1 && m2 && m1.getCode() === m2.getCode();
+    }
 }

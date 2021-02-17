@@ -67,23 +67,23 @@ export class BenevoleModel implements Model<BenevoleModel> {
   private adresse2: string;
 
   @Field({
-    placeholder: 'BenevoleModel'
+    placeholder: 'Step2'
   })
   private permisConduire: boolean;
 
   @Field({
-    placeholder: 'BenevoleModel',
+    placeholder: 'Step2',
     isDisabled: true
   })
   private typePermis: number;
 
   @Field({
-    placeholder: 'BenevoleModel'
+    placeholder: 'Step2'
   })
   private vehiculePersonnel: boolean;
 
   @Field({
-    placeholder: 'BenevoleModel'
+    placeholder: 'Step3'
   })
   private experienceProfessionnelle: string;
 
@@ -96,12 +96,12 @@ export class BenevoleModel implements Model<BenevoleModel> {
   private dateAccueil: Date;
 
   @Field({
-    placeholder: 'BenevoleModel'
+    placeholder: 'Step4'
   })
   private dejaPratique: boolean;
 
   @Field({
-    placeholder: 'BenevoleModel'
+    placeholder: 'Step4'
   })
   private experienceBenevolat: string;
 
@@ -111,7 +111,7 @@ export class BenevoleModel implements Model<BenevoleModel> {
   private diffusionFiche: boolean;
 
   @Field({
-    placeholder: 'BenevoleModel',
+    placeholder: 'Step3',
     validators: [
       'required'
     ]
@@ -119,7 +119,7 @@ export class BenevoleModel implements Model<BenevoleModel> {
   private situationSociale: SituationSocialeModel;
 
   @Field({
-    placeholder: 'BenevoleModel',
+    placeholder: 'Step3',
     validators: [
       'required'
     ]
@@ -127,7 +127,7 @@ export class BenevoleModel implements Model<BenevoleModel> {
   private niveauEtude: NiveauEtudeModel;
 
   @Field({
-    placeholder: 'BenevoleModel',
+    placeholder: 'Step3',
     validators: [
       'required'
     ]

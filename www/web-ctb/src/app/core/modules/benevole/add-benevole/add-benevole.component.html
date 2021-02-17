@@ -1,1 +1,170 @@
-<p>add-benevole works!</p>
+<p>Here goes the gauge component</p>
+
+<mat-horizontal-stepper linear #stepper>
+  <mat-step [stepControl]="identityForm" [editable]="true">
+    <form [formGroup]="identityForm">
+      <ng-template matStepLabel>Identité</ng-template>
+      <div class="row">
+        <mat-form-field class="col m6 xs12">
+          <mat-label appRequiredField>Nom</mat-label>
+          <input matInput formControlName="nom">
+          <mat-hint align="start">Nom</mat-hint>
+          <mat-error *ngIf="nom.touched && nom.errors">
+            <span class="form-error" *ngIf="nom.hasError('required')">
+              Le nom ne peut être vide
+            </span>
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field class="col m6 xs12">
+          <mat-label>Prénom</mat-label>
+          <input matInput formControlName="prenom">
+          <mat-hint align="start">Prénom</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <div class="xs12">
+          <label id="example-radio-group-label">Sexe</label>
+          <mat-radio-group
+            formControlName="genre">
+            <mat-radio-button [value]="0">
+              Masculin
+            </mat-radio-button>
+            <mat-radio-button [value]="1">
+              Féminin
+            </mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+
+      <div class="row">
+        <mat-form-field class="col m6 xs12">
+          <mat-label>Téléphone fixe</mat-label>
+          <input matInput formControlName="telephoneFixe">
+        </mat-form-field>
+        <mat-form-field class="col m6 xs12">
+          <mat-label>Téléphone portable</mat-label>
+          <input matInput formControlName="telephoneMobile">
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <mat-form-field class="col xs12">
+          <mat-label>E-Mail</mat-label>
+          <input matInput formControlName="email">
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <mat-form-field class="col m6 xs12">
+          <mat-label appRequiredField>Adresse 1</mat-label>
+          <input matInput formControlName="adresse1">
+          <mat-hint align="start">Ligne d'adresse postale</mat-hint>
+        </mat-form-field>
+        <mat-form-field class="col m6 xs12">
+          <mat-label>Adresse 2</mat-label>
+          <input matInput formControlName="adresse2">
+          <mat-hint align="start">Seconde ligne d'adresse postale</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <button class="xs4" mat-button matStepperNext>Etape suivante</button>
+      </div>
+    </form>
+      <!-- Code postal et ville -->
+  </mat-step>
+
+  <mat-step [stepControl]="vehicleForm" [editable]="true">
+    <form [formGroup]="vehicleForm">
+      <ng-template matStepLabel>Véhicule et permis</ng-template>
+      <div class="row">
+        <mat-slide-toggle formControlName="permisConduire" class="col m2 xs6" (change)="toggleTypePermis()">
+          Permis de conduire
+        </mat-slide-toggle>
+        <mat-radio-group
+          formControlName="typePermis"
+          class="col m8 xs6 col-direction"
+        >
+          <mat-radio-button
+            class="radio-button"
+            [value]=0
+          >
+            Permis B
+          </mat-radio-button>
+          <mat-radio-button
+          class="radio-button"
+          [value]=1
+        >
+          Permis C
+        </mat-radio-button>
+        <mat-radio-button
+        class="radio-button"
+        [value]=2
+      >
+        Permis D
+      </mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <div class="row">
+        <mat-slide-toggle formControlName="vehiculePersonnel" class="col xs12">
+          Véhicule personnel
+        </mat-slide-toggle>
+      </div>
+    </form>
+  </mat-step>
+
+  <mat-step [stepControl]="vehicleForm" [editable]="true">
+    <form [formGroup]="situationForm">
+      <ng-template matStepLabel>Situation</ng-template>
+
+      <div class="row">
+        <mat-form-field class="col m6 xs12" appearance="fill">
+          <mat-label appRequiredField>Catégorie Professionnelle</mat-label>
+          <mat-select formControlName="categorieProfessionnelle" [compareWith]="compareCategorie">
+            <mat-option *ngFor="let categorie of categories" [value]="categorie">
+              [{{ categorie.getCode() }}] {{ categorie.getDomaine() }}
+            </mat-option>
+          </mat-select>
+          <mat-hint align="start">Sélectionnez la catégorie professionnelle</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="col m6 xs12">
+          <mat-label>Expérience professionnelle</mat-label>
+          <textarea matInput formControlName="experienceProfessionnelle"></textarea>
+          <mat-hint align="start">Expérience</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <mat-form-field class="col m6 xs12" appearance="fill">
+          <mat-label appRequiredField>Niveau d'études</mat-label>
+          <mat-select formControlName="niveauEtude" [compareWith]="compareNiveau">
+            <mat-option *ngFor="let niveau of niveaux" [value]="niveau">
+              [{{ niveau.getCode() }}] {{ niveau.getLibelle() }}
+            </mat-option>
+          </mat-select>
+          <mat-hint align="start">Sélectionnez le niveau d'étude</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="col m6 xs12" appearance="fill">
+          <mat-label appRequiredField>Situation sociale</mat-label>
+          <mat-select formControlName="situationSociale" [compareWith]="compareSituation">
+            <mat-option *ngFor="let situation of situations" [value]="situation">
+              [{{ situation.getCode() }}] {{ situation.getLibelle() }}
+            </mat-option>
+          </mat-select>
+          <mat-hint align="start">Sélectionnez la situation sociale</mat-hint>
+        </mat-form-field>
+      </div>
+    </form>
+  </mat-step>
+
+  <mat-step [stepControl]="typePosteForm" [editable]="true">
+    <form [formGroup]="typePosteForm">
+      <ng-template matStepLabel>Recherche</ng-template>
+    </form>
+  </mat-step>
+
+</mat-horizontal-stepper>
