@@ -178,6 +178,10 @@ export class AddBenevoleComponent implements OnInit {
     }
   }
 
+  public validate(): void {
+
+  }
+
   private compareByCode(m1: any, m2: any): boolean {
     return m1 && m2 && m1.getCode() === m2.getCode();
   }
