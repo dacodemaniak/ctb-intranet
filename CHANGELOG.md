@@ -1,3 +1,90 @@
+### Version 1.0.2
+- Merge tag 'v-1.0.1' into devel
+- Add Trait for param tables
+- Add Fixture, Repositories and update Entities param tables
+- Update angulardoc.json
+- Update querying in repositories
+- Add poste Module
+- Add poste add component
+- Update App Module to lazy load Poste
+- Add Post Listing component
+- Update contextual menu from association list
+- Refactor resolvers
+- Transmit Association to Poste list
+- Add Poste model, service and data source
+- Remove spec files
+- Update cors management for Console
+- Update TypePoste api
+- Update TypePoste fixture
+- Remove spec files
+- Manage Poste form and models
+- Add button to add a Poste
+- Add radio material module
+- Add controller for TrancheAge
+- Update Trait for parametrable tables
+- Update tranche age fixture
+- Add tranche age control
+- Add TypePublic api
+- Update poste Model and interface
+- Add TypePublic entities
+- Update API annotation for public and age
+- Add sexe control
+- Remove spec files
+- Add Poste dto before persistence
+- Force isActive to TypePoste
+- Extract Contact from Dto Association builder
+- Refactor Dto management
+- Add Poste controller chain
+- Update association repository paging
+- Add poste model
+- Update contact for addresses
+- Remove spec files
+- Add poste list structuration
+- Add poste_association_list route
+- Add Api annotations for Poste retrieving
+- Load poste list for an association
+- Add TypePosteModel to poste list
+- Update PosteAddDto to take correct setters
+- Add redirection to list after Poste insertion
+- Update ModeBenevolat service and fixture
+- Add modeBenevolat service to Poste
+- Add ModeBenevolat structure and service
+- Create stack CLI for SituationSociale
+- Stack maker with Repository and Service
+- Params stack finalization
+- Update controllers with categorie professionnelle
+- Update entities and relationships
+- Update Fixture and stack maker
+- Update NiveauEtude stack
+- Update SituationSocialeService
+- Update API annotation for params
+- Add MatStepperModule
+- Remove unused spec file
+- Add BenevoleModule
+- Add lazy benevole module loading
+- Add add benevole component
+- Update models
+- Add param services
+- Lazy load module Benevole
+- Add stepper to add benevole structure
+- Move city component in shared module
+- Add city component to benevole stepper
+- Add Moment and Date adapter
+- Update params services to subscribe
+- Add output EventEmitter
+- Add setter for city and zipcode
+- Finalize step 3
+- Finalize final step
+- Add prescripteur stack
+- Update Prescripteur entity to add
+- Update StackConsole
+- Add prescripteur frontend stack
+- Add angular-gauge
+- Push gauge in an expansion panel
+- Add api annotations to all_poste route
+- Add reducer for Poste active retreiving
+- Update gauge to show postes and related associations
+
 ### Version 1.0.1
 - Merge tag 'v-1.0.0' into devel
 - Add default value from model
