@@ -52,6 +52,11 @@ class PosteRepository extends EntityRepository
         return $query->getResult();
         
     }
+    
+    public function getPostes() {
+        return $this->findAll();
+    }
+    
     // /**
     //  * @return Poste[] Returns an array of Poste objects
     //  */

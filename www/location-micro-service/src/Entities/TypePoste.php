@@ -35,6 +35,7 @@ class TypePoste
      */
     private $postes;
 
+    
     public function __construct()
     {
         $this->postes = new ArrayCollection();

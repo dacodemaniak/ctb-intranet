@@ -1,3 +1,5 @@
+import { TrancheAgeModel } from './tranche-age-model';
+import { TypePublicModel } from './type-public-model';
 import { ModeBenevolatModel } from './mode-benevolat-model';
 import { TypePosteModel } from './type-poste-model';
 import { AssociationModel } from "./association-model";
@@ -140,6 +142,8 @@ export class PosteModel implements Model<PosteModel> {
     this.accesTransport = '';
     this.dateCreation = new Date();
     this.isActive = true;
+    this.publics = [];
+    this.tranches = [];
   }
 
   public getId(): number {
@@ -258,6 +262,10 @@ export class PosteModel implements Model<PosteModel> {
     return this.mode;
   }
 
+  public getAssociation(): AssociationModel {
+    return this.association;
+  }
+
   deserialize(data: any): PosteModel {
     for (let property in data) {
       if (this.hasOwnProperty(property)) {
@@ -271,6 +279,22 @@ export class PosteModel implements Model<PosteModel> {
 
     if (data.hasOwnProperty('mode')) {
       this.mode = new ModeBenevolatModel().deserialize(data['mode']);
+    }
+
+    if (data.hasOwnProperty('association')) {
+      this.association = new AssociationModel().deserialize(data['association']);
+    }
+
+    if (data.hasOwnProperty('publics')) {
+      data['publics'].forEach((typePublic: TypePublicModel) => {
+        this.publics.push(new TypePublicModel().deserialize(typePublic));
+      });
+    }
+
+    if (data.hasOwnProperty('tranches')) {
+      data['tranches'].forEach((trancheAge: TrancheAgeModel) => {
+        this.tranches.push(new TrancheAgeModel().deserialize(trancheAge));
+      });
     }
     return this;
   }

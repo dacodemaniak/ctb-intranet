@@ -1,6 +1,6 @@
 import { AssociationService } from './../../../../../shared/services/association.service';
 import { BehaviorSubject, Observable, of, scheduled } from 'rxjs';
-import { Component, OnInit, Input, OnDestroy } from '@angular/core';
+import { Component, OnInit, Input, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { AbstractControl, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, tap, switchMap, takeUntil, skip, catchError } from 'rxjs/operators';
 
@@ -15,6 +15,7 @@ import { debounceTime, distinctUntilChanged, tap, switchMap, takeUntil, skip, ca
 
 export class CityComponent implements OnInit, OnDestroy {
   @Input() searchForm: FormGroup;
+  @Output() public cityValue: EventEmitter<any> = new EventEmitter();
 
   public noResult: boolean;
   public citySelected: boolean;
@@ -45,6 +46,14 @@ export class CityComponent implements OnInit, OnDestroy {
     // Sets form content
     this.zipCode.setValue(city.zipCode);
     this.name.setValue(city.name);
+
+    this.cityValue.emit({
+      zipCode: this.zipCode.value,
+      name: this.name.value,
+    });
+
+    this.searchForm.controls.zipOrName.clearValidators();
+
     this.zipOrName.setValue('');
   }
 
@@ -54,14 +63,20 @@ export class CityComponent implements OnInit, OnDestroy {
     this.zipCode.setValue('');
     this.name.setValue('');
 
+    this.searchForm.controls.zipOrName.setValidators([
+      Validators.required,
+      Validators.minLength(2)
+    ]);
+
     // Replace field observation
     this.observeZipOrNameField();
+
+
   }
 
   ngOnInit(): void {
     this.citySelected = false;
     this.cityCleared = true;
-
 
     this.observeZipOrNameField();
   }
@@ -79,21 +94,18 @@ export class CityComponent implements OnInit, OnDestroy {
         debounceTime(500),
         distinctUntilChanged(),
         tap(() => {
-          console.log('Change noResult to true');
           this.noResult = true;
         }),
         switchMap(
           (result: any) => this.fetch(result)
             .pipe(
               catchError((error: any) => {
-                console.log('HttpErrors was intercepted');
                 this.noResult = true;
                 return of([]);
               }),
             )
         ),
         tap(() => {
-          console.log('Change noResult to false');
           this.noResult = false;
         })
       );

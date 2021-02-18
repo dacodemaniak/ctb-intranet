@@ -32,9 +32,10 @@ class ModeBenevolat
 
  
     /**
-     * @ORM\ManyToMany(targetEntity=Poste::class, mappedBy="modes")
+     * @ORM\ManyToOne(targetEntity=Poste::class, inversedBy="mode")
      */
     private $postes;
+    
 
     public function __construct()
     {

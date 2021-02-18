@@ -1,3 +1,4 @@
+import { BenevoleModule } from './core/modules/benevole/benevole.module';
 import { AppInitService } from './shared/services/app-init.service';
 import { MaterialModule } from './shared/ui/material/material.module';
 import { BrowserModule } from '@angular/platform-browser';
@@ -32,6 +33,7 @@ export function initializeApp(appInitService: AppInitService): any {
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production }),
     AssociationModule,
     PosteModule,
+    BenevoleModule,
     HttpClientModule,
     ReactiveFormsModule
   ],

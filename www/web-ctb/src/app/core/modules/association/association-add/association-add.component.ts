@@ -1,4 +1,4 @@
-import { ContactModel } from 'src/app/shared/models/contact-model';
+import { ContactModel } from './../../../../shared/models/contact-model';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AssociationService } from './../../../../shared/services/association.service';
 import { AssociationDto } from './../helpers/association-dto';

@@ -20,6 +20,12 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatListModule } from '@angular/material/list';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatStepperModule } from '@angular/material/stepper';
+
+import { MatMomentDateModule, MAT_MOMENT_DATE_FORMATS }  from '@angular/material-moment-adapter';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MAT_DATE_LOCALE, MAT_DATE_FORMATS, DateAdapter } from '@angular/material/core';
+import { MomentUtcDateAdapter } from './services/moment-utc-date-adapter';
 @NgModule({
   declarations: [],
   imports: [
@@ -41,7 +47,20 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     MatRadioModule,
     MatListModule,
     MatSelectModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    MatStepperModule,
+    MatDatepickerModule
+  ],
+  providers: [
+    {
+      provide: MAT_DATE_LOCALE, useValue: 'fr-FR'
+    },
+    {
+      provide: MAT_DATE_FORMATS, useValue: MAT_MOMENT_DATE_FORMATS
+    },
+    {
+      provide: DateAdapter, useClass: MomentUtcDateAdapter
+    },
   ]
 })
 export class MaterialModule { }

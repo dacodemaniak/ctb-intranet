@@ -18,7 +18,12 @@ class Contact
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -28,7 +33,12 @@ class Contact
      * @ORM\Column(type="string", length=75)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -38,7 +48,12 @@ class Contact
      * @ORM\Column(type="string", length=75, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -48,7 +63,12 @@ class Contact
      * @ORM\Column(type="string", length=150, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -58,7 +78,12 @@ class Contact
      * @ORM\Column(type="string", length=20, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "all_poste"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -68,7 +93,12 @@ class Contact
      * @ORM\Column(type="string", length=20, nullable=true)
      * 
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "all_poste"
+     *   },
      *  methods={"GET", "POST"}
      * )
      */

@@ -1,0 +1,184 @@
+import { PrescripteurModel } from './../../../../shared/models/prescripteur-model';
+import { ModeBenevolatService } from './../../../../shared/services/mode-benevolat.service';
+import { TypePosteModel } from './../../../../shared/models/type-poste-model';
+import { NiveauEtudeService } from './../services/niveau-etude.service';
+import { SituationSocialeService } from './../services/situation-sociale.service';
+import { CategorieProfessionnelleService } from './../services/categorie-professionnelle.service';
+import { SituationSocialeModel } from './../../../../shared/models/situation-sociale-model';
+import { NiveauEtudeModel } from './../../../../shared/models/niveau-etude-model';
+import { CategorieProfessionnelleModel } from './../../../../shared/models/categorie-professionnelle-model';
+import { Model } from './../../../../shared/models/model';
+import { BenevoleModel } from './../../../../shared/models/benevole-model';
+import { Component, OnInit } from '@angular/core';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { fields } from './../../../../shared/decorators/model-decorators';
+import { TypePosteService } from './../../../../shared/services/type-poste.service';
+import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
+import { PrescripteurService } from './../services/prescripteur.service';
+import { PosteModel } from './../../../../shared/models/poste-model';
+@Component({
+  selector: 'app-add-benevole',
+  templateUrl: './add-benevole.component.html',
+  styleUrls: ['./add-benevole.component.scss']
+})
+export class AddBenevoleComponent implements OnInit {
+
+  public identityForm: FormGroup;
+  public vehicleForm: FormGroup;
+  public situationForm: FormGroup;
+  public typePosteForm: FormGroup;
+
+  private model: BenevoleModel;
+
+  public typesPoste: TypePosteModel[];
+  public modesBenevolat: ModeBenevolatModel[];
+
+  public postes: PosteModel[];
+
+  public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
+  public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
+  public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
+  public comparePrescripteur: ((p1: PrescripteurModel, p2: PrescripteurModel) => boolean) | null = this.compareByCode;
+
+
+  constructor(
+    private formBuilder: FormBuilder,
+    private categorieService: CategorieProfessionnelleService,
+    private situationService: SituationSocialeService,
+    private niveauService: NiveauEtudeService,
+    private typePosteService: TypePosteService,
+    private modeBenevolatService: ModeBenevolatService,
+    private prescripteurService: PrescripteurService,
+  ) { }
+
+
+  public get i(): any {
+    return this.identityForm.controls;
+  }
+
+  public get v(): any {
+    return this.vehicleForm.controls;
+  }
+
+  public get t(): any {
+    return this.typePosteForm.controls;
+  }
+
+  public get nom(): AbstractControl {
+    return this.identityForm.controls.nom;
+  }
+
+  public get situations(): SituationSocialeModel[] {
+    return this.situationService.getAll();
+  }
+
+  public get niveaux(): NiveauEtudeModel[] {
+    return this.niveauService.getAll();
+  }
+
+  public get categories(): CategorieProfessionnelleModel[] {
+    return this.categorieService.getAll();
+  }
+
+  public get prescripteurs(): PrescripteurModel[] {
+    return this.prescripteurService.getAll();
+  }
+
+  ngOnInit(): void {
+
+    this.identityForm = this.formBuilder.group({});
+    this.vehicleForm = this.formBuilder.group({});
+    this.situationForm = this.formBuilder.group({});
+    this.typePosteForm = this.formBuilder.group({});
+
+    this.model = new BenevoleModel();
+
+    this.typePosteService.all().subscribe((typesPostes: TypePosteModel[]) => {
+      this.typesPoste = typesPostes;
+    });
+
+    this.modeBenevolatService.all().subscribe((modeBenevolat: ModeBenevolatModel[]) => {
+      this.modesBenevolat = modeBenevolat;
+    });
+
+    fields.forEach((control: FormControl, name: string) => {
+      if (name.startsWith('BenevoleModel')) {
+        name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(this.model[name]);
+        this.identityForm.addControl(name, control);
+      }
+
+      if (name.startsWith('Step2')) {
+        name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(this.model[name]);
+        this.vehicleForm.addControl(name, control);
+      }
+
+      if (name.startsWith('Step3')) {
+        name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(this.model[name]);
+        this.situationForm.addControl(name, control);
+      }
+
+      if (name.startsWith('Step4')) {
+        name = name.split('-')[1];
+        // Sets the default value from the model
+        control.setValue(this.model[name]);
+        this.typePosteForm.addControl(name, control);
+      }
+    });
+
+    // Add city search component
+    const searchForm = this.formBuilder.group({
+      zipOrName: [
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.minLength(2)
+        ])
+      ],
+      zipCode: [
+        {value: '', disabled: true},
+      ],
+      name: [
+        {value: '', disabled: true},
+      ]
+    });
+    this.identityForm.addControl('searchForm', searchForm);
+  }
+
+  public toggleExperience(): void {
+    if (this.t.dejaPratique.value) {
+      this.t.experienceBenevolat.enable();
+      this.t.experienceBenevolat.setValidators(Validators.required);
+    } else {
+      this.t.experienceBenevolat.disable();
+      this.t.experienceBenevolat.setValue('');
+      this.t.experienceBenevolat.clearValidators();
+    }
+  }
+
+  public receiveCity(cityValue: any): void {
+    this.model
+      .setVille(cityValue.name)
+      .setCodePostal(cityValue.zipCode);
+  }
+
+  public toggleTypePermis(): void {
+    if (this.v.permisConduire.value) {
+      this.v.typePermis.enable();
+      this.v.typePermis.setValidators(Validators.required);
+    } else {
+      this.v.typePermis.disable();
+      this.v.typePermis.setValue(0);
+      this.v.typePermis.clearValidators();
+    }
+  }
+
+  private compareByCode(m1: any, m2: any): boolean {
+    return m1 && m2 && m1.getCode() === m2.getCode();
+  }
+}

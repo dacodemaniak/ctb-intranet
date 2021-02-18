@@ -18,7 +18,6 @@ final class TypePosteFixture extends DataFixture {
     }
     
     public function loadData(): array {
-        echo 'Loading data from Fixture';
         $entity = new TypePoste();
         $entity->setCode('001');
         $entity->setLibelle('Visites, Accompagnement');

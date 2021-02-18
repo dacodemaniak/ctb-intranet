@@ -2,6 +2,9 @@
 namespace IDea\Core\Console;
 
 use IDea\Core\Config\Environment;
+use IDea\Core\Console\Argument\ClassName;
+use IDea\Core\Console\Argument\DryRun;
+use IDea\Core\Console\Argument\File;
 use IDea\Core\Console\Helpers\ArgsHelper;
 use IDea\Core\Console\Runnable;
 use IDea\Core\Console\Helpers\InOut;
@@ -67,6 +70,12 @@ abstract class Console {
         
         $this->canRun = true;
         
+        $this->availableArgs = [
+            new DryRun(),
+            new ClassName(),
+            new File()
+        ];
+        
         $this->argsNumber = $_SERVER['argc'] - 1;
         $this->parseArgs();
         
@@ -128,7 +137,6 @@ abstract class Console {
         if ($this->argsNumber > 1) {
             for ($i = 2; $i < count($_SERVER['argv']); $i++) {
                 if (ArgsHelper::isAnArg($_SERVER['argv'][$i])) {
-                    
                     if (($arg = ArgsHelper::get($_SERVER['argv'][$i], $this->availableArgs)) !== false){
                         // Check for arg configuration
                         if ($arg->mayHaveValue()) {
@@ -150,6 +158,7 @@ abstract class Console {
                 return $folder;
             }
         }
+        
         return false;
     }
     
@@ -161,6 +170,21 @@ abstract class Console {
         }
         
         return false;
+    }
+    
+    /**
+     * Get argument value according Argument Class name
+     * @param string $className
+     * @return string|NULL
+     */
+    protected function getArg(string $className): ?string {
+        
+        foreach ($this->args as $arg) {
+            if (is_a($arg, $className)) {
+                return $arg->value();
+            }
+        }
+        return null;
     }
 }
 

@@ -34,6 +34,10 @@ final class PosteService
         $this->repository = EntityManager::getEntityManager()->getRepository(Poste::class);
     }
     
+    public function all() {
+        return $this->dto->transform($this->repository->getPostes());
+    }
+    
     public function byAssociation(int $associationId): array {
         return $this->dto->transform(
             $this->repository->getAssociationPostes($associationId)    
