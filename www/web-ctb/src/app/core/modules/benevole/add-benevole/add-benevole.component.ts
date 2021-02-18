@@ -1,3 +1,4 @@
+import { BenevoleDto } from './../helpers/benevole-dto';
 import { PrescripteurModel } from './../../../../shared/models/prescripteur-model';
 import { ModeBenevolatService } from './../../../../shared/services/mode-benevolat.service';
 import { TypePosteModel } from './../../../../shared/models/type-poste-model';
@@ -29,6 +30,7 @@ export class AddBenevoleComponent implements OnInit {
   public typePosteForm: FormGroup;
 
   private model: BenevoleModel;
+  private cityValue: any;
 
   public typesPoste: TypePosteModel[];
   public modesBenevolat: ModeBenevolatModel[];
@@ -162,9 +164,7 @@ export class AddBenevoleComponent implements OnInit {
   }
 
   public receiveCity(cityValue: any): void {
-    this.model
-      .setVille(cityValue.name)
-      .setCodePostal(cityValue.zipCode);
+    this.cityValue = cityValue;
   }
 
   public toggleTypePermis(): void {
@@ -179,7 +179,19 @@ export class AddBenevoleComponent implements OnInit {
   }
 
   public validate(): void {
+    const dto: BenevoleDto = new BenevoleDto();
+    dto
+      .addBenevole(this.identityForm)
+      .addBenevole(this.vehicleForm)
+      .addPrescripteur(this.identityForm)
+      .addCategorie(this.situationForm)
+      .addNiveau(this.situationForm)
+      .addSituation(this.situationForm)
+      .addModes(this.typePosteForm)
+      .addTypesPoste(this.typePosteForm)
+      .setCity(this.cityValue);
 
+    console.log(`About to send : ${JSON.stringify(dto.benevole)}`);
   }
 
   private compareByCode(m1: any, m2: any): boolean {

@@ -185,10 +185,12 @@ export class BenevoleModel implements Model<BenevoleModel> {
     this.dejaPratique = false;
     this.experienceBenevolat = '';
     this.diffusionFiche = false;
-    this.situationSociale = null;
+/*     this.situationSociale = null;
     this.categorieProfessionnelle = null;
     this.niveauEtude = null;
     this.prescripteur = null;
+    this.modes = [];
+    this.typesPoste = []; */
   }
 
 
@@ -304,6 +306,27 @@ export class BenevoleModel implements Model<BenevoleModel> {
   }
 
   public deserialize(data: any): BenevoleModel {
+    for (const property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      } else {
+        if (property === "categorieProfessionnelle") {
+          this.categorieProfessionnelle = new CategorieProfessionnelleModel().deserialize(data[property]);
+        } else if (property === "situationSociale") {
+          this.situationSociale = new SituationSocialeModel().deserialize(data[property]);
+        } else if (property === "niveauEtude") {
+          this.niveauEtude = new NiveauEtudeModel().deserialize(data[property]);
+        } else if (property === "modes") {
+          data[property].forEach((mode: any) => {
+            this.modes.push(new ModeBenevolatModel().deserialize(mode));
+          });
+        } else if (property === "typesPoste") {
+          data[property].forEach((type: any) => {
+            this.typesPoste.push(new TypePosteModel().deserialize(type));
+          });
+        }
+      }
+    }
     return this;
   }
 
