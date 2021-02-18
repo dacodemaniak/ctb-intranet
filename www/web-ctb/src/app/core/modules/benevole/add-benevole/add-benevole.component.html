@@ -227,15 +227,22 @@
           Expérience dans le bénévolat
         </mat-slide-toggle>
         <mat-form-field class="col m6 xs12">
-          <mat-label>Expérience professionnelle</mat-label>
+          <mat-label>Description</mat-label>
           <textarea matInput formControlName="experienceBenevolat"></textarea>
           <mat-hint align="start">Expérience</mat-hint>
         </mat-form-field>
       </div>
 
       <div class="row">
-        <button class="xs4" mat-button matStepperPrevious>Etape précédente</button>
-        <button mat-button class="xs4" color="primary" [disabled]="typePosteForm.invalid">Valider</button>
+        <button class="col xs4" mat-button matStepperPrevious>Etape précédente</button>
+        <button
+          mat-button
+          class="col xs4"
+          color="primary"
+          [disabled]="typePosteForm.invalid"
+          (click)="validate()">
+            Enregistrer
+        </button>
       </div>
 
     </form>
