@@ -2,14 +2,14 @@
 
 namespace Ctb\Repositories;
 
-use Ctb\Entities\Domaine;
-use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\QueryBuilder;
-use IDea\Core\Annotations\Readers\ApiReader;
-use IDea\Core\Http\Request\Request;
-use IDea\Kernel;
+
+use IDea\Core\ORM\Repository\CommonRepository;
+
+use Ctb\Entities\Domaine;
+
+
 
 /**
  * @method Domaine|null find($id, $lockMode = null, $lockVersion = null)
@@ -17,19 +17,15 @@ use IDea\Kernel;
  * @method Domaine[]    findAll()
  * @method Domaine[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class DomaineRepository extends EntityRepository
+class DomaineRepository extends CommonRepository
 {
-    /**
-     * Instance of the current Request
-     * @var Request
-     */
-    private $request;
+
     
-    public function __construct(EntityManagerInterface $em, ClassMetadata $class)
-    {
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class) {
         parent::__construct($em, $class);
         
-        $this->request = Kernel::create()->getRequest();
+        $this->class = Domaine::class;
+        $this->alias = 'd';
     }
     
     /**
@@ -37,7 +33,7 @@ class DomaineRepository extends EntityRepository
      * @return array
      */
     public function all(): array {
-        $query = $this->domaineQuery()->getQuery();
+        $query = $this->setQuery()->getQuery();
         
         try {
             return $query->execute();
@@ -52,7 +48,7 @@ class DomaineRepository extends EntityRepository
      * @return array
      */
     public function fromName(string $partial): array {
-        $queryBuilder = $this->domaineQuery()
+        $queryBuilder = $this->setQuery()
         ->where('d.domaine LIKE :partial')
         ->setParameter('partial', '%' . $partial . '%')
         ->setFirstResult(0)
@@ -73,7 +69,7 @@ class DomaineRepository extends EntityRepository
      * @return array
      */
     public function fromCode(string $partial): array {
-        $queryBuilder = $this->domaineQuery()
+        $queryBuilder = $this->setQuery()
         ->where('d.code = :partial')
         ->setParameter('partial', $partial);
         
@@ -84,33 +80,5 @@ class DomaineRepository extends EntityRepository
         } catch (Doctrine\ORM\Query\QueryException $e) {
             return [];
         }
-    }
-    
-    /**
-     * Sets the query prototype to return name and zipCode
-     * @return QueryBuilder
-     */
-    private function domaineQuery(): QueryBuilder {
-        $queryBuilder = $this->_em->createQueryBuilder('d');
-        
-        // Read API annotations
-        $apiReader = new ApiReader(Domaine::class);
-        $annotations = $apiReader->read()->getPropertyAnnotations();
-        
-        // Create the select string from annotations
-        foreach ($annotations as $property => $annotation) {
-            if ($annotation !== null) {
-                if ($this->request->getMatchingRoute()->check($annotation)) {
-                    $queryBuilder->addSelect('d.' . $property);
-                }
-            }
-        }
-        $queryBuilder
-            ->from(Domaine::class, 'd')
-            ->orderBy('d.code');
-
-        
-        return $queryBuilder;
-        
     }
 }

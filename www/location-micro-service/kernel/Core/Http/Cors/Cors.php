@@ -17,7 +17,7 @@ final class Cors {
             header('Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept, Access-Control-Allow-Headers');
         }
         
-        if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+        if (array_key_exists('REQUEST_METHOD', $_SERVER) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
             http_response_code(200);
             exit(0);
         }

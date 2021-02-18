@@ -3,7 +3,7 @@
 namespace Ctb\Repositories;
 
 use Ctb\Entities\AnneeCotisation;
-use Doctrine\ORM\EntityRepository;
+use IDea\Core\ORM\Repository\CommonRepository;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -13,7 +13,7 @@ use Doctrine\ORM\EntityManagerInterface;
  * @method AnneeCotisation[]    findAll()
  * @method AnneeCotisation[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class AnneeCotisationRepository extends EntityRepository
+class AnneeCotisationRepository extends CommonRepository
 {
     public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {

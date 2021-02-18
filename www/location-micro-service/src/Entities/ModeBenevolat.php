@@ -3,9 +3,12 @@
 namespace Ctb\Entities;
 
 use Ctb\Repositories\ModeBenevolatRepository;
+use Ctb\Entities\Traits\ParametrableEntityTrait;
+
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=ModeBenevolatRepository::class)
@@ -13,26 +16,31 @@ use Doctrine\ORM\Mapping as ORM;
  */
 class ModeBenevolat
 {
+    use ParametrableEntityTrait;
+    
     /**
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"all_mode_benevolat"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
 
+ 
     /**
-     * @ORM\Column(type="string", length=150)
-     */
-    private $mode;
-
-    /**
-     * @ORM\ManyToMany(targetEntity=Poste::class, mappedBy="modes")
+     * @ORM\ManyToOne(targetEntity=Poste::class, inversedBy="mode")
      */
     private $postes;
+    
 
     public function __construct()
     {
         $this->postes = new ArrayCollection();
+        $this->isActive = true;
     }
 
     public function getId(): ?int
@@ -40,17 +48,6 @@ class ModeBenevolat
         return $this->id;
     }
 
-    public function getMode(): ?string
-    {
-        return $this->mode;
-    }
-
-    public function setMode(string $mode): self
-    {
-        $this->mode = $mode;
-
-        return $this;
-    }
 
     /**
      * @return Collection|Poste[]

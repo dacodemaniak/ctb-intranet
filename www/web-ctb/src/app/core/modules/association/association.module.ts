@@ -9,7 +9,6 @@ import { AssociationListComponent } from './association-list/association-list.co
 import { AssociationPanelComponent } from './components/association-panel/association-panel.component';
 import { AssociationAddComponent } from './association-add/association-add.component';
 import { RequiredFieldDirective } from 'src/app/shared/directives/required-field.directive';
-import { CityComponent } from './components/city/city.component';
 import { KeywordsComponent } from './components/keywords/keywords.component';
 import { KeywordDirective } from './directives/keyword.directive';
 import { ContactUpdateComponent } from './components/contact/contact-update.component';
@@ -24,7 +23,6 @@ import { AssociationContactListComponent } from './association-contact-list/asso
     AssociationPanelComponent,
     AssociationAddComponent,
     RequiredFieldDirective,
-    CityComponent,
     KeywordsComponent,
     KeywordDirective,
     ContactComponent,

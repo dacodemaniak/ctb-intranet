@@ -1,0 +1,34 @@
+.mat-expansion-panel {
+
+}
+
+.mat-expansion-panel-header {
+  height: 7em;
+  height: auto;
+}
+.mat-expansion-panel-header-title {
+  height: 4em;
+  align-items:center;
+}
+mwl-gauge {
+  width: 6em;
+  height: 6em;
+  display: block;
+  padding: 10px;
+}
+mwl-gauge > .gauge > .dial {
+  stroke: #eee;
+  stroke-width: 2;
+  fill: rgba(0, 0, 0, 0);
+}
+mwl-gauge > .gauge > .value {
+  stroke: rgb(47, 227, 255);
+  stroke-width: 2;
+  fill: rgba(0, 0, 0, 0);
+}
+mwl-gauge > .gauge > .value-text {
+  fill: rgb(47, 227, 255);
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 1em;
+}

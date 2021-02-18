@@ -1,0 +1,23 @@
+#!/usr/bin/env php
+<?php
+
+require_once(__DIR__ . '/../vendor/autoload.php');
+
+use IDea\Core\Console\Stack\StackConsole;
+
+$console = StackConsole::getInstance();
+
+if ($console->checkConfig()) {
+	// Display configuration environment
+	$console->displayConfiguration();
+	
+	// Can run Fixture
+	$console->run();
+	
+} else {
+	// Output errors
+	$console->printErrors();
+	exit(-1);
+}
+
+

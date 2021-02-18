@@ -128,15 +128,17 @@ final class AssociationAddDto implements TransformInterface {
         foreach ($association as $property => $value) {
             if ($property !== 'domaine') {
                 $setter = 'set' . ucfirst($property);
-                // Reflect the method
-                $method = new \ReflectionMethod($this->association, $setter);
-                $parameters = $method->getParameters();
-                if ($parameters[0]->getClass() !== null) {
-                    if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
-                        $value = new \DateTime();
+                if (method_exists($this->association, $setter)) {
+                    // Reflect the method
+                    $method = new \ReflectionMethod($this->association, $setter);
+                    $parameters = $method->getParameters();
+                    if ($parameters[0]->getClass() !== null) {
+                        if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
+                            $value = new \DateTime();
+                        }
                     }
+                    $this->association->$setter($value);
                 }
-                $this->association->$setter($value);
             }
         }
 

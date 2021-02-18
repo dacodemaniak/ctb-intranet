@@ -61,6 +61,9 @@ class AssociationRepository extends EntityRepository
         $stop = $start + $pageSize;
         
         if (count($results)){
+            if (count($results) - $start < $pageSize) {
+                $stop = count($results);
+            }
             for ($i = $start; $i < $stop; $i++) {
                 $pager[] = $results[$i];
             }

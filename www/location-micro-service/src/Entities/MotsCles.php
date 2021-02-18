@@ -21,7 +21,11 @@ class MotsCles
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"partial_keyword", "association_find_byid"},
+     *  routes={
+     *      "partial_keyword",
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -31,7 +35,11 @@ class MotsCles
      * @ORM\Column(type="string", length=150)
      * 
      * @Api(
-     *  routes={"partial_keyword", "association_find_byid"},
+     *  routes={
+     *      "partial_keyword",
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */

@@ -13,6 +13,14 @@ const routes: Routes = [
     loadChildren: './core/modules/association/association.module#AssociationModule'
   },
   {
+    path: 'poste',
+    loadChildren: './core/modules/poste/poste.module#PosteModule'
+  },
+  {
+    path: 'benevole',
+    loadChildren: './core/modules/benevole/benevole.module#BenevoleModule'
+  },
+  {
     path: '**',
     redirectTo: 'association'
   }

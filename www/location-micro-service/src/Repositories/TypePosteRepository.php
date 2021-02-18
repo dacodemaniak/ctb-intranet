@@ -3,8 +3,13 @@
 namespace Ctb\Repositories;
 
 use Ctb\Entities\TypePoste;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
+use IDea\Core\Annotations\Readers\ApiReader;
+use IDea\Core\Http\Request\Request;
+use IDea\Kernel;
 
 /**
  * @method TypePoste|null find($id, $lockMode = null, $lockVersion = null)
@@ -12,13 +17,79 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method TypePoste[]    findAll()
  * @method TypePoste[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class TypePosteRepository extends ServiceEntityRepository
+class TypePosteRepository extends EntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    /**
+     * Instance of the current Request
+     * @var Request
+     */
+    private $request;
+    
+    /**
+     * Current class
+     * @var string
+     */
+    private $class;
+    
+    /**
+     * Query table Alias
+     * @var string
+     */
+    private $alias;
+    
+    
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
-        parent::__construct($registry, TypePoste::class);
+        parent::__construct($em, $class);
+        
+        $this->request = Kernel::create()->getRequest();
+        
+        $this->class = TypePoste::class;
+        $this->alias = 'd';
     }
 
+    /**
+     * Returns all of Domaine
+     * @return array
+     */
+    public function all(): array {
+        $query = $this->setQuery()->getQuery();
+        
+        try {
+            return $query->execute();
+        } catch (\Doctrine\ORM\Query\QueryException $e) {
+            return [];
+        }
+    }
+    
+    /**
+     * Sets the query prototype to return name and zipCode
+     * @return QueryBuilder
+     */
+    private function setQuery(): QueryBuilder {
+        $queryBuilder = $this->_em->createQueryBuilder($this->alias);
+        
+        // Read API annotations
+        $apiReader = new ApiReader($this->class);
+        $annotations = $apiReader->read()->getPropertyAnnotations();
+        
+        // Create the select string from annotations
+        foreach ($annotations as $property => $annotation) {
+            if ($annotation !== null) {
+                if ($this->request->getMatchingRoute()->check($annotation)) {
+                    $queryBuilder->addSelect($this->alias . '.' . $property);
+                }
+            }
+        }
+        $queryBuilder
+        ->from($this->class, $this->alias)
+        ->orderBy($this->alias . '.code');
+        
+        
+        return $queryBuilder;
+        
+    }
+    
     // /**
     //  * @return TypePoste[] Returns an array of TypePoste objects
     //  */

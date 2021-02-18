@@ -7,6 +7,8 @@ use Ctb\Repositories\PosteRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
+use Doctrine\ORM\PersistentCollection;
 
 /**
  * @ORM\Entity(repositoryClass=PosteRepository::class)
@@ -18,61 +20,149 @@ class Poste
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "poste_association_list",
+     *      "all_poste"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $id;
 
     /**
      * @ORM\Column(type="text")
+     * 
+     * @Api(
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "poste_association_list",
+     *      "all_poste"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $description;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $contactPublic;
 
     /**
      * @ORM\Column(type="smallint")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $sexe;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $competenceProSouhaitee;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $permisConduire;
 
     /**
      * @ORM\Column(type="smallint")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $typePermis;
 
     /**
      * @ORM\Column(type="smallint")
+     * 
+     * @Api(
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "all_poste"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $nbPoste;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $formationAssuree;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $vehiculePersonnel;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $fraisRembourses;
 
     /**
-     * @ORM\Column(type="text")
+     * @ORM\Column(type="text", nullable=true)
      */
     private $planning;
 
@@ -83,38 +173,98 @@ class Poste
 
     /**
      * @ORM\Column(type="date")
+     * 
+     * @Api(
+     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $dateCreation;
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "poste_association_list",
+     *      "all_poste"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $isActive;
 
     /**
      * @ORM\ManyToOne(targetEntity=Association::class, inversedBy="postes")
      * @ORM\JoinColumn(nullable=false)
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $association;
 
     /**
-     * @ORM\ManyToMany(targetEntity=ModeBenevolat::class, inversedBy="postes")
+     * @ORM\OneToMany(targetEntity=ModeBenevolat::class, mappedBy="postes")
+     * @ORM\JoinColumn(nullable=false)
+     * 
+     * @Api(
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "poste_association_list",
+     *      "all_poste"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
-    private $modes;
+    private $mode;
 
     /**
      * @ORM\ManyToOne(targetEntity=TypePoste::class, inversedBy="postes")
      * @ORM\JoinColumn(nullable=false)
+     * 
+     * @Api(
+     *  routes={
+     *      "poste_list",
+     *      "poste_add", 
+     *      "poste_update", 
+     *      "poste_association_list",
+     *      "all_poste"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $type;
 
     /**
      * @ORM\ManyToMany(targetEntity=TrancheAge::class, inversedBy="postes")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $tranches;
 
     /**
      * @ORM\ManyToMany(targetEntity=TypePublic::class, inversedBy="postes")
+     * 
+     * @Api(
+     *  routes={
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $publics;
 
@@ -313,28 +463,18 @@ class Poste
     /**
      * @return Collection|ModeBenevolat[]
      */
-    public function getModes(): Collection
+    public function getMode(): PersistentCollection
     {
-        return $this->modes;
+        return $this->mode;
     }
 
-    public function addMode(ModeBenevolat $mode): self
+    public function setMode(ModeBenevolat $mode): self
     {
-        if (!$this->modes->contains($mode)) {
-            $this->modes[] = $mode;
-        }
-
+        $this->mode = $mode;
         return $this;
     }
 
-    public function removeMode(ModeBenevolat $mode): self
-    {
-        if ($this->modes->contains($mode)) {
-            $this->modes->removeElement($mode);
-        }
-
-        return $this;
-    }
+    
 
     public function getType(): ?TypePoste
     {

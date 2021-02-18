@@ -3,27 +3,33 @@
 namespace Ctb\Entities;
 
 use Ctb\Repositories\TypePublicRepository;
+use Ctb\Entities\Traits\ParametrableEntityTrait;
+
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
+use IDea\Core\Annotations\Api as Api;
 /**
  * @ORM\Entity(repositoryClass=TypePublicRepository::class)
  * @ORM\Table(name="types_public")
  */
 class TypePublic
 {
+    use ParametrableEntityTrait;
+    
     /**
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"all_typepublic_age"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
 
-    /**
-     * @ORM\Column(type="string", length=150)
-     */
-    private $type;
 
     /**
      * @ORM\ManyToMany(targetEntity=Poste::class, mappedBy="publics")
@@ -33,6 +39,7 @@ class TypePublic
     public function __construct()
     {
         $this->postes = new ArrayCollection();
+        $this->isActive = true;
     }
 
     public function getId(): ?int
@@ -40,17 +47,6 @@ class TypePublic
         return $this->id;
     }
 
-    public function getType(): ?string
-    {
-        return $this->type;
-    }
-
-    public function setType(string $type): self
-    {
-        $this->type = $type;
-
-        return $this;
-    }
 
     /**
      * @return Collection|Poste[]

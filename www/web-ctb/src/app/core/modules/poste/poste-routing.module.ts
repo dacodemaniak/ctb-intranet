@@ -1,0 +1,34 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+import { ListComponent } from './list/list.component';
+import { AddPosteComponent } from './add-poste/add-poste.component';
+import { AssociationResolver } from './../../../shared/resolvers/association-resolver';
+
+const routes: Routes = [
+  {
+    path: '',
+    redirectTo: 'list',
+    pathMatch: 'full'
+  },
+  {
+    path: 'list/:id',
+    component: ListComponent,
+    resolve: {
+      association: AssociationResolver
+    }
+  },
+  {
+    path: 'add/:id',
+    component: AddPosteComponent,
+    resolve: {
+      association: AssociationResolver
+    }
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class PosteRoutingModule { }

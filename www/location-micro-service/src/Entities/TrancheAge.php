@@ -3,9 +3,13 @@
 namespace Ctb\Entities;
 
 use Ctb\Repositories\TrancheAgeRepository;
+use Ctb\Entities\Traits\ParametrableEntityTrait;
+
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+
+use IDea\Core\Annotations\Api as Api;
 
 /**
  * @ORM\Entity(repositoryClass=TrancheAgeRepository::class)
@@ -13,10 +17,17 @@ use Doctrine\ORM\Mapping as ORM;
  */
 class TrancheAge
 {
+    use ParametrableEntityTrait;
+    
     /**
      * @ORM\Id()
      * @ORM\GeneratedValue()
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"all_tranche_age"},
+     *  methods={"GET"}
+     * )
      */
     private $id;
 
@@ -38,6 +49,7 @@ class TrancheAge
     public function __construct()
     {
         $this->postes = new ArrayCollection();
+        $this->isActive = 1;
     }
 
     public function getId(): ?int

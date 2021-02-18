@@ -1,0 +1,45 @@
+<mat-expansion-panel
+  (opened)="panelOpenState = true"
+  (closed)="panelOpenState = false"
+>
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        Postes correspondants
+      </mat-panel-title>
+
+      <mat-panel-description *ngIf="postes">
+        <mwl-gauge
+          [max]="100"
+          [min]="0"
+          [dialStartAngle]="-90"
+          [dialEndAngle]="-90.001"
+          [value]="value"
+          [label]="ratio"
+          [animated]="true"
+          [animationDuration]="1"
+        >
+        </mwl-gauge>
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+    <ng-container *ngIf="postes">
+      <div class="poste-number row">
+        <div class="col xs-12">
+          {{ filteredNumber }} postes sur {{ value }}
+        </div>
+      </div>
+
+      <div class="postes row">
+        <div class="col xs-12">
+          <form [formGroup]="affectationForm">
+            <mat-label appRequiredField>Liste des postes</mat-label>
+            <mat-selection-list formControlName="affectation">
+              <mat-list-option *ngFor="let poste of postes" [value]="poste">
+                {{ poste.getDescription() }} {{ poste.getAssociation().getNom() }}
+              </mat-list-option>
+            </mat-selection-list>
+          </form>
+
+        </div>
+      </div>
+    </ng-container>
+</mat-expansion-panel>
