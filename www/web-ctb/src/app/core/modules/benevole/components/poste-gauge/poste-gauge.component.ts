@@ -30,7 +30,7 @@ export class PosteGaugeComponent implements OnInit {
     this.posteService.postes()
       .subscribe((postes: PosteModel[]) => {
         this.postes = postes;
-        console.log(`${JSON.stringify(postes)}`);
+
         this.value = this.postes.length;
         this.filteredNumber = this.postes.length;
 
