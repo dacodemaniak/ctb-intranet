@@ -15,6 +15,7 @@ import { fields } from './../../../../shared/decorators/model-decorators';
 import { TypePosteService } from './../../../../shared/services/type-poste.service';
 import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
 import { PrescripteurService } from './../services/prescripteur.service';
+import { PosteModel } from './../../../../shared/models/poste-model';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -32,6 +33,8 @@ export class AddBenevoleComponent implements OnInit {
   public typesPoste: TypePosteModel[];
   public modesBenevolat: ModeBenevolatModel[];
 
+  public postes: PosteModel[];
+
   public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
   public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
   public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
@@ -45,7 +48,7 @@ export class AddBenevoleComponent implements OnInit {
     private niveauService: NiveauEtudeService,
     private typePosteService: TypePosteService,
     private modeBenevolatService: ModeBenevolatService,
-    private prescripteurService: PrescripteurService
+    private prescripteurService: PrescripteurService,
   ) { }
 
 

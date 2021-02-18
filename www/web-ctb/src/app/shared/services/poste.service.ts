@@ -18,7 +18,6 @@ export class PosteService {
   ) { }
 
   public save(dto: AddPosteDto): Observable<any> {
-    console.log(`${JSON.stringify(dto.poste)}`);
     return this.httpClient.post<AddPosteInterface>(
       `${environment.api}poste`,
       dto.poste
@@ -28,6 +27,17 @@ export class PosteService {
   public all(association: AssociationModel): Observable<PosteModel[]> {
     return this.httpClient.get<any[]>(
       `${environment.api}poste/${association.getId()}`,
+    ).pipe(
+      take(1),
+      map((postes: any) => {
+        return postes.map((poste: any) => new PosteModel().deserialize(poste));
+      })
+    );
+  }
+
+  public postes(): Observable<PosteModel[]> {
+    return this.httpClient.get<any[]>(
+      `${environment.api}poste`,
     ).pipe(
       take(1),
       map((postes: any) => {
