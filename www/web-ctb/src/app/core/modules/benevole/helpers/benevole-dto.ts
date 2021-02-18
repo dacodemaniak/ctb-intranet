@@ -7,6 +7,7 @@ import { PrescripteurModel } from '../../../../shared/models/prescripteur-model'
 import { BenevoleModel } from './../../../../shared/models/benevole-model';
 import { BenevoleDtoInterface } from './interfaces/benevole-dto-interface';
 import { FormGroup } from '@angular/forms';
+import { PosteModel } from 'src/app/shared/models/poste-model';
 export class BenevoleDto {
   private dto: BenevoleDtoInterface;
 
@@ -63,6 +64,11 @@ export class BenevoleDto {
     form.controls.modes.value.forEach((mode: ModeBenevolatModel) => {
       this.dto.modes.push(new ModeBenevolatModel().deserialize(mode));
     });
+    return this;
+  }
+
+  public setAffectations(affectations: PosteModel[]): BenevoleDto {
+    this.dto.affectations = affectations;
     return this;
   }
 

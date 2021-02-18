@@ -1,4 +1,5 @@
-<app-poste-gauge></app-poste-gauge>
+<app-poste-gauge
+  (selectedPostes)="receivePostes($event)"></app-poste-gauge>
 
 <mat-horizontal-stepper linear #stepper>
   <mat-step [stepControl]="identityForm" [editable]="true">
@@ -147,7 +148,7 @@
     </form>
   </mat-step>
 
-  <mat-step [stepControl]="vehicleForm" [editable]="true">
+  <mat-step [stepControl]="situationForm" [editable]="true">
     <form [formGroup]="situationForm">
       <ng-template matStepLabel>Situation</ng-template>
 
@@ -193,7 +194,7 @@
 
       <div class="row">
         <button class="xs4" mat-button matStepperPrevious>Etape précédente</button>
-        <button class="xs4" mat-button matStepperNext>Etape suivante</button>
+        <button class="xs4" mat-button matStepperNext [disabled]="situationForm.invalid">Etape suivante</button>
       </div>
     </form>
   </mat-step>

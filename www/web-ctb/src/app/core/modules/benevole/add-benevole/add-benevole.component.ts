@@ -37,6 +37,8 @@ export class AddBenevoleComponent implements OnInit {
 
   public postes: PosteModel[];
 
+  private selectedPostes: PosteModel[];
+
   public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
   public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
   public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
@@ -167,6 +169,10 @@ export class AddBenevoleComponent implements OnInit {
     this.cityValue = cityValue;
   }
 
+  public receivePostes(selectedPostes: PosteModel[]): void {
+    this.selectedPostes = selectedPostes;
+  }
+
   public toggleTypePermis(): void {
     if (this.v.permisConduire.value) {
       this.v.typePermis.enable();
@@ -189,7 +195,8 @@ export class AddBenevoleComponent implements OnInit {
       .addSituation(this.situationForm)
       .addModes(this.typePosteForm)
       .addTypesPoste(this.typePosteForm)
-      .setCity(this.cityValue);
+      .setCity(this.cityValue)
+      .setAffectations(this.selectedPostes);
 
     console.log(`About to send : ${JSON.stringify(dto.benevole)}`);
   }
