@@ -25,7 +25,7 @@ export class PrescripteurService {
 
   public fetch(): Observable<any> {
     return this.httpClient.get<PrescripteurModel[]>(
-      `${environment.api}situation`
+      `${environment.api}prescripteur`
     ).pipe(
       take(1),
       map((results) => {

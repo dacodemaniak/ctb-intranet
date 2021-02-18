@@ -1,0 +1,44 @@
+<?php
+namespace Ctb\Controllers;
+
+use Ctb\Services\BenevoleService;
+use Ctb\Services\Dto\BenevoleAddDto;
+use IDea\Core\Controller\Controller;
+use IDea\Core\Http\Request\Request;
+use IDea\Core\Http\Response\Response;
+use IDea\Core\Http\Response\JsonResponse;
+use IDea\Core\Annotations\AltoRoute;
+use IDea\Core\Annotations\Body;
+
+final class Benevole extends Controller {
+    /**
+     * Service for Poste entity management
+     * @var \Ctb\Services\BenevoleService
+     */
+    private $service;
+    
+    public function __construct(BenevoleService $service){}
+    
+    /**
+     *
+     * @AltoRoute(
+     *  method="POST",
+     *  path="/benevole",
+     *  name="benevole_add"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\BenevoleAddDto::class
+     * )
+     *
+     * Call save service method
+     * @return Response
+     */
+    public function save(BenevoleAddDto $dto, Request $request): Response {
+        return new JsonResponse(
+            $this->service->save($dto),
+            200
+        );
+    }
+}
+

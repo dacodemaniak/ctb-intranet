@@ -1,0 +1,123 @@
+<?php
+namespace Ctb\Entities;
+
+use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api as Api;
+/**
+ * @ORM\Entity
+ * @ORM\Table(
+ *  name="orientation",
+ *  uniqueConstraints= {
+ *      @ORM\UniqueConstraint(name="orientation_unique", columns={"benevole_id","poste_id"})
+ *  }
+ * )
+ *
+ */
+class Orientation {
+    
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     *
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
+     *
+     * @var integer
+     *
+     */
+    private $id;
+    
+    /**
+     * @ORM\Column(type="datetime")
+     *
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
+     *
+     * @var \DateTime
+     */
+    private $date;
+    
+    /**
+     * @ORM\ManyToOne(targetEntity=Benevole::class, inversedBy="orientations")
+     *
+     * @var Benevole
+     */
+    private $benevole;
+    
+    /**
+     * @ORM\ManyToOne(targetEntity="Poste")
+     *
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
+     *
+     * @var Poste
+     */
+    private $poste;
+    
+    public function __construct() {
+        $this->date = new \DateTime();
+    }
+    /**
+     * @return number
+     */
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return \DateTime
+     */
+    public function getDate(): \DateTime
+    {
+        return $this->date;
+    }
+
+    /**
+     * @param DateTime $date
+     */
+    public function setDate(\DateTime $date)
+    {
+        $this->date = $date;
+    }
+    /**
+     * @return \Ctb\Entities\Benevole
+     */
+    public function getBenevole(): Benevole
+    {
+        return $this->benevole;
+    }
+
+    /**
+     * @return \Ctb\Entities\Poste
+     */
+    public function getPoste(): Poste
+    {
+        return $this->poste;
+    }
+
+    /**
+     * @param \Ctb\Entities\Benevole $benevole
+     */
+    public function setBenevole(Benevole $benevole)
+    {
+        $this->benevole = $benevole;
+    }
+
+    /**
+     * @param \Ctb\Entities\Poste $poste
+     */
+    public function setPoste(Poste $poste)
+    {
+        $this->poste = $poste;
+    }
+    
+}
+

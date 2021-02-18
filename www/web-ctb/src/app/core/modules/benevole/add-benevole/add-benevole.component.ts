@@ -1,3 +1,4 @@
+import { BenevoleDto } from './../helpers/benevole-dto';
 import { PrescripteurModel } from './../../../../shared/models/prescripteur-model';
 import { ModeBenevolatService } from './../../../../shared/services/mode-benevolat.service';
 import { TypePosteModel } from './../../../../shared/models/type-poste-model';
@@ -29,11 +30,14 @@ export class AddBenevoleComponent implements OnInit {
   public typePosteForm: FormGroup;
 
   private model: BenevoleModel;
+  private cityValue: any;
 
   public typesPoste: TypePosteModel[];
   public modesBenevolat: ModeBenevolatModel[];
 
   public postes: PosteModel[];
+
+  private selectedPostes: PosteModel[];
 
   public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
   public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
@@ -162,9 +166,11 @@ export class AddBenevoleComponent implements OnInit {
   }
 
   public receiveCity(cityValue: any): void {
-    this.model
-      .setVille(cityValue.name)
-      .setCodePostal(cityValue.zipCode);
+    this.cityValue = cityValue;
+  }
+
+  public receivePostes(selectedPostes: PosteModel[]): void {
+    this.selectedPostes = selectedPostes;
   }
 
   public toggleTypePermis(): void {
@@ -176,6 +182,23 @@ export class AddBenevoleComponent implements OnInit {
       this.v.typePermis.setValue(0);
       this.v.typePermis.clearValidators();
     }
+  }
+
+  public validate(): void {
+    const dto: BenevoleDto = new BenevoleDto();
+    dto
+      .addBenevole(this.identityForm)
+      .addBenevole(this.vehicleForm)
+      .addPrescripteur(this.identityForm)
+      .addCategorie(this.situationForm)
+      .addNiveau(this.situationForm)
+      .addSituation(this.situationForm)
+      .addModes(this.typePosteForm)
+      .addTypesPoste(this.typePosteForm)
+      .setCity(this.cityValue)
+      .setAffectations(this.selectedPostes);
+
+    console.log(`About to send : ${JSON.stringify(dto.benevole)}`);
   }
 
   private compareByCode(m1: any, m2: any): boolean {

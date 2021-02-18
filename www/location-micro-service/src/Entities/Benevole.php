@@ -7,6 +7,9 @@ use Doctrine\ORM\Mapping as ORM;
 use IDea\Core\Annotations\Api as Api;
 use Doctrine\DBAL\Types\SmallIntType;
 use Doctrine\DBAL\Types\DateType;
+use Ctb\Entities\ModeBenevolat;
+use Doctrine\ORM\PersistentCollection;
+use Ctb\Repositories\BenevoleRepository;
 
 /**
  * @ORM\Entity(repositoryClass=BenevoleRepository::class)
@@ -236,8 +239,451 @@ class Benevole {
      */
     private $prescripteur;
     
+    /**
+     * @ORM\OneToMany(targetEntity=Orientation::class, mappedBy="benevole")
+     *
+     * @Api(
+     *  routes={"association_find_byid"},
+     *  methods={"GET"}
+     * )
+     */
+    private $orientations;
+    
     public function __construct() {
-        
+        $this->modes = new ArrayCollection();
+        $this->typesPoste = new ArrayCollection();
+        $this->orientations = new ArrayCollection();
     }
+    
+    /**
+     * @return int null
+     */
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return string
+     */
+    public function getNom(): string
+    {
+        return $this->nom;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPrenom(): string
+    {
+        return $this->prenom;
+    }
+
+    /**
+     * @return \Doctrine\DBAL\Types\SmallIntType
+     */
+    public function getGenre(): int
+    {
+        return $this->genre;
+    }
+
+    /**
+     * @return \Doctrine\DBAL\Types\DateType
+     */
+    public function getDateNaissance(): \DateTime
+    {
+        return $this->dateNaissance;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTelephoneFixe(): string
+    {
+        return $this->telephoneFixe;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTelephoneMobile(): string
+    {
+        return $this->telephoneMobile;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getExperienceProfessionnelle(): string
+    {
+        return $this->experienceProfessionnelle;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAdresse1(): string
+    {
+        return $this->adresse1;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAdresse2(): string
+    {
+        return $this->adresse2;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCodePostal(): string
+    {
+        return $this->codePostal;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getVille(): string
+    {
+        return $this->ville;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDateAccueil(): \DateTime
+    {
+        return $this->dateAccueil;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPermisConduire(): bool
+    {
+        return $this->permisConduire;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTypePermis(): int
+    {
+        return $this->typePermis;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getVehiculePersonnel(): bool
+    {
+        return $this->vehiculePersonnel;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDejaPratique(): bool
+    {
+        return $this->dejaPratique;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getExperienceBenevolat(): string
+    {
+        return $this->experienceBenevolat;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDiffusionFiche(): bool
+    {
+        return $this->diffusionFiche;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getSituationSociale(): SituationSociale
+    {
+        return $this->situationSociale;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getNiveauEtude(): NiveauEtude
+    {
+        return $this->niveauEtude;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCategorieProfessionnelle(): CategorieProfessionnelle
+    {
+        return $this->categorieProfessionnelle;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPrescripteur(): Prescripteur
+    {
+        return $this->prescripteur;
+    }
+
+    /**
+     * @param mixed $nom
+     */
+    public function setNom(string $nom)
+    {
+        $this->nom = $nom;
+    }
+
+    /**
+     * @param mixed $prenom
+     */
+    public function setPrenom(string $prenom)
+    {
+        $this->prenom = $prenom;
+    }
+
+    /**
+     * @param \Doctrine\DBAL\Types\SmallIntType $genre
+     */
+    public function setGenre(int $genre)
+    {
+        $this->genre = $genre;
+    }
+
+    /**
+     * @param \Doctrine\DBAL\Types\DateType $dateNaissance
+     */
+    public function setDateNaissance(\DateTimeInterface $dateNaissance)
+    {
+        $this->dateNaissance = $dateNaissance;
+    }
+
+    /**
+     * @param mixed $telephoneFixe
+     */
+    public function setTelephoneFixe(string $telephoneFixe)
+    {
+        $this->telephoneFixe = $telephoneFixe;
+    }
+
+    /**
+     * @param mixed $telephoneMobile
+     */
+    public function setTelephoneMobile(string $telephoneMobile)
+    {
+        $this->telephoneMobile = $telephoneMobile;
+    }
+
+    /**
+     * @param mixed $email
+     */
+    public function setEmail(string $email)
+    {
+        $this->email = $email;
+    }
+
+    /**
+     * @param mixed $experienceProfessionnelle
+     */
+    public function setExperienceProfessionnelle(string $experienceProfessionnelle)
+    {
+        $this->experienceProfessionnelle = $experienceProfessionnelle;
+    }
+
+    /**
+     * @param mixed $adresse1
+     */
+    public function setAdresse1(string $adresse1)
+    {
+        $this->adresse1 = $adresse1;
+    }
+
+    /**
+     * @param mixed $adresse2
+     */
+    public function setAdresse2(string $adresse2)
+    {
+        $this->adresse2 = $adresse2;
+    }
+
+    /**
+     * @param mixed $codePostal
+     */
+    public function setCodePostal(string $codePostal)
+    {
+        $this->codePostal = $codePostal;
+    }
+
+    /**
+     * @param mixed $ville
+     */
+    public function setVille(string $ville)
+    {
+        $this->ville = $ville;
+    }
+
+    /**
+     * @param mixed $dateAccueil
+     */
+    public function setDateAccueil(\DateTimeInterface $dateAccueil)
+    {
+        $this->dateAccueil = $dateAccueil;
+    }
+
+    /**
+     * @param mixed $permisConduire
+     */
+    public function setPermisConduire(bool $permisConduire)
+    {
+        $this->permisConduire = $permisConduire;
+    }
+
+    /**
+     * @param mixed $typePermis
+     */
+    public function setTypePermis(int $typePermis)
+    {
+        $this->typePermis = $typePermis;
+    }
+
+    /**
+     * @param mixed $vehiculePersonnel
+     */
+    public function setVehiculePersonnel(bool $vehiculePersonnel)
+    {
+        $this->vehiculePersonnel = $vehiculePersonnel;
+    }
+
+    /**
+     * @param mixed $dejaPratique
+     */
+    public function setDejaPratique(bool $dejaPratique)
+    {
+        $this->dejaPratique = $dejaPratique;
+    }
+
+    /**
+     * @param mixed $experienceBenevolat
+     */
+    public function setExperienceBenevolat(string $experienceBenevolat)
+    {
+        $this->experienceBenevolat = $experienceBenevolat;
+    }
+
+    /**
+     * @param mixed $diffusionFiche
+     */
+    public function setDiffusionFiche(bool $diffusionFiche)
+    {
+        $this->diffusionFiche = $diffusionFiche;
+    }
+
+    /**
+     * @param mixed $situationSociale
+     */
+    public function setSituationSociale(SituationSociale $situationSociale)
+    {
+        $this->situationSociale = $situationSociale;
+    }
+
+    /**
+     * @param mixed $niveauEtude
+     */
+    public function setNiveauEtude(NiveauEtude$niveauEtude)
+    {
+        $this->niveauEtude = $niveauEtude;
+    }
+
+    /**
+     * @param mixed $categorieProfessionnelle
+     */
+    public function setCategorieProfessionnelle(CategorieProfessionnelle $categorieProfessionnelle)
+    {
+        $this->categorieProfessionnelle = $categorieProfessionnelle;
+    }
+
+    /**
+     * @param mixed $prescripteur
+     */
+    public function setPrescripteur(Prescripteur $prescripteur)
+    {
+        $this->prescripteur = $prescripteur;
+    }
+
+    public function addMode(ModeBenevolat $mode) {
+        $this->modes->add($mode);
+    }
+    
+    public function removeMode(ModeBenevolat $mode) {
+        if ($this->modes->contains($mode)) {
+            $this->modes->remove($mode);
+        }
+    }
+    
+    public function getModes(): PersistentCollection {
+        return $this->modes;
+    }
+    
+    public function addTypePoste(TypePoste $type) {
+        $this->typesPoste->add($type);
+    }
+    
+    public function removeTypePoste(TypePoste $type) {
+        if ($this->typesPoste->contains($type)) {
+            $this->typesPoste->remove($type);
+        }
+    }
+    
+    public function getTypesPoste(): PersistentCollection {
+        return $this->typesPoste;
+    }
+    
+    /**
+     * @return Collection|Orientation[]
+     */
+    public function getOrientations(): Collection
+    {
+        return $this->orientations;
+    }
+    
+    public function addOrientation(Orientation $orientation): self
+    {
+        if (!$this->orientations->contains($orientation)) {
+            $this->orientations[] = $orientation;
+        }
+        
+        return $this;
+    }
+    
+    public function removeOrientation(Orientation $orientation): self
+    {
+        if ($this->orientations->contains($orientation)) {
+            $this->orientations->removeElement($orientation);
+        }
+        
+        return $this;
+    }
+    
 }
 

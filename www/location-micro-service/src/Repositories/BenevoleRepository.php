@@ -1,0 +1,53 @@
+<?php
+namespace Ctb\Repositories;
+
+use Ctb\Entities\Benevole;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use IDea\Core\Http\Request\Request;
+use IDea\Kernel;
+use Ctb\Services\Dto\BenevoleAddDto;
+use Ctb\Entities\Orientation;
+
+class BenevoleRepository extends EntityRepository {
+
+    /**
+     * Instance of the current Request
+     * @var Request
+     */
+    private $request;
+    
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class) {
+        parent::__construct($em, $class);
+        
+        $this->request = Kernel::create()->getRequest();
+    }
+    
+    public function add(BenevoleAddDto $dto) {
+        $entities = $dto->dto();
+        // Save the Benevole entity...
+        $benevole = $entities['benevole'];
+        
+        $this->_em->persist($benevole);
+        $this->_em->flush();
+        
+        // Persisting Orientations if ever
+        $postes = $entities['affectations'];
+        if (count($postes)) {
+            foreach ($postes as $poste) {
+                $orientation = new Orientation();
+                $orientation->setBenevole($benevole);
+                $orientation->setPoste($poste);
+                $this->_em->persist($orientation);
+                $this->_em->flush();
+                $benevole->addOrientation($orientation);
+            }
+            // Update Benevole entity
+            $this->_em->persist($benevole);
+            $this->_em->flush();
+        }
+        
+    }
+}
+
