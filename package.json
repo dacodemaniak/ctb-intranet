@@ -1,6 +1,6 @@
 {
   "name": "ctb-project",
-  "version": "1.0.2",
+  "version": "1.0.21",
   "description": "Fullstack PHP - Angular application for Centre Toulousain du Bénévolat",
   "main": "index.js",
   "scripts": {
