@@ -1,3 +1,15 @@
+### Version 1.0.21
+- Merge tag 'v-1.0.2' into devel
+- Update main menu
+- update some interfaces labels
+- Change to correct route
+- Add validate button listener
+- Sets dto interface
+- Clean code
+- Update Benevole DTO methods
+- Add Affectations to benevole profile
+- Persisting Benevole entity implementation
+
 ### Version 1.0.2
 - Merge tag 'v-1.0.1' into devel
 - Add Trait for param tables
