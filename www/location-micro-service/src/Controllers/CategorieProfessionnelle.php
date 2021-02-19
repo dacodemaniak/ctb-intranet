@@ -16,6 +16,9 @@ use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 
 use Ctb\Services\CategorieProfessionnelleService;
+use Ctb\Services\Dto\ParamDto;
+use Ctb\Entities\Benevole;
+
 
 class CategorieProfessionnelle extends Controller {
 	/**
@@ -25,11 +28,23 @@ class CategorieProfessionnelle extends Controller {
 	private $service;
 
 	/**
+	 * Param DTO implementing Deletable
+	 * @var ParamDto
+	 */
+	private $dto;
+	
+	/**
 	 * Controller constructor
 	 *  Inject parameter in $service attribute
 	 * @param \Ctb\Services\CategorieProfessionnelleService $service
+	 * @param ParamDto $dto
 	*/
-	public function __construct(CategorieProfessionnelleService $service) {}
+	public function __construct(CategorieProfessionnelleService $service) {
+	    $this->dto = new ParamDto();
+	    $this->dto
+	       ->setParamClass(\Ctb\Entities\CategorieProfessionnelle::class)
+	       ->addEntityClass(Benevole::class);
+	}
 
 	/**
 	 * @AltoRoute(
@@ -42,7 +57,7 @@ class CategorieProfessionnelle extends Controller {
 		$results = $this->service->all();
 		if ($results) {
 			return new JsonResponse(
-				$results
+				$this->dto->transform($results)
 			);
 		}
 

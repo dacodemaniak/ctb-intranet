@@ -62,7 +62,10 @@ trait ParametrableEntityTrait {
      * @ORM\Column(type="boolean", name="is_active")
      * 
      * @Api(
-     *  routes={"poste_association_list"},
+     *  routes={
+     *      "poste_association_list",
+     *      "all_categorie_professionnelle",
+     *  },
      *  methods={"GET"}
      * )
      */
