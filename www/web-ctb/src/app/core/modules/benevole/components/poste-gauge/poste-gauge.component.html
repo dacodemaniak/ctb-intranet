@@ -32,7 +32,7 @@
         <div class="col xs-12">
           <form [formGroup]="affectationForm">
             <mat-label appRequiredField>Liste des postes</mat-label>
-            <mat-selection-list formControlName="affectation">
+            <mat-selection-list formControlName="affectation" (selectionChange)="sendNotification($event)">
               <mat-list-option *ngFor="let poste of postes" [value]="poste">
                 {{ poste.getDescription() }} {{ poste.getAssociation().getNom() }}
               </mat-list-option>

@@ -1,0 +1,17 @@
+import { ModeBenevolatModel } from './../../../../../shared/models/mode-benevolat-model';
+import { TypePosteModel } from './../../../../../shared/models/type-poste-model';
+import { SituationSocialeModel } from './../../../../../shared/models/situation-sociale-model';
+import { NiveauEtudeModel } from './../../../../../shared/models/niveau-etude-model';
+import { CategorieProfessionnelleModel } from './../../../../../shared/models/categorie-professionnelle-model';
+import { PrescripteurModel } from './../../../../../shared/models/prescripteur-model';
+import { BenevoleModel } from './../../../../../shared/models/benevole-model';
+export interface BenevoleDtoInterface {
+  benevole: BenevoleModel;
+  prescripteur: PrescripteurModel;
+  categorie: CategorieProfessionnelleModel;
+  niveau: NiveauEtudeModel;
+  situation: SituationSocialeModel;
+  typesPoste: TypePosteModel[];
+  modes: ModeBenevolatModel[];
+  affectations: any[];
+}

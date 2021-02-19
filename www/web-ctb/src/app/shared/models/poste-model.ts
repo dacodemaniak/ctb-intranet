@@ -128,6 +128,7 @@ export class PosteModel implements Model<PosteModel> {
   private isActive: boolean;
 
   public constructor() {
+    this.id = 0;
     this.description = '';
     this.contactPublic = false;
     this.sexe = 0; // 0 means All
