@@ -4,6 +4,7 @@ export abstract class ParametreModel {
   protected libelle: string;
   protected description: string;
   protected isActive: boolean;
+  protected isDeletable: boolean;
 
     public getId(): number {
         return this.id;
@@ -39,6 +40,14 @@ export abstract class ParametreModel {
 
     public setIsActive(isActive: boolean): void {
         this.isActive = isActive;
+    }
+
+    public getIsDeletable(): boolean {
+      return this.isDeletable;
+    }
+
+    public setIsDeletable(isDeletable: boolean): void {
+      this.isDeletable = isDeletable;
     }
 
 }
