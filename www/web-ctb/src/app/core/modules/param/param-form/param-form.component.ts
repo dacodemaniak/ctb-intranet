@@ -1,0 +1,47 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+
+import { ParamModelInterface } from './../../../../shared/interfaces/param-model.interface';
+
+@Component({
+  selector: 'app-param-form',
+  templateUrl: './param-form.component.html',
+  styleUrls: ['./param-form.component.scss']
+})
+export class ParamFormComponent implements OnInit {
+  @Input() public form: FormGroup;
+  @Input() public mode: string;
+
+  @Output() public onUpdate: EventEmitter<any> = new EventEmitter();
+
+  constructor() { }
+
+  public get c(): any {
+    return this.form.controls;
+  }
+
+  ngOnInit(): void {
+  }
+
+  public doSubmit(): void {
+    const param: ParamModelInterface = {
+      id: 0,
+      code: '',
+      libelle: '',
+      description: ''
+    };
+
+    for (const c in this.form.controls) {
+      if (this.form.controls.hasOwnProperty(c)) {
+        param[c] =  this.form.controls[c].value;
+      }
+    }
+
+    this.onUpdate.emit(param);
+  }
+
+  public cancel(): void {
+    this.onUpdate.emit(false);
+  }
+
+}

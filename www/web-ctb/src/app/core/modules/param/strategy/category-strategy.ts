@@ -8,7 +8,8 @@ export class CategorySrategy implements Strategy {
   public load(httpClient: HttpClient): any {
     return {
       service: new CategorieProfessionnelleService(httpClient),
-      model: new CategorieProfessionnelleModel()
+      model: new CategorieProfessionnelleModel(),
+      title: 'Catégories Professionnelles'
     };
   }
 }

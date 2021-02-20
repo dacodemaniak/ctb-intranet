@@ -1,8 +1,28 @@
+import { Field } from './../decorators/model-decorators';
 export abstract class ParametreModel {
   protected id?: number;
+
+  @Field({
+    placeholder: 'ParametreModel',
+    validators: [
+      'required'
+    ]
+  })
   protected code: string;
+
+  @Field({
+    placeholder: 'ParametreModel',
+    validators: [
+      'required'
+    ]
+  })
   protected libelle: string;
+
+  @Field({
+    placeholder: 'ParametreModel',
+  })
   protected description: string;
+
   protected isActive: boolean;
   protected isDeletable: boolean;
 
