@@ -92,18 +92,23 @@ export class ParamListComponent implements OnInit {
   }
 
   public persist(data: any): void {
-
-
-    if (data) {
+    if (data && data !== false) {
       // Process persistence
       console.log(`Sending : ${JSON.stringify(data)}`);
       this.service.save(data)
         .subscribe((response: HttpResponse<any>) => {
           if (response.status === 200) {
             // Snack with success status
+            this.model = this.model.deserialize(response.body);
 
-            // Add item in the paramList
-            this.dataSource.push(response.body);
+            // Add or update item in the dataSource
+            const index: number = this.dataSource.findIndex((obj: ParametreModel) => obj.getId() === this.model.getId());
+            if ( index !== -1) {
+              this.dataSource[index] = this.model;
+            } else {
+              this.dataSource.push(this.model);
+            }
+
 
             this.editMode = false;
           }
