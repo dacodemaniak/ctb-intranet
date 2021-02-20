@@ -1,7 +1,9 @@
 <?php
 namespace Ctb\Services;
+
 use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Entities\CategorieProfessionnelle;
+
 class CategorieProfessionnelleService {
 	/**
 	 * Global Doctrine Entity Manager (persistence and more...)
@@ -13,6 +15,7 @@ class CategorieProfessionnelleService {
 	 * @var \Ctb\Repositories\CategorieProfessionnelleRepository
 	 */
 	private $repository;
+	
 	public function __construct() {
 		$this->entityManager = EntityManager::getEntityManager()->getManager();
 		$this->repository = $this->entityManager->getRepository(CategorieProfessionnelle::class);
@@ -24,6 +27,10 @@ class CategorieProfessionnelleService {
 	 */
 	public function all(): array {
 		return $this->repository->all();
+	}
+	
+	public function byCode(string $code): array {
+	    return $this->repository->byCode($code);
 	}
 	
 	/**

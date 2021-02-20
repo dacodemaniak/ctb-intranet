@@ -9,28 +9,31 @@ namespace Ctb\Controllers;
  * @abstract Handle routes for NiveauEtude management
  */
 
-use IDea\Core\Controller\Controller;
+
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 
-use Ctb\Services\NiveauEtudeService;
+use Ctb\Controllers\Helpers\ParamController;
 
-class NiveauEtude extends Controller {
-    
-    /**
-     * Service
-     * @var \Ctb\Services\NiveauEtudeService
-     */
-    private $service;
+use Ctb\Services\NiveauEtudeService;
+use Ctb\Entities\Benevole;
+
+class NiveauEtude extends ParamController {
     
     /**
      * Controller constructor
      *  Inject parameter in $service attribute
      * @param \Ctb\Services\NiveauEtudeService $service
      */
-    public function __construct(\Ctb\Services\NiveauEtudeService $service) {}
+    public function __construct(NiveauEtudeService $service) {
+        parent::__construct();
+        
+        $this->dto
+        ->setParamClass(\Ctb\Entities\NiveauEtude::class)
+        ->addEntityClass(Benevole::class);
+    }
     
     /**
      * @AltoRoute(
@@ -41,17 +44,17 @@ class NiveauEtude extends Controller {
      */
     public function all(): Response {
         
-        $results = $this->service->all();
-        
-        if ($results) {
-            return new JsonResponse(
-                $results
-            );
-        }
-        
-        return new JsonResponse(
-            ['message' => 'No match found'],
-            404
-        );
+        return parent::all();
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/niveau/[a:code]",
+     *  name="niveau_bycode"
+     * )
+     * @return Response
+     */
+    public function byCode(string $code): Response {
+        return parent::byCode($code);
     }
 }

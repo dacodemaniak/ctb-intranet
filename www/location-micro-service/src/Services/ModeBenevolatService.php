@@ -41,6 +41,10 @@ class ModeBenevolatService {
         return $this->repository->all();
     }
     
+    public function byCode(string $code): array {
+        return $this->repository->byCode($code);
+    }
+    
     /**
      * Insert or update a location
      *
