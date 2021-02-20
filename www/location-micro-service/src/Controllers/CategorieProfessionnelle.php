@@ -10,30 +10,24 @@ namespace Ctb\Controllers;
  */
 
 use IDea\Core\Controller\Controller;
-use IDea\Core\Http\Response\Response;
-use IDea\Core\Http\Response\JsonResponse;
+
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 
+
+use IDea\Core\Http\Response\Response;
+use IDea\Core\Http\Response\JsonResponse;
+
 use Ctb\Services\CategorieProfessionnelleService;
-use Ctb\Services\Dto\ParamDto;
+
 use Ctb\Entities\Benevole;
 use Ctb\Controllers\Helpers\ParamController;
 
 
 class CategorieProfessionnelle extends ParamController {
-	/**
-	 * Service
-	 * @var \Ctb\Services\CategorieProfessionnelleService
-	 */
-	private $service;
 
-	/**
-	 * Param DTO implementing Deletable
-	 * @var ParamDto
-	 */
-	private $dto;
-	
+
+
 	/**
 	 * Controller constructor
 	 *  Inject parameter in $service attribute
@@ -41,7 +35,9 @@ class CategorieProfessionnelle extends ParamController {
 	 * @param ParamDto $dto
 	*/
 	public function __construct(CategorieProfessionnelleService $service) {
-	    $this->dto = new ParamDto();
+	    
+	    parent::__construct();
+	    
 	    $this->dto
 	       ->setParamClass(\Ctb\Entities\CategorieProfessionnelle::class)
 	       ->addEntityClass(Benevole::class);
@@ -55,17 +51,7 @@ class CategorieProfessionnelle extends ParamController {
 	 * @return Response
 	 */
 	public function all(): Response {
-		$results = $this->service->all();
-		if ($results) {
-			return new JsonResponse(
-				$this->dto->transform($results)
-			);
-		}
-
-		return new JsonResponse(
-			['message' => 'No match found'],
-			404
-		);
+        return parent::all();
 	}
 	
 	/**
@@ -76,18 +62,6 @@ class CategorieProfessionnelle extends ParamController {
 	 * @return Response
 	 */
 	public function byCode(string $code): Response {
-	    $result = $this->service->byCode($code);
-	    
-	    if ($result) {
-	        return new JsonResponse(
-	            ['message' => 'This code is used, cannot be duplicated'],
-	            409
-	        );
-	    }
-	    
-	    return new JsonResponse(
-	        ['message' => 'This code is available'],
-	        200
-	    );
+        return parent::byCode($code);
 	}
 }
