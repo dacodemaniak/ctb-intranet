@@ -18,9 +18,10 @@ use IDea\Core\Annotations\AltoRoute;
 use Ctb\Services\CategorieProfessionnelleService;
 use Ctb\Services\Dto\ParamDto;
 use Ctb\Entities\Benevole;
+use Ctb\Controllers\Helpers\ParamController;
 
 
-class CategorieProfessionnelle extends Controller {
+class CategorieProfessionnelle extends ParamController {
 	/**
 	 * Service
 	 * @var \Ctb\Services\CategorieProfessionnelleService
@@ -65,5 +66,28 @@ class CategorieProfessionnelle extends Controller {
 			['message' => 'No match found'],
 			404
 		);
+	}
+	
+	/**
+	 * @AltoRoute(
+	 *  path="/categorieprofessionnelle/[a:code]",
+	 *  name="categorie_bycode"
+	 * )
+	 * @return Response
+	 */
+	public function byCode(string $code): Response {
+	    $result = $this->service->byCode($code);
+	    
+	    if ($result) {
+	        return new JsonResponse(
+	            ['message' => 'This code is used, cannot be duplicated'],
+	            409
+	        );
+	    }
+	    
+	    return new JsonResponse(
+	        ['message' => 'This code is available'],
+	        200
+	    );
 	}
 }
