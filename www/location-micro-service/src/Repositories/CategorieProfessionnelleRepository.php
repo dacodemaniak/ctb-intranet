@@ -28,4 +28,5 @@ class CategorieProfessionnelleRepository extends CommonRepository {
 	public function byCode(string $code): array {
 	    return $this->findBy(['code' => $code]);
 	}
+	
 }

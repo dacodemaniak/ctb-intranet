@@ -9,19 +9,19 @@ namespace Ctb\Controllers;
  * @abstract Handle routes for CategorieProfessionnelle
  */
 
-use IDea\Core\Controller\Controller;
-
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
-
+use IDea\Core\Annotations\Body;
 
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 
 use Ctb\Services\CategorieProfessionnelleService;
+use Ctb\Services\Dto\ParamSaveDto;
 
 use Ctb\Entities\Benevole;
 use Ctb\Controllers\Helpers\ParamController;
+use Ctb\Entities\CategorieProfessionnelle as Entity;
 
 
 class CategorieProfessionnelle extends ParamController {
@@ -32,7 +32,6 @@ class CategorieProfessionnelle extends ParamController {
 	 * Controller constructor
 	 *  Inject parameter in $service attribute
 	 * @param \Ctb\Services\CategorieProfessionnelleService $service
-	 * @param ParamDto $dto
 	*/
 	public function __construct(CategorieProfessionnelleService $service) {
 	    
@@ -63,5 +62,87 @@ class CategorieProfessionnelle extends ParamController {
 	 */
 	public function byCode(string $code): Response {
         return parent::byCode($code);
+	}
+	
+	/**
+	 * @AltoRoute(
+	 *  path="/categorieprofessionnelle",
+	 *  name="categorie_add",
+	 *  method="POST"
+	 * )
+	 * 
+     * @Body(
+     *  dto=\Ctb\Services\Dto\ParamSaveDto::class
+     * )
+     * 
+	 * @return Response
+	 */
+	public function add(ParamSaveDto $dto): Response {
+	    $entity = new Entity();
+	    
+	    foreach ($dto->paramContent() as $property => $value) {
+	        if ($property !== 'id') {
+	            $setter = 'set' . ucfirst($property);
+	            if (method_exists($entity, $setter)) {
+	                // Reflect the method
+	                $method = new \ReflectionMethod($entity, $setter);
+	                $parameters = $method->getParameters();
+	                if ($parameters[0]->getClass() !== null) {
+	                    if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
+	                        $value = new \DateTime();
+	                    }
+	                }
+	                $entity->$setter($value);
+	            }
+	        }
+	    }
+	    
+	    return new JsonResponse(
+	        $this->dto->transform($this->save($entity))
+	     );
+	}
+	
+	/**
+	 * @AltoRoute(
+	 *  path="/categorieprofessionnelle",
+	 *  name="categorie_update",
+	 *  method="PUT"
+	 * )
+	 *
+	 * @Body(
+	 *  dto=\Ctb\Services\Dto\ParamSaveDto::class
+	 * )
+	 *
+	 * @return Response
+	 */
+	public function update(ParamSaveDto $dto): Response {
+	    $entity = $this->service->one($dto->paramContent()['id']);
+	    
+	    foreach ($dto->paramContent() as $property => $value) {
+	        if ($property !== 'id') {
+	            $setter = 'set' . ucfirst($property);
+	            if (method_exists($entity, $setter)) {
+	                // Reflect the method
+	                $method = new \ReflectionMethod($entity, $setter);
+	                $parameters = $method->getParameters();
+	                if ($parameters[0]->getClass() !== null) {
+	                    if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
+	                        $value = new \DateTime();
+	                    }
+	                }
+	                $entity->$setter($value);
+	            }
+	        }
+	    }
+	    return new JsonResponse(
+	        $this->dto->transform($this->save($entity))
+	    );
+	}
+	
+	private function save($entity): Entity {
+	    $entity = $this->service->save($entity);
+	    $this->service->commit();
+	    
+	    return $entity;
 	}
 }

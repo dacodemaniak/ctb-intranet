@@ -3,6 +3,8 @@ namespace Ctb\Services\Dto;
 
 use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Services\Dto\Interfaces\Deletable;
+use IDea\Core\Annotations\Readers\ApiReader;
+use IDea\Kernel;
 
 final class ParamDto extends Dto implements Deletable {
 
@@ -65,9 +67,56 @@ final class ParamDto extends Dto implements Deletable {
     
     public function transform($dataset): array {
         $paramSet = [];
-        foreach ($dataset as $content) {
-            $content['isDeletable'] = $this->isDeletable($this->entityManager->getRepository($this->paramEntity)->find($content['id']));
-            $paramSet[] = $content;
+        
+        if (is_countable($dataset)) {
+            foreach ($dataset as $content) {
+                $content['isDeletable'] = $this->isDeletable($this->entityManager->getRepository($this->paramEntity)->find($content['id']));
+                $paramSet[] = $content;
+            }
+        } else {
+            $datas = [];
+            // Dataset is an Entity object
+            // Not an array... single entity maybe
+            $parsedClass = array_filter(
+                explode("\\",get_class($dataset)),
+                function($item) {
+                    if ($item === 'DoctrineProxies' || $item === '__CG__') {
+                        return false;
+                    }
+                    return true;
+                }
+            );
+            $class = implode("\\", $parsedClass);
+            
+            $reader = new ApiReader($class);
+            $annotations = $reader->read()->getPropertyAnnotations();
+            
+            foreach ($annotations as $property => $annotation) {
+                if ($annotation !== null) {
+                    if ($this->request->getMatchingRoute()->check($annotation)) {
+                        $getter = 'get' . $property;
+                        if (is_object($dataset->$getter())) {
+                            if ($this->isAnEntity(get_class($dataset->$getter()))) {
+                                if (!$this->isAPersistentCollection(get_class($dataset->$getter()))) {
+                                    $datas[$property] = $this->transform($dataset->$getter());
+                                } else {
+                                    $datas[$property] = $this->transform($dataset->$getter()->getValues());
+                                }
+                            } else {
+                                $strategyClass = "\\IDea\\Core\Serializer\\Strategies\\" . get_class($dataset->$getter()) . 'Strategy';
+                                $strategy = new $strategyClass();
+                                $datas[$property] = $strategy->transform($dataset->$getter());
+                            }
+                            
+                        } else {
+                            // Put value into resultset
+                            $datas[$property] = $dataset->$getter();
+                        }
+                    }
+                }
+            }
+            $datas['isDeletable'] = $this->isDeletable($dataset);
+            $paramSet = $datas;
         }
         return $paramSet;
     }

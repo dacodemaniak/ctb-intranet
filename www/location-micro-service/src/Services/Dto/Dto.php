@@ -10,7 +10,7 @@ abstract class Dto implements TransformInterface {
      * Current Request
      * @var \IDea\Core\Http\Request\Request
      */
-    private $request;
+    protected $request;
     
     public function __construct(){
         $this->request = Kernel::create()->getRequest();

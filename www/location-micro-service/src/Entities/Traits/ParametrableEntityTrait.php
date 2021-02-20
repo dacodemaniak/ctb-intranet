@@ -18,12 +18,14 @@ trait ParametrableEntityTrait {
      *      "all_mode_benevolat",
      *      "poste_association_list",
      *      "all_categorie_professionnelle",
+     *      "categorie_add",
+     *      "categorie_update",
      *      "all_niveau",
      *      "all_situation",
      *      "all_prescripteur",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $code;
@@ -41,12 +43,14 @@ trait ParametrableEntityTrait {
      *      "all_mode_benevolat",
      *      "poste_association_list",
      *      "all_categorie_professionnelle",
+     *      "categorie_add",
+     *      "categorie_update",
      *      "all_niveau",
      *      "all_situation",
      *      "all_prescripteur",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $libelle;
@@ -54,6 +58,24 @@ trait ParametrableEntityTrait {
     /**
      * @ORM\Column(type="text", nullable=true)
      * 
+     * 
+     * @Api(
+     *  routes={
+     *      "all_type_poste",
+     *      "all_tranche_age",
+     *      "all_typepublic_age",
+     *      "all_mode_benevolat",
+     *      "poste_association_list",
+     *      "all_categorie_professionnelle",
+     *      "categorie_add",
+     *      "categorie_update",
+     *      "all_niveau",
+     *      "all_situation",
+     *      "all_prescripteur",
+     *      "all_poste"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      * @var string
      */
     private $description;
@@ -65,8 +87,10 @@ trait ParametrableEntityTrait {
      *  routes={
      *      "poste_association_list",
      *      "all_categorie_professionnelle",
+     *      "categorie_add",
+     *      "categorie_update",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $isActive;
