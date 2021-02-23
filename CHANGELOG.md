@@ -1,3 +1,20 @@
+### Version 1.0.22
+- Merge tag 'v-1.0.21' into devel
+- Add router link to params home
+- Create specific param module
+- Add param structure resolver
+- Param strategies
+- Add chips to material module
+- Add abstract param list
+- Manage deletable state for param entities
+- Add isDeletable param attribute
+- Update Kernel and route collector to gather only Controllers
+- Move controller methods to parent Helper
+- Param service and repository refactoring
+- Update save and update category chain
+- Make Categorie persistence
+- Properly add or replace dataSource item
+
 ### Version 1.0.21
 - Merge tag 'v-1.0.2' into devel
 - Update main menu
