@@ -62,6 +62,10 @@ class ModeBenevolatRepository extends EntityRepository
         }
     }
     
+    public function byCode(string $code): array {
+        return $this->findBy(['code' => $code]);
+    }
+    
     /**
      * Sets the query prototype to return name and zipCode
      * @return QueryBuilder

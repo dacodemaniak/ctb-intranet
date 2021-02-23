@@ -1,6 +1,8 @@
 <?php
 namespace IDea\Core\Router;
 
+use IDea\Core\Reflection\ReflectedClass;
+
 final class Route {
     /**
      * Unique route name
@@ -51,6 +53,7 @@ final class Route {
      * @var unknown
      */
     private $guards;
+    
     
     /**
      * Get or set the unique route name
@@ -105,15 +108,14 @@ final class Route {
         }
         
         // Check if $controllerName is a Controller
-        $reflectedClass = new \ReflectionClass($controllerClass);
-        if ($reflectedClass->getParentClass()) {
-            if ($reflectedClass->getParentClass()->getShortName() === 'Controller') {
-                $this->controllerClass = $controllerClass;
-                return $this;
-            }
+        $reflectedClass = new ReflectedClass($controllerClass);
+        
+        if ($reflectedClass->isA('Controller')) {
+            $this->controllerClass = $controllerClass;
+            return $this;
         }
         
-        throw new \Exception($className . ' is not a controller');
+        throw new \Exception($controllerClass . ' is not a controller');
     }
     
     /**

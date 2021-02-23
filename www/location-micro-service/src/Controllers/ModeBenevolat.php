@@ -16,20 +16,25 @@ use Ctb\Services\ModeBenevolatService;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 
-class ModeBenevolat extends Controller {
-    
-    /**
-     * Service
-     * @var \Ctb\Service\ModeBenevolatService
-     */
-    private $service;
+use Ctb\Controllers\Helpers\ParamController;
+use Ctb\Entities\Benevole;
+use Ctb\Entities\Association;
+
+class ModeBenevolat extends ParamController {
     
     /**
      * Controller constructor
      *  Inject parameter in sService attribute
      * @param \Ctb\Services\TypePosteService $service
      */
-    public function __construct(\Ctb\Services\ModeBenevolatService $service) {}
+    public function __construct(ModeBenevolatService $service) {
+        parent::__construct();
+        
+        $this->dto
+            ->setParamClass(\Ctb\Entities\ModeBenevolat::class)
+            ->addEntityClass(Benevole::class)
+            ->addEntityClass(Association::class);
+    }
     
     /**
      * @AltoRoute(
@@ -39,18 +44,17 @@ class ModeBenevolat extends Controller {
      * @return Response
      */
     public function all(): Response {
-        
-        $results = $this->service->all();
-        
-        if ($results) {
-            return new JsonResponse(
-                $results
-            );
-        }
-        
-        return new JsonResponse(
-            ['message' => 'No match found'],
-            404
-        );
+        return parent::all();
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/modebenevolat/[a:code]",
+     *  name="mode_bycode"
+     * )
+     * @return Response
+     */
+    public function byCode(string $code): Response {
+        return parent::byCode($code);
     }
 }

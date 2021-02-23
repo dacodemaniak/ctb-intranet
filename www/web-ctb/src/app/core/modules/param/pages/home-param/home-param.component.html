@@ -1,0 +1,5 @@
+<mat-chip-list>
+  <mat-chip *ngFor="let param of paramList" color="accent" (click)="navigateTo(param)">
+    {{ param.label }}
+  </mat-chip>
+</mat-chip-list>

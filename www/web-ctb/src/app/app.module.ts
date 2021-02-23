@@ -11,6 +11,7 @@ import { ServiceWorkerModule } from '@angular/service-worker';
 import { environment } from '../environments/environment';
 import { AssociationModule } from './core/modules/association/association.module';
 import { PosteModule } from './core/modules/poste/poste.module';
+import { ParamModule } from './core/modules/param/param.module';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RequiredFieldDirective } from './shared/directives/required-field.directive';
@@ -34,6 +35,7 @@ export function initializeApp(appInitService: AppInitService): any {
     AssociationModule,
     PosteModule,
     BenevoleModule,
+    ParamModule,
     HttpClientModule,
     ReactiveFormsModule
   ],

@@ -170,6 +170,19 @@ class AssociationRepository extends EntityRepository
         return $association;
     }
     
+    public function hasDependency(string $childColName, int $id): bool {
+        $queryStatement = "SELECT b FROM \Ctb\Entities\Association a JOIN a." . $childColName . " c WHERE c.id = :id";
+        
+        $query = $this->_em->createQuery($queryStatement);
+        $query->setParameter('id', $id);
+        
+        if ($query->getResult()) {
+            return true;
+        }
+        return false;
+        
+    }
+    
     /**
      * Define main columns to return according api definition
      * @param QueryBuilder $queryBuilder

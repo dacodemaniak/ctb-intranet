@@ -1,21 +1,26 @@
+import { ParamModelInterface } from './../../../../shared/interfaces/param-model.interface';
 import { Injectable } from '@angular/core';
 import { environment } from './../../../../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 
 import { CategorieProfessionnelleModel } from '../../../../shared/models/categorie-professionnelle-model';
+import { FormControl } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CategorieProfessionnelleService {
 
+  private static httpClient: HttpClient;
 
   private categories: CategorieProfessionnelleModel[] = [];
 
   constructor(private httpClient: HttpClient) {
+    CategorieProfessionnelleService.httpClient = this.httpClient;
+
     this.fetch().subscribe();
   }
 
@@ -34,5 +39,45 @@ export class CategorieProfessionnelleService {
         });
       })
     );
+  }
+
+  public save(data: ParamModelInterface): Observable<HttpResponse<any>> {
+    if (data.id === 0) {
+      return this.httpClient.post<ParamModelInterface>(
+        `${environment.api}categorieprofessionnelle`,
+        data,
+        {
+          observe: 'response'
+        }
+      );
+    }
+    return this.httpClient.put<ParamModelInterface>(
+      `${environment.api}categorieprofessionnelle`,
+      data,
+      {
+        observe: 'response'
+      }
+    );
+  }
+
+  public alreadyExists(control: FormControl): Promise<any> {
+    return new Promise((resolve: any) => {
+      CategorieProfessionnelleService.httpClient.get<HttpResponse<any>>(
+        `${environment.api}categorieprofessionnelle/${control.value}`,
+        {
+          observe: 'response'
+        }
+      ).pipe(
+        take(1)
+      ).subscribe((response: HttpResponse<any>) => {
+        if (response.status === 200) {
+          resolve(null);
+        } else {
+          resolve({alreadyExists: true});
+        }
+      }, (error: any) => {
+        resolve({alreadyExists: true});
+      });
+    });
   }
 }
