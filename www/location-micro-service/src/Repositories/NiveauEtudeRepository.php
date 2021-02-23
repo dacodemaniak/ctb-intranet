@@ -24,4 +24,8 @@ class NiveauEtudeRepository extends CommonRepository {
 			return [];
 		}
 	}
+	
+	public function byCode(string $code): array {
+	    return $this->findBy(['code' => $code]);
+	}
 }

@@ -24,6 +24,19 @@ class BenevoleRepository extends EntityRepository {
         $this->request = Kernel::create()->getRequest();
     }
     
+    public function hasDependency(string $childColName, int $id): bool {
+        $queryStatement = "SELECT b FROM \Ctb\Entities\Benevole b JOIN b." . $childColName . " c WHERE c.id = :id";
+        
+        $query = $this->_em->createQuery($queryStatement);
+        $query->setParameter('id', $id);
+        
+        if ($query->getResult()) {
+            return true;
+        }
+        return false;
+        
+    }
+    
     public function add(BenevoleAddDto $dto) {
         $entities = $dto->dto();
         // Save the Benevole entity...

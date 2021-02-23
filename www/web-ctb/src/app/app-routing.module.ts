@@ -21,6 +21,10 @@ const routes: Routes = [
     loadChildren: './core/modules/benevole/benevole.module#BenevoleModule'
   },
   {
+    path: 'param',
+    loadChildren: './core/modules/param/param.module#ParamModule'
+  },
+  {
     path: '**',
     redirectTo: 'association'
   }

@@ -30,8 +30,12 @@ class CategorieProfessionnelle {
 	 * @ORM\Column(type="integer")
 	 *
 	 * @Api(
-	 *  routes={"all_categorie_professionnelle"},
-	 *  methods={"GET"}
+	 *  routes={
+	 *     "all_categorie_professionnelle",
+     *      "categorie_add",
+     *      "categorie_update",
+	 *  },
+	 *  methods={"GET", "POST", "PUT"}
 	 * )
 	 */
 	private $id;

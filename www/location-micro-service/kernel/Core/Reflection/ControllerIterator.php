@@ -49,10 +49,13 @@ final class ControllerIterator {
         foreach ($iterator as $nodeInfo) {
             if ($nodeInfo->isDot()) continue;
             
-            $this->controllers[] = [
-                "fileName" => $nodeInfo->getFilename(),
-                "class" => Kernel::$appNameSpace . "Controllers\\" . $nodeInfo->getBasename(".php")
-            ];
+            if (!$nodeInfo->getFileInfo()->isDir()) {
+                $this->controllers[] = [
+                    "fileName" => $nodeInfo->getFilename(),
+                    "class" => Kernel::$appNameSpace . "Controllers\\" . $nodeInfo->getBasename(".php")
+                ];
+            }
+
         }
     }
 }
