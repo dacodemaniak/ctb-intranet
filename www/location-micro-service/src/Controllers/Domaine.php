@@ -9,51 +9,60 @@ namespace Ctb\Controllers;
  * @abstract Handle routes for Locations
  */
 
-use IDea\Core\Controller\Controller;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
-use Ctb\Services\DomaineService;
+
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
+use IDea\Core\Annotations\Body;
 
-class Domaine extends Controller {
-    
-    /**
-     * Service for Domaine entity management
-     * @var Ctb\Service\LocationService
-     */
-    private $domaineService;
+use Ctb\Services\DomaineService;
+use Ctb\Services\Dto\ParamSaveDto;
+use Ctb\Controllers\Helpers\ParamController;
+
+use Ctb\Entities\Association;
+
+use Ctb\Entities\Domaine as Entity;
+
+class Domaine extends ParamController {
     
     /**
      * Controller constructor
      *  Inject parameter in domaineService attribute
      * @param \Ctb\Services\DomaineService $locationService
      */
-    public function __construct(\Ctb\Services\DomaineService $domaineService) {}
+    public function __construct(\Ctb\Services\DomaineService $service) {
+        parent::__construct();
+        
+        $this->dto
+            ->setParamClass(\Ctb\Entities\Domaine::class)
+            ->addEntityClass(Association::class);
+    }
     
     /**
      * @AltoRoute(
      *  path="/domaine",
-     *  name="all_domain"
+     *  name="all_domaine"
      * )
      *
      * Get all of domaines
      * @return Response
      */
     public function all(): Response {
-        $results = $this->domaineService->all();
-        
-        if ($results) {
-            return new JsonResponse(
-                $results
-             );
-        }
-        
-        return new JsonResponse(
-            ['message' => 'No match found'],
-            404
-        );
+        return parent::all();
     }
+    
+    /**
+     * @AltoRoute(
+     *  path="/domaine/[a:code]",
+     *  name="domaine_bycode"
+     * )
+     * @return Response
+     */
+    public function byCode(string $code): Response {
+        return parent::byCode($code);
+    }
+    
     /**
      * @AltoRoute(
      *  path="/domaine/name/[a:partial]",
@@ -68,7 +77,7 @@ class Domaine extends Controller {
         
         if ($results) {
             return new JsonResponse(
-                $results
+                $this->dto->transform($results)
             );
         }
         
@@ -93,7 +102,7 @@ class Domaine extends Controller {
             
             if ($results) {
                 return new JsonResponse(
-                    $results
+                    $this->dto->transform($results)
                 );
             }
             
@@ -127,7 +136,7 @@ class Domaine extends Controller {
         
         if ($results) {
             return new JsonResponse(
-                $results
+                $this->dto->transform($results)
             );
         }
         
@@ -135,5 +144,87 @@ class Domaine extends Controller {
             ['message' => 'No match found'],
             404
             );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/domaine",
+     *  name="domaine_add",
+     *  method="POST"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\ParamSaveDto::class
+     * )
+     *
+     * @return Response
+     */
+    public function add(ParamSaveDto $dto): Response {
+        $entity = new Entity();
+        
+        foreach ($dto->paramContent() as $property => $value) {
+            if ($property !== 'id') {
+                $setter = 'set' . ucfirst($property);
+                if (method_exists($entity, $setter)) {
+                    // Reflect the method
+                    $method = new \ReflectionMethod($entity, $setter);
+                    $parameters = $method->getParameters();
+                    if ($parameters[0]->getClass() !== null) {
+                        if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
+                            $value = new \DateTime();
+                        }
+                    }
+                    $entity->$setter($value);
+                }
+            }
+        }
+        
+        return new JsonResponse(
+            $this->dto->transform($this->save($entity))
+            );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/domaine",
+     *  name="domaine_update",
+     *  method="PUT"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\ParamSaveDto::class
+     * )
+     *
+     * @return Response
+     */
+    public function update(ParamSaveDto $dto): Response {
+        $entity = $this->service->one($dto->paramContent()['id']);
+        
+        foreach ($dto->paramContent() as $property => $value) {
+            if ($property !== 'id') {
+                $setter = 'set' . ucfirst($property);
+                if (method_exists($entity, $setter)) {
+                    // Reflect the method
+                    $method = new \ReflectionMethod($entity, $setter);
+                    $parameters = $method->getParameters();
+                    if ($parameters[0]->getClass() !== null) {
+                        if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
+                            $value = new \DateTime();
+                        }
+                    }
+                    $entity->$setter($value);
+                }
+            }
+        }
+        return new JsonResponse(
+            $this->dto->transform($this->save($entity))
+            );
+    }
+    
+    private function save($entity): Entity {
+        $entity = $this->service->save($entity);
+        $this->service->commit();
+        
+        return $entity;
     }
 }
