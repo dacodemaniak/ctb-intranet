@@ -32,11 +32,11 @@ class TypePublic extends ParamController {
      * @param \Ctb\Services\TypePublicService $service
      */
     public function __construct(\Ctb\Services\TypePublicService $service) {
-        parent:__construct();
+        parent::__construct();
         
         $this->dto
         ->setParamClass(\Ctb\Entities\TypePublic::class)
-        ->addEntityClass(Poste::class);
+        ->addEntityClass(Poste::class, 'publics');
     }
     
     /**
