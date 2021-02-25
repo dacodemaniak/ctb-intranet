@@ -19,7 +19,7 @@ use IDea\Core\Annotations\Body;
 use Ctb\Services\ModeBenevolatService;
 use Ctb\Controllers\Helpers\ParamController;
 use Ctb\Entities\Benevole;
-use Ctb\Entities\Association;
+use Ctb\Entities\Poste;
 use Ctb\Entities\ModeBenevolat as Entity;
 
 class ModeBenevolat extends ParamController {
@@ -34,8 +34,8 @@ class ModeBenevolat extends ParamController {
         
         $this->dto
             ->setParamClass(\Ctb\Entities\ModeBenevolat::class)
-            ->addEntityClass(Benevole::class)
-            ->addEntityClass(Association::class);
+            ->addEntityClass(Benevole::class, 'modes')
+            ->addEntityClass(Poste::class, 'mode');
     }
     
     /**
