@@ -15,6 +15,8 @@ use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 
+use IDea\Core\Annotations\Body;
+
 use Ctb\Services\TypePosteService;
 use Ctb\Controllers\Helpers\ParamController;
 use Ctb\Services\Dto\ParamSaveDto;
