@@ -41,6 +41,10 @@ class ModeBenevolatService {
         return $this->repository->all();
     }
     
+    public function one(int $id): ModeBenevolat {
+        return $this->repository->find($id);
+    }
+    
     public function byCode(string $code): array {
         return $this->repository->byCode($code);
     }
