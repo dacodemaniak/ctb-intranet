@@ -34,12 +34,12 @@ class TypePoste extends ParamController {
      * @param \Ctb\Services\TypePosteService $service
      */
     public function __construct(\Ctb\Services\TypePosteService $service) {
-        parent:__construct();
+        parent::__construct();
         
         $this->dto
         ->setParamClass(\Ctb\Entities\TypePoste::class)
-        ->addEntityClass(Benevole::class)
-        ->addEntityClass(Poste::class);
+        ->addEntityClass(Benevole::class, 'typesPoste')
+        ->addEntityClass(Poste::class, 'type');
     }
     
     /**
