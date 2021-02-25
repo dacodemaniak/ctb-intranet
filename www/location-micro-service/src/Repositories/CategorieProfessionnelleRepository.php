@@ -1,11 +1,14 @@
 <?php
 namespace Ctb\Repositories;
+
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManagerInterface;
 use IDea\Core\ORM\Repository\CommonRepository;
 use Ctb\Entities\CategorieProfessionnelle;
+
 class CategorieProfessionnelleRepository extends CommonRepository {
-	public function __construct(EntityManagerInterface $em, ClassMetadata $class) {
+	
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class) {
 		parent::__construct($em, $class);
 
 		$this->class = CategorieProfessionnelle::class;

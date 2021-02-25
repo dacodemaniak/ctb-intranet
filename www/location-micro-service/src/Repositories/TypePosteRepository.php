@@ -2,14 +2,13 @@
 
 namespace Ctb\Repositories;
 
-use Ctb\Entities\TypePoste;
-use Doctrine\ORM\EntityRepository;
+
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\QueryBuilder;
-use IDea\Core\Annotations\Readers\ApiReader;
-use IDea\Core\Http\Request\Request;
-use IDea\Kernel;
+
+use IDea\Core\ORM\Repository\CommonRepository;
+
+use Ctb\Entities\TypePoste;
 
 /**
  * @method TypePoste|null find($id, $lockMode = null, $lockVersion = null)
@@ -17,32 +16,13 @@ use IDea\Kernel;
  * @method TypePoste[]    findAll()
  * @method TypePoste[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class TypePosteRepository extends EntityRepository
-{
-    /**
-     * Instance of the current Request
-     * @var Request
-     */
-    private $request;
-    
-    /**
-     * Current class
-     * @var string
-     */
-    private $class;
-    
-    /**
-     * Query table Alias
-     * @var string
-     */
-    private $alias;
+class TypePosteRepository extends CommonRepository {
+
     
     
     public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
         parent::__construct($em, $class);
-        
-        $this->request = Kernel::create()->getRequest();
         
         $this->class = TypePoste::class;
         $this->alias = 'd';
@@ -62,60 +42,8 @@ class TypePosteRepository extends EntityRepository
         }
     }
     
-    /**
-     * Sets the query prototype to return name and zipCode
-     * @return QueryBuilder
-     */
-    private function setQuery(): QueryBuilder {
-        $queryBuilder = $this->_em->createQueryBuilder($this->alias);
-        
-        // Read API annotations
-        $apiReader = new ApiReader($this->class);
-        $annotations = $apiReader->read()->getPropertyAnnotations();
-        
-        // Create the select string from annotations
-        foreach ($annotations as $property => $annotation) {
-            if ($annotation !== null) {
-                if ($this->request->getMatchingRoute()->check($annotation)) {
-                    $queryBuilder->addSelect($this->alias . '.' . $property);
-                }
-            }
-        }
-        $queryBuilder
-        ->from($this->class, $this->alias)
-        ->orderBy($this->alias . '.code');
-        
-        
-        return $queryBuilder;
-        
+    public function byCode(string $code): array {
+        return $this->findBy(['code' => $code]);
     }
     
-    // /**
-    //  * @return TypePoste[] Returns an array of TypePoste objects
-    //  */
-    /*
-    public function findByExampleField($value)
-    {
-        return $this->createQueryBuilder('t')
-            ->andWhere('t.exampleField = :val')
-            ->setParameter('val', $value)
-            ->orderBy('t.id', 'ASC')
-            ->setMaxResults(10)
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-    */
-
-    /*
-    public function findOneBySomeField($value): ?TypePoste
-    {
-        return $this->createQueryBuilder('t')
-            ->andWhere('t.exampleField = :val')
-            ->setParameter('val', $value)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
-    }
-    */
 }

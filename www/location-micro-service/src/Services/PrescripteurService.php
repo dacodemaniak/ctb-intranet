@@ -27,6 +27,15 @@ class PrescripteurService {
 	public function all(): array {
 		return $this->repository->all();
 	}
+	
+	public function one(int $id): Prescripteur {
+	    return $this->repository->find($id);
+	}
+	
+	public function byCode(string $code): array {
+	    return $this->repository->byCode($code);
+	}
+	
 	/**
 	 * Insert or update an Prescripteurentity
 	 *

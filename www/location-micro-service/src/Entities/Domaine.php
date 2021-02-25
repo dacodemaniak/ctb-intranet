@@ -2,18 +2,22 @@
 
 namespace Ctb\Entities;
 
-use Ctb\Repositories\DomaineRepository;
+
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use IDea\Core\Annotations\Api;
 
+use Ctb\Repositories\DomaineRepository;
+use Ctb\Entities\Traits\ParametrableEntityTrait;
+
 /**
  * @ORM\Entity(repositoryClass=DomaineRepository::class)
  * @ORM\Table(name="domaines")
  */
-class Domaine
-{
+class Domaine {
+    use ParametrableEntityTrait;
+    
     /**
      * @ORM\Id()
      * @ORM\GeneratedValue()
@@ -25,7 +29,7 @@ class Domaine
      *      "association_list",
      *      "association_find_byid",
      *      "association_add",
-     *      "all_domain",
+     *      "all_domaine",
      *      "partial_name_domain", 
      *      "code_domain",
      *      "partial_domain",
@@ -38,70 +42,21 @@ class Domaine
     private $id;
 
     /**
-     * @ORM\Column(type="string", length=150)
-     * 
-     * @Api(
-     *  routes={
-     *      "association_short_list",
-     *      "association_list",
-     *      "association_find_byid",
-     *      "association_add",
-     *      "all_domain",
-     *      "partial_name_domain",
-     *      "code_domain",
-     *      "partial_domain",
-     *      "all_poste"
-     *  },
-     *  methods={"GET", "POST"}
-     * )
-     */
-    private $domaine;
-
-    /**
      * @ORM\OneToMany(targetEntity=Association::class, mappedBy="domaine")
      */
     private $associations;
 
-    /**
-     * @ORM\Column(type="string", length=3)
-     * 
-     * @Api(
-     *  routes={
-     *      "association_short_list",
-     *      "association_list",
-     *      "association_find_byid",
-     *      "association_add",
-     *      "all_domain",
-     *      "partial_name_domain",
-     *      "code_domain",
-     *      "partial_domain",
-     *      "all_poste"
-     *  },
-     *  methods={"GET", "POST"}
-     * )
-     */
-    private $code;
+
 
     public function __construct()
     {
         $this->associations = new ArrayCollection();
+        $this->isActive = true;
     }
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getDomaine(): ?string
-    {
-        return $this->domaine;
-    }
-
-    public function setDomaine(string $domaine): self
-    {
-        $this->domaine = $domaine;
-
-        return $this;
     }
 
     /**
@@ -131,18 +86,6 @@ class Domaine
                 $association->setDomaine(null);
             }
         }
-
-        return $this;
-    }
-
-    public function getCode(): ?string
-    {
-        return $this->code;
-    }
-
-    public function setCode(string $code): self
-    {
-        $this->code = $code;
 
         return $this;
     }

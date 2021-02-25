@@ -37,9 +37,13 @@ class DomaineRepository extends CommonRepository
         
         try {
             return $query->execute();
-        } catch (Doctrine\ORM\Query\QueryException $e) {
+        } catch (\Doctrine\ORM\Query\QueryException $e) {
             return [];
         }
+    }
+    
+    public function byCode(string $code): array {
+        return $this->findBy(['code' => $code]);
     }
     
     /**
@@ -49,7 +53,7 @@ class DomaineRepository extends CommonRepository
      */
     public function fromName(string $partial): array {
         $queryBuilder = $this->setQuery()
-        ->where('d.domaine LIKE :partial')
+        ->where('d.libelle LIKE :partial')
         ->setParameter('partial', '%' . $partial . '%')
         ->setFirstResult(0)
         ->setMaxResults(20);
@@ -58,7 +62,7 @@ class DomaineRepository extends CommonRepository
         
         try {
             return $query->execute();
-        } catch (Doctrine\ORM\Query\QueryException $e) {
+        } catch (\Doctrine\ORM\Query\QueryException $e) {
             return [];
         }
     }
@@ -77,7 +81,7 @@ class DomaineRepository extends CommonRepository
         
         try {
             return $query->execute();
-        } catch (Doctrine\ORM\Query\QueryException $e) {
+        } catch (\Doctrine\ORM\Query\QueryException $e) {
             return [];
         }
     }

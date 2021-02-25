@@ -40,6 +40,14 @@ class TypePosteService {
         return $this->repository->all();
     }
     
+    public function one(int $id): TypePoste {
+        return $this->repository->find($id);
+    }
+    
+    public function byCode(string $code): array {
+        return $this->repository->byCode($code);
+    }
+    
     /**
      * Insert or update a location
      *

@@ -27,6 +27,10 @@ class SituationSocialeService {
 		return $this->repository->all();
 	}
 	
+	public function one(int $id): SituationSociale {
+	    return $this->repository->find($id);
+	}
+	
 	public function byCode(string $code): array {
 	    return $this->repository->byCode($code);
 	}

@@ -1,23 +1,8 @@
 import { Model } from './model';
+import { ParametreModel } from './parametre-model';
 
-export class Domain implements Model<Domain> {
-  private id: number;
+export class Domain extends ParametreModel implements Model<Domain> {
 
-  private code: string;
-
-  private domaine: string;
-
-  public getId(): number {
-    return this.id;
-  }
-
-  public getDomaine(): string {
-    return this.domaine;
-  }
-
-  public getCode(): string {
-    return this.code;
-  }
 
   deserialize(data: any): Domain {
 
