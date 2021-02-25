@@ -171,7 +171,7 @@ class AssociationRepository extends EntityRepository
     }
     
     public function hasDependency(string $childColName, int $id): bool {
-        $queryStatement = "SELECT b FROM \Ctb\Entities\Association a JOIN a." . $childColName . " c WHERE c.id = :id";
+        $queryStatement = "SELECT a FROM \Ctb\Entities\Association a JOIN a." . $childColName . " c WHERE c.id = :id";
         
         $query = $this->_em->createQuery($queryStatement);
         $query->setParameter('id', $id);
