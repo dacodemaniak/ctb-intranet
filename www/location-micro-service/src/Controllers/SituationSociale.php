@@ -30,7 +30,7 @@ class SituationSociale extends ParamController {
      * @param \Ctb\Services\SituationSocialeService $service
      */
     public function __construct(SituationSocialeService $service) {
-        parent:__construct();
+        parent::__construct();
         
         $this->dto
         ->setParamClass(\Ctb\Entities\CategorieProfessionnelle::class)
