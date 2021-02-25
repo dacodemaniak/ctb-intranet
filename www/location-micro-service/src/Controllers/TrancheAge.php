@@ -22,7 +22,7 @@ use Ctb\Services\TrancheAgeService;
 use Ctb\Controllers\Helpers\ParamController;
 use Ctb\Services\Dto\ParamSaveDto;
 
-use Ctb\Entities\Benevole;
+use Ctb\Entities\Poste;
 use Ctb\Entities\TrancheAge as Entity;
 
 class TrancheAge extends ParamController {
@@ -33,11 +33,11 @@ class TrancheAge extends ParamController {
      * @param \Ctb\Services\TypePosteService $service
      */
     public function __construct(\Ctb\Services\TrancheAgeService $service) {
-        parent:__construct();
+        parent::__construct();
         
         $this->dto
             ->setParamClass(\Ctb\Entities\TrancheAge::class)
-            ->addEntityClass(Benevole::class);
+            ->addEntityClass(Poste::class, 'tranches');
     }
     
     /**
