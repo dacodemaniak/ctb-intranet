@@ -2,9 +2,10 @@
 namespace Ctb\Services\Dto;
 
 use IDea\Core\ORM\EntityManager as EntityManager;
-use Ctb\Services\Dto\Interfaces\Deletable;
 use IDea\Core\Annotations\Readers\ApiReader;
 use IDea\Kernel;
+use IDea\Core\Helpers\ArrayHelper\ArrayHelper;
+use Ctb\Services\Dto\Interfaces\Deletable;
 
 final class ParamDto extends Dto implements Deletable {
 
@@ -45,9 +46,9 @@ final class ParamDto extends Dto implements Deletable {
         return $this;
     }
     
-    public function addEntityClass(string $entity): Deletable {
-        if (!in_array($entity, $this->entities)) {
-            $this->entities[] = $entity;
+    public function addEntityClass(string $entity, ?string $alias): Deletable {
+        if (!$this->find($entity)) {
+            $this->entities[] = [$entity, $alias === null ? $this->parentColName : $alias];
         }
         
         return $this;
@@ -57,7 +58,7 @@ final class ParamDto extends Dto implements Deletable {
         $isDeletable = true;
         
         foreach ($this->entities as $parentEntity) {
-            if ($this->entityManager->getRepository($parentEntity)->hasDependency($this->parentColName, $entity->getId())) {
+            if ($this->entityManager->getRepository($parentEntity[0])->hasDependency($parentEntity[1], $entity->getId())) {
                 return false;
             }
         }
@@ -119,6 +120,16 @@ final class ParamDto extends Dto implements Deletable {
             $paramSet = $datas;
         }
         return $paramSet;
+    }
+    
+    private function find(string $entity): bool {
+        $helper = new ArrayHelper();
+        $helper->setIndice(0);
+        $helper->setItem($entity);
+        
+        $filteredItem = array_filter($this->entities, [$helper, 'has']);
+        
+        return count($filteredItem);
     }
 }
 
