@@ -10,13 +10,38 @@ export class HomeParamComponent implements OnInit {
 
   public paramList: any[] = [
     {
-      id: 'categorie',
-      label: 'Catégories Professionnelles',
+      id: 'domaine',
+      label: 'Domaines',
     },
     {
       id: 'mode',
       label: 'Modes de Bénévolat'
+    },
+    {
+      id: 'categorie',
+      label: 'Catégories Professionnelles',
+    },
+    {
+      id: 'niveau',
+      label: 'Niveaux d\'étude'
+    },
+    {
+      id: 'situation',
+      label: 'Situations sociales'
+    },
+    {
+      id: 'typePoste',
+      label: 'Types de poste'
+    },
+    {
+      id: 'typePublic',
+      label: 'Types de public'
+    },
+    {
+      id: 'prescripteur',
+      label: 'Prescripteurs'
     }
+    // Tranches d'âge spécifique
   ];
 
   constructor(

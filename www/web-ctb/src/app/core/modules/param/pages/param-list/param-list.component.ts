@@ -45,6 +45,8 @@ export class ParamListComponent implements OnInit {
 
         this.dataSource = this.service.getAll();
 
+        console.log(`${JSON.stringify(this.dataSource)}`);
+
         fields.forEach((control: FormControl, name: string) => {
           if (name.startsWith('ParametreModel')) {
             name = name.split('-')[1];
