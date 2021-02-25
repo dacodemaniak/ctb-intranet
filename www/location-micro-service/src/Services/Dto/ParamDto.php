@@ -46,7 +46,7 @@ final class ParamDto extends Dto implements Deletable {
         return $this;
     }
     
-    public function addEntityClass(string $entity, ?string $alias): Deletable {
+    public function addEntityClass(string $entity, ?string $alias = null): Deletable {
         if (!$this->find($entity)) {
             $this->entities[] = [$entity, $alias === null ? $this->parentColName : $alias];
         }
