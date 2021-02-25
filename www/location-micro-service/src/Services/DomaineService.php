@@ -40,6 +40,14 @@ class DomaineService {
         return $this->repository->all();
     }
     
+    public function one(int $id): Domaine {
+        return $this->repository->find($id);
+    }
+    
+    public function byCode(string $code): array {
+        return $this->repository->byCode($code);
+    }
+    
     public function fromName($partial): array {
         return $this->repository->fromName($partial);
     }

@@ -73,7 +73,7 @@ class Domaine extends ParamController {
      * @return Response
      */
     public function fromName(string $partial): Response {
-        $results = $this->domaineService->fromName($partial);
+        $results = $this->service->fromName($partial);
         
         if ($results) {
             return new JsonResponse(
@@ -98,7 +98,7 @@ class Domaine extends ParamController {
      */
     public function fromCode(string $code): Response {
         if (strlen($code) === 3 && is_numeric(substr($code, 1, strlen($code)))) {
-            $results = $this->domaineService->fromCode($code);
+            $results = $this->service->fromCode($code);
             
             if ($results) {
                 return new JsonResponse(
@@ -129,9 +129,9 @@ class Domaine extends ParamController {
      */
     public function nameOrCode(string $partial): Response {
         if (strlen($partial) === 3 && is_numeric(substr($partial, 1, strlen($partial)))) {
-            $results = $this->domaineService->fromCode($partial);
+            $results = $this->service->fromCode($partial);
         } else {
-            $results = $this->domaineService->fromName($partial);
+            $results = $this->service->fromName($partial);
         }
         
         if ($results) {
