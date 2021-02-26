@@ -1,3 +1,25 @@
+### Version 1.0.23
+- Merge tag 'v-1.0.22' into devel
+- Refactoring param repositories
+- Refactor param services
+- Refactor params stack
+- Add Body annotations to param controllers
+- Add has method to filter element of an array
+- Update hasDependency method
+- Refactor Deletable and ParamDTO to manage parentCol properly
+- Update entity dependencies
+- Add hasDependency method
+- Update addEntityClass prototype
+- Fix parent constructor invokation
+- Fix constructor invokation and alias to inversedBy column
+- Fix constructor invokation and aliases for parent entities
+- Fix parent constructor invokation and update parent alias
+- Domaine entity refactoring to Trait
+- Update Domaine param stack
+- Refactor domain Model
+- Update add and update association (domain refactoring)
+- Refactor all params services
+
 ### Version 1.0.22
 - Merge tag 'v-1.0.21' into devel
 - Add router link to params home
