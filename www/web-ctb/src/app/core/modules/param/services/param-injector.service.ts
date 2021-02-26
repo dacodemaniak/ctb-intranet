@@ -1,4 +1,12 @@
+import { TypePublicStragegy } from './../strategy/type-public-strategy';
+import { TypePosteStragegy } from './../strategy/type-poste-strategy';
+import { SituationSocialeStragegy } from './../strategy/situation-sociale-strategy';
+import { PrescripteurStragegy } from './../strategy/prescripteurt-strategy';
+import { NiveauEtudeStrategy } from './../strategy/niveau-etude-strategy';
+import { ModeStrategy } from './../strategy/mode-strategy';
+import { DomaineStrategy } from './../strategy/domaine-strategy';
 import { CategorySrategy } from './../strategy/category-strategy';
+
 import { Strategy } from './../strategy/strategy.interface';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -12,7 +20,15 @@ export class ParamInjectorService {
   private strategies: Map<string, Strategy> = new Map();
 
   constructor(private httpClient: HttpClient) {
-    this.strategies.set('categorie', new CategorySrategy());
+    this.strategies
+      .set('categorie', new CategorySrategy())
+      .set('domaine', new DomaineStrategy())
+      .set('mode', new ModeStrategy())
+      .set('niveau', new NiveauEtudeStrategy())
+      .set('prescripteur', new PrescripteurStragegy())
+      .set('situation', new SituationSocialeStragegy())
+      .set('typePoste', new TypePosteStragegy())
+      .set('typePublic', new TypePublicStragegy());
   }
 
   public load(paramId: string): Observable<any> {

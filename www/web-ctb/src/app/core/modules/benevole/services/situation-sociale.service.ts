@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
 
 import { environment } from './../../../../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 
 import { SituationSocialeModel } from './../../../../shared/models/situation-sociale-model';
+import { ParamModelInterface } from 'src/app/shared/interfaces/param-model.interface';
+import { FormControl } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
@@ -14,8 +16,11 @@ import { SituationSocialeModel } from './../../../../shared/models/situation-soc
 export class SituationSocialeService {
 
   private situations: SituationSocialeModel[] = [];
+  private static httpClient: HttpClient;
 
   constructor(private httpClient: HttpClient) {
+    SituationSocialeService.httpClient = this.httpClient;
+
     this.fetch().subscribe();
   }
 
@@ -34,5 +39,45 @@ export class SituationSocialeService {
         });
       })
     );
+  }
+
+  public save(data: ParamModelInterface): Observable<HttpResponse<any>> {
+    if (data.id === 0) {
+      return this.httpClient.post<ParamModelInterface>(
+        `${environment.api}situation`,
+        data,
+        {
+          observe: 'response'
+        }
+      );
+    }
+    return this.httpClient.put<ParamModelInterface>(
+      `${environment.api}situation`,
+      data,
+      {
+        observe: 'response'
+      }
+    );
+  }
+
+  public alreadyExists(control: FormControl): Promise<any> {
+    return new Promise((resolve: any) => {
+      SituationSocialeService.httpClient.get<HttpResponse<any>>(
+        `${environment.api}situation/${control.value}`,
+        {
+          observe: 'response'
+        }
+      ).pipe(
+        take(1)
+      ).subscribe((response: HttpResponse<any>) => {
+        if (response.status === 200) {
+          resolve(null);
+        } else {
+          resolve({alreadyExists: true});
+        }
+      }, (error: any) => {
+        resolve({alreadyExists: true});
+      });
+    });
   }
 }

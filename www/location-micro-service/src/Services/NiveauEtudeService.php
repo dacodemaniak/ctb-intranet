@@ -1,18 +1,21 @@
 <?php
 namespace Ctb\Services;
+
 use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Entities\NiveauEtude;
+
 class NiveauEtudeService {
 	/**
 	 * Global Doctrine Entity Manager (persistence and more...)
-	 * @var Doctrine\ORM\EntityManager
+	 * @var \Doctrine\ORM\EntityManager
 	 */
 	private $entityManager;
 	/**
 	 * NiveauEtude repository (interface between physical database and our own logic)
-	 * @var Ctb\Repositories\NiveauEtudeRepository
+	 * @var \Ctb\Repositories\NiveauEtudeRepository
 	 */
 	private $repository;
+	
 	public function __construct() {
 		$this->entityManager = EntityManager::getEntityManager()->getManager();
 		$this->repository = $this->entityManager->getRepository(NiveauEtude::class);
@@ -24,6 +27,10 @@ class NiveauEtudeService {
 	 */
 	public function all(): array {
 		return $this->repository->all();
+	}
+	
+	public function one(int $id): NiveauEtude {
+	    return $this->repository->find($id);
 	}
 	
 	public function byCode(string $code): array {
