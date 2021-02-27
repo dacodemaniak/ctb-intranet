@@ -1,3 +1,4 @@
+import { UserModule } from './core/modules/user/user.module';
 import { BenevoleModule } from './core/modules/benevole/benevole.module';
 import { AppInitService } from './shared/services/app-init.service';
 import { MaterialModule } from './shared/ui/material/material.module';
@@ -36,6 +37,7 @@ export function initializeApp(appInitService: AppInitService): any {
     PosteModule,
     BenevoleModule,
     ParamModule,
+    UserModule,
     HttpClientModule,
     ReactiveFormsModule
   ],

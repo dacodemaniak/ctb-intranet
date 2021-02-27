@@ -25,6 +25,10 @@ const routes: Routes = [
     loadChildren: './core/modules/param/param.module#ParamModule'
   },
   {
+    path: 'user',
+    loadChildren: './core/modules/user/user.module#UserModule'
+  },
+  {
     path: '**',
     redirectTo: 'association'
   }
