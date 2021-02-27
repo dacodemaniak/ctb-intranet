@@ -1,1 +1,39 @@
-<p>user-add works!</p>
+<form [formGroup]="registerForm" (ngSubmit)="register()">
+  <div class="row">
+      <mat-form-field class="col xs-12">
+        <input matInput type="text" placeholder="Nom d'utilisateur" formControlName="username">
+        <mat-error>
+          <ng-container *ngFor="let validation of validationMessages.username">
+            <div *ngIf="c.username.hasError(validation.type) && (c.username.dirty || c.username.touched)">
+              {{ validation.message }}
+            </div>
+          </ng-container>
+        </mat-error>
+      </mat-form-field>
+  </div>
+
+  <div class="row">
+      <mat-form-field class="col xs-12 md-6">
+        <input matInput type="email" placeholder="E-Mail" formControlName="email">
+      </mat-form-field>
+
+      <mat-form-field class="col xs-12 md-6">
+        <input matInput type="email" placeholder="Confirmation" formControlName="confirmEmail">
+      </mat-form-field>
+  </div>
+
+  <div class="row">
+      <mat-form-field class="col xs-12 md-6">
+        <input matInput type="password" placeholder="Mot de passe" formControlName="password">
+      </mat-form-field>
+
+      <mat-form-field class="col xs-12 md-6">
+        <input matInput type="password" placeholder="Confirmation" formControlName="confirmPassword">
+      </mat-form-field>
+  </div>
+
+  <div class="row">
+    <button class="col xs-12 md-2" [disabled]="registerForm.invalid" mat-raised-button color="primary">Register</button>
+  </div>
+
+</form>
