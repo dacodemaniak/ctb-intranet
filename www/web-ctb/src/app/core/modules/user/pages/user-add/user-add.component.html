@@ -1,6 +1,6 @@
 <form [formGroup]="registerForm" (ngSubmit)="register()">
   <div class="row">
-      <mat-form-field class="col xs-12">
+      <mat-form-field class="col xs12">
         <input matInput type="text" placeholder="Nom d'utilisateur" formControlName="username">
         <mat-error>
           <ng-container *ngFor="let validation of validationMessages.username">
@@ -13,27 +13,27 @@
   </div>
 
   <div class="row">
-      <mat-form-field class="col xs-12 md-6">
+      <mat-form-field class="col xs12 md6">
         <input matInput type="email" placeholder="E-Mail" formControlName="email">
       </mat-form-field>
 
-      <mat-form-field class="col xs-12 md-6">
+      <mat-form-field class="col xs12 md6">
         <input matInput type="email" placeholder="Confirmation" formControlName="confirmEmail">
       </mat-form-field>
   </div>
 
   <div class="row">
-      <mat-form-field class="col xs-12 md-6">
+      <mat-form-field class="col xs12 md6">
         <input matInput type="password" placeholder="Mot de passe" formControlName="password">
       </mat-form-field>
 
-      <mat-form-field class="col xs-12 md-6">
+      <mat-form-field class="col xs12 md6">
         <input matInput type="password" placeholder="Confirmation" formControlName="confirmPassword">
       </mat-form-field>
   </div>
 
   <div class="row">
-    <button class="col xs-12 md-2" [disabled]="registerForm.invalid" mat-raised-button color="primary">Register</button>
+    <button class="col xs12 md2" [disabled]="registerForm.invalid" mat-raised-button color="primary">Créer</button>
   </div>
 
 </form>
