@@ -1,5 +1,12 @@
+import { UserAddDtoInterface } from './../../helpers/interfaces/user-add.dto';
+import { UserAddDto } from './../../helpers/dto/user-add.dto';
+import { EnigmaService } from './../../../../../shared/services/enigma.service';
+import { UsernameValidatorService } from './../../validators/username-validator.service';
+
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 
+import { MustMatch } from './../../validators/must-match.validator';
 @Component({
   selector: 'app-user-add',
   templateUrl: './user-add.component.html',
@@ -7,9 +14,102 @@ import { Component, OnInit } from '@angular/core';
 })
 export class UserAddComponent implements OnInit {
 
-  constructor() { }
+  public registerForm: FormGroup;
+  public validationMessages: any;
+
+  constructor(
+    private formBuilder: FormBuilder,
+    private usernameValidator: UsernameValidatorService,
+    private cryptoService: EnigmaService
+  ) {
+    this.setValidationMessages();
+  }
+
+  public get c(): any {
+    return this.registerForm.controls;
+  }
 
   ngOnInit(): void {
+    this.registerForm = this.formBuilder.group({
+      username: [
+        '',
+        Validators.required,
+        this.usernameValidator.alreadyExists.bind(this.usernameValidator)
+      ],
+      email: [
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.pattern("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$")
+        ])
+      ],
+      confirmEmail: [
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.pattern("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$")
+        ])
+      ],
+      password: [
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.minLength(8),
+        ])
+      ],
+      confirmPassword: [
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.minLength(8),
+        ])
+      ],
+      association: [
+        ''
+      ]
+    },
+    {
+      validator: [
+        MustMatch('email', 'confirmEmail'),
+        MustMatch('password', 'confirmPassword')
+      ]
+    });
+  }
+
+  public register(): void {
+    const dto: UserAddDtoInterface = new UserAddDto()
+      .deserialize(this.registerForm.value)
+      .encrypt(this.c.password.value, this.cryptoService);
+    console.log(`About to send : ${JSON.stringify(dto)}`);
+  }
+
+  private setValidationMessages(): void {
+    this.validationMessages = {
+      username: [
+        {type: 'required', message: 'Le nom d\'utilisateur est obligatoire'},
+        { type: 'alreadyExists', message: 'Ce nom est déjà utilisé'}
+      ],
+      email: [
+        {type: 'required', message: 'L\'adresse e-mail est obligatoire'},
+        {type: 'email', message: 'L\'adresse saisie semble invalide'}
+      ],
+      password: [
+        {type: 'required', message: 'Le mot de passe est obligatoire'},
+        {type: 'email', message: 'Le mot de passe doit comporter 8 caractères minimum'},
+        {type: 'pattern', message: 'Le mot de passe ne peut pas contenir de caractères accentués'}
+      ],
+      confirmEmail: [
+        {type: 'required', message: 'L\'adresse e-mail est obligatoire'},
+        {type: 'email', message: 'L\'adresse saisie semble invalide'},
+        {type: 'pattern', message: 'Le mot de passe ne peut pas contenir de caractères accentués'},
+        {type: 'mustMatch', message: 'Les adresses saisies ne correspondent pas'}
+      ],
+      confirmPassword: [
+        {type: 'required', message: 'Le mot de passe est obligatoire'},
+        {type: 'email', message: 'Le mot de passe doit comporter 8 caractères minimum'},
+        {type: 'mustMatch', message: 'Les mots de passe saisis ne correspondent pas'}
+      ],
+    }
   }
 
 }
