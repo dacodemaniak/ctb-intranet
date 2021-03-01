@@ -77,6 +77,20 @@ class User {
     private $salt;
     
     /**
+     * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "user_list",
+     *      "user_login"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
+     *
+     */
+    private $isAdmin;
+    
+    /**
      * @ORM\ManyToOne(targetEntity=Association::class)
      * @ORM\JoinColumn(nullable=true)
      *
@@ -89,7 +103,10 @@ class User {
      */
     private $association;
     
-    public function __construct() {}
+    public function __construct() {
+        $this->isAdmin = false;
+    }
+    
     /**
      * @return mixed
      */
@@ -127,6 +144,14 @@ class User {
     public function setEmail($email): self {
         $this->email = $email;
         
+        return $this;
+    }
+    
+    public function isAdmin(bool $isAdmin = null)  {
+        if ($isAdmin === null) {
+            return $this->isAdmin;
+        }
+        $this->isAdmin = $isAdmin;
         return $this;
     }
     

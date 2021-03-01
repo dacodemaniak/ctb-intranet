@@ -55,5 +55,21 @@ class UserService {
         return null;
         
     }
+    
+    /**
+     * Insert or update a User
+     *
+     * @param User $entity
+     */
+    public function save(User $entity) {
+        $this->entityManager->persist($entity);
+    }
+    
+    /**
+     * Commit the transaction
+     */
+    public function commit() {
+        $this->entityManager->flush();
+    }
 }
 
