@@ -10,7 +10,6 @@ final class Enigma {
         'A','B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
         'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
         '1', '2', '3', '4', '5', '6', '7', '8', '9', '0',
-        'à', 'â', 'ä', 'é', 'è', 'ê', 'ë', 'î', 'ï', 'ù', 'û', 'ü', 'ç',
         '(', ')', '!', '.', '-', '_', '*', '/', '=', '?', '"', '\'', '&', '@', '#', '.', ',', ';', ':', '\\', '<', '>', '$', '^'
     ];
     
@@ -18,7 +17,7 @@ final class Enigma {
      * Enigma key determines crypt machine how many Rotation from string
      * @var string
      */
-    private static $enigmaKey = 'Dejà';
+    private static $enigmaKey = 'uveQi';
     
     public static function setEnigmaKey(string $key) {
         self::$enigmaKey = $key;    
@@ -63,11 +62,13 @@ final class Enigma {
     
     private static function initSwtichMachine(): int {
         $positions = [];
-        for ($i=0; $i < strlen(self::$enigmaKey); $i++) {
+        for ($i = 0; $i < strlen(self::$enigmaKey); $i++) {
            $positions[] = array_search(self::$enigmaKey[$i], self::$alphabet); 
         }
         
-        return array_sum($positions);
+        $offset = array_sum($positions) % count(self::$alphabet);
+        
+        return $offset;
     }
     
     
