@@ -32,8 +32,7 @@ class AssociationRepository extends EntityRepository
      */
     private $request;
     
-    public function __construct(EntityManagerInterface $em, ClassMetadata $class)
-    {
+    public function __construct(EntityManagerInterface $em, ClassMetadata $class) {
         parent::__construct($em, $class);
         
         $this->request = Kernel::create()->getRequest();
