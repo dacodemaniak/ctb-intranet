@@ -7,6 +7,8 @@ use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
+use IDea\Core\Helpers\HashHelper\SecurePasswordHelper;
+use Ctb\Services\Dto\UserDto;
 
 
 class User extends Controller {
@@ -45,6 +47,42 @@ class User extends Controller {
         return new JsonResponse(
             ['error' => 'Something went wrong while User entity persisting'],
             501
+        );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/user/[a:username]",
+     *  name="user_signin"
+     * )
+     *
+     */
+    public function signin(string $username, Request $request): Response {
+        $credentials = $this->service->findUser($username);
+        
+        $password = $request->header->get('X-Credential');
+        
+        
+        if ($credentials) {
+            // Check for password
+            $fullPassword = $credentials->getSalt() . $password . $credentials->getSalt();
+            
+            if (SecurePasswordHelper::isValidPassword($fullPassword, $credentials->getPassword())) {
+                $dto = new UserDto();
+                return new JsonResponse(
+                    $dto->transform($credentials)
+                );
+            } else {
+                return new JsonResponse(
+                    ['error' => 'User is not authorized'],
+                    401
+                );
+            }
+        }
+        
+        return new JsonResponse(
+            ['error' => 'User was not found'],
+            404
         );
     }
 }

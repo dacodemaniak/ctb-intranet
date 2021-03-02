@@ -28,6 +28,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_signin"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -40,6 +41,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_signin"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -52,6 +54,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_signin"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -82,7 +85,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_list",
-     *      "user_login"
+     *      "user_signin"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -97,6 +100,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_signin"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -165,11 +169,19 @@ class User {
     }
     
     public function setPassword(string $clearPassword): self {
-        $passwordComponents = SecurePasswordHelper::makePassword($password);
+        $passwordComponents = SecurePasswordHelper::makePassword($clearPassword);
         $this->password = $passwordComponents['password'];
         $this->salt = $passwordComponents['salt'];
         
         return $this;
+    }
+    
+    public function getPassword(): string {
+        return $this->password;
+    }
+    
+    public function getSalt(): string {
+        return $this->salt;
     }
 }
 

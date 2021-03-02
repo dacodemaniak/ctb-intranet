@@ -6,6 +6,7 @@ use IDea\Core\Config\Environment;
 
 use Ctb\Services\UserService;
 use Ctb\Entities\User;
+use Ctb\Services\Dto\UserDto;
 
 class UserFixture extends DataFixture {
 
@@ -16,10 +17,10 @@ class UserFixture extends DataFixture {
     private $service;
     
     public function __construct() {
-        $this->service = new UserService();
+        $this->service = new UserService(new UserDto());
     }
     
-    public function load(): array {
+    public function loadData(): array {
         new Environment();
         
         $user = new User();

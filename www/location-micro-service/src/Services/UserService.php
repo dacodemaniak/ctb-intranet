@@ -56,6 +56,10 @@ class UserService {
         
     }
     
+    public function findUser(string $username): ?User {
+        return $this->repository->byName($username);
+    }
+    
     /**
      * Insert or update a User
      *

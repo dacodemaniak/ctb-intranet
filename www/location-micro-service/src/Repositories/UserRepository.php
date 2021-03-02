@@ -28,6 +28,16 @@ class UserRepository extends EntityRepository {
         $this->request = Kernel::create()->getRequest();
     }
     
+    /**
+     * Get User from his username
+     * 
+     * @param string $username
+     * @return User|NULL
+     */
+    public function byName(string $username): ?User {
+        return $this->findOneBy(['username' => $username]);
+    }
+    
     public function save(User $entity): ?User {
         try {
             $this->_em->persist($entity);
