@@ -35,6 +35,10 @@ abstract class Dto implements TransformInterface {
                 foreach ($annotations as $property => $annotation) {
                     if ($this->request->getMatchingRoute()->check($annotation)) {
                         $getter = 'get' . $property;
+                        // Maybe method is same as property (i.e isSomething)
+                        if (!method_exists($data, $getter)) {
+                            $getter = $property;
+                        }
                         if (is_object($data->$getter())) {
                             if ($this->isAnEntity(get_class($data->$getter()))) {
                                 if (!$this->isAPersistentCollection(get_class($data->$getter()))) {
@@ -78,6 +82,10 @@ abstract class Dto implements TransformInterface {
                     
                     if ($this->request->getMatchingRoute()->check($annotation)) {
                         $getter = 'get' . $property;
+                        // Maybe method is same as property (i.e isSomething)
+                        if (!method_exists($dataset, $getter)) {
+                            $getter = $property;
+                        }
                         if (is_object($dataset->$getter())) {
                             if ($this->isAnEntity(get_class($dataset->$getter()))) {
                                 if (!$this->isAPersistentCollection(get_class($dataset->$getter()))) {
