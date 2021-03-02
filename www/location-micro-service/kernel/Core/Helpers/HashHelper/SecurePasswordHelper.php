@@ -17,20 +17,21 @@ final class SecurePasswordHelper {
     private static $salt;
     
     public static function makePassword(string $password): array {
-        $salt = self::generateSalt();
+        self::generateSalt();
         
         return [
-            'salt' => $salt,
-            'password' => password_hash($salt.$password.$salt, PASSWORD_DEFAULT, self::$hashOptions)
+            'salt' => self::$salt,
+            'password' => password_hash(self::$salt.$password.self::$salt, PASSWORD_DEFAULT, self::$hashOptions)
         ];
     }
     
     public static function isValidPassword(string $fullPassword, string $hashPassword): bool {
-        return password_hash($fullPassword, PASSWORD_DEFAULT, self::$options) === $hashPassword;
+        
+        return password_verify($fullPassword, $hashPassword);
     }
     
     private static function generateSalt() {
-        self::$salt = bin2hex(random_bytes(10));
+        self::$salt = bin2hex(random_bytes(5));
     }
 }
 
