@@ -1,3 +1,4 @@
+import { UserModel } from './../../../../../shared/models/user-model';
 import { UserService } from './../../services/user.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
@@ -47,8 +48,10 @@ export class SigninComponent implements OnInit {
       .subscribe((response: any) => {
         if (response.status === 200) {
           console.log(`Next, store token in SessionsStorage then move to according page`);
+          this.userService.setAuthentication(new UserModel().deserialize(response.body));
         } else {
           console.log(`Bad credentials, toast and clear form`);
+          this.signinForm.reset();
         }
       });
   }
