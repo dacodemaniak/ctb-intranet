@@ -35,6 +35,10 @@ export class UserModel implements Model<UserModel> {
     return this.association;
   }
 
+  public getIsAdmin(): boolean {
+    return this.isAdmin;
+  }
+
   public getToken(): string {
     return this.token;
   }
