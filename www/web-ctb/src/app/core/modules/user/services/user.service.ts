@@ -28,6 +28,10 @@ export class UserService {
     );
   }
 
+  public getUser(): UserModel {
+    return this.user;
+  }
+
   public setAuthentication(user: UserModel): void {
     sessionStorage.setItem('auth-token', user.getToken());
     this.user = user;
