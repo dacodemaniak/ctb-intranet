@@ -3,6 +3,7 @@ import { UserService } from './../../services/user.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { take } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-signin',
@@ -15,6 +16,7 @@ export class SigninComponent implements OnInit {
   public validationMessages: { username: { type: string; message: string; }[]; password: { type: string; message: string; }[]; };
 
   constructor(
+    private router: Router,
     private formBuilder: FormBuilder,
     private userService: UserService
   ) { }
@@ -47,8 +49,13 @@ export class SigninComponent implements OnInit {
       )
       .subscribe((response: any) => {
         if (response.status === 200) {
-          console.log(`Next, store token in SessionsStorage then move to according page`);
           this.userService.setAuthentication(new UserModel().deserialize(response.body));
+          if (this.userService.getUser().getIsAdmin() || this.userService.getUser().getAssociation() === null) {
+            this.router.navigate(['/']);
+          } else {
+            // Navigate only to association authorized
+            this.router.navigate(['/', 'association', 'update', this.userService.getUser().getAssociation().getId()]);
+          }
         } else {
           console.log(`Bad credentials, toast and clear form`);
           this.signinForm.reset();
