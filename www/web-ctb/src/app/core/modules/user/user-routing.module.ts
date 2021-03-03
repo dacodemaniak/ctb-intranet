@@ -1,3 +1,4 @@
+import { SigninComponent } from './pages/signin/signin.component';
 import { UserUpdateComponent } from './pages/user-update/user-update.component';
 import { UserAddComponent } from './pages/user-add/user-add.component';
 import { UserListComponent } from './pages/user-list/user-list.component';
@@ -22,6 +23,10 @@ const routes: Routes = [
   {
     path: 'update',
     component: UserUpdateComponent,
+  },
+  {
+    path: 'signin',
+    component: SigninComponent
   },
   {
     path: '**',

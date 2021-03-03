@@ -1,3 +1,4 @@
+import { HttpClientModule } from '@angular/common/http';
 
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,14 +11,16 @@ import { UserAddComponent } from './pages/user-add/user-add.component';
 import { UserUpdateComponent } from './pages/user-update/user-update.component';
 
 import { MaterialModule } from './../../../shared/ui/material/material.module';
+import { SigninComponent } from './pages/signin/signin.component';
 
 @NgModule({
-  declarations: [UserListComponent, UserAddComponent, UserUpdateComponent],
+  declarations: [UserListComponent, UserAddComponent, UserUpdateComponent, SigninComponent],
   imports: [
     CommonModule,
     UserRoutingModule,
     ReactiveFormsModule,
-    MaterialModule
+    MaterialModule,
+    HttpClientModule
   ]
 })
 export class UserModule { }
