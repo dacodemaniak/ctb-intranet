@@ -9,9 +9,15 @@ export class UserModel implements Model<UserModel> {
 
   private email: string;
 
-  private password?: string;
+  private isAdmin: boolean;
+
+  private password: string;
 
   private association?: AssociationModel;
+
+  private token: string;
+
+  public constructor() {}
 
   public getId(): number | null {
     return this.id;
@@ -29,7 +35,12 @@ export class UserModel implements Model<UserModel> {
     return this.association;
   }
 
+  public getToken(): string {
+    return this.token;
+  }
+
   deserialize(data: any): UserModel {
-    throw new Error('Method not implemented.');
+    Object.assign(this, data);
+    return this;
   }
 }
