@@ -1,3 +1,4 @@
+import { HasAccessGuard } from './../user/guards/has-access.guard';
 import { AssociationUpdComponent } from './association-upd/association-upd.component';
 import { AssociationResolver } from '../../../shared/resolvers/association-resolver';
 import { AssociationContactResolver } from './resolvers/association-contact-resolver';
@@ -16,28 +17,32 @@ const routes: Routes = [
   },
   {
     path: 'list',
-    component: AssociationListComponent
+    component: AssociationListComponent,
+    canActivate: [HasAccessGuard]
   },
   {
     path: 'add',
     component: AssociationAddComponent,
     resolve: {
       association: AssociationResolver
-    }
+    },
+    canActivate: [HasAccessGuard]
   },
   {
     path: 'update/:id',
     component: AssociationUpdComponent,
     resolve: {
       association: AssociationResolver
-    }
+    },
+    canActivate: [HasAccessGuard]
   },
   {
     path: 'contact/:id',
     component: AssociationContactListComponent,
     resolve: {
       contacts: AssociationContactResolver
-    }
+    },
+    canActivate: [HasAccessGuard]
   }
 ];
 

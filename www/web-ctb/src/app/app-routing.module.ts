@@ -1,3 +1,5 @@
+import { IsAdminGuard } from './core/modules/user/guards/is-admin.guard';
+import { HasUserGuard } from './core/modules/user/guards/has-user.guard';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
@@ -10,23 +12,27 @@ const routes: Routes = [
   },
   {
     path: 'association',
-    loadChildren: './core/modules/association/association.module#AssociationModule'
+    loadChildren: './core/modules/association/association.module#AssociationModule',
+    canActivate: [HasUserGuard]
   },
   {
     path: 'poste',
-    loadChildren: './core/modules/poste/poste.module#PosteModule'
+    loadChildren: './core/modules/poste/poste.module#PosteModule',
+    canActivate: [HasUserGuard]
   },
   {
     path: 'benevole',
-    loadChildren: './core/modules/benevole/benevole.module#BenevoleModule'
+    loadChildren: './core/modules/benevole/benevole.module#BenevoleModule',
+    canActivate: [HasUserGuard]
   },
   {
     path: 'param',
-    loadChildren: './core/modules/param/param.module#ParamModule'
+    loadChildren: './core/modules/param/param.module#ParamModule',
+    canActivate: [HasUserGuard, IsAdminGuard]
   },
   {
     path: 'user',
-    loadChildren: './core/modules/user/user.module#UserModule'
+    loadChildren: './core/modules/user/user.module#UserModule',
   },
   {
     path: '**',
