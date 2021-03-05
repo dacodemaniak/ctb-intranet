@@ -13,6 +13,7 @@ use IDea\Core\Config\Environment;
 use IDea\Core\Helpers\HashHelper\SecurePasswordHelper;
 
 use Ctb\Services\Dto\UserDto;
+use Ctb\Services\Reducers\UserReducer;
 
 
 class User extends Controller {
@@ -127,6 +128,27 @@ class User extends Controller {
             ['error' => 'User was not found'],
             404
         );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/user",
+     *  name="user_list"
+     * )
+     *
+     */
+    public function all(): Response {
+        $results = $this->service->all();
+        $filtered = array_filter($results, [new UserReducer(), 'notAdmin']);
+        $final = [];
+        foreach ($filtered as $user) {
+            $final[] = $user;
+        }
+        
+        return new JsonResponse(
+            $final
+        );  
+        
     }
 }
 

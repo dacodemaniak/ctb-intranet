@@ -42,9 +42,9 @@ abstract class Dto implements TransformInterface {
                         if (is_object($data->$getter())) {
                             if ($this->isAnEntity(get_class($data->$getter()))) {
                                 if (!$this->isAPersistentCollection(get_class($data->$getter()))) {
-                                    $datas[$property] = $this->transform($data->$getter());
+                                    $datas[$property] = self::transform($data->$getter());
                                 } else {
-                                    $datas[$property] = $this->transform($data->$getter()->getValues());
+                                    $datas[$property] = self::transform($data->$getter()->getValues());
                                 }
                             } else {
                                 $strategyClass = "\\IDea\\Core\Serializer\\Strategies\\" . get_class($data->$getter()) . 'Strategy';

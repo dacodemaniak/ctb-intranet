@@ -29,7 +29,8 @@ class User {
      *  routes={
      *      "user_register",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "user_list"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -43,7 +44,8 @@ class User {
      *  routes={
      *      "user_register",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "user_list"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -57,7 +59,8 @@ class User {
      *  routes={
      *      "user_register",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "user_list"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -104,7 +107,8 @@ class User {
      *  routes={
      *      "user_register",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "user_list"
      *  },
      *  methods={"GET", "POST"}
      * )

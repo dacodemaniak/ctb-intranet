@@ -28,6 +28,10 @@ class UserRepository extends EntityRepository {
         $this->request = Kernel::create()->getRequest();
     }
     
+    public function all(): array {
+        return $this->findAll();
+    }
+    
     /**
      * Get User from his username
      * 

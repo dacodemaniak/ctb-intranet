@@ -9,6 +9,7 @@ use Ctb\Entities\User;
 use Ctb\Services\Dto\UserDto;
 use Ctb\Services\AssociationService;
 use Ctb\Services\Dto\AssociationDto;
+use Ctb\Services\Dto\UserListDto;
 
 class UserService {
     /**
@@ -72,6 +73,17 @@ class UserService {
     public function byId(int $id): ?User {
         return $this->repository->byId($id);
     }
+    
+    /**
+     * Fetch all users and filter administrators
+     * @return User[]
+     */
+    public function all(): array {
+        $dto = new UserListDto();
+        return $dto->transform($this->repository->all());
+        
+    }
+    
     /**
      * Insert or update a User
      *

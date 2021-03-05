@@ -27,7 +27,8 @@ class Association
      *      "association_add",
      *      "association_update",
      *      "all_poste",
-     *      "user_register"
+     *      "user_register",
+     *      "user_list"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -45,7 +46,8 @@ class Association
      *      "association_add",
      *      "association_update",
      *      "all_poste",
-     *      "user_register"
+     *      "user_register",
+     *      "user_list"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -63,7 +65,8 @@ class Association
      *      "association_add",
      *      "association_update",
      *      "all_poste",
-     *      "user_register"
+     *      "user_register",
+     *      "user_list"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
