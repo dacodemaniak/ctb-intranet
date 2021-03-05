@@ -50,12 +50,14 @@ export class SigninComponent implements OnInit {
       .subscribe((response: any) => {
         if (response.status === 200) {
           this.userService.setAuthentication(new UserModel().deserialize(response.body));
-          if (this.userService.getUser().getIsAdmin() || this.userService.getUser().getAssociation() === null) {
-            this.router.navigate(['/']);
-          } else {
-            // Navigate only to association authorized
-            this.router.navigate(['/', 'association', 'update', this.userService.getUser().getAssociation().getId()]);
-          }
+          this.userService.getUser().then((user: UserModel) => {
+            if (user.getIsAdmin() || user.getAssociation() === null) {
+              this.router.navigate(['/']);
+            } else {
+              // Navigate only to association authorized
+              this.router.navigate(['/', 'association', 'update', user.getAssociation().getId()]);
+            }
+          });
         } else {
           console.log(`Bad credentials, toast and clear form`);
           this.signinForm.reset();

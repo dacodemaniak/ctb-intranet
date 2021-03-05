@@ -23,7 +23,7 @@ export class HasAccessGuard implements CanActivate {
         if (user.getIsAdmin() || user.getAssociation() === null) {
           resolve(true);
         } else {
-          if (next.paramMap.get('id') && +next.paramMap.get('id') === this.userService.getUser().getAssociation().getId() ) {
+          if (next.paramMap.get('id') && +next.paramMap.get('id') === user.getAssociation().getId() ) {
             resolve(true);
           } else {
             resolve(false);
