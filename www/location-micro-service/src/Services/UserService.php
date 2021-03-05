@@ -7,6 +7,8 @@ use IDea\Core\Http\Request\Request;
 
 use Ctb\Entities\User;
 use Ctb\Services\Dto\UserDto;
+use Ctb\Services\AssociationService;
+use Ctb\Services\Dto\AssociationDto;
 
 class UserService {
     /**
@@ -46,7 +48,14 @@ class UserService {
             ->setEmail($dto['email'])
             ->setPassword($enigmaDecrypted);
         
+        // Special consideration for Association
+        if (array_key_exists('association', $dto)) {
+            $associationService = new AssociationService(new AssociationDto());
+            $user->setAssociation($associationService->entityById($dto['association']['id']));
+        }
+            
         $result = $this->repository->save($user);
+        
         
         if ($result instanceof User) {
             return $this->dto->transform($this->repository->save($user));

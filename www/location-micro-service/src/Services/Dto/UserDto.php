@@ -15,12 +15,12 @@ final class UserDto extends Dto
     public function transform($dataset): array {
         $result = parent::transform($dataset);
         
+        
         // Add JWT to final result
         new Environment();
         $expirationTime = time() + (3600 * 24);
         
         $result['token'] = Token::create($result['id'], $_ENV['TOKEN_SECRET'], $expirationTime, 'localhost');
-        
         
         return $this->removeId($result);
         

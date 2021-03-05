@@ -40,11 +40,13 @@ class User extends Controller {
     public function register(\Ctb\Services\Dto\ParamSaveDto $dto, Request $request): Response {
         $userData = $dto->paramContent();
         
-        $result = $service->register($userData);
+        
+        $result = $this->service->register($userData);
         
         if ($result !== null){
+            
             return new JsonResponse(
-                $service->register($userData)
+                $result
             );
         }
         
