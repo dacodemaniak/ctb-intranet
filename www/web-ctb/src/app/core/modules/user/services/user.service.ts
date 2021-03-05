@@ -1,3 +1,4 @@
+import { UserAddDtoInterface } from './../helpers/interfaces/user-add.dto';
 import { UserModel } from './../../../../shared/models/user-model';
 import { Observable, of } from 'rxjs';
 import { environment } from './../../../../../environments/environment';
@@ -39,6 +40,17 @@ export class UserService {
         resolve(this.checkUser().toPromise());
       }
     });
+  }
+
+  public setUser(userData: UserModel): void {
+
+  }
+
+  public register(dto: UserAddDtoInterface): any {
+    return this.httpClient.post<UserAddDtoInterface>(
+      `${environment.api}user`,
+      dto
+    );
   }
 
   public setAuthentication(user: UserModel): void {
