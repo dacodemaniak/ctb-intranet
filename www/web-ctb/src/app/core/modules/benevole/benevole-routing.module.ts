@@ -1,6 +1,7 @@
 import { AddBenevoleComponent } from './add-benevole/add-benevole.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { HasAccessGuard } from '../user/guards/has-access.guard';
 
 
 const routes: Routes = [
@@ -11,7 +12,8 @@ const routes: Routes = [
   },
   {
     path: 'add',
-    component: AddBenevoleComponent
+    component: AddBenevoleComponent,
+    canActivate: [ HasAccessGuard ]
   }
 ];
 

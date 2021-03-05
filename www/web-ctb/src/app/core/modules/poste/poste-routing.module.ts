@@ -1,3 +1,4 @@
+import { HasAccessGuard } from './../user/guards/has-access.guard';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
@@ -16,14 +17,16 @@ const routes: Routes = [
     component: ListComponent,
     resolve: {
       association: AssociationResolver
-    }
+    },
+    canActivate: [HasAccessGuard]
   },
   {
     path: 'add/:id',
     component: AddPosteComponent,
     resolve: {
       association: AssociationResolver
-    }
+    },
+    canActivate: [ HasAccessGuard ]
   },
 ];
 
