@@ -38,6 +38,10 @@ class UserRepository extends EntityRepository {
         return $this->findOneBy(['username' => $username]);
     }
     
+    public function byId(int $id): ?User {
+        return $this->find($id);    
+    }
+    
     public function save(User $entity): ?User {
         try {
             $this->_em->persist($entity);

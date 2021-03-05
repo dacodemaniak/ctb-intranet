@@ -1,13 +1,17 @@
 <?php
 namespace Ctb\Controllers;
 
+use ReallySimpleJWT\Token;
+
 use IDea\Core\Controller\Controller;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Http\Request\Request;
 use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
+use IDea\Core\Config\Environment;
 use IDea\Core\Helpers\HashHelper\SecurePasswordHelper;
+
 use Ctb\Services\Dto\UserDto;
 
 
@@ -58,6 +62,7 @@ class User extends Controller {
      *
      */
     public function signin(string $username, Request $request): Response {
+        
         $credentials = $this->service->findUser($username);
         
         $password = $request->header->get('X-Credential');
@@ -78,6 +83,42 @@ class User extends Controller {
                     401
                 );
             }
+        }
+        
+        return new JsonResponse(
+            ['error' => 'User was not found'],
+            404
+        );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/authorization",
+     *  name="authorization"
+     * )
+     *
+     */
+    public function getAuthorization(Request $request): Response {
+        
+        $authorization = $request->header->get('Authorization');
+        
+        
+        if (substr($authorization, 0, 7) === 'Bearer ') {
+            $token = explode(' ', $request->header->get('Authorization'))[1];
+            
+            // Retreive id from token
+            new Environment();
+            $payload = Token::getPayLoad($token, $_ENV['TOKEN_SECRET']);
+            
+            
+            $user = $this->service->byId($payload['user_id']);
+            
+            
+            $dto = new UserDto();
+            return new JsonResponse(
+                $dto->transform($user)
+            );
+            
         }
         
         return new JsonResponse(

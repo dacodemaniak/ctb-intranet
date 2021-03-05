@@ -60,6 +60,9 @@ class UserService {
         return $this->repository->byName($username);
     }
     
+    public function byId(int $id): ?User {
+        return $this->repository->byId($id);
+    }
     /**
      * Insert or update a User
      *

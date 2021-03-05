@@ -28,7 +28,8 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
-     *      "user_signin"
+     *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -41,7 +42,8 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
-     *      "user_signin"
+     *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -54,7 +56,8 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
-     *      "user_signin"
+     *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -100,7 +103,8 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
-     *      "user_signin"
+     *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST"}
      * )
