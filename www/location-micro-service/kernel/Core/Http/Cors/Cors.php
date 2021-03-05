@@ -12,9 +12,9 @@ final class Cors {
         header('Access-Control-Allow-Origin: *');
         
         if (array_key_exists('HTTP_ACCESS_CONTROL_REQUEST_HEADERS', $_SERVER)) {
-            header('Access-Control-Allow-Headers: ' . $_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS']);
+            header('Access-Control-Allow-Headers: Authorization ' . $_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS']);
         } else {
-            header('Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept, Access-Control-Allow-Headers');
+            header('Access-Control-Allow-Headers: Authorization, Origin, X-Requested-With, Content-Type, Accept, Access-Control-Allow-Headers');
         }
         
         if (array_key_exists('REQUEST_METHOD', $_SERVER) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
