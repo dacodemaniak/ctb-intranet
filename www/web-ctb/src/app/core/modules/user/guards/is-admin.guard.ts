@@ -17,13 +17,23 @@ export class IsAdminGuard implements CanActivate {
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-      if (this.userService.getUser().getIsAdmin()) {
-        return true;
-      }
-      if (this.userService.getUser().getAssociation()) {
-        this.router.navigate(['/', 'association', 'update', this.userService.getUser().getAssociation().getId()]);
-      }
-      this.router.navigate(['/', 'association']);
-      return false;
+      return new Promise<boolean>((resolve) => {
+        this.userService.getUser().then((user) => {
+          if (!user) {
+            resolve(false);
+          } else {
+            if (user.getIsAdmin()) {
+              resolve(true);
+            } else {
+              resolve(false);
+              if (user.getAssociation()) {
+                this.router.navigate(['/', 'association', 'update', user.getAssociation().getId()]);
+              } else {
+                this.router.navigate(['/']);
+              }
+            }
+          }
+        });
+      });
   }
 }

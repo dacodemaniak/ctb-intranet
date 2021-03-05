@@ -1,8 +1,9 @@
 import { UserModel } from './../../../../shared/models/user-model';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { environment } from './../../../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpEvent, HttpHeaders, HttpResponse } from '@angular/common/http';
+import { map, take } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,9 @@ export class UserService {
 
   constructor(
     private httpClient: HttpClient,
-  ) { }
+  ) {
+    this.checkUser();
+  }
 
   public signin(formData: any): Observable<any> {
 
@@ -28,8 +31,14 @@ export class UserService {
     );
   }
 
-  public getUser(): UserModel {
-    return this.user;
+  public getUser(): Promise<UserModel> {
+    return new Promise((resolve) => {
+      if (this.user) {
+        resolve(this.user);
+      } else {
+        resolve(this.checkUser().toPromise());
+      }
+    });
   }
 
   public setAuthentication(user: UserModel): void {
@@ -44,5 +53,24 @@ export class UserService {
 
   public isAuthenticated(): boolean {
     return sessionStorage.getItem('auth-token') !== null || false;
+  }
+
+  private checkUser(): Observable<UserModel> {
+    if (sessionStorage.getItem('auth-token') !== null) {
+      const headers: HttpHeaders = new HttpHeaders().set('Authorization', `Bearer ${sessionStorage.getItem('auth-token')}`);
+      return this.httpClient.get<UserModel>(
+        `${environment.api}authorization`,
+        {
+          headers
+        }
+      )
+      .pipe(
+        take(1),
+        map((user: UserModel) => {
+          return new UserModel().deserialize(user);
+        })
+      );
+    }
+    return of(null);
   }
 }

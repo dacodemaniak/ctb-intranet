@@ -1,3 +1,4 @@
+import { UserModel } from './../../../../shared/models/user-model';
 import { UserService } from './../services/user.service';
 import { Injectable } from '@angular/core';
 import { Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from '@angular/router';
@@ -17,11 +18,15 @@ export class HasUserGuard implements CanActivate {
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-      if (this.userService.getUser()) {
-        return true;
-      }
-      this.router.navigate(['/', 'user', 'signin']);
-      return false;
+      return new Promise((resolve) => {
+        this.userService.getUser().then((user: UserModel) => {
+          if (user) {
+            resolve(true);
+          } else {
+            this.router.navigate(['/', 'user', 'signin']);
+            resolve(false);
+          }
+        });
+      });
   }
-
 }
