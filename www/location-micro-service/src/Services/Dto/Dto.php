@@ -74,6 +74,7 @@ abstract class Dto implements TransformInterface {
             );
             $class = implode("\\", $parsedClass);
             
+            
             $reader = new ApiReader($class);
             $annotations = $reader->read()->getPropertyAnnotations();
             
@@ -89,9 +90,9 @@ abstract class Dto implements TransformInterface {
                         if (is_object($dataset->$getter())) {
                             if ($this->isAnEntity(get_class($dataset->$getter()))) {
                                 if (!$this->isAPersistentCollection(get_class($dataset->$getter()))) {
-                                    $datas[$property] = $this->transform($dataset->$getter());
+                                    $datas[$property] = self::transform($dataset->$getter());
                                 } else {
-                                    $datas[$property] = $this->transform($dataset->$getter()->getValues());
+                                    $datas[$property] = self::transform($dataset->$getter()->getValues());
                                 }
                             } else {
                                 $strategyClass = "\\IDea\\Core\Serializer\\Strategies\\" . get_class($dataset->$getter()) . 'Strategy';
