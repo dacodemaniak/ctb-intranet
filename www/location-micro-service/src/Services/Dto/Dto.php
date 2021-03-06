@@ -4,6 +4,8 @@ namespace Ctb\Services\Dto;
 use IDea\Kernel;
 use IDea\Core\Serializer\Transform\TransformInterface;
 use IDea\Core\Annotations\Readers\ApiReader;
+use Doctrine\Persistence\Proxy;
+use Doctrine\Common\Util\ClassUtils;
 
 abstract class Dto implements TransformInterface {
     /**
@@ -28,10 +30,9 @@ abstract class Dto implements TransformInterface {
         
         if (is_countable($dataset)) {
             foreach ($dataset as $data) {
-                $class = get_class($data); // Get the class of the current data object
+                $class = $this->toRealEntity($data); // Get the class of the current data object
                 $reader = new ApiReader($class);
                 $annotations = $reader->read()->getPropertyAnnotations();
-                
                 foreach ($annotations as $property => $annotation) {
                     if ($this->request->getMatchingRoute()->check($annotation)) {
                         $getter = 'get' . $property;
@@ -132,6 +133,16 @@ abstract class Dto implements TransformInterface {
      */
     private function isAPersistentCollection(string $className): bool {
         return strpos($className, 'PersistentCollection');
+    }
+    
+    private function toRealEntity($entity) {
+        $objectClass = get_class($entity);
+        
+        if (strpos($objectClass, 'DoctrineProxies') !== false) {
+            return ClassUtils::getRealClass($objectClass);
+        }
+        
+        return $objectClass;
     }
 }
 
