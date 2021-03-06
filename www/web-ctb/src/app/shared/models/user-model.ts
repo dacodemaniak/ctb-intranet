@@ -13,7 +13,7 @@ export class UserModel implements Model<UserModel> {
 
   private password: string;
 
-  private association?: AssociationModel;
+  private association: AssociationModel;
 
   private token: string;
 
@@ -45,6 +45,10 @@ export class UserModel implements Model<UserModel> {
 
   deserialize(data: any): UserModel {
     Object.assign(this, data);
+
+    if (data.hasOwnProperty('association')) {
+      this.association = new AssociationModel().deserialize(data.association);
+    }
     return this;
   }
 }

@@ -32,6 +32,17 @@ export class UserService {
     );
   }
 
+  public all(): Observable<UserModel[]> {
+    return this.httpClient.get<UserModel[]>(
+      `${environment.api}user`
+    ).pipe(
+      take(1),
+      map((users: UserModel[]) => {
+        return users.map((user) => new UserModel().deserialize(user));
+      })
+    );
+  }
+
   public getUser(): Promise<UserModel> {
     return new Promise((resolve) => {
       if (this.user) {
