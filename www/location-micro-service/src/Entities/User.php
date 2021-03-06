@@ -91,7 +91,8 @@ class User {
      * @Api(
      *  routes={
      *      "user_list",
-     *      "user_signin"
+     *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST"}
      * )
