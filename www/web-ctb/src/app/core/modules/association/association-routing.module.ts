@@ -1,3 +1,4 @@
+import { HasUserGuard } from './../user/guards/has-user.guard';
 import { HasAccessGuard } from './../user/guards/has-access.guard';
 import { AssociationUpdComponent } from './association-upd/association-upd.component';
 import { AssociationResolver } from '../../../shared/resolvers/association-resolver';
@@ -18,7 +19,7 @@ const routes: Routes = [
   {
     path: 'list',
     component: AssociationListComponent,
-    canActivate: [HasAccessGuard]
+    canActivate: [HasUserGuard]
   },
   {
     path: 'add',
