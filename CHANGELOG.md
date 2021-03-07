@@ -1,3 +1,55 @@
+### Version 1.0.3
+- Merge tag 'v-1.0.23' into devel
+- User module, routing and model structure
+- Add user register interface and validator
+- Update module dependencies
+- Add crypt and decrypt method Enigma based
+- Form finalization
+- Password security implementation
+- User stack backend update
+- Add security password and user dto
+- Update User to add admin role and create fixture
+- Add CustomHeader collection to Request object
+- Add property like getter method
+- Change password verification to password_verify
+- Update User signin method
+- Add simple jwt generator
+- Set headers to signin method
+- Add service to user module
+- Implements basic authentication
+- Add token and remove id after user authentication
+- Add authentications methods
+- Add token property
+- Implements authentication success
+- Add router module
+- Manage routing after authentication
+- Manager userModel
+- Add isAdmin property
+- Add routes specific guards
+- Protect routes with guard
+- Update Apache configuration allow authorization header
+- Update Kernel to handle authorization headers
+- Add User access in lateral menu
+- Update guards to promise
+- Update Cors management
+- Update after Promise refactoring
+- Update User stack to handle association
+- Fix this to self to avoid call redundance
+- Registration finalization
+- Scope pages to full height
+- Add User full list route and stack
+- Add isAdmin to authorization dto
+- Fix user model
+- Fix signin dto
+- Add disconnect method
+- HttpInterceptor implementation (Bearer)
+- Convert to "real" entity when fetching a Proxy class
+- Protect user routes
+- Remove spec file from panel component
+- Filter actions from user specifications
+- Manage association toolbar
+- Add annotation for authorization
+
 ### Version 1.0.23
 - Merge tag 'v-1.0.22' into devel
 - Refactoring param repositories

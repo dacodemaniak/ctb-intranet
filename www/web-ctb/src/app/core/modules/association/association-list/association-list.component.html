@@ -3,7 +3,7 @@
     <mat-spinner></mat-spinner>
   </div>
 
-  <app-association-panel></app-association-panel>
+  <app-association-panel [associations]="dataSource"></app-association-panel>
 
   <mat-table class="associations-table mat-elevation-z8" [dataSource]="dataSource">
     <ng-container matColumnDef="nom">
@@ -63,13 +63,15 @@
   >
   </mat-paginator>
 
-  <div class="button-row container">
-    <div class="button-container-item">
-      <button mat-fab color="primary" (click)="navigateTo('add')">
-        <mat-icon>add-circle</mat-icon>
-      </button>
+  <ng-container *ngIf="canDisplay()">
+    <div class="button-row container">
+      <div class="button-container-item">
+        <button mat-fab color="primary" (click)="navigateTo('add')">
+          <mat-icon>add-circle</mat-icon>
+        </button>
+      </div>
     </div>
-  </div>
+  </ng-container>
 </div>
 
 

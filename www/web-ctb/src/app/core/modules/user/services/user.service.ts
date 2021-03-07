@@ -1,0 +1,99 @@
+import { UserAddDtoInterface } from './../helpers/interfaces/user-add.dto';
+import { UserModel } from './../../../../shared/models/user-model';
+import { Observable, of } from 'rxjs';
+import { environment } from './../../../../../environments/environment';
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpEvent, HttpHeaders, HttpResponse } from '@angular/common/http';
+import { map, take } from 'rxjs/operators';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class UserService {
+
+  private user: UserModel;
+
+  constructor(
+    private httpClient: HttpClient,
+  ) {
+    this.checkUser();
+  }
+
+  public signin(formData: any): Observable<any> {
+
+    const headers: HttpHeaders = new HttpHeaders().set('X-Credential', formData.password);
+
+    return this.httpClient.get<any>(
+      `${environment.api}user/${formData.username}`,
+      {
+        headers,
+        observe: 'response'
+      }
+    );
+  }
+
+  public all(): Observable<UserModel[]> {
+    return this.httpClient.get<UserModel[]>(
+      `${environment.api}user`
+    ).pipe(
+      take(1),
+      map((users: UserModel[]) => {
+        return users.map((user) => new UserModel().deserialize(user));
+      })
+    );
+  }
+
+  public getUser(): Promise<UserModel> {
+    return new Promise((resolve) => {
+      if (this.user) {
+        resolve(this.user);
+      } else {
+        resolve(this.checkUser().toPromise());
+      }
+    });
+  }
+
+  public setUser(userData: UserModel): void {
+
+  }
+
+  public register(dto: UserAddDtoInterface): any {
+    return this.httpClient.post<UserAddDtoInterface>(
+      `${environment.api}user`,
+      dto
+    );
+  }
+
+  public setAuthentication(user: UserModel): void {
+    sessionStorage.setItem('auth-token', user.getToken());
+    this.user = user;
+  }
+
+  public removeAuthentication(): void {
+    sessionStorage.removeItem('auth-token');
+    this.user = null;
+  }
+
+  public isAuthenticated(): boolean {
+    return sessionStorage.getItem('auth-token') !== null || false;
+  }
+
+  private checkUser(): Observable<UserModel> {
+    if (sessionStorage.getItem('auth-token') !== null) {
+      const headers: HttpHeaders = new HttpHeaders().set('Authorization', `Bearer ${sessionStorage.getItem('auth-token')}`);
+      return this.httpClient.get<UserModel>(
+        `${environment.api}authorization`,
+        {
+          headers
+        }
+      )
+      .pipe(
+        take(1),
+        map((user: UserModel) => {
+          return new UserModel().deserialize(user);
+        })
+      );
+    }
+    return of(null);
+  }
+}

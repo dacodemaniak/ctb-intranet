@@ -48,6 +48,12 @@ class Request {
     public $body;
     
     /**
+     * Custom headers collection
+     * @var HttpCustomHeader
+     */
+    public $header;
+    
+    /**
      * Instance of the Router that handle routes
      * @var \IDea\Core\Router\Router
      */
@@ -85,6 +91,7 @@ class Request {
        $this->query = new HttpQueryString;
        $this->post = new HttpPost();
        $this->body = new HttpBody();
+       $this->header = new HttpCustomHeader();
        
        $this->requestMethod = array_key_exists('REQUEST_METHOD', $_SERVER) ? $_SERVER["REQUEST_METHOD"] : 'GET';
        

@@ -26,7 +26,11 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
-     *      "all_poste"
+     *      "all_poste",
+     *      "user_register",
+     *      "user_list",
+     *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -43,7 +47,11 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
-     *      "all_poste"
+     *      "all_poste",
+     *      "user_register",
+     *      "user_list",
+     *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -60,7 +68,11 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
-     *      "all_poste"
+     *      "all_poste",
+     *      "user_register",
+     *      "user_list",
+     *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
