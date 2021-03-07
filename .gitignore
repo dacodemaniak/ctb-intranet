@@ -16,6 +16,7 @@ www/location-micro-service/.settings
 
 # Front development
 www/web-ctb/node_modules
+www/web-ctb/dist
 
 # Docker local database
 datas
