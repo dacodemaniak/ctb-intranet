@@ -3,22 +3,35 @@
 
       <span class="ctb-spacer"></span>
 
-      <button mat-icon-button class="add-icon ctb-icon" (click)="goToAdd()">
-        <mat-icon >add_circle</mat-icon>
-      </button>
+      <ng-container *ngIf="user | async as admin">
+
+        <button *ngIf="admin.getIsAdmin() || admin.getAssociation() === null" mat-icon-button class="add-icon ctb-icon" (click)="goToAdd()">
+          <mat-icon >add_circle</mat-icon>
+        </button>
+
+        <button  *ngIf="admin.getAssociation().getId() !== 0" mat-icon-button class="add-icon ctb-icon" (click)="goToUpd(admin.getAssociation().getId())">
+          <mat-icon>mode_edit</mat-icon>
+        </button>
+
+      </ng-container>
+
 </mat-toolbar>
 
-<mat-accordion [ngClass]="{'headers-align': true}">
-  <mat-expansion-panel>
-    <mat-expansion-panel-header>
-      <mat-panel-title>
-        Associations
-      </mat-panel-title>
-      <mat-panel-description>
-        Filtrer les associations
-      </mat-panel-description>
-    </mat-expansion-panel-header>
+<ng-container *ngIf="user | async as admin">
+  <ng-container *ngIf="admin.getIsAdmin() || admin.getAssociation() === null">
+    <mat-accordion [ngClass]="{'headers-align': true}">
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            Associations
+          </mat-panel-title>
+          <mat-panel-description>
+            Filtrer les associations
+          </mat-panel-description>
+        </mat-expansion-panel-header>
 
-    <p>Here goes the inner expansion panel</p>
-  </mat-expansion-panel>
-</mat-accordion>
+        <p>Here goes the inner expansion panel</p>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </ng-container>
+</ng-container>
