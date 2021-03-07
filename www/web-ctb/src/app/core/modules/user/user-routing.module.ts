@@ -4,6 +4,7 @@ import { UserAddComponent } from './pages/user-add/user-add.component';
 import { UserListComponent } from './pages/user-list/user-list.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { HasUserGuard } from './guards/has-user.guard';
 
 
 const routes: Routes = [
@@ -14,15 +15,18 @@ const routes: Routes = [
   },
   {
     path: 'list',
-    component: UserListComponent
+    component: UserListComponent,
+    canActivate: [HasUserGuard]
   },
   {
     path: 'add',
     component: UserAddComponent,
+    canActivate: [HasUserGuard]
   },
   {
     path: 'update',
     component: UserUpdateComponent,
+    canActivate: [HasUserGuard]
   },
   {
     path: 'signin',
