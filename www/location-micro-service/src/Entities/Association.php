@@ -30,6 +30,7 @@ class Association
      *      "user_register",
      *      "user_list",
      *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -50,6 +51,7 @@ class Association
      *      "user_register",
      *      "user_list",
      *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -70,6 +72,7 @@ class Association
      *      "user_register",
      *      "user_list",
      *      "user_signin",
+     *      "authorization"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
