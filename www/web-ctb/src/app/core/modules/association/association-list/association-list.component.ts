@@ -1,3 +1,4 @@
+import { UserModel } from './../../../../shared/models/user-model';
 import { Router } from '@angular/router';
 import { AssocationDataSource } from './../helpers/assocation-data-source';
 import { AssociationModel } from './../../../../shared/models/association-model';
@@ -8,6 +9,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { tap } from 'rxjs/operators';
+import { UserService } from '../../user/services/user.service';
 
 @Component({
   selector: 'app-association-list',
@@ -29,11 +31,13 @@ export class AssociationListComponent implements OnInit {
 
   private navigationLinks: Map<string, Array<string>> = new Map();
   private contextualMenu: Map<string, any> = new Map();
+  private user: UserModel;
 
   constructor(
     private titleService: Title,
     private associationService: AssociationService,
-    private router: Router
+    private router: Router,
+    private userService: UserService
     ) {
     this.titleService.setTitle(`${environment.appTitle} - Liste des Associations`);
   }
@@ -42,14 +46,20 @@ export class AssociationListComponent implements OnInit {
     this.dataSource = new AssocationDataSource(this.associationService);
     this.dataSource.loadAssociations();
 
-    this.navigationLinks
-      .set('add', ['association', 'add']);
+    this.userService.getUser().then((user: UserModel) => {
+      this.user = user;
 
-    this.contextualMenu
-      .set('update', {label: 'Mettre à jour', path: ['association', 'update']})
-      .set('delete', {label: 'Supprimer', path: ['association', 'delete']})
-      .set('contact', {label: 'Voir les adresses', path: ['association', 'contact']})
-      .set('listPoste', {label: 'Voir les postes', path: ['poste', 'list']});
+      if (user.getIsAdmin() || user.getAssociation() === null) {
+        this.navigationLinks
+          .set('add', ['association', 'add']);
+        this.contextualMenu
+          .set('delete', {label: 'Supprimer', path: ['association', 'delete']})
+      }
+      this.contextualMenu
+        .set('update', {label: 'Mettre à jour', path: ['association', 'update']})
+        .set('contact', {label: 'Voir les adresses', path: ['association', 'contact']})
+        .set('listPoste', {label: 'Voir les postes', path: ['poste', 'list']});
+    });
   }
 
   public ngAfterViewInit(): void {
@@ -57,6 +67,10 @@ export class AssociationListComponent implements OnInit {
       .pipe(
         tap(() => this.dataSource.loadAssociations('asc', this.paginator.pageIndex, this.paginator.pageSize))
       ).subscribe();
+  }
+
+  public canDisplay(): boolean {
+    return this.user && (this.user.getIsAdmin() || this.user.getAssociation() === null);
   }
 
   /**

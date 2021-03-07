@@ -1,0 +1,35 @@
+<div class="row">
+  <div class="col xs12 md6">
+    <form [formGroup]="signinForm" (ngSubmit)="signin()">
+      <div class="row">
+        <mat-form-field class="col xs12">
+          <input matInput type="text" placeholder="Nom d'utilisateur" formControlName="username">
+          <mat-error>
+            <ng-container *ngFor="let validation of validationMessages.username">
+              <div *ngIf="c.username.hasError(validation.type) && (c.username.dirty || c.username.touched)">
+                {{ validation.message }}
+              </div>
+            </ng-container>
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <mat-form-field class="col xs12">
+          <input matInput type="password" placeholder="Mot de passe" formControlName="password">
+          <mat-error>
+            <ng-container *ngFor="let validation of validationMessages.password">
+              <div *ngIf="c.password.hasError(validation.type) && (c.password.dirty || c.password.touched)">
+                {{ validation.message }}
+              </div>
+            </ng-container>
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <button class="col xs12 md2" [disabled]="signinForm.invalid" mat-raised-button color="primary">Connexion</button>
+      </div>
+    </form>
+  </div>
+</div>

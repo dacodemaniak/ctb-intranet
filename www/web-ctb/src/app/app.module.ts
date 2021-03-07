@@ -1,3 +1,5 @@
+import { HttpInterceptorService } from './shared/services/http-interceptor.service';
+import { UserModule } from './core/modules/user/user.module';
 import { BenevoleModule } from './core/modules/benevole/benevole.module';
 import { AppInitService } from './shared/services/app-init.service';
 import { MaterialModule } from './shared/ui/material/material.module';
@@ -12,7 +14,7 @@ import { environment } from '../environments/environment';
 import { AssociationModule } from './core/modules/association/association.module';
 import { PosteModule } from './core/modules/poste/poste.module';
 import { ParamModule } from './core/modules/param/param.module';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RequiredFieldDirective } from './shared/directives/required-field.directive';
 
@@ -36,6 +38,7 @@ export function initializeApp(appInitService: AppInitService): any {
     PosteModule,
     BenevoleModule,
     ParamModule,
+    UserModule,
     HttpClientModule,
     ReactiveFormsModule
   ],
@@ -46,6 +49,11 @@ export function initializeApp(appInitService: AppInitService): any {
       deps: [
         AppInitService
       ],
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: HttpInterceptorService,
       multi: true
     }
   ],

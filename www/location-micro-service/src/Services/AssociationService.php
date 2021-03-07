@@ -85,6 +85,10 @@ class AssociationService {
         return $this->dto->transform($results);
     }
     
+    public function entityById(int $id): Association {
+        return $this->repository->find($id);
+    }
+    
     /**
      * Removes a keyword instance from the Association keywords list
      * 
