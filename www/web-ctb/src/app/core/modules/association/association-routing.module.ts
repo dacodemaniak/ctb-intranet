@@ -35,7 +35,7 @@ const routes: Routes = [
     resolve: {
       association: AssociationResolver
     },
-    canActivate: [HasAccessGuard]
+    canActivate: [HasUserGuard]
   },
   {
     path: 'contact/:id',
@@ -43,7 +43,7 @@ const routes: Routes = [
     resolve: {
       contacts: AssociationContactResolver
     },
-    canActivate: [HasAccessGuard]
+    canActivate: [HasUserGuard]
   }
 ];
 

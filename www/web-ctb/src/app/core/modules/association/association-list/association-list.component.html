@@ -63,13 +63,15 @@
   >
   </mat-paginator>
 
-  <div class="button-row container">
-    <div class="button-container-item">
-      <button mat-fab color="primary" (click)="navigateTo('add')">
-        <mat-icon>add-circle</mat-icon>
-      </button>
+  <ng-container *ngIf="canDisplay()">
+    <div class="button-row container">
+      <div class="button-container-item">
+        <button mat-fab color="primary" (click)="navigateTo('add')">
+          <mat-icon>add-circle</mat-icon>
+        </button>
+      </div>
     </div>
-  </div>
+  </ng-container>
 </div>
 
 
