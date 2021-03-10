@@ -204,10 +204,6 @@ class Association
      */
     private $dateArchivage;
 
-    /**
-     * @ORM\Column(type="string", length=64, nullable=true)
-     */
-    private $password;
 
     /**
      * @ORM\OneToMany(targetEntity=Contact::class, mappedBy="association")
@@ -222,6 +218,19 @@ class Association
      */
     private $contacts;
 
+    /**
+     * @ORM\OneToMany(targetEntity=Adresse::class, mappedBy="association")
+     *
+     * @Api(
+     *  routes={
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
+     */
+    private $adresses;
+    
     /**
      * @ORM\OneToMany(targetEntity=Poste::class, mappedBy="association")
      */
@@ -463,8 +472,7 @@ class Association
     /**
      * @return Collection|Contact[]
      */
-    public function getContacts(): Collection
-    {
+    public function getContacts(): Collection {
         return $this->contacts;
     }
 
@@ -491,6 +499,38 @@ class Association
         return $this;
     }
 
+    
+    /**
+     * @return Collection|Adresse[]
+     */
+    public function getAdresses(): Collection {
+        return $this->adresses;
+    }
+    
+    public function addAdresse(Adresse $adresse): self
+    {
+        if (!$this->adresses->contains($adresse)) {
+            $this->adresses[] = $adresse;
+            $adresse->setAssociation($this);
+        }
+        
+        return $this;
+    }
+    
+    public function removeAdresse(Adresse $adresse): self
+    {
+        if ($this->adresses->contains($adresse)) {
+            $this->adresses->removeElement($adresse);
+            // set the owning side to null (unless already changed)
+            if ($adresse->getAssociation() === $this) {
+                $adresse->setAssociation(null);
+            }
+        }
+        
+        return $this;
+    }
+    
+    
     /**
      * @return Collection|Poste[]
      */

@@ -13,6 +13,7 @@ use Ctb\Repositories\MotsClesRepository;
 use Ctb\Entities\AnneeCotisation;
 use Ctb\Entities\CotisationAssociation;
 use Ctb\Repositories\AnneeCotisationRepository;
+use Ctb\Entities\Adresse;
 
 final class AssociationAddDto implements TransformInterface {
     /**
@@ -45,6 +46,16 @@ final class AssociationAddDto implements TransformInterface {
     private $associationContact;
     
     /**
+     * @var Adresse
+     */
+    private $adresseSiege;
+    
+    /**
+     *
+ * @var Adresse
+     */
+    private $autreAdresse;
+    /**
      * 
      * @var MotsCles[]
      */
@@ -64,6 +75,9 @@ final class AssociationAddDto implements TransformInterface {
         $this->mainContact = new Contact();
         $this->associationContact = new Contact();
         
+        $this->adresseSiege = new Adresse();
+        $this->autreAdresse = new Adresse();
+    
         $this->keywords = [];
         
         $this->cotisations = [];
@@ -93,6 +107,21 @@ final class AssociationAddDto implements TransformInterface {
         return $this->associationContact;
     }
     
+    /**
+     *
+     * @return Adresse
+     */
+    public function getAdresseSiege(): Adresse {
+        return $this->adresseSiege;
+    }
+    
+    /**
+     *
+     * @return Adresse
+     */
+    public function getAutreAdresse(): Adresse {
+        return $this->autreAdresse;
+    }
     /**
      * 
      * @return Domaine
@@ -155,6 +184,20 @@ final class AssociationAddDto implements TransformInterface {
         foreach ($contact as $property => $value) {
             $setter = 'set' . $property;
             $this->associationContact->$setter($value);
+        }
+        
+        // Adresse siège
+        $adresse = $dataset['adresseSiege'];
+        foreach ($adresse as $property => $value) {
+            $setter = 'set' . $property;
+            $this->adresseSiege->$setter($value);
+        }
+        
+        // Autre adresse
+        $adresse = $dataset['autreAdresse'];
+        foreach ($adresse as $property => $value) {
+            $setter = 'set' . $property;
+            $this->autreAdresse->$setter($value);
         }
         
         // Keywords
