@@ -1,11 +1,13 @@
 <?php
 namespace Ctb\Entities;
 
+use Doctrine\ORM\Mapping as ORM;
+use IDea\Core\Annotations\Api;
+
 /**
  * @ORM\Entity(repositoryClass=AdresseRepository::class)
  * @ORM\Table(name="adresses")
  */
-
 class Adresse {
     /**
      * @ORM\Id()
