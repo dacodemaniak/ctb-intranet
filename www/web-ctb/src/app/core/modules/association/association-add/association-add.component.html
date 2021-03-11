@@ -82,7 +82,7 @@
           class="col xs12"
           mat-raised-button
           color="success"
-          [disabled]="getAdresseSize() === 2"
+          [disabled]="getAdresseSize() != 1"
           type="button"
           (click)="resetAdresseForm()"
         >

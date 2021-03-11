@@ -47,7 +47,9 @@ export class AdresseComponent implements OnInit {
 
   public validate(): void {
     const adresse: AdresseModel = new AdresseModel().deserialize(this.form.value);
-    // Check for city before to emit
+    // Add CP and City
+    adresse.setCodePostal(this.cityValue.zipCode);
+    adresse.setVille(this.cityValue.name);
     console.log(`About to emit : ${JSON.stringify(adresse)}`);
     this.adresseData.emit(adresse);
     this.form.reset();

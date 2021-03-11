@@ -49,6 +49,12 @@ export class AdresseModel implements Model<AdresseModel>{
   private ville: string;
 
 
+  public constructor() {
+    this.adresse1 = '';
+    this.adresse2 = '';
+    this.email = '';
+  }
+
   public getId(): number {
     return this.id;
   }
@@ -79,7 +85,11 @@ export class AdresseModel implements Model<AdresseModel>{
   }
 
   public deserialize(data: any): AdresseModel {
-    Object.assign(this, data);
+    for (const property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      }
+    }
 
     return this;
   }
