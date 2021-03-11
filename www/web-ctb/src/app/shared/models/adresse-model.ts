@@ -9,6 +9,13 @@ export class AdresseModel implements Model<AdresseModel>{
    */
   private id?: number;
 
+  @Field({
+    placeholder: 'AdresseModel',
+    validators: [
+      'requiredTrue'
+    ]
+  })
+  private isSiege: boolean;
   /**
    * @var Ligne d'adresse
    */
@@ -44,19 +51,39 @@ export class AdresseModel implements Model<AdresseModel>{
   })
   private email: string;
 
+  @Field({
+    placeholder: 'AdresseModel',
+    isDisabled: true
+  })
   private codePostal: string;
 
+  @Field({
+    placeholder: 'AdresseModel',
+    isDisabled: true
+  })
   private ville: string;
 
 
   public constructor() {
+    this.isSiege = true;
     this.adresse1 = '';
     this.adresse2 = '';
     this.email = '';
+    this.codePostal = '';
+    this.ville = '';
   }
 
   public getId(): number {
     return this.id;
+  }
+
+  public getIsSiege(): boolean {
+    return this.isSiege;
+  }
+
+  public setIsSiege(isSiege: boolean): AdresseModel {
+    this.isSiege = isSiege;
+    return this;
   }
 
   public setEmail(email: string): AdresseModel {
@@ -64,9 +91,17 @@ export class AdresseModel implements Model<AdresseModel>{
     return this;
   }
 
+  public getEmail(): string {
+    return this.email;
+  }
+
   public setAdresse1(adresse: string): AdresseModel {
     this.adresse1 = adresse;
     return this;
+  }
+
+  public getAdresse1(): string {
+    return this.adresse1;
   }
 
   public setAdresse2(adresse: string): AdresseModel {
@@ -74,14 +109,26 @@ export class AdresseModel implements Model<AdresseModel>{
     return this;
   }
 
+  public getAdresse2(): string {
+    return this.adresse2;
+  }
+
   public setCodePostal(codePostal: string): AdresseModel {
     this.codePostal = codePostal;
     return this;
   }
 
+  public getCodePostal(): string {
+    return this.codePostal;
+  }
+
   public setVille(ville: string): AdresseModel {
     this.ville = ville;
     return this;
+  }
+
+  public getVille(): string {
+    return this.ville;
   }
 
   public deserialize(data: any): AdresseModel {
