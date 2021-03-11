@@ -18,23 +18,7 @@ export class AdresseComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    // Add city search component
-    const searchForm = this.formBuilder.group({
-      zipOrName: [
-        '',
-        Validators.compose([
-          Validators.required,
-          Validators.minLength(2)
-        ])
-      ],
-      zipCode: [
-        {value: '', disabled: true},
-      ],
-      name: [
-        {value: '', disabled: true},
-      ]
-    });
-    this.form.addControl('searchForm', searchForm);
+    this.addSearchForm();
   }
 
   public get c(): any {
@@ -42,16 +26,40 @@ export class AdresseComponent implements OnInit {
   }
 
   public receiveCity(cityValue: any): void {
-    this.cityValue = cityValue;
+    this.form.controls.codePostal.setValue(cityValue.zipCode);
+    this.form.controls.ville.setValue(cityValue.name);
   }
 
   public validate(): void {
     const adresse: AdresseModel = new AdresseModel().deserialize(this.form.value);
-    // Add CP and City
-    adresse.setCodePostal(this.cityValue.zipCode);
-    adresse.setVille(this.cityValue.name);
+    const rawValues: any = this.form.getRawValue();
+    console.log(`Raws : ${JSON.stringify(rawValues)}`);
+    adresse.setCodePostal(rawValues.codePostal);
+    adresse.setVille(rawValues.ville);
+    console.log(`About to send : ${JSON.stringify(adresse)}`);
     this.adresseData.emit(adresse);
     this.form.reset();
+    this.form.removeControl('searchForm');
+    this.addSearchForm();
   }
 
+  private addSearchForm(): void {
+      // Add city search component
+      const searchForm = this.formBuilder.group({
+        zipOrName: [
+          '',
+          Validators.compose([
+            Validators.required,
+            Validators.minLength(2)
+          ])
+        ],
+        zipCode: [
+          {value: '', disabled: true},
+        ],
+        name: [
+          {value: '', disabled: true},
+        ]
+      });
+      this.form.addControl('searchForm', searchForm);
+  }
 }

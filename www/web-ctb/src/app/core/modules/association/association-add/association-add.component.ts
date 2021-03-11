@@ -141,6 +141,11 @@ export class AssociationAddComponent implements OnInit {
 
   public addAdresse(adresse: AdresseModel): void {
     this.adresses.push(adresse);
+    if (adresse.getIsSiege()) {
+      // Update control isSiege (disabled and false)
+      this.adresseForm.controls.isSiege.disable();
+      this.adresseForm.controls.isSiege.setValue(false);
+    }
   }
 
   public getAdresseSize(): number {
@@ -149,6 +154,19 @@ export class AssociationAddComponent implements OnInit {
 
   public resetAdresseForm(): void {
     this.adresseForm.reset();
+  }
+
+  public removeAdresse(index: number): void {
+    const adresse: AdresseModel = this.adresses.splice(
+      index,
+      1
+    )[0];
+
+    if (adresse.getIsSiege()) {
+      // Update control isSiege (disabled and false)
+      this.adresseForm.controls.isSiege.enable();
+      this.adresseForm.controls.isSiege.setValue(true);
+    }
   }
 
   public manageCotisationFields(): void {

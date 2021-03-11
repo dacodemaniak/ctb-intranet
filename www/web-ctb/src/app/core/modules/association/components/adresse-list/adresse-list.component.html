@@ -1,0 +1,15 @@
+<ng-container *ngIf="adresses.length">
+  <div class="row" *ngFor="let adresse of adresses; let index=index">
+    <div class="col xs3">{{ adresse.getAdresse1() }}</div>
+    <div class="col xs3">{{ adresse.getCodePostal() }}</div>
+    <div class="col xs3">{{ adresse.getVille() }}</div>
+    <div class="col xs3">
+      <button mat-icon-button color="accent" (click)="remove(index)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+</ng-container>

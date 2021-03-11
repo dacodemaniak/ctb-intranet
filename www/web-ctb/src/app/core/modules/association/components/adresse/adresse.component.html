@@ -1,6 +1,10 @@
   <!-- Insert here subform : mainContactForm -->
   <form [formGroup]="form" (ngSubmit)="validate()">
-
+    <div class="row">
+      <mat-slide-toggle formControlName="isSiege" class="col m6 xs12">
+        Adresse du siège
+      </mat-slide-toggle>
+    </div>
     <div class="row">
       <mat-form-field class="col m6 xs12">
         <mat-label appRequiredField>Adresse 1</mat-label>
@@ -16,6 +20,21 @@
 
     <!-- Code postal et ville -->
     <app-city [searchForm]="c.searchForm" (cityValue)="receiveCity($event)"></app-city>
+
+    <div class="row">
+      <mat-form-field class="col m6 xs3">
+        <mat-label appRequiredField>Code Postal</mat-label>
+        <input matInput formControlName="codePostal">
+        <mat-hint align="start">Code postal</mat-hint>
+      </mat-form-field>
+      <mat-form-field class="col m6 xs9">
+        <mat-label appRequiredField>Ville</mat-label>
+        <input matInput formControlName="ville">
+        <mat-hint align="start">Ville</mat-hint>
+      </mat-form-field>
+    </div>
+
+
 
     <div class="row">
       <mat-form-field class="col xs12">
