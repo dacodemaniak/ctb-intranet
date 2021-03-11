@@ -19,8 +19,9 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "contact_by_association_id",
+     *      "adresse_by_association_id",
      *      "contact_association_update",
-     *      "all_poste"
+     *      "all_poste",
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -33,6 +34,7 @@ class Adresse {
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "adresse_by_association_id",
      *      "adresse_by_association_id",
      *      "adresse_association_update"
      *  },
@@ -48,7 +50,8 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
-     *      "adresse_association_update"
+     *      "adresse_association_update",
+     *      "adresse_by_association_id"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -62,7 +65,8 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
-     *      "adresse_association_update"
+     *      "adresse_association_update",
+     *      "adresse_by_association_id"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -76,7 +80,8 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
-     *      "adresse_association_update" 
+     *      "adresse_association_update" ,
+     *      "adresse_by_association_id"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -90,7 +95,8 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
-     *      "adresse_association_update"
+     *      "adresse_association_update",
+     *      "adresse_by_association_id"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -119,7 +125,8 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
-     *      "adresse_association_update"
+     *      "adresse_association_update",
+     *      "adresse_by_association_id"
      *  },
      *  methods={"GET", "POST"}
      * )

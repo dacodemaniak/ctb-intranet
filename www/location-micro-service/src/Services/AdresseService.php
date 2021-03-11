@@ -9,7 +9,7 @@ class AdresseService {
 
     /**
      * Global Doctrine Entity Manager (persistence and more...)
-     * @var Doctrine\ORM\EntityManager
+     * @var \Doctrine\ORM\EntityManager
      */
     private $entityManager;
     

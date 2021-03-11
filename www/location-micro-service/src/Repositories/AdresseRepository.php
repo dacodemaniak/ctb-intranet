@@ -26,7 +26,7 @@ class AdresseRepository extends EntityRepository
     public function fromAssociation(int $id): Collection {
         // Get the Association
         $association = $this->_em->getRepository(Association::class)->find($id);
-        return $association->getContacts();
+        return $association->getAdresses();
         
     }
     
