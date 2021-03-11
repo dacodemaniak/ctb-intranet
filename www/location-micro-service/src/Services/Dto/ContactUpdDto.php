@@ -8,7 +8,7 @@ class ContactUpdDto implements TransformInterface {
 
     /**
      * Doctrine entity Manager
-     * @var Doctrine\ORM\EntityManager
+     * @var \Doctrine\ORM\EntityManager
      */
     private $entityManager;
     
