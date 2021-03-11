@@ -15,6 +15,7 @@ import { ContactUpdateComponent } from './components/contact/contact-update.comp
 import { ContactComponent } from './components/contact/contact.component';
 import { AssociationUpdComponent } from './association-upd/association-upd.component';
 import { AssociationContactListComponent } from './association-contact-list/association-contact-list.component';
+import { AdresseComponent } from './components/adresse/adresse.component';
 
 
 @NgModule({
@@ -28,7 +29,8 @@ import { AssociationContactListComponent } from './association-contact-list/asso
     ContactComponent,
     ContactUpdateComponent,
     AssociationUpdComponent,
-    AssociationContactListComponent
+    AssociationContactListComponent,
+    AdresseComponent
   ],
   imports: [
     CommonModule,

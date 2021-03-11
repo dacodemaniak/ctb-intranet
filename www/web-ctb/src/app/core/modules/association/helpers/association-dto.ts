@@ -91,12 +91,7 @@ export class AssociationDto {
       .setPrenom(prenom)
       .setEmail(email)
       .setTelephoneFixe(telephoneFixe)
-      .setTelephoneMobile(telephoneMobile)
-      .setAdresse1(adresse1)
-      .setAdresse2(adresse2)
-      .setSiteWeb(siteWeb)
-      .setCodePostal(zipCode)
-      .setVille(name);
+      .setTelephoneMobile(telephoneMobile);
 
     return contact;
   }

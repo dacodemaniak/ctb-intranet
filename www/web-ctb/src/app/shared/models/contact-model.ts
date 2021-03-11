@@ -59,36 +59,6 @@ export class ContactModel implements Model<ContactModel> {
   })
   private telephoneMobile: string;
 
-  /**
-   * @var Ligne d'adresse
-   */
-  @Field({
-    placeholder: 'ContactModel',
-    validators: [
-      'required'
-    ]
-  })
-  private adresse1: string;
-
-  /**
-   * @var Ligne d'adresse
-   */
-  @Field({
-    placeholder: 'ContactModel'
-  })
-  private adresse2: string;
-
-  /**
-   * @var Site web
-   */
-  @Field({
-    placeholder: 'ContactModel'
-  })
-  private siteWeb: string;
-
-  private codePostal: string;
-
-  private ville: string;
 
   public getId(): number {
     return this.id;
@@ -107,11 +77,6 @@ export class ContactModel implements Model<ContactModel> {
     return this;
   }
 
-  public setSiteWeb(siteWeb: string): ContactModel {
-    this.siteWeb = siteWeb;
-    return this;
-  }
-
   public setTelephoneFixe(telephone: string): ContactModel {
     this.telephoneFixe = telephone;
     return this;
@@ -122,25 +87,7 @@ export class ContactModel implements Model<ContactModel> {
     return this;
   }
 
-  public setAdresse1(adresse: string): ContactModel {
-    this.adresse1 = adresse;
-    return this;
-  }
 
-  public setAdresse2(adresse: string): ContactModel {
-    this.adresse2 = adresse;
-    return this;
-  }
-
-  public setCodePostal(codePostal: string): ContactModel {
-    this.codePostal = codePostal;
-    return this;
-  }
-
-  public setVille(ville: string): ContactModel {
-    this.ville = ville;
-    return this;
-  }
 
   public getValue(propertyName: string): any {
     const me: ContactModel = this;
