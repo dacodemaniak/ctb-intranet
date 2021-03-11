@@ -3,6 +3,7 @@ namespace Ctb\Entities;
 
 use Doctrine\ORM\Mapping as ORM;
 use IDea\Core\Annotations\Api;
+use Ctb\Repositories\AdresseRepository;
 
 /**
  * @ORM\Entity(repositoryClass=AdresseRepository::class)
@@ -112,16 +113,41 @@ class Adresse {
     private $siteWeb;
     
     /**
+     * @ORM\Column(type="string", length=150, nullable=true)
+     *
+     * @Api(
+     *  routes={
+     *      "association_find_byid",
+     *      "adresse_by_association_id",
+     *      "adresse_association_update"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
+     */
+    private $email;
+    
+    /**
      * @ORM\ManyToOne(targetEntity=Association::class, inversedBy="adresses")
      * @ORM\JoinColumn(nullable=false)
      */
     private $association;
     
-    public function __construct() {}
+    public function __construct() {
+        $this->isSiege = false;
+    }
     
     public function getId(): ?int
     {
         return $this->id;
+    }
+    
+    public function getIsSiege(): bool {
+        return $this->isSiege;
+    }
+    
+    public function setIsSiege(bool $isSiege): self {
+        $this->isSiege = $isSiege;
+        return $this;
     }
     
     public function getAdresse1(): ?string
@@ -156,6 +182,18 @@ class Adresse {
     public function setSiteWeb(?string $siteWeb): self
     {
         $this->siteWeb = $siteWeb;
+        
+        return $this;
+    }
+    
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+    
+    public function setEmail(?string $email): self
+    {
+        $this->email = $email;
         
         return $this;
     }

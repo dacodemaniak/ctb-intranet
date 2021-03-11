@@ -282,6 +282,8 @@ class Association
         $this->postes = new ArrayCollection();
         $this->motsCles = new ArrayCollection();
         $this->cotisations = new ArrayCollection();
+        $this->contacts = new ArrayCollection();
+        $this->adresses = new ArrayCollection();
     }
 
     public function getId(): ?int
