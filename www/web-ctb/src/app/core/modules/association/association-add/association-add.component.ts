@@ -227,9 +227,12 @@ export class AssociationAddComponent implements OnInit {
     dto
       .addAssociation(this.associationForm)
       .addKeywords(this.keywords)
-      .addCotisations(this.associationForm);
+      .addCotisations(this.associationForm)
+      .addContacts(this.contacts)
+      .addAdresses(this.adresses);
 
     this.associationService.save(dto.association)
+
       .subscribe((response: any) => {
         const toast: MatSnackBarRef<any> = this.snackBar.open(
           `L'Association ${response.nom} a bien été enregistrée`,
