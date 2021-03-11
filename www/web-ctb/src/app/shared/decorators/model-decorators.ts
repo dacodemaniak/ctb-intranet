@@ -15,6 +15,9 @@ export const Field = (content?: any) => (target: any, propertyKey: string) => {
           case 'required':
             control.setValidators(Validators.required);
             break;
+          case 'requiredTrue':
+            control.setValidators(Validators.requiredTrue);
+            break;
         }
       }
     }
