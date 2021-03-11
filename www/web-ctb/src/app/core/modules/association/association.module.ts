@@ -17,6 +17,7 @@ import { AssociationUpdComponent } from './association-upd/association-upd.compo
 import { AssociationContactListComponent } from './association-contact-list/association-contact-list.component';
 import { AdresseComponent } from './components/adresse/adresse.component';
 import { AdresseListComponent } from './components/adresse-list/adresse-list.component';
+import { ContactListComponent } from './components/contact/contact-list/contact-list.component';
 
 
 @NgModule({
@@ -32,7 +33,8 @@ import { AdresseListComponent } from './components/adresse-list/adresse-list.com
     AssociationUpdComponent,
     AssociationContactListComponent,
     AdresseComponent,
-    AdresseListComponent
+    AdresseListComponent,
+    ContactListComponent
   ],
   imports: [
     CommonModule,

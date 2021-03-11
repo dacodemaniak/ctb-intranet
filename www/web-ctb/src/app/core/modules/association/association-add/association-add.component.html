@@ -93,6 +93,29 @@
       </div>
     </mat-tab>
 
+    <!-- Contacts -->
+    <mat-tab label="Contacts">
+      <app-contact-list [contacts]="contacts" (removeContact)="removeContact()"></app-contact-list>
+
+      <div class="row">
+        <app-contact class="col md6 xs12" [form]="contactForm" (contactData)="addContact($event)"></app-contact>
+        <!-- Here goes addresses tiles -->
+      </div>
+
+      <div class="button-bar row">
+        <button
+          class="col xs12"
+          mat-raised-button
+          color="success"
+          [disabled]="getContactSize() !== 1"
+          type="button"
+          (click)="resetContactForm()"
+        >
+          Ajouter un contact
+        </button>
+      </div>
+    </mat-tab>
+
     <!-- Cotisations -->
     <mat-tab label="Cotisations">
       <div class="row">

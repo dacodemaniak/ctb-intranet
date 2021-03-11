@@ -39,7 +39,7 @@ export class AssociationAddComponent implements OnInit {
   private adresses: any[] = [];
   public adresseForm: FormGroup;
 
-  private contacts: ContactModel[];
+  private contacts: ContactModel[] = [];
   public contactForm: FormGroup;
 
   public keywords: KeywordModel[] = [];
@@ -168,6 +168,20 @@ export class AssociationAddComponent implements OnInit {
       this.adresseForm.controls.isSiege.setValue(true);
     }
   }
+
+  public getContactSize(): number {
+    return this.contacts.length;
+  }
+
+  public addContact(contact: ContactModel): void {
+    this.contacts.push(contact);
+    this.contactForm.reset();
+  }
+
+  public removeContact(index: number): void {
+    this.contacts.splice(index, 1);
+  }
+
 
   public manageCotisationFields(): void {
     if (this.associationForm.controls.cotisationCTB.value) {
