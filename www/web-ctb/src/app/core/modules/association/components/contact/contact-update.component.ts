@@ -21,7 +21,6 @@ export class ContactUpdateComponent implements OnInit {
   @Output() public updatedContact: EventEmitter<ContactModel> = new EventEmitter();
 
   constructor(
-    private formBuilder: FormBuilder,
     private contactService: ContactService,
     private snackBar: MatSnackBar) { }
 
