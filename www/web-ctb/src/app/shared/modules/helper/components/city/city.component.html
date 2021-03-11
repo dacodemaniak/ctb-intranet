@@ -1,28 +1,10 @@
 <form class="row" [formGroup]="searchForm">
-  <div class="col xs12" [hidden]="citySelected">
+  <div class="col xs12">
     <mat-form-field>
       <mat-label>Code postal ou ville</mat-label>
       <input matInput type="search" formControlName="zipOrName">
       <mat-hint align="start">Entrez un code postal ou les premières lettres d'une ville</mat-hint>
     </mat-form-field>
-  </div>
-  <div class="col xs12" [hidden]="!citySelected">
-    <div class="row">
-      <mat-form-field class="col xs12 m5">
-        <mat-label>Code postal</mat-label>
-        <input matInput type="text" formControlName="zipCode">
-      </mat-form-field>
-      <mat-form-field class="col xs12 m5">
-        <mat-label>Ville</mat-label>
-        <input matInput type="text" formControlName="name">
-      </mat-form-field>
-      <!-- Reset group fields -->
-      <div class="col xs12 m2">
-        <button mat-mini-fab color="accent" (click)="clearCity()">
-          <mat-icon>delete</mat-icon>
-        </button>
-      </div>
-    </div>
   </div>
 </form>
 
