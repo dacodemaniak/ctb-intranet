@@ -1,3 +1,33 @@
+### Version 1.1.0
+- Merge tag 'v-1.0.3' into devel
+- Exclude dist from frontend
+- Add Adresse stack and split Contact to Contact and Adresse
+- Add Entity annotations
+- Adresse tab, form and behaviour
+- Manage Adresse form
+- Remove console
+- Refactor city component
+- Add required true validator
+- Add isSiege attribute
+- Update adresse management
+- Add contact stack when association creation
+- Update dto (contacts and adresses)
+- Change to correct DTO
+- Update Association dto after adresse and contact refactoring
+- Add association_add route to api
+- Remove obsolete attributes
+- Fix Doctrine type
+- Add adresses from association fetching
+- Add adresse list from association
+- Refactor adresse update and list
+- Change api call method for adresse persistance
+- Refactor Adresse persistance
+- Update frontend adresse persistance
+- Fix Adresse api annotation
+- Refactor association contact
+- Fix contact persistance
+- Bump version
+
 ### Version 1.0.3
 - Merge tag 'v-1.0.23' into devel
 - User module, routing and model structure
