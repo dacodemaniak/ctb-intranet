@@ -32,9 +32,8 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
   ngOnInit(): void {
   }
 
-  ngAfterContentChecked(): void {
-    console.log(`After view init`);
-  }
+  ngAfterContentChecked(): void {  }
+
   public receiveCity(cityValue: any): void {
     this.adresseForm.controls.codePostal.setValue(cityValue.zipCode);
     this.adresseForm.controls.ville.setValue(cityValue.name);

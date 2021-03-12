@@ -31,9 +31,17 @@ export class AdresseService {
   }
 
   public save(adresse: AdresseModel): Observable<any> {
-    return this.httpClient.post<AdresseModel>(
-      `${environment.api}adresse/association`,
-      adresse
-    );
+    if (adresse.getId()) {
+      return this.httpClient.put<AdresseModel>(
+        `${environment.api}adresse/association`,
+        adresse
+      );
+    } else {
+      return this.httpClient.post<AdresseModel>(
+        `${environment.api}adresse/association`,
+        adresse
+      );
+    }
+
   }
 }
