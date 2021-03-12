@@ -22,9 +22,10 @@ class Contact
      *      "association_find_byid",
      *      "contact_by_association_id",
      *      "contact_association_update",
+     *      "contact_association_add",
      *      "all_poste"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $id;
@@ -37,9 +38,10 @@ class Contact
      *      "association_find_byid",
      *      "contact_by_association_id",
      *      "contact_association_update",
+     *      "contact_association_add",
      *      "all_poste"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $nom;
@@ -52,9 +54,10 @@ class Contact
      *      "association_find_byid",
      *      "contact_by_association_id",
      *      "contact_association_update",
+     *      "contact_association_add",
      *      "all_poste"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $prenom;
@@ -67,9 +70,10 @@ class Contact
      *      "association_find_byid",
      *      "contact_by_association_id",
      *      "contact_association_update",
+     *      "contact_association_add",
      *      "all_poste"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $email;
@@ -82,9 +86,10 @@ class Contact
      *      "association_find_byid",
      *      "contact_by_association_id",
      *      "contact_association_update",
+     *      "contact_association_add",
      *      "all_poste"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $telephoneFixe;
@@ -97,9 +102,10 @@ class Contact
      *      "association_find_byid",
      *      "contact_by_association_id",
      *      "contact_association_update",
+     *      "contact_association_add",
      *      "all_poste"
      *   },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $telephoneMobile;

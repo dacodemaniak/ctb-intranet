@@ -25,7 +25,7 @@ class Adresse {
      *      "adresse_association_update",
      *      "all_poste",
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $id;
@@ -41,7 +41,7 @@ class Adresse {
      *      "adresse_association_add",
      *      "adresse_association_update"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $isSiege;
@@ -57,7 +57,7 @@ class Adresse {
      *      "adresse_association_update",
      *      "adresse_by_association_id"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $adresse1;
@@ -73,7 +73,7 @@ class Adresse {
      *      "adresse_association_update",
      *      "adresse_by_association_id"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $adresse2;
@@ -89,7 +89,7 @@ class Adresse {
      *      "adresse_association_update",
      *      "adresse_by_association_id"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $codePostal;
@@ -105,7 +105,7 @@ class Adresse {
      *      "adresse_association_update",
      *      "adresse_by_association_id"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $ville;
