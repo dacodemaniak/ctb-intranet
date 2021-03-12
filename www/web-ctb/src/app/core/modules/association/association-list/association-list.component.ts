@@ -57,7 +57,8 @@ export class AssociationListComponent implements OnInit {
       }
       this.contextualMenu
         .set('update', {label: 'Mettre à jour', path: ['association', 'update']})
-        .set('contact', {label: 'Voir les adresses', path: ['association', 'contact']})
+        .set('contact', {label: 'Gérer les contacts', path: ['association', 'contact']})
+        .set('adresse', {label: 'Gérer les adresses', path: ['association', 'adresse']})
         .set('listPoste', {label: 'Voir les postes', path: ['poste', 'list']});
     });
   }

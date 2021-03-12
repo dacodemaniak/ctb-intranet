@@ -51,7 +51,7 @@ const routes: Routes = [
     path: 'adresse/:id',
     component: AssociationAdresseListComponent,
     resolve: {
-      contacts: AssociationAdresseResolver
+      adresses: AssociationAdresseResolver
     },
     canActivate: [HasUserGuard]
   }

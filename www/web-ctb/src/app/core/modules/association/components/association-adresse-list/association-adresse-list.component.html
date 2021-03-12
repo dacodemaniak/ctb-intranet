@@ -1,1 +1,23 @@
-<p>assocation-adresse-list works!</p>
+<div class="row">
+  <div class="col xs12 m6">
+    <ng-container *ngIf="adresses">
+      <mat-selection-list #adresseList [multiple]="false"  class="col m6 xs12">
+        <mat-list-option *ngFor="let adresse of adresses" [value]="adresse" (click)="hydrateForm(adresse)">
+          <mat-icon *ngIf="adresse.getIsSiege()">home_work</mat-icon>{{ adresse.getAdresse1()}} {{ adresse.getAdresse2()}} {{ adresse.getCodePostal()}} {{ adresse.getVille()}}
+        </mat-list-option>
+      </mat-selection-list>
+    </ng-container>
+    <ng-container *ngIf="canAdd">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="add()"
+      >Ajouter</button>
+    </ng-container>
+  </div>
+
+  <ng-container>
+    <app-adresse-update [adresseForm]="adresseForm" (updatedAdresse)="updateAdresse($event)"></app-adresse-update>
+  </ng-container>
+
+</div>

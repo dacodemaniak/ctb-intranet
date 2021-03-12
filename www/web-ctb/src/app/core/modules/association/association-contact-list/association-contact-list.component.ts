@@ -12,9 +12,9 @@ export class AssociationContactListComponent implements OnInit {
 
   public contacts: ContactModel[];
   public contactForm: FormGroup;
+  public canAdd: boolean = false;
 
   constructor(
-    private router: Router,
     private route: ActivatedRoute,
     private formBuilder: FormBuilder
   ) { }
@@ -23,6 +23,7 @@ export class AssociationContactListComponent implements OnInit {
     this.route.data
       .subscribe((data: {contacts: ContactModel[]}) => {
         this.contacts = data.contacts;
+        this.canAdd = this.contacts.length < 2;
       });
 
     this.contactForm = this.formBuilder.group({
@@ -50,21 +51,6 @@ export class AssociationContactListComponent implements OnInit {
       telephoneMobile: [
         ''
       ],
-      adresse1: [
-        ''
-      ],
-      adresse2: [
-        ''
-      ],
-      siteWeb: [
-        ''
-      ],
-      codePostal: [
-        ''
-      ],
-      ville: [
-        ''
-      ]
     });
   }
 

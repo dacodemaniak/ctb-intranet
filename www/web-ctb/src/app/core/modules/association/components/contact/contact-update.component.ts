@@ -22,7 +22,8 @@ export class ContactUpdateComponent implements OnInit {
 
   constructor(
     private contactService: ContactService,
-    private snackBar: MatSnackBar) { }
+    private snackBar: MatSnackBar
+  ) { }
 
   // Abstract controls getters
   public get nom(): AbstractControl {
