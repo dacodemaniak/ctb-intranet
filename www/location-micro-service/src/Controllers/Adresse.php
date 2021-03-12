@@ -42,12 +42,12 @@ final class Adresse extends Controller{
      * @AltoRoute(
      *  method="POST",
      *  path="/adresse/association",
-     *  name="adresse_association_update"
+     *  name="adresse_association_add"
      * )
      *
      *
      * @Body(
-     *  dto=\Ctb\Services\Dto\ContactUpdDto::class
+     *  dto=\Ctb\Services\Dto\AdresseUpdDto::class
      * )
      * 
      * @param $dto Adresse dto
@@ -59,6 +59,29 @@ final class Adresse extends Controller{
             $response["message"],
             $response["status"]
         );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  method="PUT",
+     *  path="/adresse/association",
+     *  name="adresse_association_update"
+     * )
+     *
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AdresseUpdDto::class
+     * )
+     *
+     * @param $dto Adresse dto
+     * @return Response
+     */
+    public function update(\Ctb\Services\Dto\AdresseUpdDto $dto): Response {
+        $response = $this->service->save($dto->getAdresse());
+        return new JsonResponse(
+            $response["message"],
+            $response["status"]
+         );
     }
 }
 

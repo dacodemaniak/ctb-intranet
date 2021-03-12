@@ -3,6 +3,7 @@ namespace Ctb\Services\Dto;
 
 use IDea\Core\Serializer\Transform\TransformInterface;
 use Ctb\Entities\Adresse;
+use Ctb\Entities\Association;
 
 class AdresseUpdDto implements TransformInterface {
 
@@ -27,12 +28,23 @@ class AdresseUpdDto implements TransformInterface {
     }
     
     public function transform($dataset): ?array {
-        $this->contact = $this->entityManager->getRepository(Adresse::class)->find($dataset["id"]);
+        
+        if ($dataset['id'] !== "") {
+            $this->adresse = $this->entityManager->getRepository(Adresse::class)->find($dataset["id"]);
+            
+        } else {
+            $this->adresse = new Adresse();
+            // Load association
+            $this->adresse->setAssociation($this->entityManager->getRepository(Association::class)->find($dataset['associationId']));
+        }
+        
+        $dataset = $this->cleanDataset($dataset);
+        
         foreach ($dataset as $property => $value) {
             if ($property !== "id") {
                 $setter = 'set' . ucfirst($property);
                 // Reflect the method
-                $method = new \ReflectionMethod($this->contact, $setter);
+                $method = new \ReflectionMethod($this->adresse, $setter);
                 $parameters = $method->getParameters();
                 if ($parameters[0]->getClass() !== null) {
                     if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
@@ -44,6 +56,16 @@ class AdresseUpdDto implements TransformInterface {
 
         }
         return null;
+    }
+    
+    private function cleanDataset(array $dataset): array {
+        $cleanDataset = [];
+        foreach ($dataset as $key => $value) {
+            if ($key !== 'searchForm' && $key !== 'associationId') {
+                $cleanDataset[$key] = $value;
+            }
+        }
+        return $cleanDataset;
     }
 }
 

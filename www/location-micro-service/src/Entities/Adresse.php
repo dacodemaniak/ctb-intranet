@@ -21,6 +21,8 @@ class Adresse {
      *      "contact_by_association_id",
      *      "adresse_by_association_id",
      *      "contact_association_update",
+     *      "adresse_association_add",
+     *      "adresse_association_update"
      *      "all_poste",
      *  },
      *  methods={"GET", "POST"}
@@ -36,6 +38,7 @@ class Adresse {
      *      "association_find_byid",
      *      "adresse_by_association_id",
      *      "adresse_by_association_id",
+     *      "adresse_association_add",
      *      "adresse_association_update"
      *  },
      *  methods={"GET", "POST"}
@@ -50,6 +53,7 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
+     *      "adresse_association_add",
      *      "adresse_association_update",
      *      "adresse_by_association_id"
      *  },
@@ -65,6 +69,7 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
+     *      "adresse_association_add",
      *      "adresse_association_update",
      *      "adresse_by_association_id"
      *  },
@@ -80,7 +85,8 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
-     *      "adresse_association_update" ,
+     *      "adresse_association_add",
+     *      "adresse_association_update",
      *      "adresse_by_association_id"
      *  },
      *  methods={"GET", "POST"}
@@ -95,6 +101,7 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
+     *      "adresse_association_add",
      *      "adresse_association_update",
      *      "adresse_by_association_id"
      *  },
@@ -111,7 +118,8 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
-     *      "adresse_association_update"
+     *      "adresse_association_add",
+     *      "adresse_association_update",
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -125,6 +133,7 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "adresse_by_association_id",
+     *      "adresse_association_add",
      *      "adresse_association_update",
      *      "adresse_by_association_id"
      *  },
