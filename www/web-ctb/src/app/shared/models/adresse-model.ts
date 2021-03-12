@@ -77,6 +77,11 @@ export class AdresseModel implements Model<AdresseModel>{
     return this.id;
   }
 
+  public setId(id: number): AdresseModel {
+    this.id = id;
+    return this;
+  }
+
   public getIsSiege(): boolean {
     return this.isSiege;
   }

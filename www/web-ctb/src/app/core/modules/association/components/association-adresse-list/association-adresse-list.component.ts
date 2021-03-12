@@ -12,6 +12,7 @@ export class AssociationAdresseListComponent implements OnInit {
   public adresses: AdresseModel[];
   public adresseForm: FormGroup;
   public canAdd: boolean = false;
+  public associationId: number;
 
   constructor(
     private route: ActivatedRoute,
@@ -19,6 +20,7 @@ export class AssociationAdresseListComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.associationId = +this.route.snapshot.params.id;
     this.route.data
       .subscribe((data: {adresses: AdresseModel[]}) => {
         this.adresses = data.adresses;
@@ -98,7 +100,11 @@ export class AssociationAdresseListComponent implements OnInit {
 
   public updateAdresse(adresse: any): void {
     const index: number = this.adresses.findIndex((obj: any) => obj.id === adresse.id);
-    this.adresses[index] = adresse;
+    if (index !== -1) {
+      this.adresses[index] = adresse;
+    } else {
+      this.adresses.push(adresse);
+    }
   }
 
 }

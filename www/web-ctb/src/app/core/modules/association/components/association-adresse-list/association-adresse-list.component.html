@@ -17,7 +17,11 @@
   </div>
 
   <ng-container>
-    <app-adresse-update [adresseForm]="adresseForm" (updatedAdresse)="updateAdresse($event)"></app-adresse-update>
+    <app-adresse-update
+      [adresseForm]="adresseForm"
+      [associationId]="associationId"
+      (updatedAdresse)="updateAdresse($event)"
+    ></app-adresse-update>
   </ng-container>
 
 </div>

@@ -16,6 +16,7 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
     console.log(`Change form`);
     this.form = form;
   }
+  @Input() public associationId: number;
 
   @Output() public updatedAdresse: EventEmitter<AdresseModel> = new EventEmitter();
 
@@ -35,13 +36,15 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
   ngAfterContentChecked(): void {  }
 
   public receiveCity(cityValue: any): void {
-    this.adresseForm.controls.codePostal.setValue(cityValue.zipCode);
-    this.adresseForm.controls.ville.setValue(cityValue.name);
+    this.form.controls.codePostal.setValue(cityValue.zipCode);
+    this.form.controls.ville.setValue(cityValue.name);
   }
 
   public onSubmit(): void {
-    if (this.adresseForm.valid) {
-      this.adresseService.save(this.adresseForm.value)
+    if (this.form.valid) {
+      const values: any = this.form.getRawValue();
+      values.associationId = this.associationId;
+      this.adresseService.save(values)
         .subscribe((response) => {
           this.updatedAdresse.emit(new AdresseModel().deserialize(response));
           const toast: MatSnackBarRef<any> = this.snackBar.open(
