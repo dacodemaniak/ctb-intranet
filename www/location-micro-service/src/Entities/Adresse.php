@@ -22,7 +22,7 @@ class Adresse {
      *      "adresse_by_association_id",
      *      "contact_association_update",
      *      "adresse_association_add",
-     *      "adresse_association_update"
+     *      "adresse_association_update",
      *      "all_poste",
      *  },
      *  methods={"GET", "POST"}
