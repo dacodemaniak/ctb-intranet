@@ -1,5 +1,5 @@
   <!-- Insert here subform : mainContactForm -->
-  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
     <input type="hidden" formControlName="id">
 
@@ -42,7 +42,9 @@
         class="col xs12"
         mat-raised-button
         color="primary"
-        [disabled]="contactForm.invalid"
-      >Mettre à jour</button>
+        [disabled]="form.invalid"
+      >
+        {{ c.id.value !== '' ? 'Mettre à jour' : 'Ajouter'}}
+      </button>
     </div>
   </form>

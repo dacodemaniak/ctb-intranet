@@ -59,6 +59,13 @@ export class ContactModel implements Model<ContactModel> {
   })
   private telephoneMobile: string;
 
+  public constructor() {
+    this.nom = '';
+    this.prenom = '';
+    this.email = '';
+    this.telephoneFixe = '';
+    this.telephoneMobile = '';
+  }
 
   public getId(): number {
     return this.id;

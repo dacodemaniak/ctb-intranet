@@ -11,12 +11,17 @@
       <button
         mat-raised-button
         color="primary"
+        (click)="add()"
       >Ajouter</button>
     </ng-container>
   </div>
 
   <ng-container>
-    <app-upd-contact [contactForm]="contactForm" (updatedContact)="updateContact($event)"></app-upd-contact>
+    <app-upd-contact
+      [contactForm]="contactForm"
+      (updatedContact)="updateContact($event)"
+      [associationId]="associationId"
+    ></app-upd-contact>
   </ng-container>
 
 </div>
