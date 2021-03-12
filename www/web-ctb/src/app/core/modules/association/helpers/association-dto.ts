@@ -3,7 +3,8 @@ import { AssociationModel } from 'src/app/shared/models/association-model';
 import { KeywordModel } from './../../../../shared/models/keyword-model';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { ContactModel } from 'src/app/shared/models/contact-model';
-import { Cotisation } from 'src/app/shared/models/cotisation';
+import { Cotisation } from './../../../../shared/models/cotisation';
+import { AdresseModel } from './../../../../shared/models/adresse-model';
 
 export class AssociationDto {
 
@@ -13,8 +14,8 @@ export class AssociationDto {
   public constructor() {
     this.dto = {
       association: null,
-      mainContact: null,
-      associationContact: null,
+      contacts: null,
+      adresses: null,
       keywords: [],
       cotisations: [],
     };
@@ -41,21 +42,19 @@ export class AssociationDto {
     return this;
   }
 
-  public addMainContact(form: FormGroup): AssociationDto {
-    this.dto.mainContact = this.getContact(form);
-
-    return this;
-  }
-
-  public addAssociationContact(form: FormGroup): AssociationDto {
-    this.dto.associationContact = this.getContact(form);
-
-    return this;
-  }
 
   public addKeywords(keywords: KeywordModel[]): AssociationDto {
     this.dto.keywords = keywords;
 
+    return this;
+  }
+
+  public addContacts(contacts: ContactModel[]): AssociationDto {
+    this.dto.contacts = contacts;
+    return this;
+  }
+  public addAdresses(adresses: AdresseModel[]): AssociationDto {
+    this.dto.adresses = adresses;
     return this;
   }
 
@@ -77,27 +76,5 @@ export class AssociationDto {
     });
 
     return this;
-  }
-
-  private getContact(form): ContactModel {
-    // Form value destructuration
-    const {
-      nom, prenom, email, telephoneFixe, telephoneMobile, adresse1, adresse2, siteWeb
-    } = form.value;
-    const { zipCode, name } = form.get('searchForm').getRawValue();
-
-    const contact: ContactModel = new ContactModel()
-      .setNom(nom)
-      .setPrenom(prenom)
-      .setEmail(email)
-      .setTelephoneFixe(telephoneFixe)
-      .setTelephoneMobile(telephoneMobile)
-      .setAdresse1(adresse1)
-      .setAdresse2(adresse2)
-      .setSiteWeb(siteWeb)
-      .setCodePostal(zipCode)
-      .setVille(name);
-
-    return contact;
   }
 }

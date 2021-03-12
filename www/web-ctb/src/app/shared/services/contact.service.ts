@@ -30,10 +30,17 @@ export class ContactService {
     );
   }
 
-  public save(contact: ContactModel): Observable<any> {
-    return this.httpClient.post<ContactModel>(
-      `${environment.api}contact/association`,
-      contact
-    );
+  public save(contactData: any): Observable<any> {
+    if (contactData.id && contactData.id === '') {
+      return this.httpClient.post<ContactModel>(
+        `${environment.api}contact/association`,
+        contactData
+      );
+    } else {
+      return this.httpClient.put<ContactModel>(
+        `${environment.api}contact/association`,
+        contactData
+      );
+    }
   }
 }

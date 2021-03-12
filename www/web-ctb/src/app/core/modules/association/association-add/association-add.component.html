@@ -70,39 +70,49 @@
       </fieldset>
     </mat-tab>
 
-    <!-- Contacts -->
+    <!-- Adresses -->
     <mat-tab label="Adresses">
-      <div class="row">
-        <app-contact class="col m6 xs12" [contactForm]="mainContactForm" [(model)]="mainContact"></app-contact>
+      <app-adresse-list [adresses]="adresses" (removeAdresse)="removeAdresse()"></app-adresse-list>
 
-        <app-contact class="col m6 xs12" [contactForm]="associationContactForm"  [(model)]="associationContact" [hidden]="isAssociationContactHidden"></app-contact>
+      <div class="row">
+        <app-adresse class="col md6 xs12" [form]="adresseForm" (adresseData)="addAdresse($event)"></app-adresse>
+        <!-- Here goes addresses tiles -->
       </div>
 
       <div class="button-bar row">
         <button
-          class="col xs12 m6"
+          class="col xs12"
           mat-raised-button
           color="success"
-          [disabled]="!isContactComplete()"
+          [disabled]="getAdresseSize() != 1"
           type="button"
-          (click)="copyContactDatas()"
-        >Copier les données</button>
+          (click)="resetAdresseForm()"
+        >
+          Ajouter une adresse
+        </button>
+      </div>
+    </mat-tab>
+
+    <!-- Contacts -->
+    <mat-tab label="Contacts">
+      <app-contact-list [contacts]="contacts" (removeContact)="removeContact()"></app-contact-list>
+
+      <div class="row">
+        <app-contact class="col md6 xs12" [form]="contactForm" (contactData)="addContact($event)"></app-contact>
+        <!-- Here goes addresses tiles -->
+      </div>
+
+      <div class="button-bar row">
         <button
-          class="col xs12 m6"
+          class="col xs12"
           mat-raised-button
-          color="warning"
+          color="success"
+          [disabled]="getContactSize() !== 1"
           type="button"
-          (click)="showAssociationContactForm()"
-          *ngIf="isAssociationContactHidden"
-        >Créer un nouveau contact</button>
-        <button
-          class="col xs12 m6"
-          mat-raised-button
-          color="warning"
-          type="button"
-          (click)="hideAssociationContactForm()"
-          *ngIf="!isAssociationContactHidden"
-        >Abandonner</button>
+          (click)="resetContactForm()"
+        >
+          Ajouter un contact
+        </button>
       </div>
     </mat-tab>
 

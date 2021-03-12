@@ -22,6 +22,11 @@ export class CityComponent implements OnInit, OnDestroy {
   public cityCleared: boolean;
   public results: Observable<any>;
 
+  public city: any = {
+    zipCode: null,
+    name: null
+  };
+
   constructor(
     private associationService: AssociationService
   ) { }
@@ -44,13 +49,13 @@ export class CityComponent implements OnInit, OnDestroy {
     this.noResult = false;
 
     // Sets form content
+    this.city.name = city.name;
+    this.city.zipCode = city.zipCode;
+
     this.zipCode.setValue(city.zipCode);
     this.name.setValue(city.name);
 
-    this.cityValue.emit({
-      zipCode: this.zipCode.value,
-      name: this.name.value,
-    });
+    this.cityValue.emit(this.city);
 
     this.searchForm.controls.zipOrName.clearValidators();
 

@@ -12,25 +12,26 @@ export class AssociationContactListComponent implements OnInit {
 
   public contacts: ContactModel[];
   public contactForm: FormGroup;
+  public canAdd: boolean = false;
+  public associationId: number;
 
   constructor(
-    private router: Router,
     private route: ActivatedRoute,
     private formBuilder: FormBuilder
   ) { }
 
   ngOnInit(): void {
+    this.associationId = +this.route.snapshot.params.id;
+
     this.route.data
       .subscribe((data: {contacts: ContactModel[]}) => {
         this.contacts = data.contacts;
+        this.canAdd = this.contacts.length < 2;
       });
 
     this.contactForm = this.formBuilder.group({
       id: [
-        '',
-        [
-          Validators.required
-        ]
+        ''
       ],
       nom: [
         '',
@@ -50,22 +51,11 @@ export class AssociationContactListComponent implements OnInit {
       telephoneMobile: [
         ''
       ],
-      adresse1: [
-        ''
-      ],
-      adresse2: [
-        ''
-      ],
-      siteWeb: [
-        ''
-      ],
-      codePostal: [
-        ''
-      ],
-      ville: [
-        ''
-      ]
     });
+  }
+
+  public add(): void {
+    this.hydrateForm(new ContactModel());
   }
 
   public hydrateForm(contact: ContactModel): void {
@@ -74,10 +64,22 @@ export class AssociationContactListComponent implements OnInit {
         this.contactForm.controls[key].setValue(contact[key]);
       }
     });
+
+    if (contact.getId()) {
+      console.log(`Contact with id : ${JSON.stringify(contact.getId())}`);
+      this.contactForm.controls.id.setValidators(Validators.required);
+    } else {
+      console.log(`Contact without id : ${JSON.stringify(contact)}`);
+      this.contactForm.controls.id.clearValidators();
+    }
   }
 
   public updateContact(contact: any): void {
     const index: number = this.contacts.findIndex((obj: any) => obj.id === contact.id);
-    this.contacts[index] = contact;
+    if (index !== -1) {
+      this.contacts[index] = contact;
+    } else {
+      this.contacts.push(contact);
+    }
   }
 }

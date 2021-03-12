@@ -102,9 +102,9 @@ class AssociationRepository extends EntityRepository
         
         $association = $dto->getAssociation();
         
-        $mainContact = $dto->getMainContact();
+        $contacts = $dto->getContacts();
         
-        $associationContact = $dto->getAssociationContact();
+        $adresses = $dto->getAdresses();
         
         $keywords = $dto->getKeywords();
         
@@ -114,14 +114,22 @@ class AssociationRepository extends EntityRepository
         
         $domaine->addAssociation($association);
         
-        $mainContact->setAssociation($association);
-        $associationContact->setAssociation($association);
         
-        $this->_em->persist($mainContact);
-        $this->_em->persist($associationContact);
+        foreach ($contacts as $contact) {
+            if (!$contact->getId()) {
+                $this->_em->persist($contact);
+            }
+            $contact->setAssociation($association);
+            $association->addContact($contact);
+        }
         
-        $association->addContact($mainContact);
-        $association->addContact($associationContact);
+        foreach ($adresses as $adresse) {
+            if (!$adresse->getId()) {
+                $this->_em->persist($adresse);
+            }
+            $adresse->setAssociation($association);
+            $association->addAdresse($adresse);
+        }
         
         foreach ($keywords as $keyword) {
             if (!$keyword->getId()) {

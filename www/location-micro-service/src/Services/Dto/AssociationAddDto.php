@@ -13,6 +13,7 @@ use Ctb\Repositories\MotsClesRepository;
 use Ctb\Entities\AnneeCotisation;
 use Ctb\Entities\CotisationAssociation;
 use Ctb\Repositories\AnneeCotisationRepository;
+use Ctb\Entities\Adresse;
 
 final class AssociationAddDto implements TransformInterface {
     /**
@@ -34,16 +35,18 @@ final class AssociationAddDto implements TransformInterface {
     private $domaine;
     
     /**
-     * @var Contact
+     * 
+     * @var Contact[]
      */
-    private $mainContact;
+    private $contacts;
+
     
     /**
-     * 
-     * @var Contact
+     * @var Adresse[]
      */
-    private $associationContact;
+    private $adresses;
     
+
     /**
      * 
      * @var MotsCles[]
@@ -61,9 +64,7 @@ final class AssociationAddDto implements TransformInterface {
         
         $this->association = new Association();
         
-        $this->mainContact = new Contact();
-        $this->associationContact = new Contact();
-        
+    
         $this->keywords = [];
         
         $this->cotisations = [];
@@ -77,21 +78,6 @@ final class AssociationAddDto implements TransformInterface {
         return $this->association;
     }
     
-    /**
-     * 
-     * @return Contact
-     */
-    public function getMainContact(): Contact {
-        return $this->mainContact;
-    }
-    
-    /**
-     * 
-     * @return Contact
-     */
-    public function getAssociationContact(): Contact {
-        return $this->associationContact;
-    }
     
     /**
      * 
@@ -99,6 +85,14 @@ final class AssociationAddDto implements TransformInterface {
      */
     public function getDomaine(): Domaine {
         return $this->domaine;
+    }
+    
+    public function getContacts(): array {
+        return $this->contacts;
+    }
+    
+    public function getAdresses(): array {
+        return $this->adresses;
     }
     
     /**
@@ -141,21 +135,6 @@ final class AssociationAddDto implements TransformInterface {
                 }
             }
         }
-
-        
-        // Main contact
-        $contact = $dataset['mainContact'];
-        foreach ($contact as $property => $value) {
-            $setter = 'set' . $property;
-            $this->mainContact->$setter($value);
-        }
-        
-        // Main contact
-        $contact = $dataset['associationContact'];
-        foreach ($contact as $property => $value) {
-            $setter = 'set' . $property;
-            $this->associationContact->$setter($value);
-        }
         
         // Keywords
         $keywords = $dataset['keywords'];
@@ -167,6 +146,42 @@ final class AssociationAddDto implements TransformInterface {
                 $motCle = new MotsCles();
                 $motCle->setMotCle($keyword['motCle']);
                 $this->keywords[] = $motCle;
+            }
+        }
+        
+        // Contacts
+        $contacts = $dataset['contacts'];
+        if (count($contacts)) {
+            $contactRepository = $this->entityManager->getRepository(Contact::class);
+            foreach ($contacts as $contact) {
+                if (array_key_exists('id', $contact)) {
+                    $this->contacts[] = $contactRepository->find($contact['id']);
+                } else {
+                    $newContact = new Contact();
+                    foreach($contact as $property => $value) {
+                        $setter = 'set' . ucfirst($property);
+                        $newContact->$setter($value);
+                    }
+                    $this->contacts[] = $newContact;
+                }
+            }
+        }
+        
+        // Adresses
+        $adresses = $dataset['adresses'];
+        if (count($adresses)) {
+            $adresseRepository = $this->entityManager->getRepository(Adresse::class);
+            foreach ($adresses as $adresse) {
+                if (array_key_exists('id', $adresse)) {
+                    $this->adresses[] = $adresseRepository->find($adresse['id']);
+                } else {
+                    $newAdresse = new Adresse();
+                    foreach($adresse as $property => $value) {
+                        $setter = 'set' . ucfirst($property);
+                        $newAdresse->$setter($value);
+                    }
+                    $this->adresses[] = $newAdresse;
+                }
             }
         }
         
