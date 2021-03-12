@@ -1,0 +1,14 @@
+<ng-container *ngIf="contacts.length">
+  <div class="row" *ngFor="let contact of contacts; let index=index">
+    <div class="col xs4">{{ contact.getValue('nom') }} {{ contact.getValue('prenom') }}</div>
+    <div class="col xs4">{{ contact.getValue('email') }}</div>
+    <div class="col xs4">
+      <button mat-icon-button color="accent" (click)="remove(index)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+</ng-container>

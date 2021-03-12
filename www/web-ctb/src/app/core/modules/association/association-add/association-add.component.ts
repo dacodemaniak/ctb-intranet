@@ -1,3 +1,4 @@
+import { AdresseModel } from './../../../../shared/models/adresse-model';
 import { ContactModel } from './../../../../shared/models/contact-model';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AssociationService } from './../../../../shared/services/association.service';
@@ -34,10 +35,12 @@ export class AssociationAddComponent implements OnInit {
   public cotisationDone = false;
 
   public searchForm: FormGroup;
-  public mainContactForm: FormGroup;
-  public mainContact: ContactModel;
-  public associationContactForm: FormGroup;
-  public associationContact: ContactModel;
+
+  private adresses: any[] = [];
+  public adresseForm: FormGroup;
+
+  private contacts: ContactModel[] = [];
+  public contactForm: FormGroup;
 
   public keywords: KeywordModel[] = [];
 
@@ -86,25 +89,6 @@ export class AssociationAddComponent implements OnInit {
     }
   }
 
-  public copyContactDatas(): void {
-    this.showAssociationContactForm();
-
-    Object.keys(this.mainContactForm.controls).forEach((key: string) => {
-        this.associationContactForm.controls[key].setValue(this.mainContactForm.controls[key].value);
-    });
-  }
-
-  public showAssociationContactForm(): void {
-    this.isAssociationContactHidden = false;
-  }
-
-  public hideAssociationContactForm(): void {
-    Object.keys(this.associationContactForm.controls).forEach((key: string) => {
-      this.associationContactForm.controls[key].setValue('');
-    });
-    this.isAssociationContactHidden = true;
-  }
-
   public get domaines(): Domain[] {
     return this.domaineService.getDomains();
   }
@@ -119,17 +103,13 @@ export class AssociationAddComponent implements OnInit {
         (data: {association: AssociationModel}) => {
 
           this.associationForm = this.formBuilder.group({});
-          this.mainContactForm = this.formBuilder.group({});
-          this.associationContactForm = this.formBuilder.group({});
+          this.contactForm = this.formBuilder.group({});
+          this.adresseForm = this.formBuilder.group({});
 
           this.model = data.association;
 
-          this.mainContact = this.model.getMainContact();
-          this.associationContact = this.model.getAssociationContact();
-
-          if (this.model.getMainContact().getId() && this.model.getAssociationContact().getId()) {
-            this.isAssociationContactHidden = false;
-          }
+          const contact: ContactModel = new ContactModel();
+          const adresse: AdresseModel = new AdresseModel();
 
           this.keywords = this.model.getMotsCles();
 
@@ -139,6 +119,16 @@ export class AssociationAddComponent implements OnInit {
               // Sets the default value from the model
               control.setValue(this.model[name]);
               this.associationForm.addControl(name, control);
+            } else if (name.startsWith('ContactModel')) {
+              name = name.split('-')[1];
+              // Sets the default value from the model
+              control.setValue(contact[name]);
+              this.contactForm.addControl(name, control);
+            } else if (name.startsWith('AdresseModel')) {
+              name = name.split('-')[1];
+              // Sets the default value from the model
+              control.setValue(adresse[name]);
+              this.adresseForm.addControl(name, control);
             }
           });
 
@@ -148,6 +138,50 @@ export class AssociationAddComponent implements OnInit {
           });
         });
   }
+
+  public addAdresse(adresse: AdresseModel): void {
+    this.adresses.push(adresse);
+    if (adresse.getIsSiege()) {
+      // Update control isSiege (disabled and false)
+      this.adresseForm.controls.isSiege.disable();
+      this.adresseForm.controls.isSiege.setValue(false);
+    }
+  }
+
+  public getAdresseSize(): number {
+    return this.adresses.length;
+  }
+
+  public resetAdresseForm(): void {
+    this.adresseForm.reset();
+  }
+
+  public removeAdresse(index: number): void {
+    const adresse: AdresseModel = this.adresses.splice(
+      index,
+      1
+    )[0];
+
+    if (adresse.getIsSiege()) {
+      // Update control isSiege (disabled and false)
+      this.adresseForm.controls.isSiege.enable();
+      this.adresseForm.controls.isSiege.setValue(true);
+    }
+  }
+
+  public getContactSize(): number {
+    return this.contacts.length;
+  }
+
+  public addContact(contact: ContactModel): void {
+    this.contacts.push(contact);
+    this.contactForm.reset();
+  }
+
+  public removeContact(index: number): void {
+    this.contacts.splice(index, 1);
+  }
+
 
   public manageCotisationFields(): void {
     if (this.associationForm.controls.cotisationCTB.value) {
@@ -181,19 +215,10 @@ export class AssociationAddComponent implements OnInit {
   public isContactComplete(): boolean {
     let isComplete = true;
 
-    Object.keys(this.mainContactForm.controls).forEach((key: string) => {
-      if (key !== 'searchForm') {
-        if (this.mainContactForm.controls[key].invalid) {
-          isComplete = false;
-        }
-      } else {
-        const searchForm: FormGroup = this.mainContactForm.get('searchForm') as FormGroup;
-        const values: any = searchForm.getRawValue();
-        if (values.zipCode === '' || values.name === '') {
-          isComplete = false;
-        }
-      }
-    });
+    if (this.adresses.length === 0) {
+      isComplete = false;
+    }
+
     return isComplete;
   }
 
@@ -201,12 +226,13 @@ export class AssociationAddComponent implements OnInit {
     const dto: AssociationDto = new AssociationDto();
     dto
       .addAssociation(this.associationForm)
-      .addMainContact(this.mainContactForm)
-      .addAssociationContact(this.associationContactForm)
       .addKeywords(this.keywords)
-      .addCotisations(this.associationForm);
+      .addCotisations(this.associationForm)
+      .addContacts(this.contacts)
+      .addAdresses(this.adresses);
 
     this.associationService.save(dto.association)
+
       .subscribe((response: any) => {
         const toast: MatSnackBarRef<any> = this.snackBar.open(
           `L'Association ${response.nom} a bien été enregistrée`,

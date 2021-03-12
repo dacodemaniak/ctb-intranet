@@ -17,28 +17,38 @@ import {
   styleUrls: ['./contact-update.component.scss']
 })
 export class ContactUpdateComponent implements OnInit {
-  @Input() public contactForm: FormGroup;
+  public form: FormGroup;
+
+  @Input() public set contactForm(form: FormGroup) {
+    this.form = form;
+  }
+
   @Output() public updatedContact: EventEmitter<ContactModel> = new EventEmitter();
+  @Input() public associationId: number;
 
   constructor(
-    private formBuilder: FormBuilder,
     private contactService: ContactService,
-    private snackBar: MatSnackBar) { }
+    private snackBar: MatSnackBar
+  ) { }
 
   // Abstract controls getters
   public get nom(): AbstractControl {
-    return this.contactForm.controls.nom;
+    return this.form.controls.nom;
   }
 
-  public get searchForm(): AbstractControl {
-    return this.contactForm.controls.searchForm;
+  public get c(): any {
+    return this.form.controls;
   }
 
   ngOnInit(): void {}
 
   public onSubmit(): void {
-    if (this.contactForm.valid) {
-      this.contactService.save(this.contactForm.value)
+    if (this.form.valid) {
+      const values: any = this.form.getRawValue();
+      if (this.c.id.value === '') {
+        values.associationId = this.associationId;
+      }
+      this.contactService.save(values)
         .subscribe((response) => {
           this.updatedContact.emit(new ContactModel().deserialize(response));
           const toast: MatSnackBarRef<any> = this.snackBar.open(
