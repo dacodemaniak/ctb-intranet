@@ -1,15 +1,81 @@
-import { Component, OnInit } from '@angular/core';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatTableDataSource } from '@angular/material/table';
+import { BenevoleModel } from './../../../../shared/models/benevole-model';
+import { BenevoleService } from './../services/benevole.service';
+import { BenevoleDataSource } from './../helpers/benevole-datasource';
 
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { DataSource } from '@angular/cdk/collections';
+import { MatSort } from '@angular/material/sort';
+
+import * as moment from 'moment';
+
+interface BenevoleInterface {
+  id: number;
+  dateAccueil: moment.Moment;
+  nom: string;
+  prenom: string;
+  telephone: string;
+  email: string;
+}
 @Component({
   selector: 'app-benevole-list',
   templateUrl: './benevole-list.component.html',
   styleUrls: ['./benevole-list.component.scss']
 })
-export class BenevoleListComponent implements OnInit {
+export class BenevoleListComponent implements OnInit, AfterViewInit {
+  @ViewChild(MatSort) sort: MatSort;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
 
-  constructor() { }
+  public dataSource: MatTableDataSource<BenevoleInterface> = new MatTableDataSource();
+  public displayedColumns: string[] = [
+    'dateAccueil',
+    'nom',
+    'prenom',
+    'email',
+    'telephone'
+  ];
+
+  constructor(
+    private benevoleService: BenevoleService
+  ) { }
 
   ngOnInit(): void {
+    this.benevoleService.all()
+      .subscribe((results: BenevoleModel[]) => {
+        this.dataSource.data = results.map((benevole: BenevoleModel) => {
+          const tableData: BenevoleInterface = {
+            id: benevole.getId(),
+            dateAccueil: benevole.getDateAccueil(),
+            nom: benevole.getNom(),
+            prenom: benevole.getPrenom(),
+            email: benevole.getEmail(),
+            telephone: this.getPhones(benevole)
+          };
+          return tableData;
+        });
+      });
   }
+
+  ngAfterViewInit(): void {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+
+  private getPhones(benevole: BenevoleModel): string {
+    if (benevole.getTelephoneMobile() !== '') {
+      if (benevole.getTelephoneFixe() !== '') {
+        return benevole.getTelephoneMobile() + ' - ' + benevole.getTelephoneFixe();
+      } else {
+        return benevole.getTelephoneMobile();
+      }
+    } else {
+      if (benevole.getTelephoneFixe() !== '') {
+        return benevole.getTelephoneFixe();
+      }
+    }
+    return '';
+  }
+
 
 }

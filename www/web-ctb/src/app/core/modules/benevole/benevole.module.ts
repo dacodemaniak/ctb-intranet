@@ -11,6 +11,8 @@ import { MaterialModule } from './../../../shared/ui/material/material.module';
 import { GaugeModule } from 'angular-gauge';
 import { PosteGaugeComponent } from './components/poste-gauge/poste-gauge.component';
 import { BenevoleListComponent } from './benevole-list/benevole-list.component';
+
+import { MomentModule } from 'ngx-moment';
 @NgModule({
   declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent],
   imports: [
@@ -21,6 +23,7 @@ import { BenevoleListComponent } from './benevole-list/benevole-list.component';
     ReactiveFormsModule,
     HttpClientModule,
     GaugeModule.forRoot(),
+    MomentModule,
   ]
 })
 export class BenevoleModule { }
