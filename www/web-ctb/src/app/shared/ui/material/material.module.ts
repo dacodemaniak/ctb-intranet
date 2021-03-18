@@ -13,6 +13,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
@@ -41,7 +42,9 @@ import { MomentUtcDateAdapter } from './services/moment-utc-date-adapter';
     MatTabsModule,
     MatProgressSpinnerModule,
     MatTableModule,
+    MatSortModule,
     MatPaginatorModule,
+    MatSortModule,
     MatExpansionModule,
     MatInputModule,
     MatSlideToggleModule,

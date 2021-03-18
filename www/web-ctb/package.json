@@ -1,6 +1,6 @@
 {
   "name": "web-ctb",
-  "version": "1.1.0",
+  "version": "1.0.231",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -26,6 +26,7 @@
     "@ng-stack/contenteditable": "^1.1.0",
     "angular-gauge": "^4.0.0",
     "moment": "^2.29.1",
+    "ngx-moment": "^5.0.0",
     "rxjs": "~6.5.5",
     "tslib": "^2.0.0",
     "zone.js": "~0.10.3"

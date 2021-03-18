@@ -72,13 +72,17 @@ final class BenevoleAddDto implements TransformInterface {
         }
         
         // Sets the specific associations for affectations
-        $affectations = $dataset['affectations'];
         $orientations = [];
-        if (count($affectations)) {
-            foreach ($affectations as $affectation) {
-                $orientations[] = $this->entityManager->getRepository(Poste::class)->find($affectation['id']);
+        if (array_key_exists('affectations', $dataset)) {
+            $affectations = $dataset['affectations'];
+            
+            if (count($affectations)) {
+                foreach ($affectations as $affectation) {
+                    $orientations[] = $this->entityManager->getRepository(Poste::class)->find($affectation['id']);
+                }
             }
         }
+
         
         // Finally sets the dto
         $this->dto['benevole'] = $benevole;

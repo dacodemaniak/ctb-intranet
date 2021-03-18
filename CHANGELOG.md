@@ -1,3 +1,22 @@
+### Version 1.0.231
+- Merge tag 'v-1.1.0' into devel
+- Refactor city and zipcode for Benevole
+- Fix affectations if not passed
+- Add service to benevole api
+- Connect to service on update
+- Add benevole listing
+- Add Benevole list api endpoint
+- Added ngx-moment Module
+- Import ngx-moment
+- Add matsort module
+- Add sort and paginator to benevole list
+- Paginator localization
+- Add loader animation
+- Add benevole toolbar
+- Update side menu (benevole)
+- Route to list after insertion
+- Update version number to 1.0.231
+
 ### Version 1.1.0
 - Merge tag 'v-1.0.3' into devel
 - Exclude dist from frontend

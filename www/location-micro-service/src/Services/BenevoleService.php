@@ -4,6 +4,7 @@ namespace Ctb\Services;
 use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Services\Dto\BenevoleAddDto;
 use Ctb\Entities\Benevole;
+use Ctb\Services\Dto\BenevoleDto;
 
 final class BenevoleService {
     /**
@@ -24,8 +25,20 @@ final class BenevoleService {
      */
     private $dto;
     
-    public function __construct() {
+    public function __construct(BenevoleDto $dto) {
+        $this->entityManager = EntityManager::getEntityManager()->getManager();
         $this->repository = EntityManager::getEntityManager()->getRepository(Benevole::class);
+    }
+    
+    public function all(): array {
+        $results = $this->repository->all();
+        
+        // Deserialize results according Api settings
+        if (count($results)) {
+            return $this->dto->transform($results);
+        }
+        
+        return $results;
     }
     
     public function save(BenevoleAddDto $dto) {
