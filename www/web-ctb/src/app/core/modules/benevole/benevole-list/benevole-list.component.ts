@@ -36,6 +36,8 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
     'telephone'
   ];
 
+  public loading: boolean = true;
+
   constructor(
     private benevoleService: BenevoleService
   ) { }
@@ -54,6 +56,7 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
           };
           return tableData;
         });
+        this.loading = false;
       });
   }
 
