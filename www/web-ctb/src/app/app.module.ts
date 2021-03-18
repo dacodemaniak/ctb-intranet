@@ -18,6 +18,8 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RequiredFieldDirective } from './shared/directives/required-field.directive';
 
+import { MomentModule } from 'ngx-moment';
+
 export function initializeApp(appInitService: AppInitService): any {
   return (): Promise<void> => {
     return appInitService.init();
@@ -40,7 +42,8 @@ export function initializeApp(appInitService: AppInitService): any {
     ParamModule,
     UserModule,
     HttpClientModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MomentModule.forRoot(),
   ],
   providers: [
     {

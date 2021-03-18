@@ -145,8 +145,16 @@ export class BenevoleModel implements Model<BenevoleModel> {
   })
   private categorieProfessionnelle: CategorieProfessionnelleModel;
 
+  @Field({
+    placeholder: 'BenevoleModel',
+    isDisabled: true
+  })
   private codePostal: string;
 
+  @Field({
+    placeholder: 'BenevoleModel',
+    isDisabled: true
+  })
   private ville: string;
 
   @Field({

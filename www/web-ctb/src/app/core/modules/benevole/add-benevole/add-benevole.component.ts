@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { BenevoleDto } from './../helpers/benevole-dto';
 import { PrescripteurModel } from './../../../../shared/models/prescripteur-model';
 import { ModeBenevolatService } from './../../../../shared/services/mode-benevolat.service';
@@ -16,7 +17,9 @@ import { fields } from './../../../../shared/decorators/model-decorators';
 import { TypePosteService } from './../../../../shared/services/type-poste.service';
 import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
 import { PrescripteurService } from './../services/prescripteur.service';
+import { BenevoleService } from './../services/benevole.service';
 import { PosteModel } from './../../../../shared/models/poste-model';
+import { take } from 'rxjs/operators';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -53,6 +56,8 @@ export class AddBenevoleComponent implements OnInit {
     private typePosteService: TypePosteService,
     private modeBenevolatService: ModeBenevolatService,
     private prescripteurService: PrescripteurService,
+    private benevoleService: BenevoleService,
+    private router: Router
   ) { }
 
 
@@ -166,7 +171,8 @@ export class AddBenevoleComponent implements OnInit {
   }
 
   public receiveCity(cityValue: any): void {
-    this.cityValue = cityValue;
+    this.identityForm.controls.codePostal.setValue(cityValue.zipCode);
+    this.identityForm.controls.ville.setValue(cityValue.name);
   }
 
   public receivePostes(selectedPostes: PosteModel[]): void {
@@ -195,10 +201,18 @@ export class AddBenevoleComponent implements OnInit {
       .addSituation(this.situationForm)
       .addModes(this.typePosteForm)
       .addTypesPoste(this.typePosteForm)
-      .setCity(this.cityValue)
+      .setCity(this.identityForm)
       .setAffectations(this.selectedPostes);
 
     console.log(`About to send : ${JSON.stringify(dto.benevole)}`);
+
+    this.benevoleService.add(dto.benevole)
+      .pipe(
+        take(1)
+      )
+      .subscribe(() => {
+        this.router.navigate(['/', 'benevole', 'list']);
+      })
   }
 
   private compareByCode(m1: any, m2: any): boolean {

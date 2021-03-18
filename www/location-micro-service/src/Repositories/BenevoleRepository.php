@@ -37,6 +37,10 @@ class BenevoleRepository extends EntityRepository {
         
     }
     
+    public function all(): array {
+        return $this->findAll();    
+    }
+    
     public function add(BenevoleAddDto $dto) {
         $entities = $dto->dto();
         // Save the Benevole entity...

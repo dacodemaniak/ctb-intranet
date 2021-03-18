@@ -10,9 +10,22 @@
           <mat-icon>list</mat-icon>
           <span [routerLink]="['association']">Liste des Associations</span>
         </mat-list-item>
+
+        <mat-list-item role="listitem">
+          <mat-icon>account_balance</mat-icon>
+          <span [routerLink]="['association', 'add']">Créer une fiche Association</span>
+        </mat-list-item>
+
+        <mat-divider></mat-divider>
+
+        <mat-list-item role="listitem">
+          <mat-icon>list</mat-icon>
+          <span [routerLink]="['benevole']">Liste des Bénévoles</span>
+        </mat-list-item>
+
         <mat-list-item role="listitem">
           <mat-icon>supervisor_account</mat-icon>
-          <span [routerLink]="['benevole']">Créer une fiche bénévole</span>
+          <span [routerLink]="['benevole', 'add']">Créer une fiche bénévole</span>
         </mat-list-item>
 
         <mat-divider></mat-divider>
