@@ -58,6 +58,18 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    // Internationalization
+    this.paginator._intl.itemsPerPageLabel = 'Elements par page';
+    this.paginator._intl.getRangeLabel = (page: number, pageSize: number, length: number) => {
+      if (length === 0 && pageSize ===0) {
+        return `0 de ${length}`;
+      }
+      length = Math.max(length, 0);
+      const startIndex = page * pageSize;
+      const endIndex = startIndex < length ? Math.min(startIndex + pageSize, length) : startIndex + pageSize;
+      return `${startIndex + 1} - ${endIndex} sur ${length}`;
+    };
+
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
