@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { BenevoleDto } from './../helpers/benevole-dto';
 import { PrescripteurModel } from './../../../../shared/models/prescripteur-model';
 import { ModeBenevolatService } from './../../../../shared/services/mode-benevolat.service';
@@ -55,7 +56,8 @@ export class AddBenevoleComponent implements OnInit {
     private typePosteService: TypePosteService,
     private modeBenevolatService: ModeBenevolatService,
     private prescripteurService: PrescripteurService,
-    private benevoleService: BenevoleService
+    private benevoleService: BenevoleService,
+    private router: Router
   ) { }
 
 
@@ -209,7 +211,7 @@ export class AddBenevoleComponent implements OnInit {
         take(1)
       )
       .subscribe(() => {
-
+        this.router.navigate(['/', 'benevole', 'list']);
       })
   }
 
