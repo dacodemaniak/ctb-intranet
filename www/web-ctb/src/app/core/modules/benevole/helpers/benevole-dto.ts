@@ -72,9 +72,10 @@ export class BenevoleDto {
     return this;
   }
 
-  public setCity(cityData: any): BenevoleDto {
-    this.dto.benevole.setVille(cityData.name);
-    this.dto.benevole.setCodePostal(cityData.zipCode);
+  public setCity(form: FormGroup): BenevoleDto {
+    const values: any = form.getRawValue();
+    this.dto.benevole.setVille(values.ville);
+    this.dto.benevole.setCodePostal(values.codePostal);
     return this;
   }
 }

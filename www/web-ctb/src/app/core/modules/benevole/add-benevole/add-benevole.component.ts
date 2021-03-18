@@ -166,7 +166,8 @@ export class AddBenevoleComponent implements OnInit {
   }
 
   public receiveCity(cityValue: any): void {
-    this.cityValue = cityValue;
+    this.identityForm.controls.codePostal.setValue(cityValue.zipCode);
+    this.identityForm.controls.ville.setValue(cityValue.name);
   }
 
   public receivePostes(selectedPostes: PosteModel[]): void {
@@ -195,7 +196,7 @@ export class AddBenevoleComponent implements OnInit {
       .addSituation(this.situationForm)
       .addModes(this.typePosteForm)
       .addTypesPoste(this.typePosteForm)
-      .setCity(this.cityValue)
+      .setCity(this.identityForm)
       .setAffectations(this.selectedPostes);
 
     console.log(`About to send : ${JSON.stringify(dto.benevole)}`);
