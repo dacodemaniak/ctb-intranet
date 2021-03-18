@@ -13,8 +13,9 @@ import { PosteGaugeComponent } from './components/poste-gauge/poste-gauge.compon
 import { BenevoleListComponent } from './benevole-list/benevole-list.component';
 
 import { MomentModule } from 'ngx-moment';
+import { BenevolePanelComponent } from './components/benevole-panel/benevole-panel.component';
 @NgModule({
-  declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent],
+  declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent, BenevolePanelComponent],
   imports: [
     CommonModule,
     MaterialModule,

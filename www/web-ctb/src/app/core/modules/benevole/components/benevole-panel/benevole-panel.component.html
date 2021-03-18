@@ -1,0 +1,16 @@
+<mat-toolbar>
+  <span>Actions</span>
+
+  <span class="ctb-spacer"></span>
+
+  <ng-container *ngIf="user | async as admin">
+
+    <button *ngIf="admin.getIsAdmin() || admin.getAssociation() === null"
+      mat-icon-button
+      class="add-icon ctb-icon" (click)="goToAdd()">
+      <mat-icon >add_circle</mat-icon>
+    </button>
+
+  </ng-container>
+
+</mat-toolbar>
