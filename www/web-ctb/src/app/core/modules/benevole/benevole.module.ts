@@ -10,8 +10,9 @@ import { MaterialModule } from './../../../shared/ui/material/material.module';
 
 import { GaugeModule } from 'angular-gauge';
 import { PosteGaugeComponent } from './components/poste-gauge/poste-gauge.component';
+import { BenevoleListComponent } from './benevole-list/benevole-list.component';
 @NgModule({
-  declarations: [AddBenevoleComponent, PosteGaugeComponent],
+  declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent],
   imports: [
     CommonModule,
     MaterialModule,

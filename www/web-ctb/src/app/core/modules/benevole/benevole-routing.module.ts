@@ -1,3 +1,4 @@
+import { BenevoleListComponent } from './benevole-list/benevole-list.component';
 import { AddBenevoleComponent } from './add-benevole/add-benevole.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
@@ -9,6 +10,11 @@ const routes: Routes = [
     path: '',
     redirectTo: 'add',
     pathMatch: 'full'
+  },
+  {
+    path: 'list',
+    component: BenevoleListComponent,
+    canActivate: [ HasAccessGuard ]
   },
   {
     path: 'add',
