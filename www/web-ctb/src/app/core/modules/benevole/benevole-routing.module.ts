@@ -8,7 +8,7 @@ import { HasAccessGuard } from '../user/guards/has-access.guard';
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'add',
+    redirectTo: 'list',
     pathMatch: 'full'
   },
   {
