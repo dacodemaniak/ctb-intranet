@@ -22,7 +22,14 @@ class Benevole {
      * @ORM\Column(type="integer")
      *
      * @Api(
-     *  routes={"association_short_list", "association_list", "association_find_byid", "association_add", "association_update"},
+     *  routes={
+     *      "all_benevole",
+     *      "association_short_list", 
+     *      "association_list",
+     *      "association_find_byid",
+     *      "association_add",
+     *      "association_update"
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -32,7 +39,12 @@ class Benevole {
      * @ORM\Column(type="string", length=75)
      *
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "all_benevole",
+     *      "association_find_byid", 
+     *      "contact_by_association_id",
+     *      "contact_association_update"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -42,7 +54,12 @@ class Benevole {
      * @ORM\Column(type="string", length=75, nullable=true)
      *
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "all_benevole",
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -67,7 +84,12 @@ class Benevole {
      * @ORM\Column(type="string", length=20, nullable=true)
      *
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+      *  routes={
+     *      "all_benevole",
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -77,7 +99,12 @@ class Benevole {
      * @ORM\Column(type="string", length=20, nullable=true)
      *
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "all_benevole",
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -87,7 +114,12 @@ class Benevole {
      * @ORM\Column(type="string", length=150, nullable=true)
      *
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "all_benevole",
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -149,7 +181,12 @@ class Benevole {
      * @ORM\Column(name="date_accueil", type="date")
      *
      * @Api(
-     *  routes={"association_short_list", "association_list", "association_add", "association_update"},
+     *  routes={
+     *      "all_benevole",
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update"
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
