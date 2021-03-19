@@ -1,36 +1,36 @@
 <div class="associations">
-  <div class="spinner-container" *ngIf="dataSource.loading$ | async">
+  <div class="spinner-container" *ngIf="loading">
     <mat-spinner></mat-spinner>
   </div>
 
   <app-association-panel [associations]="dataSource"></app-association-panel>
 
-  <mat-table class="associations-table mat-elevation-z8" [dataSource]="dataSource">
+  <mat-table class="associations-table mat-elevation-z8" [dataSource]="dataSource" matSort>
     <ng-container matColumnDef="nom">
-      <mat-header-cell *matHeaderCellDef>Nom</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Nom</mat-header-cell>
       <mat-cell *matCellDef="let association">
-        {{ association.getNom()}}
+        {{ association.nom }}
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="sigle">
-      <mat-header-cell *matHeaderCellDef>Sigle</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Sigle</mat-header-cell>
       <mat-cell *matCellDef="let association">
-        {{ association.getSigle()}}
+        {{ association.sigle }}
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="domaine">
-      <mat-header-cell *matHeaderCellDef>Domaine</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Domaine</mat-header-cell>
       <mat-cell *matCellDef="let association">
-        {{ association.getDomaine().getLibelle() }}
+        {{ association.domaine }}
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="dateCreation">
-      <mat-header-cell *matHeaderCellDef>Date de création</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Date de création</mat-header-cell>
       <mat-cell *matCellDef="let association">
-        {{ association.getDateCreation() | date: 'dd-MM-yyyy'}}
+        {{ association.dateCreation | date: 'dd-MM-yyyy'}}
       </mat-cell>
     </ng-container>
 
@@ -42,7 +42,7 @@
         </button>
         <mat-menu #menu="matMenu">
           <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
-            <button mat-menu-item (click)="navigateTo(menuOption.key, association.getId())">
+            <button mat-menu-item (click)="navigateTo(menuOption.key, association.id)">
               <span>{{ menuOption.value.label }}</span>
             </button>
           </ng-container>
