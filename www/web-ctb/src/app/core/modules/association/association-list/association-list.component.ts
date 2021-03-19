@@ -10,17 +10,29 @@ import { Observable } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { tap } from 'rxjs/operators';
 import { UserService } from '../../user/services/user.service';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
+interface AssociationInterface {
+  id: number;
+  nom: string;
+  sigle: string;
+  domaine: string;
+  dateCreation: Date;
+}
 @Component({
   selector: 'app-association-list',
   templateUrl: './association-list.component.html',
   styleUrls: ['./association-list.component.scss']
 })
+
+
 export class AssociationListComponent implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
 
-  public dataSource: AssocationDataSource;
+  public dataSource: MatTableDataSource<AssociationInterface> = new MatTableDataSource();
   public displayedColumns: string[] = [
     'nom',
     'sigle',
@@ -33,6 +45,8 @@ export class AssociationListComponent implements OnInit {
   private contextualMenu: Map<string, any> = new Map();
   private user: UserModel;
 
+  public loading: boolean = true;
+
   constructor(
     private titleService: Title,
     private associationService: AssociationService,
@@ -43,8 +57,20 @@ export class AssociationListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.dataSource = new AssocationDataSource(this.associationService);
-    this.dataSource.loadAssociations();
+    this.associationService.all()
+      .subscribe((associations: AssociationModel[]) => {
+        this.dataSource.data = associations.map((associationData: AssociationModel) => {
+          const association: AssociationInterface = {
+            id: associationData.getId(),
+            nom: associationData.getNom(),
+            sigle: associationData.getSigle(),
+            domaine: associationData.getDomaine().getLibelle(),
+            dateCreation: associationData.getDateCreation()
+          };
+          return association;
+        });
+        this.loading = false;
+      });
 
     this.userService.getUser().then((user: UserModel) => {
       this.user = user;
@@ -64,10 +90,19 @@ export class AssociationListComponent implements OnInit {
   }
 
   public ngAfterViewInit(): void {
-    this.paginator.page
-      .pipe(
-        tap(() => this.dataSource.loadAssociations('asc', this.paginator.pageIndex, this.paginator.pageSize))
-      ).subscribe();
+    this.paginator._intl.itemsPerPageLabel = 'Associations par page';
+    this.paginator._intl.getRangeLabel = (page: number, pageSize: number, length: number) => {
+      if (length === 0 && pageSize ===0) {
+        return `0 de ${length}`;
+      }
+      length = Math.max(length, 0);
+      const startIndex = page * pageSize;
+      const endIndex = startIndex < length ? Math.min(startIndex + pageSize, length) : startIndex + pageSize;
+      return `${startIndex + 1} - ${endIndex} sur ${length}`;
+    };
+
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
   }
 
   public canDisplay(): boolean {
