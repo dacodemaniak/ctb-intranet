@@ -47,6 +47,7 @@ trait ParametrableEntityTrait {
      *      "all_mode_benevolat",
      *      "all_domaine",
      *      "association_list",
+     *      "association_short_list",
      *      "poste_association_list",
      *      "association_add",
      *      "all_categorie_professionnelle",
