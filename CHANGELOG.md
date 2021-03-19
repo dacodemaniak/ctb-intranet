@@ -1,3 +1,9 @@
+### Version 1.1.1
+- Merge tag 'v-1.0.231' into devel
+- Update to 1.1.1 version
+- Update param api annotation for Domaine
+- Update association list to full frontend
+
 ### Version 1.0.231
 - Merge tag 'v-1.1.0' into devel
 - Refactor city and zipcode for Benevole
