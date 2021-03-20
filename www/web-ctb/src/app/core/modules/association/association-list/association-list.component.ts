@@ -1,3 +1,5 @@
+import { StrategyFactory } from './../helpers/strategies/strategy-factory';
+import { FilterStrategyInterface } from './../helpers/strategies/filter-strategy.interface';
 import { UserModel } from './../../../../shared/models/user-model';
 import { Router } from '@angular/router';
 import { AssocationDataSource } from './../helpers/assocation-data-source';
@@ -55,7 +57,7 @@ export class AssociationListComponent implements OnInit {
     private router: Router,
     private userService: UserService
     ) {
-    this.titleService.setTitle(`${environment.appTitle} - Liste des Associations`);
+    this.titleService.setTitle(`Liste des Associations - ${environment.appTitle}`);
   }
 
   ngOnInit(): void {
@@ -77,6 +79,32 @@ export class AssociationListComponent implements OnInit {
         this.loading = false;
       });
 
+    // Subscribe to filters
+    this.associationService.filters
+      .subscribe((filters: Map<string, any[]>) => {
+        console.log(`Filters was updated`);
+        if (filters.size) {
+          let filteredAssociations: AssociationModel[] = [...this.associations];
+          filters.forEach((datas: any[], filterType: string) => {
+            const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
+            filteredAssociations = filterStrategy.filter(filteredAssociations, datas);
+          });
+          this.loading = true;
+          this.dataSource.data = filteredAssociations.map((associationData: AssociationModel) => {
+            const association: AssociationInterface = {
+              id: associationData.getId(),
+              nom: associationData.getNom(),
+              sigle: associationData.getSigle(),
+              domaine: associationData.getDomaine().getLibelle(),
+              dateCreation: associationData.getDateCreation()
+            };
+            return association;
+          });
+          this.loading = false;
+        }
+      });
+
+    // Get connected user
     this.userService.getUser().then((user: UserModel) => {
       this.user = user;
 
