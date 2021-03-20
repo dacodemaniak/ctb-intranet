@@ -1,7 +1,7 @@
 import { AssociationModel } from './../models/association-model';
 import { environment } from './../../../environments/environment';
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { take, map } from 'rxjs/operators';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { AssociationDto } from './../../core/modules/association/helpers/association-dto';
@@ -15,10 +15,16 @@ export class AssociationService {
    */
   private association: AssociationModel = null;
 
+  private _filters: BehaviorSubject<Map<string, any[]>> = new BehaviorSubject(new Map());
+
   constructor(private httpClient: HttpClient) { }
 
   public getId(): number {
     return this.association.getId();
+  }
+
+  public get filters(): BehaviorSubject<Map<string, any[]>> {
+    return this._filters;
   }
 
   public all(): Observable<AssociationModel[]> {
@@ -128,5 +134,22 @@ export class AssociationService {
     return this.httpClient.get<any[]>(
       `${environment.api}cities`
     );
+  }
+
+  public addFilter(filterType: string, filterDatas: any[]): void {
+    const filters: Map<string, any> = this._filters.getValue();
+
+    filters.set(filterType, filterDatas);
+
+    this._filters.next(filters);
+  }
+
+  public removeFilter(filterType: string): void {
+    const filters: Map<string, any> = this._filters.getValue();
+
+    if (filters.has(filterType)) {
+      filters.delete(filterType);
+      this._filters.next(filters);
+    }
   }
 }
