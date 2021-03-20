@@ -4,6 +4,7 @@ namespace Ctb\Services;
 use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Entities\Adresse;
 use Ctb\Services\Dto\AdresseDto;
+use IDea\Core\Helpers\ArrayHelper\ArrayHelper;
 
 class AdresseService {
 
@@ -15,19 +16,30 @@ class AdresseService {
     
     /**
      * Contact repository (interface between physical database and our own logic)
-     * @var \Ctb\Repositories\ContactRepository
+     * @var \Ctb\Repositories\AdresseRepository
      */
     private $repository;
     
     /**
      * Data Transformation Service for Associations (auto injected)
-     * @var ContactDto
+     * @var AdresseDto
      */
     private $dto;
     
     public function __construct(AdresseDto $dto) {
         $this->entityManager = EntityManager::getEntityManager()->getManager();
         $this->repository = EntityManager::getEntityManager()->getRepository(Adresse::class);
+    }
+    
+    public function allCities(): array {
+        $results = $this->repository->allSiege();
+        
+        $transform = $this->dto->transform($results);
+        
+        $helper = new ArrayHelper();
+        
+        return $helper->unique($transform, ['codePostal', 'ville']);
+        
     }
     
     /**
