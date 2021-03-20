@@ -1,4 +1,5 @@
 import { CitiesFilterStrategy } from './cities-filter-strategy';
+import { DomainFilterStrategy } from './domain-filter-strategy';
 import { FilterStrategyInterface } from './filter-strategy.interface';
 
 export class StrategyFactory {
@@ -7,6 +8,8 @@ export class StrategyFactory {
     switch (filterType) {
       case 'cities':
         return new CitiesFilterStrategy();
+      case 'domain':
+        return new DomainFilterStrategy();
     }
   }
 }

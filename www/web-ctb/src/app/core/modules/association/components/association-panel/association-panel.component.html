@@ -46,6 +46,16 @@
           </mat-select>
         </mat-form-field>
 
+        <!-- By domains filtering -->
+        <mat-form-field>
+          <mat-label>Par domaines</mat-label>
+          <mat-select [formControl]="domainsControl" (selectionChange)="selectedDomain()">
+            <mat-option>Tous</mat-option>
+            <mat-option *ngFor="let domain of domains" [value]="domain">
+              {{ domain.getCode() }} {{ domain.getLibelle() }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
       </mat-expansion-panel>
     </mat-accordion>
   </ng-container>

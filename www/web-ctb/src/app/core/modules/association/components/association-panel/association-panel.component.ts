@@ -1,6 +1,7 @@
 import { FormControl } from '@angular/forms';
 import { AssociationService } from './../../../../../shared/services/association.service';
-import { AssociationModel } from 'src/app/shared/models/association-model';
+import { AssociationModel } from './../../../../../shared/models/association-model';
+import { Domain } from './../../../../../shared/models/domain';
 import { UserModel } from './../../../../../shared/models/user-model';
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
@@ -20,6 +21,9 @@ export class AssociationPanelComponent implements OnInit {
   public cities: any[];
   public citiesControl: FormControl = new FormControl();
 
+  public domains: Domain[] = [];
+  public domainsControl: FormControl = new FormControl();
+
   constructor(
     private router: Router,
     private userService: UserService,
@@ -38,8 +42,17 @@ export class AssociationPanelComponent implements OnInit {
       )
       .subscribe((cities: any[]) => {
         this.cities = cities;
-      })
-
+      });
+    // Fetch affected domains
+    this.associationService.associationDomains()
+      .pipe(
+        take(1)
+      )
+      .subscribe((domains: any[]) => {
+        domains.forEach((domain: any) => {
+          this.domains.push(new Domain().deserialize(domain));
+        });
+      });
   }
 
   public goToAdd(): void {
@@ -55,7 +68,15 @@ export class AssociationPanelComponent implements OnInit {
   }
 
   public selectedCities(): void {
-    console.log(`Selected cities : ${JSON.stringify(this.citiesControl.value)}`);
     this.associationService.addFilter('cities', this.citiesControl.value);
+  }
+
+  public selectedDomain(): void {
+    console.log(`Domain : ${JSON.stringify(this.domainsControl.value)}`);
+    if (this.domainsControl.value !== undefined) {
+      this.associationService.addFilter('domain', [this.domainsControl.value]);
+    } else {
+      this.associationService.removeFilter('domain');
+    }
   }
 }
