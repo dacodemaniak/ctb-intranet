@@ -32,6 +32,8 @@ export class AssociationListComponent implements OnInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
+  private associations: AssociationModel[];
+
   public dataSource: MatTableDataSource<AssociationInterface> = new MatTableDataSource();
   public displayedColumns: string[] = [
     'nom',
@@ -59,6 +61,9 @@ export class AssociationListComponent implements OnInit {
   ngOnInit(): void {
     this.associationService.all()
       .subscribe((associations: AssociationModel[]) => {
+
+        this.associations = associations;
+
         this.dataSource.data = associations.map((associationData: AssociationModel) => {
           const association: AssociationInterface = {
             id: associationData.getId(),

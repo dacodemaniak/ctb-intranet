@@ -123,4 +123,10 @@ export class AssociationService {
       `${environment.api}location/${zipOrName}`
     );
   }
+
+  public associationCities(): Observable<any> {
+    return this.httpClient.get<any[]>(
+      `${environment.api}cities`
+    );
+  }
 }
