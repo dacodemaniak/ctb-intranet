@@ -56,5 +56,6 @@ export class AssociationPanelComponent implements OnInit {
 
   public selectedCities(): void {
     console.log(`Selected cities : ${JSON.stringify(this.citiesControl.value)}`);
+    this.associationService.addFilter('cities', this.citiesControl.value);
   }
 }
