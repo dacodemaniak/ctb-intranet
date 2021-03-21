@@ -1,3 +1,5 @@
+import { StrategyFactory } from './../helpers/strategies/strategy-factory';
+import { FilterStrategyInterface } from './../helpers/strategies/filter-strategy.interface';
 import { UserModel } from './../../../../shared/models/user-model';
 import { Router } from '@angular/router';
 import { AssocationDataSource } from './../helpers/assocation-data-source';
@@ -32,6 +34,8 @@ export class AssociationListComponent implements OnInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
+  private associations: AssociationModel[];
+
   public dataSource: MatTableDataSource<AssociationInterface> = new MatTableDataSource();
   public displayedColumns: string[] = [
     'nom',
@@ -52,26 +56,59 @@ export class AssociationListComponent implements OnInit {
     private associationService: AssociationService,
     private router: Router,
     private userService: UserService
-    ) {
-    this.titleService.setTitle(`${environment.appTitle} - Liste des Associations`);
+  ) {
+    this.titleService.setTitle(`Liste des Associations - ${environment.appTitle}`);
   }
 
   ngOnInit(): void {
     this.associationService.all()
       .subscribe((associations: AssociationModel[]) => {
-        this.dataSource.data = associations.map((associationData: AssociationModel) => {
-          const association: AssociationInterface = {
-            id: associationData.getId(),
-            nom: associationData.getNom(),
-            sigle: associationData.getSigle(),
-            domaine: associationData.getDomaine().getLibelle(),
-            dateCreation: associationData.getDateCreation()
-          };
-          return association;
-        });
+
+        this.associations = associations;
+
+        // Subscribe to filters
+        this.associationService.filters
+          .subscribe((filters: Map<string, any[]>) => {
+            console.log(`Filters was updated`);
+            if (filters.size) {
+              let filteredAssociations: AssociationModel[] = [...this.associations];
+              filters.forEach((datas: any[], filterType: string) => {
+                const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
+                filteredAssociations = filterStrategy.filter(filteredAssociations, datas);
+              });
+              this.loading = true;
+              this.dataSource.data = filteredAssociations.map((associationData: AssociationModel) => {
+                const association: AssociationInterface = {
+                  id: associationData.getId(),
+                  nom: associationData.getNom(),
+                  sigle: associationData.getSigle(),
+                  domaine: associationData.getDomaine().getLibelle(),
+                  dateCreation: associationData.getDateCreation()
+                };
+                return association;
+              });
+              this.loading = false;
+            } else {
+              this.loading = true;
+              this.dataSource.data = this.associations.map((associationData: AssociationModel) => {
+                const association: AssociationInterface = {
+                  id: associationData.getId(),
+                  nom: associationData.getNom(),
+                  sigle: associationData.getSigle(),
+                  domaine: associationData.getDomaine().getLibelle(),
+                  dateCreation: associationData.getDateCreation()
+                };
+                return association;
+              });
+              this.loading = false;
+            }
+          });
         this.loading = false;
       });
 
+
+
+    // Get connected user
     this.userService.getUser().then((user: UserModel) => {
       this.user = user;
 
@@ -79,20 +116,20 @@ export class AssociationListComponent implements OnInit {
         this.navigationLinks
           .set('add', ['association', 'add']);
         this.contextualMenu
-          .set('delete', {label: 'Supprimer', path: ['association', 'delete']})
+          .set('delete', { label: 'Supprimer', path: ['association', 'delete'] })
       }
       this.contextualMenu
-        .set('update', {label: 'Mettre à jour', path: ['association', 'update']})
-        .set('contact', {label: 'Gérer les contacts', path: ['association', 'contact']})
-        .set('adresse', {label: 'Gérer les adresses', path: ['association', 'adresse']})
-        .set('listPoste', {label: 'Voir les postes', path: ['poste', 'list']});
+        .set('update', { label: 'Mettre à jour', path: ['association', 'update'] })
+        .set('contact', { label: 'Gérer les contacts', path: ['association', 'contact'] })
+        .set('adresse', { label: 'Gérer les adresses', path: ['association', 'adresse'] })
+        .set('listPoste', { label: 'Voir les postes', path: ['poste', 'list'] });
     });
   }
 
   public ngAfterViewInit(): void {
     this.paginator._intl.itemsPerPageLabel = 'Associations par page';
     this.paginator._intl.getRangeLabel = (page: number, pageSize: number, length: number) => {
-      if (length === 0 && pageSize ===0) {
+      if (length === 0 && pageSize === 0) {
         return `0 de ${length}`;
       }
       length = Math.max(length, 0);

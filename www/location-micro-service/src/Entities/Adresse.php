@@ -18,6 +18,7 @@ class Adresse {
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_short_list",
      *      "contact_by_association_id",
      *      "adresse_by_association_id",
      *      "contact_association_update",
@@ -36,6 +37,7 @@ class Adresse {
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_short_list",
      *      "adresse_by_association_id",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
@@ -52,6 +54,7 @@ class Adresse {
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_short_list",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
@@ -68,6 +71,7 @@ class Adresse {
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_short_list",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
@@ -84,10 +88,12 @@ class Adresse {
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_short_list",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
-     *      "adresse_by_association_id"
+     *      "adresse_by_association_id",
+     *      "all_cities"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -100,10 +106,12 @@ class Adresse {
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_short_list",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
-     *      "adresse_by_association_id"
+     *      "adresse_by_association_id",
+     *      "all_cities"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

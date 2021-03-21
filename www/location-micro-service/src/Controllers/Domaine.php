@@ -23,6 +23,9 @@ use Ctb\Controllers\Helpers\ParamController;
 use Ctb\Entities\Association;
 
 use Ctb\Entities\Domaine as Entity;
+use Ctb\Services\Dto\AssociationDto;
+
+use Ctb\Services\AssociationService;
 
 class Domaine extends ParamController {
     
@@ -52,6 +55,38 @@ class Domaine extends ParamController {
         return parent::all();
     }
     
+    /**
+     * @AltoRoute(
+     *  path="/domaine/affected",
+     *  name="affected_domaine"
+     * )
+     *
+     * Get all domaines affected to Associations
+     * @return Response
+     */
+    public function affected(): Response {
+       $results = $this->service->all();
+       $affected = [];
+       
+       $associationService = new AssociationService(new AssociationDto());
+       foreach ($results as $domaine) {
+           if ($associationService->byDomaine($this->service->one($domaine['id']))) {
+               if (!in_array($domaine, $affected)) {
+                   $affected[] = $domaine;
+               }
+           }
+       }
+       if (count($affected)) {
+           return new JsonResponse(
+               $this->dto->transform($affected)
+               );
+       }
+       
+       return new JsonResponse(
+           ['message' => 'No match found'],
+           404
+           );
+    }
     /**
      * @AltoRoute(
      *  path="/domaine/[a:code]",

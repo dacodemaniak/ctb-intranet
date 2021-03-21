@@ -5,6 +5,7 @@ import { Model } from './model';
 import { Field } from './../decorators/model-decorators';
 import { ManyToOne } from './../decorators/many-to-one-decorator';
 import { Cotisation } from './cotisation';
+import { AdresseModel } from './adresse-model';
 
 export class AssociationModel implements Model<AssociationModel> {
 
@@ -84,6 +85,9 @@ export class AssociationModel implements Model<AssociationModel> {
   })
   private mainContact: ContactModel;
 
+  private adresses: AdresseModel[];
+  private contacts: ContactModel[];
+
   /**
    * @todo DI for associationContact
    */
@@ -116,6 +120,8 @@ export class AssociationModel implements Model<AssociationModel> {
     this.objet = '';
     this.motsCles = [];
     this.cotisations = [];
+    this.adresses = [];
+    this.contacts = [];
   }
 
   public getId(): number {
@@ -154,6 +160,14 @@ export class AssociationModel implements Model<AssociationModel> {
     return this.associationContact;
   }
 
+  public getAdresses(): AdresseModel[] {
+    return this.adresses;
+  }
+
+  public getContacts(): ContactModel[] {
+    return this.contacts;
+  }
+
   public toData(): any {
     const data: any = {};
 
@@ -185,17 +199,17 @@ export class AssociationModel implements Model<AssociationModel> {
           data.cotisations.forEach((cotisation: any) => {
             this.cotisations.push(new Cotisation().deserialize(cotisation));
           });
-
+        } else if (property === 'adresses') {
+          data.adresses.forEach((adresse: any) => {
+            this.adresses.push(new AdresseModel().deserialize(adresse));
+          });
+        } else if (property === 'contacts') {
+          // Deserialize contacts
+          data.contacts.forEach((contact: any) => {
+            this.contacts.push(new ContactModel().deserialize(contact));
+          });
         } else {
           this[property] = data[property];
-        }
-      } else {
-        if (property === 'contacts') {
-          // Deserialize contacts
-          const contacts: any[] = data.contacts;
-
-          this.mainContact = new ContactModel().deserialize(contacts[0]);
-          this.associationContact = new ContactModel().deserialize(contacts[1]);
         }
       }
     }

@@ -15,12 +15,23 @@ final class Adresse extends Controller{
 
     /**
      * Service for Adresse entity management
-     * @var ContactService
+     * @var AdresseService
      */
     private $service;
     
     public function __construct(AdresseService $service) {}
     
+    /**
+     * @AltoRoute(
+     *  path="/cities",
+     *  name="all_cities"
+     * )
+     */
+    public function allCities(): Response {
+        return new JsonResponse(
+            $this->service->allCities()
+        );
+    }
     /**
      * @AltoRoute(
      *  method="GET",

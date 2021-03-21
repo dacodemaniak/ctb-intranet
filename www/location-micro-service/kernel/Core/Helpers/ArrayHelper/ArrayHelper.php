@@ -45,5 +45,36 @@ final class ArrayHelper {
         
         return $this->item === $element;
     }
+    
+    public function unique(array $source, array $keys): array {
+        $unique = [];
+        
+        foreach ($source as $item) {
+            if (count($unique)) {
+                $found = false;
+                
+                $readValues = '';
+                foreach ($keys as $key) {
+                    $readValues .= $item[$key];
+                    
+                    foreach ($unique as $compareItem) {
+                        $values = '';
+                        foreach ($keys as $key) {
+                            $values .= $compareItem[$key];
+                            if ($values === $readValues) {
+                                $found =  true;
+                            }
+                        }
+                    }
+                }
+                if (!$found) {
+                    $unique[] = $item;
+                }
+            } else {
+                $unique[] = $item;
+            }
+        }
+        return $unique;
+    }
 }
 
