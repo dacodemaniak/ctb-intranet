@@ -40,8 +40,12 @@ export class HomeParamComponent implements OnInit {
     {
       id: 'prescripteur',
       label: 'Prescripteurs'
-    }
+    },
     // Tranches d'âge spécifique
+    {
+      id: 'trancheAge',
+      label: 'Tranches d\'âge'
+    }
   ];
 
   constructor(
