@@ -1,4 +1,4 @@
-<mat-toolbar>
+<mat-toolbar color="accent">
       <span>Actions</span>
 
       <span class="ctb-spacer"></span>
@@ -21,7 +21,7 @@
   <ng-container *ngIf="admin.getIsAdmin() || admin.getAssociation() === null">
     <mat-accordion [ngClass]="{'headers-align': true}">
       <mat-expansion-panel>
-        <mat-expansion-panel-header>
+        <mat-expansion-panel-header color="primary">
           <mat-panel-title>
             Associations
           </mat-panel-title>

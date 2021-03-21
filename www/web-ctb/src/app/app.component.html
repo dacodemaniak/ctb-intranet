@@ -46,7 +46,7 @@
   <!-- Content -->
   <mat-sidenav-content>
     <!-- Here goes the menu toolbar -->
-    <mat-toolbar>
+    <mat-toolbar color="primary">
       <button
         mat-icon-button
         class="ctb-icon"
@@ -54,6 +54,8 @@
       >
         <mat-icon>menu</mat-icon>
       </button>
+
+      <span class="ctb-spacer"></span>
 
       <span>{{ title }}</span>
 
@@ -71,8 +73,11 @@
     <router-outlet></router-outlet>
 
     <!-- Footer toolbar -->
-    <mat-toolbar class="sticky-bottom">
-      Sticky bottom toolbar
+    <mat-toolbar class="sticky-bottom" color="primary">
+      <mat-list role="list">
+        <mat-list-item role="listitem">&copy; CTB 2020-2021 Tous droits réservés</mat-list-item>
+        <mat-list-item role="listitem">Version : {{ version }}</mat-list-item>
+      </mat-list>
     </mat-toolbar>
 
   </mat-sidenav-content>
