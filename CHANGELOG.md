@@ -1,3 +1,22 @@
+### Version 1.1.2
+- Merge tag 'v-1.1.1' into devel
+- Add stack for Association Cities listing
+- Restore angular-gauge
+- Add cities filtering control
+- Add filtering strategies and factory
+- Add filter subject
+- Add contacts and adresses
+- Set filters
+- Apply filters (cities)
+- End point for affected domains
+- Update service to filter domains
+- Add Domain filtering
+- Add version and copyright to bottom toolbar
+- Custom theme from CTB colors
+- Update app theme
+- Change to light-theme
+- Update to 1.1.2
+
 ### Version 1.1.1
 - Merge tag 'v-1.0.231' into devel
 - Update to 1.1.1 version
