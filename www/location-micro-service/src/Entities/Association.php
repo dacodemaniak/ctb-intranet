@@ -224,6 +224,7 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_short_list",
      *      "all_poste"
      *  },
      *  methods={"GET"}

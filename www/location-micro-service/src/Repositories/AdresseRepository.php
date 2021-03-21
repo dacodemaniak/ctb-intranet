@@ -23,6 +23,12 @@ class AdresseRepository extends EntityRepository
         parent::__construct($em, $class);
     }
 
+    public function allSiege(): array {
+        $adresses = $this->findBy(['isSiege' => true]);
+        
+        return $adresses;
+    }
+    
     public function fromAssociation(int $id): Collection {
         // Get the Association
         $association = $this->_em->getRepository(Association::class)->find($id);

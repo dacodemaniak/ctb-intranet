@@ -17,6 +17,7 @@ use Ctb\Services\Dto\AssociationAddDto;
 use IDea\Kernel;
 use Ctb\Entities\MotsCles;
 use Ctb\Services\Dto\AssociationUpdDto;
+use Ctb\Entities\Domaine;
 
 class AssociationService {
     /**
@@ -89,6 +90,13 @@ class AssociationService {
         return $this->repository->find($id);
     }
     
+    public function byDomaine(Domaine $domaine): bool {
+        $associations = $this->repository->findBy(
+            ['domaine' => $domaine]
+        );
+        
+        return count($associations) ? true : false;
+    }
     /**
      * Removes a keyword instance from the Association keywords list
      * 

@@ -26,7 +26,7 @@ final class Association  extends Controller {
      *  name="association_short_list"
      * )
      *
-     * Get the association list only with few datas
+     * Get the full association list
      * @return Response
      */
     public function shortList(): Response {
