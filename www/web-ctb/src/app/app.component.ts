@@ -13,12 +13,15 @@ export class AppComponent {
   public title = 'Centre Toulousain du Bénévolat';
   public isSidenavOpened = false;
 
+  public version: string;
+
   public constructor(
     private titleService: Title,
     private userService: UserService,
     private router: Router
   ) {
     this.titleService.setTitle(`${environment.appTitle}`);
+    this.version = `${environment.version}`;
   }
   public toggleMenuVisibility(): void {
     this.isSidenavOpened = !this.isSidenavOpened;
