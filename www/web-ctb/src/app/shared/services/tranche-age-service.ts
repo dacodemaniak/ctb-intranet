@@ -44,7 +44,7 @@ export class TrancheAgeService {
 
   public all(): Observable<TrancheAgeModel[]> {
     return this.httpClient.get<any>(
-      `${environment.api}trancheage/list`
+      `${environment.api}trancheage`
     ).pipe(
       take(1),
       map((response: any) => {
