@@ -178,6 +178,17 @@
         >Ajouter une année</button>
       </div>
     </mat-tab>
+
+    <mat-tab label="Archivage">
+      <div class="row">
+        <mat-slide-toggle
+        formControlName="isActive"
+        class="col m6 xs12"
+      >
+          Association Active
+      </mat-slide-toggle>
+      </div>
+    </mat-tab>
   </mat-tab-group>
   <div class="validate">
     <button mat-raised-button color="primary" [disabled]="associationForm.invalid || !isContactComplete()" (click)="validate()">Valider</button>

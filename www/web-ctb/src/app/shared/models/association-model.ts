@@ -90,6 +90,9 @@ export class AssociationModel implements Model<AssociationModel> {
 
   private dateCreation: Date;
 
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private isActive = true;
 
 
@@ -200,6 +203,19 @@ export class AssociationModel implements Model<AssociationModel> {
     return this.contacts;
   }
 
+  public getIsActive(): boolean {
+    return this.isActive;
+  }
+
+  public setDateArchivage(): AssociationModel {
+    this.dateArchivage = new Date();
+    return this;
+  }
+
+  public resetDateArchivage(): AssociationModel {
+    this.dateArchivage = null;
+    return this;
+  }
   public toData(): any {
     const data: any = {};
 

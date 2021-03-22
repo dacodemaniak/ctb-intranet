@@ -54,7 +54,7 @@ export class AssociationAddComponent implements OnInit {
     private associationService: AssociationService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -223,6 +223,7 @@ export class AssociationAddComponent implements OnInit {
   }
 
   public validate(): void {
+
     const dto: AssociationDto = new AssociationDto();
     dto
       .addAssociation(this.associationForm)

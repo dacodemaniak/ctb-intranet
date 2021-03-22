@@ -51,6 +51,8 @@ export class AssociationListComponent implements OnInit {
 
   public loading: boolean = true;
 
+  private activeAssociations = true;
+
   constructor(
     private titleService: Title,
     private associationService: AssociationService,
@@ -71,7 +73,7 @@ export class AssociationListComponent implements OnInit {
           .subscribe((filters: Map<string, any[]>) => {
             console.log(`Filters was updated`);
             if (filters.size) {
-              let filteredAssociations: AssociationModel[] = [...this.associations];
+              let filteredAssociations: AssociationModel[] = this.associations.filter((asso: AssociationModel) => asso.getIsActive() === this.activeAssociations);;
               filters.forEach((datas: any[], filterType: string) => {
                 const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
                 filteredAssociations = filterStrategy.filter(filteredAssociations, datas);
@@ -90,7 +92,7 @@ export class AssociationListComponent implements OnInit {
               this.loading = false;
             } else {
               this.loading = true;
-              this.dataSource.data = this.associations.map((associationData: AssociationModel) => {
+              this.dataSource.data = this.associations.filter((asso: AssociationModel) => asso.getIsActive() === this.activeAssociations).map((associationData: AssociationModel) => {
                 const association: AssociationInterface = {
                   id: associationData.getId(),
                   nom: associationData.getNom(),
