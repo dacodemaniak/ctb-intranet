@@ -11,6 +11,7 @@ import { ParamModelInterface } from './../../../../shared/interfaces/param-model
 export class ParamFormComponent implements OnInit {
   @Input() public form: FormGroup;
   @Input() public mode: string;
+  @Input() public key: string;
 
   @Output() public onUpdate: EventEmitter<any> = new EventEmitter();
 
@@ -28,8 +29,13 @@ export class ParamFormComponent implements OnInit {
       id: 0,
       code: '',
       libelle: '',
-      description: ''
+      description: '',
     };
+
+    if (this.key === 'trancheAge') {
+      param.trancheInferieure = 0;
+      param.trancheSuperieure = 0;
+    }
 
     for (const c in this.form.controls) {
       if (this.form.controls.hasOwnProperty(c)) {
