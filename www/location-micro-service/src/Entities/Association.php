@@ -196,6 +196,16 @@ class Association
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $isActive;
 
@@ -535,7 +545,7 @@ class Association
         return $this;
     }
 
-    public function setTelephone(string $telephone): self {
+    public function setTelephone(?string $telephone): self {
         $this->telephone = $telephone;
         return $this;
     }
@@ -544,7 +554,7 @@ class Association
         return $this->telephone;
     }
     
-    public function setEmail(string $email): self {
+    public function setEmail(?string $email): self {
         $this->email = $email;
         return $this;
     }
@@ -553,7 +563,7 @@ class Association
         return $this->email;
     }
     
-    public function setWeb(string $web): self {
+    public function setWeb(?string $web): self {
         $this->web = $web;
         return $this;
     }
