@@ -39,6 +39,11 @@ export class AssociationDto {
     this.dto.association = new AssociationModel()
       .deserialize(form.value);
 
+    if (!this.dto.association.getIsActive()) {
+      this.dto.association.setDateArchivage();
+    } else {
+      this.dto.association.resetDateArchivage();
+    }
     return this;
   }
 

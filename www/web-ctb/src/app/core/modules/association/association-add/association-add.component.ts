@@ -54,7 +54,7 @@ export class AssociationAddComponent implements OnInit {
     private associationService: AssociationService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -169,6 +169,18 @@ export class AssociationAddComponent implements OnInit {
     }
   }
 
+  public updateAdresse(index: number): void {
+    const adresse: AdresseModel = this.adresses[index];
+    // Populate adresse form
+    this.adresseForm.controls.isSiege.enable();
+    this.adresseForm.controls.isSiege.setValue(adresse.getIsSiege());
+    this.adresseForm.controls.adresse1.setValue(adresse.getAdresse1());
+    this.adresseForm.controls.adresse2.setValue(adresse.getAdresse2());
+    this.adresseForm.controls.codePostal.setValue(adresse.getCodePostal());
+    this.adresseForm.controls.ville.setValue(adresse.getVille());
+
+  }
+
   public getContactSize(): number {
     return this.contacts.length;
   }
@@ -210,19 +222,20 @@ export class AssociationAddComponent implements OnInit {
   }
 
   /**
-   * Check for mainContactForm completion
+   * Check for main address
    */
   public isContactComplete(): boolean {
-    let isComplete = true;
+    let isComplete = false;
 
-    if (this.adresses.length === 0) {
-      isComplete = false;
+    if (this.adresses.length && this.adresses.filter((address: AdresseModel) => address.getIsSiege()).length) {
+      isComplete = true;
     }
 
     return isComplete;
   }
 
   public validate(): void {
+
     const dto: AssociationDto = new AssociationDto();
     dto
       .addAssociation(this.associationForm)
