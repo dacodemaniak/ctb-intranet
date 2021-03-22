@@ -20,10 +20,7 @@ export class AdresseModel implements Model<AdresseModel>{
    * @var Ligne d'adresse
    */
   @Field({
-    placeholder: 'AdresseModel',
-    validators: [
-      'required'
-    ]
+    placeholder: 'AdresseModel'
   })
   private adresse1: string;
 

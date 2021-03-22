@@ -10,6 +10,8 @@ export class AdresseListComponent implements OnInit {
 
   @Input() public adresses: AdresseModel[];
   @Output() public removeAdresse: EventEmitter<number> = new EventEmitter();
+  @Output() public updateAdresse: EventEmitter<number> = new EventEmitter();
+
   constructor() { }
 
   ngOnInit(): void {
@@ -17,6 +19,10 @@ export class AdresseListComponent implements OnInit {
 
   public remove(index: number): void {
     this.removeAdresse.emit(index);
+  }
+
+  public update(index: number): void {
+    this.updateAdresse.emit(index);
   }
 
 }
