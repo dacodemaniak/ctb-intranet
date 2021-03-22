@@ -1,5 +1,9 @@
 <mat-spinner *ngIf="loading"></mat-spinner>
 
+<mat-toolbar color="accent">
+  <button mat-raised-button color="primary" [disabled]="editMode" (click)="add()">Ajouter</button>
+</mat-toolbar>
+
 <ng-container *ngIf="dataSource">
   <header class="row">
     <h1 class="col xs12">
@@ -27,9 +31,6 @@
         </button>
       </div>
     </div>
-  </div>
-  <div class="row">
-    <button mat-raised-button color="primary" [disabled]="editMode" (click)="add()">Ajouter</button>
   </div>
 
   <ng-container *ngIf="editMode">
