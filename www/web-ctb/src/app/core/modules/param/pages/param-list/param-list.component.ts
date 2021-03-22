@@ -95,9 +95,9 @@ export class ParamListComponent implements OnInit {
   }
 
   public persist(data: any): void {
+    console.log(`Sending : ${JSON.stringify(data)}`);
     if (data && data !== false) {
       // Process persistence
-      console.log(`Sending : ${JSON.stringify(data)}`);
       this.service.save(data)
         .subscribe((response: HttpResponse<any>) => {
           if (response.status === 200) {
@@ -111,11 +111,9 @@ export class ParamListComponent implements OnInit {
             } else {
               this.dataSource.push(this.model);
             }
-
-
-            this.editMode = false;
           }
         });
     }
+    this.editMode = false;
   }
 }

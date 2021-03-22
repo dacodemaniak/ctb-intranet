@@ -47,6 +47,7 @@ export class ParamFormComponent implements OnInit {
   }
 
   public cancel(): void {
+    console.log('Emit false data');
     this.onUpdate.emit(false);
   }
 
