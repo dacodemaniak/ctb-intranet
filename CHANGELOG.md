@@ -1,3 +1,20 @@
+### Version 1.1.31
+- Merge tag 'v-1.1.3' into devel
+- Fix AssociationUpd and add missing fields
+- Fix height as min-height
+- Add missing fields to form
+- Add api annotation for isActive
+- Add MatDialogModule
+- Manage isActive and archivage datas
+- Add Archivage tab
+- Add isActive filtering
+- Update adresse while association creation
+- Remove cotisation managing while adding association
+- Add main toolbar subject
+- Update toolbar title display
+- Some fixes
+- Update toolbar title on pages
+
 ### Version 1.1.3
 - Bump to 1.1.3
 
