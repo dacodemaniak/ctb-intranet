@@ -8,6 +8,7 @@ import { Strategy } from './strategy.interface';
 export class TrancheAgeStragegy implements Strategy {
   public load(httpClient: HttpClient): any {
     return {
+      key: 'trancheAge',
       service: new TrancheAgeService(httpClient),
       model: new TrancheAgeModel(),
       title: 'Tranches d\'âge'
