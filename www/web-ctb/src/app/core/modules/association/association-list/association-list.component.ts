@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { StrategyFactory } from './../helpers/strategies/strategy-factory';
 import { FilterStrategyInterface } from './../helpers/strategies/filter-strategy.interface';
 import { UserModel } from './../../../../shared/models/user-model';
@@ -57,12 +58,14 @@ export class AssociationListComponent implements OnInit {
     private titleService: Title,
     private associationService: AssociationService,
     private router: Router,
-    private userService: UserService
+    private userService: UserService,
+    private toolbarTitleService: ToolbarTitleService
   ) {
     this.titleService.setTitle(`Liste des Associations - ${environment.appTitle}`);
   }
 
   ngOnInit(): void {
+    this.toolbarTitleService.setTitle('Liste des Associations');
     this.associationService.all()
       .subscribe((associations: AssociationModel[]) => {
 

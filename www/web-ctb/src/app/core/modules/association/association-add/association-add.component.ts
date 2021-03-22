@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { AdresseModel } from './../../../../shared/models/adresse-model';
 import { ContactModel } from './../../../../shared/models/contact-model';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -8,7 +9,7 @@ import { Model } from './../../../../shared/models/model';
 import { entities } from './../../../../shared/decorators/many-to-one-decorator';
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { AssociationModel } from './../../../../shared/models/association-model';
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from '@angular/forms';
 import { DomainService } from './../../../../shared/services/domain.service';
 import { Domain } from './../../../../shared/models/domain';
@@ -25,7 +26,7 @@ import {
   templateUrl: './association-add.component.html',
   styleUrls: ['./association-add.component.scss']
 })
-export class AssociationAddComponent implements OnInit {
+export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   public associationForm: FormGroup;
 
@@ -55,6 +56,7 @@ export class AssociationAddComponent implements OnInit {
     private snackBar: MatSnackBar,
     private router: Router,
     private route: ActivatedRoute,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -138,6 +140,10 @@ export class AssociationAddComponent implements OnInit {
             this[supportField] = dataModel;
           });
         });
+  }
+
+  public ngAfterViewInit(): void {
+    this.toolbarTitleService.setTitle('Créer une Association');
   }
 
   public addAdresse(adresse: AdresseModel): void {

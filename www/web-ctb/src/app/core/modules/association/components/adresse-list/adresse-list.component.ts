@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../../shared/services/toolbar-title.service';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AdresseModel } from './../../../../../shared/models/adresse-model';
 
@@ -12,9 +13,12 @@ export class AdresseListComponent implements OnInit {
   @Output() public removeAdresse: EventEmitter<number> = new EventEmitter();
   @Output() public updateAdresse: EventEmitter<number> = new EventEmitter();
 
-  constructor() { }
+  constructor(
+    private toolbarTitleService: ToolbarTitleService
+  ) { }
 
   ngOnInit(): void {
+    this.toolbarTitleService.setTitle('Gérer les adresses');
   }
 
   public remove(index: number): void {
