@@ -22,7 +22,7 @@ export class ParamListComponent implements OnInit {
 
   public paramForm: FormGroup;
   public formMode: string;
-
+  public formKey: string;
   public paramTitle: string;
 
   constructor(
@@ -39,6 +39,7 @@ export class ParamListComponent implements OnInit {
 
         this.title.setTitle(data.paramStructure.title + ' - ' + this.title.getTitle());
         this.paramTitle = data.paramStructure.title;
+        this.formKey = data.paramStructure.key;
 
         // Your logic here...
         this.paramForm = this.formBuilder.group({});
@@ -94,9 +95,9 @@ export class ParamListComponent implements OnInit {
   }
 
   public persist(data: any): void {
+    console.log(`Sending : ${JSON.stringify(data)}`);
     if (data && data !== false) {
       // Process persistence
-      console.log(`Sending : ${JSON.stringify(data)}`);
       this.service.save(data)
         .subscribe((response: HttpResponse<any>) => {
           if (response.status === 200) {
@@ -110,11 +111,9 @@ export class ParamListComponent implements OnInit {
             } else {
               this.dataSource.push(this.model);
             }
-
-
-            this.editMode = false;
           }
         });
     }
+    this.editMode = false;
   }
 }

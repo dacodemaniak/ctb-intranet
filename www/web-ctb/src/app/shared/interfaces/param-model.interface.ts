@@ -3,4 +3,6 @@ export interface ParamModelInterface {
   code: string;
   libelle: string;
   description: string;
+  trancheInferieure?: number;
+  trancheSuperieure?: number;
 }

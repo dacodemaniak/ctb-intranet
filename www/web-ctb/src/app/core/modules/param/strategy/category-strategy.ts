@@ -7,6 +7,7 @@ import { CategorieProfessionnelleService } from './../../benevole/services/categ
 export class CategorySrategy implements Strategy {
   public load(httpClient: HttpClient): any {
     return {
+      key: 'categorie',
       service: new CategorieProfessionnelleService(httpClient),
       model: new CategorieProfessionnelleModel(),
       title: 'Catégories Professionnelles'

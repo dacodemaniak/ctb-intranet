@@ -1,3 +1,4 @@
+import { TrancheAgeStragegy } from './../strategy/tranche-age-strategy';
 import { TypePublicStragegy } from './../strategy/type-public-strategy';
 import { TypePosteStragegy } from './../strategy/type-poste-strategy';
 import { SituationSocialeStragegy } from './../strategy/situation-sociale-strategy';
@@ -6,7 +7,6 @@ import { NiveauEtudeStrategy } from './../strategy/niveau-etude-strategy';
 import { ModeStrategy } from './../strategy/mode-strategy';
 import { DomaineStrategy } from './../strategy/domaine-strategy';
 import { CategorySrategy } from './../strategy/category-strategy';
-
 import { Strategy } from './../strategy/strategy.interface';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -28,7 +28,8 @@ export class ParamInjectorService {
       .set('prescripteur', new PrescripteurStragegy())
       .set('situation', new SituationSocialeStragegy())
       .set('typePoste', new TypePosteStragegy())
-      .set('typePublic', new TypePublicStragegy());
+      .set('typePublic', new TypePublicStragegy())
+      .set('trancheAge', new TrancheAgeStragegy());
   }
 
   public load(paramId: string): Observable<any> {

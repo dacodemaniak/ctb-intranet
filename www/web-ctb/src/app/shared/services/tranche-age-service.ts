@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
 import { take, map } from 'rxjs/operators';
@@ -7,15 +7,40 @@ import { take, map } from 'rxjs/operators';
 import { TrancheAgeModel } from '../models/tranche-age-model';
 
 import { environment } from '../../../environments/environment';
+import { FormControl } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TrancheAgeService {
 
+  private datas: TrancheAgeModel[] = [];
+
+  private static httpClient: HttpClient;
+
   constructor(
     private httpClient: HttpClient
-  ) { }
+  ) {
+    TrancheAgeService.httpClient = this.httpClient;
+    this.fetch().subscribe();
+  }
+
+  public getAll(): TrancheAgeModel[] {
+    return this.datas;
+  }
+
+  public fetch(): Observable<any> {
+    return this.httpClient.get<TrancheAgeModel[]>(
+      `${environment.api}trancheage`
+    ).pipe(
+      take(1),
+      map((results) => {
+        results.map((result: TrancheAgeModel) => {
+          this.datas.push(new TrancheAgeModel().deserialize(result));
+        });
+      })
+    );
+  }
 
   public all(): Observable<TrancheAgeModel[]> {
     return this.httpClient.get<any>(
@@ -28,5 +53,26 @@ export class TrancheAgeService {
           });
       })
     );
+  }
+
+  public alreadyExists(control: FormControl): Promise<any> {
+    return new Promise((resolve: any) => {
+      TrancheAgeService.httpClient.get<HttpResponse<any>>(
+        `${environment.api}trancheage/${control.value}`,
+        {
+          observe: 'response'
+        }
+      ).pipe(
+        take(1)
+      ).subscribe((response: HttpResponse<any>) => {
+        if (response.status === 200) {
+          resolve(null);
+        } else {
+          resolve({alreadyExists: true});
+        }
+      }, (error: any) => {
+        resolve({alreadyExists: true});
+      });
+    });
   }
 }
