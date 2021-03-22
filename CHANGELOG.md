@@ -1,3 +1,6 @@
+### Version 1.1.3
+- Bump to 1.1.3
+
 ### Version 1.1.2
 - Merge tag 'v-1.1.1' into devel
 - Add stack for Association Cities listing
