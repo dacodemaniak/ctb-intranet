@@ -9,6 +9,7 @@ import { Strategy } from './strategy.interface';
 export class TypePublicStragegy implements Strategy {
   public load(httpClient: HttpClient): any {
     return {
+      key: 'typePublic',
       service: new TypePublicService(httpClient),
       model: new TypePosteModel(),
       title: 'Types de public'

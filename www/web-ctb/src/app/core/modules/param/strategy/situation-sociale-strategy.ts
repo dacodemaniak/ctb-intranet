@@ -8,6 +8,7 @@ import { Strategy } from './strategy.interface';
 export class SituationSocialeStragegy implements Strategy {
   public load(httpClient: HttpClient): any {
     return {
+      key: 'situationSociale',
       service: new SituationSocialeService(httpClient),
       model: new SituationSocialeModel(),
       title: 'Situations sociales'

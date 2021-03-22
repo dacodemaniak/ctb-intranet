@@ -33,11 +33,21 @@ class TrancheAge
 
     /**
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"all_tranche_age"},
+     *  methods={"GET"}
+     * )
      */
     private $trancheInferieure;
 
     /**
      * @ORM\Column(type="integer")
+     * 
+     * @Api(
+     *  routes={"all_tranche_age"},
+     *  methods={"GET"}
+     * )
      */
     private $trancheSuperieure;
 

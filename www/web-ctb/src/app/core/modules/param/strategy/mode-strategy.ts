@@ -7,6 +7,7 @@ import { ModeBenevolatService } from './../../../../shared/services/mode-benevol
 export class ModeStrategy implements Strategy {
   public load(httpClient: HttpClient): any {
     return {
+      key: 'mode',
       service: new ModeBenevolatService(httpClient),
       model: new ModeBenevolatModel(),
       title: 'Modes de bénévolat'

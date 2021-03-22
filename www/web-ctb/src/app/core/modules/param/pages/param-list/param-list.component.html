@@ -1,40 +1,43 @@
 <mat-spinner *ngIf="loading"></mat-spinner>
 
+<mat-toolbar color="accent">
+  <button mat-raised-button color="primary" [disabled]="editMode" (click)="add()">Ajouter</button>
+</mat-toolbar>
+
 <ng-container *ngIf="dataSource">
   <header class="row">
     <h1 class="col xs12">
       {{ paramTitle }}
     </h1>
   </header>
-  <div class="row" *ngFor="let data of dataSource">
-    <div class="col xs2">
-      {{ data.getCode() }}
-    </div>
-    <div class="col xs8">
-      {{ data.getLibelle()}}
-    </div>
+  <div [hidden]="editMode && dataSource.length > 10">
+    <div class="row" *ngFor="let data of dataSource">
+      <div class="col xs2">
+        {{ data.getCode() }}
+      </div>
+      <div class="col xs8">
+        {{ data.getLibelle()}}
+      </div>
 
-    <div class="col xs2">
-      <button mat-mini-fab color="accent" [disabled]="editMode" (click)="update(data)">
-        <mat-icon>change_circle</mat-icon>
-      </button>
-      <button mat-mini-fab color="warn" *ngIf="data.getIsDeletable()" [disabled]="editMode">
-        <mat-icon>delete</mat-icon>
-      </button>
-      <button mat-mini-fab color="primary" *ngIf="!data.getIsDeletable() && !data.isIsActive()" [disabled]="editMode">
-        <mat-icon>undo</mat-icon>
-      </button>
+      <div class="col xs2">
+        <button mat-mini-fab color="accent" [disabled]="editMode" (click)="update(data)">
+          <mat-icon>change_circle</mat-icon>
+        </button>
+        <button mat-mini-fab color="warn" *ngIf="data.getIsDeletable()" [disabled]="editMode">
+          <mat-icon>delete</mat-icon>
+        </button>
+        <button mat-mini-fab color="primary" *ngIf="!data.getIsDeletable() && !data.isIsActive()" [disabled]="editMode">
+          <mat-icon>undo</mat-icon>
+        </button>
+      </div>
     </div>
-  </div>
-
-  <div class="row">
-    <button mat-raised-button color="primary" [disabled]="editMode" (click)="add()">Ajouter</button>
   </div>
 
   <ng-container *ngIf="editMode">
     <app-param-form
       [form]="paramForm"
       [mode]="formMode"
+      [key]="formKey"
       (onUpdate)="persist($event)"
     ></app-param-form>
   </ng-container>
