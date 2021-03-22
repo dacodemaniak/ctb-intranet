@@ -57,7 +57,7 @@
 
       <span class="ctb-spacer"></span>
 
-      <span>{{ title }}</span>
+      <span>{{ title }} <ng-container *ngIf="(toolbarTitle | async) !== ''">- {{ toolbarTitle | async }}</ng-container></span>
 
       <span class="ctb-spacer"></span>
 
