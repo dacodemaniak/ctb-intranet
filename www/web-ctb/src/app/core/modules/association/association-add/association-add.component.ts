@@ -97,6 +97,7 @@ export class AssociationAddComponent implements OnInit {
   ngOnInit(): void {
     // Get current year
     this.cotisations.push(new Date().getFullYear());
+    this.cotisationDone = true;
 
     this.route.data
       .subscribe(
