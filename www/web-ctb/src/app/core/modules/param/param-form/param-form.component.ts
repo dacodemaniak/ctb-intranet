@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 
 import { ParamModelInterface } from './../../../../shared/interfaces/param-model.interface';
 
+import { GreaterThan } from './../validators/greater-than.validator';
 @Component({
   selector: 'app-param-form',
   templateUrl: './param-form.component.html',
@@ -22,6 +23,12 @@ export class ParamFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if (this.key === 'trancheAge') {
+      // Sets GreaterThan validator to form
+      this.form.setValidators(
+        GreaterThan('trancheInferieure', 'trancheSuperieure')
+      );
+    }
   }
 
   public doSubmit(): void {

@@ -50,6 +50,11 @@
           <mat-label>Tranche supérieure</mat-label>
           <input matInput formControlName="trancheSuperieure">
           <mat-hint align="start">Age maximum de la tranche</mat-hint>
+          <mat-error *ngIf="c.trancheSuperieure.touched && c.trancheSuperieure.errors">
+            <span class="form-error" *ngIf="c.trancheSuperieure.hasError('notGreater')">
+              Les tranches d'âge sont incorrectes
+            </span>
+          </mat-error>
         </mat-form-field>
       </div>
     </ng-container>
