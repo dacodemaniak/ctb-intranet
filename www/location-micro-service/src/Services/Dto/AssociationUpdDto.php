@@ -17,7 +17,7 @@ use Ctb\Repositories\AnneeCotisationRepository;
 final class AssociationUpdDto implements TransformInterface {
     /**
      * Doctrine entity Manager
-     * @var Doctrine\ORM\EntityManager
+     * @var \Doctrine\ORM\EntityManager
      */
     private $entityManager;
     
@@ -167,7 +167,9 @@ final class AssociationUpdDto implements TransformInterface {
             'mainContact',
             'associationContact',
             'motsCles',
-            'cotisations'
+            'cotisations',
+            'adresses',
+            'contacts'
         ];
         foreach ($association as $key => $value) {
             if (!in_array($key, $filterKeys)) {
