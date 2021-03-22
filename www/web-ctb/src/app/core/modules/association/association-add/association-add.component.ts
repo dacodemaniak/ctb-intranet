@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { AdresseModel } from './../../../../shared/models/adresse-model';
 import { ContactModel } from './../../../../shared/models/contact-model';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -8,7 +9,7 @@ import { Model } from './../../../../shared/models/model';
 import { entities } from './../../../../shared/decorators/many-to-one-decorator';
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { AssociationModel } from './../../../../shared/models/association-model';
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from '@angular/forms';
 import { DomainService } from './../../../../shared/services/domain.service';
 import { Domain } from './../../../../shared/models/domain';
@@ -25,7 +26,7 @@ import {
   templateUrl: './association-add.component.html',
   styleUrls: ['./association-add.component.scss']
 })
-export class AssociationAddComponent implements OnInit {
+export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   public associationForm: FormGroup;
 
@@ -54,7 +55,8 @@ export class AssociationAddComponent implements OnInit {
     private associationService: AssociationService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -97,6 +99,7 @@ export class AssociationAddComponent implements OnInit {
   ngOnInit(): void {
     // Get current year
     this.cotisations.push(new Date().getFullYear());
+    this.cotisationDone = true;
 
     this.route.data
       .subscribe(
@@ -139,6 +142,10 @@ export class AssociationAddComponent implements OnInit {
         });
   }
 
+  public ngAfterViewInit(): void {
+    this.toolbarTitleService.setTitle('Créer une Association');
+  }
+
   public addAdresse(adresse: AdresseModel): void {
     this.adresses.push(adresse);
     if (adresse.getIsSiege()) {
@@ -167,6 +174,18 @@ export class AssociationAddComponent implements OnInit {
       this.adresseForm.controls.isSiege.enable();
       this.adresseForm.controls.isSiege.setValue(true);
     }
+  }
+
+  public updateAdresse(index: number): void {
+    const adresse: AdresseModel = this.adresses[index];
+    // Populate adresse form
+    this.adresseForm.controls.isSiege.enable();
+    this.adresseForm.controls.isSiege.setValue(adresse.getIsSiege());
+    this.adresseForm.controls.adresse1.setValue(adresse.getAdresse1());
+    this.adresseForm.controls.adresse2.setValue(adresse.getAdresse2());
+    this.adresseForm.controls.codePostal.setValue(adresse.getCodePostal());
+    this.adresseForm.controls.ville.setValue(adresse.getVille());
+
   }
 
   public getContactSize(): number {
@@ -210,19 +229,20 @@ export class AssociationAddComponent implements OnInit {
   }
 
   /**
-   * Check for mainContactForm completion
+   * Check for main address
    */
   public isContactComplete(): boolean {
-    let isComplete = true;
+    let isComplete = false;
 
-    if (this.adresses.length === 0) {
-      isComplete = false;
+    if (this.adresses.length && this.adresses.filter((address: AdresseModel) => address.getIsSiege()).length) {
+      isComplete = true;
     }
 
     return isComplete;
   }
 
   public validate(): void {
+
     const dto: AssociationDto = new AssociationDto();
     dto
       .addAssociation(this.associationForm)

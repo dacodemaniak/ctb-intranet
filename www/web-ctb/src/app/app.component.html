@@ -46,7 +46,7 @@
   <!-- Content -->
   <mat-sidenav-content>
     <!-- Here goes the menu toolbar -->
-    <mat-toolbar color="primary">
+    <mat-toolbar color="primary" class="sticky-toolbar">
       <button
         mat-icon-button
         class="ctb-icon"
@@ -57,7 +57,7 @@
 
       <span class="ctb-spacer"></span>
 
-      <span>{{ title }}</span>
+      <span>{{ title }} <ng-container *ngIf="(toolbarTitle | async) !== ''">- {{ toolbarTitle | async }}</ng-container></span>
 
       <span class="ctb-spacer"></span>
 
@@ -70,7 +70,9 @@
 
     </mat-toolbar>
 
-    <router-outlet></router-outlet>
+    <main>
+      <router-outlet></router-outlet>
+    </main>
 
     <!-- Footer toolbar -->
     <mat-toolbar class="sticky-bottom" color="primary">

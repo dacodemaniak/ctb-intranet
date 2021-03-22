@@ -70,8 +70,29 @@ export class AssociationModel implements Model<AssociationModel> {
   })
   private associationPartenaire = false;
 
+  @Field({
+    placeholder: 'AssociationModel'
+  })
+  private telephone;
+
+  @Field({
+    placeholder: 'AssociationModel',
+    validators: [
+      'email'
+    ]
+  })
+  private email;
+
+  @Field({
+    placeholder: 'AssociationModel'
+  })
+  private web;
+
   private dateCreation: Date;
 
+  @Field({
+    placeholder: 'AssociationModel'
+  })
   private isActive = true;
 
 
@@ -118,6 +139,9 @@ export class AssociationModel implements Model<AssociationModel> {
     this.mainContact = new ContactModel();
     this.associationContact = new ContactModel();
     this.objet = '';
+    this.telephone = '';
+    this.email = '';
+    this.web = '';
     this.motsCles = [];
     this.cotisations = [];
     this.adresses = [];
@@ -136,6 +160,17 @@ export class AssociationModel implements Model<AssociationModel> {
     return this.sigle;
   }
 
+  public getTelephone(): string {
+    return this.telephone;
+  }
+
+  public getEmail(): string {
+    return this.email;
+  }
+
+  public getWeb(): string {
+    return this.web;
+  }
   public getDateCreation(): Date {
     return this.dateCreation;
   }
@@ -168,6 +203,19 @@ export class AssociationModel implements Model<AssociationModel> {
     return this.contacts;
   }
 
+  public getIsActive(): boolean {
+    return this.isActive;
+  }
+
+  public setDateArchivage(): AssociationModel {
+    this.dateArchivage = new Date();
+    return this;
+  }
+
+  public resetDateArchivage(): AssociationModel {
+    this.dateArchivage = null;
+    return this;
+  }
   public toData(): any {
     const data: any = {};
 

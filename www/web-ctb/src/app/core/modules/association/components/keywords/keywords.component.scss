@@ -1,4 +1,9 @@
 div {
+  div {
+    &[contenteditable] {
+      border: outset 1px #000;
+    }
+  }
   &#keywords {
     border: solid 1px black;
     border-radius: .5em;

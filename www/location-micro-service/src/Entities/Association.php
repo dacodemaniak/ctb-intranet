@@ -196,6 +196,16 @@ class Association
 
     /**
      * @ORM\Column(type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_find_byid",
+     *      "all_poste"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $isActive;
 
@@ -205,6 +215,69 @@ class Association
     private $dateArchivage;
 
 
+    /**
+     * @ORM\Column(type="string", length=20, nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_find_byid",
+     *      "association_add",
+     *      "association_update",
+     *      "all_poste",
+     *      "user_register",
+     *      "user_list",
+     *      "user_signin",
+     *      "authorization"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
+     */
+    private $telephone;
+    
+    /**
+     * @ORM\Column(type="string", length=150, nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_find_byid",
+     *      "association_add",
+     *      "association_update",
+     *      "all_poste",
+     *      "user_register",
+     *      "user_list",
+     *      "user_signin",
+     *      "authorization"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
+     */
+    private $email;
+    
+    /**
+     * @ORM\Column(type="string", length=150, nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_find_byid",
+     *      "association_add",
+     *      "association_update",
+     *      "all_poste",
+     *      "user_register",
+     *      "user_list",
+     *      "user_signin",
+     *      "authorization"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
+     */
+    private $web;
+    
     /**
      * @ORM\OneToMany(targetEntity=Contact::class, mappedBy="association")
      * 
@@ -472,6 +545,32 @@ class Association
         return $this;
     }
 
+    public function setTelephone(?string $telephone): self {
+        $this->telephone = $telephone;
+        return $this;
+    }
+    
+    public function getTelephone(): ?string {
+        return $this->telephone;
+    }
+    
+    public function setEmail(?string $email): self {
+        $this->email = $email;
+        return $this;
+    }
+    
+    public function getEmail(): ?string {
+        return $this->email;
+    }
+    
+    public function setWeb(?string $web): self {
+        $this->web = $web;
+        return $this;
+    }
+    
+    public function getWeb(): ?string {
+        return $this->web;
+    }
     /**
      * @return Collection|Contact[]
      */

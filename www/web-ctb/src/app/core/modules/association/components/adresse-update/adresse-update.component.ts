@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../../shared/services/toolbar-title.service';
 import { AfterContentChecked, AfterViewChecked, AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { AdresseService } from './../../../../../shared/services/adresse.service';
@@ -24,6 +25,7 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
     private adresseService: AdresseService,
     private snackBar: MatSnackBar,
     private formBuilder: FormBuilder,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
   public get c(): any {
@@ -31,6 +33,7 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
   }
 
   ngOnInit(): void {
+    this.toolbarTitleService.setTitle('Gérer les adresses');
   }
 
   ngAfterContentChecked(): void {  }

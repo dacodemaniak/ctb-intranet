@@ -23,6 +23,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatDialogModule } from '@angular/material/dialog';
 
 import { MatMomentDateModule, MAT_MOMENT_DATE_FORMATS }  from '@angular/material-moment-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -55,6 +56,7 @@ import { MomentUtcDateAdapter } from './services/moment-utc-date-adapter';
     MatStepperModule,
     MatDatepickerModule,
     MatChipsModule,
+    MatDialogModule
   ],
   providers: [
     {

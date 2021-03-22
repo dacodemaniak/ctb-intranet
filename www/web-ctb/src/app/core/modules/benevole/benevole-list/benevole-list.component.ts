@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { BenevoleModel } from './../../../../shared/models/benevole-model';
@@ -39,7 +40,8 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
   public loading: boolean = true;
 
   constructor(
-    private benevoleService: BenevoleService
+    private benevoleService: BenevoleService,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
   ngOnInit(): void {
@@ -61,6 +63,7 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    this.toolbarTitleService.setTitle('Liste des Bénévoles');
     // Internationalization
     this.paginator._intl.itemsPerPageLabel = 'Elements par page';
     this.paginator._intl.getRangeLabel = (page: number, pageSize: number, length: number) => {

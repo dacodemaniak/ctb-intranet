@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { Router } from '@angular/router';
 import { BenevoleDto } from './../helpers/benevole-dto';
 import { PrescripteurModel } from './../../../../shared/models/prescripteur-model';
@@ -57,7 +58,8 @@ export class AddBenevoleComponent implements OnInit {
     private modeBenevolatService: ModeBenevolatService,
     private prescripteurService: PrescripteurService,
     private benevoleService: BenevoleService,
-    private router: Router
+    private router: Router,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
 
@@ -94,6 +96,8 @@ export class AddBenevoleComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+    this.toolbarTitleService.setTitle('Créer une fiche Bénévole');
 
     this.identityForm = this.formBuilder.group({});
     this.vehicleForm = this.formBuilder.group({});

@@ -43,6 +43,25 @@
           <app-keywords [keywords]="keywords" class="col m6 xs12"></app-keywords>
         </div>
 
+        <!-- Phone, mail and web -->
+        <div class="row">
+          <mat-form-field class="col m4 xs12">
+            <mat-label>Téléphone</mat-label>
+            <input matInput formControlName="telephone">
+            <mat-hint align="start">Téléphone principal</mat-hint>
+          </mat-form-field>
+          <mat-form-field class="col m4 xs12">
+            <mat-label>E-mail</mat-label>
+            <input matInput formControlName="email">
+            <mat-hint align="start">E-Mail principal</mat-hint>
+          </mat-form-field>
+          <mat-form-field class="col m4 xs12">
+            <mat-label>Site web</mat-label>
+            <input matInput formControlName="web">
+            <mat-hint align="start">Site web de l'association</mat-hint>
+          </mat-form-field>
+        </div>
+
         <div class="row">
           <mat-slide-toggle formControlName="accepteStagiaire" class="col m4 xs12">
             Accepte des stagiaires
@@ -111,6 +130,17 @@
           (click)="addCotisationYear()"
           [disabled]="cotisationDone"
         >Ajouter une année</button>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Archivage">
+      <div class="row">
+        <mat-slide-toggle
+        formControlName="isActive"
+        class="col m6 xs12"
+      >
+          Association Active
+      </mat-slide-toggle>
       </div>
     </mat-tab>
   </mat-tab-group>

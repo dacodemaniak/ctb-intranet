@@ -3,13 +3,15 @@
 }
 
 mat-sidenav-content {
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
+
+  main {
+
+  }
 }
+
 .sticky-bottom {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1;
+  margin-top: 3em;
   height: auto;
 }

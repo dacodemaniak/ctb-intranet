@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
 import { ModeBenevolatService } from './../../../../shared/services/mode-benevolat.service';
 import { AddPosteDto } from './../helpers/add-poste-dto';
@@ -39,7 +40,8 @@ export class AddPosteComponent implements OnInit {
     private modeBenevolatService: ModeBenevolatService,
     private posteService: PosteService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
   public get c(): any {
@@ -47,6 +49,8 @@ export class AddPosteComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.toolbarTitleService.setTitle('Fiche de poste');
+
     this.posteForm = this.formBuilder.group({});
 
     this.model = new PosteModel();
