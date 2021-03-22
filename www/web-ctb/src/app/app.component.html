@@ -46,7 +46,7 @@
   <!-- Content -->
   <mat-sidenav-content>
     <!-- Here goes the menu toolbar -->
-    <mat-toolbar color="primary">
+    <mat-toolbar color="primary" class="sticky-toolbar">
       <button
         mat-icon-button
         class="ctb-icon"
@@ -70,7 +70,9 @@
 
     </mat-toolbar>
 
-    <router-outlet></router-outlet>
+    <main>
+      <router-outlet></router-outlet>
+    </main>
 
     <!-- Footer toolbar -->
     <mat-toolbar class="sticky-bottom" color="primary">

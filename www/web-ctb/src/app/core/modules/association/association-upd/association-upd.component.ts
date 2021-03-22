@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -33,17 +34,19 @@ export class AssociationUpdComponent implements OnInit {
 
   public keywords: KeywordModel[] = [];
 
-  public compareDomain: ((d1: Domain, d2: Domain) => boolean) | null = this.compareByCode;
+  public compareDomain: ((d1: Domain, d2: Domain) => boolean) | null = this.compareById;
 
   constructor(
     private router: Router,
     private route: ActivatedRoute,
     private formBuilder: FormBuilder,
     private domaineService: DomainService,
-    private associationService: AssociationService
+    private associationService: AssociationService,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
   ngOnInit(): void {
+    this.toolbarTitleService.setTitle('Mise à jour Association');
     // Get current year
     this.cotisations.push('0-' + new Date().getFullYear());
 
@@ -160,7 +163,7 @@ export class AssociationUpdComponent implements OnInit {
       });
   }
 
-  private compareByCode(d1: Domain, d2: Domain): boolean {
-    return d1 && d2 && d1.getCode() === d2.getCode();
+  private compareById(d1: Domain, d2: Domain): boolean {
+    return d1 && d2 && d1.getId() === d2.getId();
   }
 }
