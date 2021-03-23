@@ -62,22 +62,26 @@ export class AdresseComponent implements OnInit {
   }
 
   private addSearchForm(): void {
-      // Add city search component
-      this.searchForm = this.formBuilder.group({
-        zipOrName: [
-          '',
-          Validators.compose([
-            Validators.required,
-            Validators.minLength(2)
-          ])
-        ],
-        zipCode: [
-          {value: '', disabled: true},
-        ],
-        name: [
-          {value: '', disabled: true},
-        ]
-      });
-      this.form.addControl('searchForm', this.searchForm);
+    const validators: any[] = [
+      Validators.required,
+      Validators.minLength(2)
+    ];
+    // Add city search component
+    this.searchForm = this.formBuilder.group({
+      zipOrName: [
+        ''
+      ],
+      zipCode: [
+        {value: '', disabled: true},
+      ],
+      name: [
+        {value: '', disabled: true},
+      ]
+    });
+
+    if (this.c.adresse1.value !== '') {
+      this.searchForm.controls.zipOrName.setValidators(validators);
+    }
+    this.form.addControl('searchForm', this.searchForm);
   }
 }

@@ -41,6 +41,7 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   private adresses: any[] = [];
   public adresseForm: FormGroup;
+  private addressIndex: number;
 
   private contacts: ContactModel[] = [];
   public contactForm: FormGroup;
@@ -146,7 +147,14 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
   }
 
   public addAdresse(adresse: AdresseModel): void {
-    this.adresses.push(adresse);
+    if (this.addressIndex === undefined || this.addressIndex === null) {
+     this.adresses.push(adresse);
+    } else {
+      this.adresses.splice(this.addressIndex, 1, adresse);
+    }
+
+    this.addressIndex = null;
+
     if (adresse.getIsSiege()) {
       // Update control isSiege (disabled and false)
       this.adresseForm.controls.isSiege.disable();
@@ -184,6 +192,8 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
     this.adresseForm.controls.adresse2.setValue(adresse.getAdresse2());
     this.adresseForm.controls.codePostal.setValue(adresse.getCodePostal());
     this.adresseForm.controls.ville.setValue(adresse.getVille());
+
+    this.addressIndex = index;
   }
 
   public getContactSize(): number {
