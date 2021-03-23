@@ -184,7 +184,6 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
     this.adresseForm.controls.adresse2.setValue(adresse.getAdresse2());
     this.adresseForm.controls.codePostal.setValue(adresse.getCodePostal());
     this.adresseForm.controls.ville.setValue(adresse.getVille());
-
   }
 
   public getContactSize(): number {

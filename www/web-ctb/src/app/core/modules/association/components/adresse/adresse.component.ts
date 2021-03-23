@@ -8,6 +8,9 @@ import { AdresseModel } from './../../../../../shared/models/adresse-model';
   styleUrls: ['./adresse.component.scss']
 })
 export class AdresseComponent implements OnInit {
+
+  private searchForm: FormGroup;
+
   @Input() public form: FormGroup;
   @Output() adresseData: EventEmitter<AdresseModel> = new EventEmitter();
 
@@ -38,14 +41,29 @@ export class AdresseComponent implements OnInit {
     adresse.setVille(rawValues.ville);
     console.log(`About to send : ${JSON.stringify(adresse)}`);
     this.adresseData.emit(adresse);
-    this.form.reset();
-    this.form.removeControl('searchForm');
-    this.addSearchForm();
+
+    this.searchForm.controls.zipOrName.setValidators(
+      [
+        Validators.required,
+        Validators.minLength(2)
+      ]
+    );
+
+    // Reset value forms
+    Object.keys(this.form.controls).forEach(key => {
+      if (key !== 'searchForm') {
+        this.form.controls[key].setValue('');
+      }
+    });
+
+    Object.keys(this.searchForm.controls).forEach(key => {
+      this.searchForm.controls[key].setValue('');
+    });
   }
 
   private addSearchForm(): void {
       // Add city search component
-      const searchForm = this.formBuilder.group({
+      this.searchForm = this.formBuilder.group({
         zipOrName: [
           '',
           Validators.compose([
@@ -60,6 +78,6 @@ export class AdresseComponent implements OnInit {
           {value: '', disabled: true},
         ]
       });
-      this.form.addControl('searchForm', searchForm);
+      this.form.addControl('searchForm', this.searchForm);
   }
 }

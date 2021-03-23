@@ -45,6 +45,8 @@
 
     <div class="row">
       <button class="xs4" mat-button [disabled]="form.invalid">Valider</button>
+
+      {{ form.value | json }}
     </div>
 
   </form>
