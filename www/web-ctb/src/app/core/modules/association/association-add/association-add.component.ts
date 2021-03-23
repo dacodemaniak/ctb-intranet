@@ -32,8 +32,10 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   public isAssociationContactHidden = true;
 
-  public cotisations: number[] = [];
-  public cotisationDone = false;
+  /**
+   * Manage cotisation state
+   */
+  public cotisationYear: string = new Date().getFullYear().toString();
 
   public searchForm: FormGroup;
 
@@ -97,9 +99,6 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
 
   ngOnInit(): void {
-    // Get current year
-    this.cotisations.push(new Date().getFullYear());
-    this.cotisationDone = true;
 
     this.route.data
       .subscribe(
@@ -207,24 +206,9 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
       const yearField: FormControl = new FormControl();
       yearField.setValidators(Validators.required);
       yearField.setValue(0);
-      this.associationForm.addControl('year-' + this.cotisations[0].toString(), yearField);
+      this.associationForm.addControl('year-' + this.cotisationYear, yearField);
     } else {
-      this.cotisations.forEach((cotisationYear: number) => {
-        this.associationForm.removeControl('year-' + cotisationYear.toString());
-        this.cotisations = [new Date().getFullYear()];
-      });
-    }
-  }
-
-  public addCotisationYear(): void {
-    this.cotisations.push(this.cotisations[this.cotisations.length - 1] - 1);
-    // Add a new field
-    const yearField: FormControl = new FormControl();
-    yearField.setValidators(Validators.required);
-    yearField.setValue(0);
-    this.associationForm.addControl('year-' + this.cotisations[this.cotisations.length - 1].toString(), yearField);
-    if (this.cotisations.length === 5) {
-      this.cotisationDone = true;
+      this.associationForm.removeControl('year-' + this.cotisationYear);
     }
   }
 
