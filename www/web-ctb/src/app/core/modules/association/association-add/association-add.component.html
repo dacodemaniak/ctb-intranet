@@ -163,13 +163,11 @@
         </mat-slide-toggle>
       </div>
       <ng-container *ngIf="cotisationCTB.value">
-        <div class="row" *ngFor="let cotisation of cotisations">
-          <mat-form-field class="col xs12">
-            <mat-label>{{ cotisation }} (*)</mat-label>
-            <input matInput type="number" min="0" formControlName="year-{{ cotisation }}">
-            <mat-hint align="start">Cotisation pour l'année {{ cotisation }}</mat-hint>
-          </mat-form-field>
-        </div>
+        <mat-form-field class="col xs12">
+          <mat-label>{{ cotisationYear }} (*)</mat-label>
+          <input matInput type="number" min="0" formControlName="year-{{ cotisationYear }}">
+          <mat-hint align="start">Cotisation pour l'année {{ cotisationYear }}</mat-hint>
+        </mat-form-field>
       </ng-container>
     </mat-tab>
 
