@@ -1,3 +1,5 @@
+import { CotisationRemoveDialogComponent } from './../components/cotisation-remove-dialog/cotisation-remove-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
@@ -30,6 +32,7 @@ export class AssociationUpdComponent implements OnInit {
   public cotisations: string[] = [];
   private cotisationDto: any[] = [];
 
+  public currentYear: number = new Date().getFullYear();
   public cotisationDone = false;
 
   public keywords: KeywordModel[] = [];
@@ -42,13 +45,12 @@ export class AssociationUpdComponent implements OnInit {
     private formBuilder: FormBuilder,
     private domaineService: DomainService,
     private associationService: AssociationService,
-    private toolbarTitleService: ToolbarTitleService
+    private toolbarTitleService: ToolbarTitleService,
+    public dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
     this.toolbarTitleService.setTitle('Mise à jour Association');
-    // Get current year
-    this.cotisations.push('0-' + new Date().getFullYear());
 
     this.route.data
       .subscribe(
@@ -71,7 +73,7 @@ export class AssociationUpdComponent implements OnInit {
             }
           });
 
-          this.manageCotisationFields();
+          this.addCotisationFields();
 
           // Map entities to local attributes
           entities.forEach((dataModel: Model<any>, supportField: string) => {
@@ -110,43 +112,71 @@ export class AssociationUpdComponent implements OnInit {
     return this.domaineService.getDomains();
   }
 
+  private addCotisationFields(): void {
+    this.cotisations.splice(0, 1);
+    this.model.getCotisations()
+    .sort((c1, c2) => c1.getAnnee() - c2.getAnnee())
+    .forEach((cotisation: Cotisation) => {
+      const yearField: FormControl = new FormControl();
+      yearField.setValidators(Validators.required);
+      yearField.setValue(cotisation.getMontant());
+      this.associationForm.addControl('year-' + cotisation.getId() + '-' + cotisation.getAnnee(), yearField);
+      this.cotisations.push(cotisation.getId() + '-' + cotisation.getAnnee());
+    });
+    // Determine if add year is available
+    const lastControl: string[] = this.cotisations[this.cotisations.length - 1].split('-');
+    const lastYear: number = parseInt(lastControl[lastControl.length - 1]);
+    if (lastYear === this.currentYear) {
+      this.cotisationDone = true;
+    }
+  }
+
   public manageCotisationFields(): void {
     if (this.associationForm.controls.cotisationCTB.value) {
-      this.cotisations.splice(0, 1);
-      this.model.getCotisations().forEach((cotisation: Cotisation) => {
-        const yearField: FormControl = new FormControl();
-        yearField.setValidators(Validators.required);
-        yearField.setValue(cotisation.getMontant());
-        this.associationForm.addControl('year-' + cotisation.getId() + '-' + cotisation.getAnnee(), yearField);
-        this.cotisations.push(cotisation.getId() + '-' + cotisation.getAnnee());
-      });
-    } else {
-      const asyncDelete: number[] = [];
-      this.cotisations.forEach((cotisationYear: string) => {
-        if (+cotisationYear.split('-')[0] !== 0) {
-          asyncDelete.push(+cotisationYear.split('-')[0]);
-        }
-        this.associationForm.removeControl('year-' + cotisationYear.toString());
-        this.cotisations = ['0-' + new Date().getFullYear()];
-      });
-      if (asyncDelete.length) {
-        this.associationService.removeCotisations(this.model.getId(), asyncDelete);
+      if (this.model.getCotisations().length === 0) {
+        this.addCotisationYear();
       }
+    } else {
+      // Add confirmation dialog
+      const dialogRef = this.dialog.open(
+        CotisationRemoveDialogComponent,
+        {
+          width: '250px',
+          data: {remove: true}
+        }
+      );
+
+      dialogRef.afterClosed().subscribe((result) => {
+        console.log(`Result : ${JSON.stringify(result)}`);
+        this.cotisations = [];
+        if (result !== undefined) {
+          const asyncDelete: number[] = [];
+          this.cotisations.forEach((cotisationYear: string) => {
+            if (+cotisationYear.split('-')[0] !== 0) {
+              asyncDelete.push(+cotisationYear.split('-')[0]);
+            }
+            this.associationForm.removeControl('year-' + cotisationYear.toString());
+            this.cotisations = ['0-' + new Date().getFullYear()];
+          });
+          if (asyncDelete.length) {
+            this.associationService.removeCotisations(this.model.getId(), asyncDelete);
+          }
+        } else {
+          // Restore status
+          this.associationForm.controls.cotisationCTB.setValue(true);
+        }
+      });
+
     }
   }
 
   public addCotisationYear(): void {
-    const lastEntry: string = this.cotisations[this.cotisations.length - 1];
-    const onlyYear: number = +lastEntry.split('-')[1] - 1;
-    this.cotisations.push('0-' + onlyYear);
+    this.cotisations.push('0-' + this.currentYear);
     // Add a new field
     const yearField: FormControl = new FormControl();
     yearField.setValidators(Validators.required);
     yearField.setValue(0);
-    this.associationForm.addControl('year-0-' + this.cotisations[this.cotisations.length - 1].toString(), yearField);
-    if (this.cotisations.length === 5) {
-      this.cotisationDone = true;
-    }
+    this.associationForm.addControl('year-0-' + this.currentYear, yearField);
   }
 
   public validate(): void {
