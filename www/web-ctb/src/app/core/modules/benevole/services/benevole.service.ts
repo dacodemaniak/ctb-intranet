@@ -33,4 +33,15 @@ export class BenevoleService {
       })
     );
   }
+
+  public one(id: number): Observable<BenevoleModel> {
+    return this.httpClient.get<any>(
+      `${environment.api}benevole/${id}`
+    ).pipe(
+      take(1),
+      map((benevole: any) => {
+        return new BenevoleModel().deserialize(benevole);
+      })
+    );
+  }
 }
