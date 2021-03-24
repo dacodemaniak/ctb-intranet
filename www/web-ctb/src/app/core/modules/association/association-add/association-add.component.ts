@@ -47,6 +47,8 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   private contacts: ContactModel[] = [];
   public contactForm: FormGroup;
+  private contactIndex: number;
+  public contactEditMode = true;
 
   public keywords: KeywordModel[] = [];
 
@@ -180,7 +182,7 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
         this.adresseForm.controls[key].setValue('');
       }
     });
-    console.log(`${this.adresseForm.valid ? 'Formulaire valide' : 'Formulaire invalide'} `);
+
     this.addressEditMode = true;
   }
 
@@ -221,14 +223,45 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
   }
 
   public addContact(contact: ContactModel): void {
-    this.contacts.push(contact);
+    if (this.contactIndex === undefined || this.contactIndex === null) {
+      this.contacts.push(contact);
+     } else {
+       this.contacts.splice(this.contactIndex, 1, contact);
+     }
+
     this.contactForm.reset();
+    this.contactEditMode = false;
+    this.contactIndex = null;
+  }
+
+  public updateContact(index: number): void {
+    this.contactIndex = index;
+
+    const contact: ContactModel = this.contacts[index];
+
+    // Populate contact form
+    this.contactForm.controls.nom.setValue(contact.getNom());
+    this.contactForm.controls.prenom.setValue(contact.getPrenom());
+    this.contactForm.controls.email.setValue(contact.getEmail());
+    this.contactForm.controls.telephoneFixe.setValue(contact.getTelephoneFixe());
+    this.contactForm.controls.telephoneMobile.setValue(contact.getTelephoneMobile());
+
+    this.contactEditMode = true;
   }
 
   public removeContact(index: number): void {
     this.contacts.splice(index, 1);
+    this.contactEditMode = false;
   }
 
+  public resetContactForm(): void {
+    // Reset value forms
+    Object.keys(this.contactForm.controls).forEach(key => {
+      this.contactForm.controls[key].setValue('');
+    });
+
+    this.contactEditMode = true;
+  }
 
   public manageCotisationFields(): void {
     if (this.associationForm.controls.cotisationCTB.value) {

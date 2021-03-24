@@ -117,9 +117,13 @@
 
     <!-- Contacts -->
     <mat-tab label="Contacts">
-      <app-contact-list [contacts]="contacts" (removeContact)="removeContact()"></app-contact-list>
+      <app-contact-list
+        [contacts]="contacts"
+        (removeContact)="removeContact($event)"
+        (updateContact)="updateContact($event)"
+      ></app-contact-list>
 
-      <div class="row">
+      <div class="row" *ngIf="contactEditMode">
         <app-contact class="col md6 xs12" [form]="contactForm" (contactData)="addContact($event)"></app-contact>
         <!-- Here goes addresses tiles -->
       </div>
@@ -129,7 +133,7 @@
           class="col xs12"
           mat-raised-button
           color="success"
-          [disabled]="getContactSize() !== 1"
+          [disabled]="getContactSize() !== 1 || contactEditMode"
           type="button"
           (click)="resetContactForm()"
         >
