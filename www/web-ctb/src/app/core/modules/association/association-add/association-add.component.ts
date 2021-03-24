@@ -32,16 +32,23 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   public isAssociationContactHidden = true;
 
-  public cotisations: number[] = [];
-  public cotisationDone = false;
+  /**
+   * Manage cotisation state
+   */
+  public cotisationYear: string = new Date().getFullYear().toString();
 
-  public searchForm: FormGroup;
+
 
   private adresses: any[] = [];
   public adresseForm: FormGroup;
+  private searchForm: FormGroup;
+  private addressIndex: number;
+  public addressEditMode = true;
 
   private contacts: ContactModel[] = [];
   public contactForm: FormGroup;
+  private contactIndex: number;
+  public contactEditMode = true;
 
   public keywords: KeywordModel[] = [];
 
@@ -97,9 +104,6 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
 
   ngOnInit(): void {
-    // Get current year
-    this.cotisations.push(new Date().getFullYear());
-    this.cotisationDone = true;
 
     this.route.data
       .subscribe(
@@ -135,6 +139,10 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
             }
           });
 
+          // Sets the city search Form
+          this.setSearchForm();
+          this.adresseForm.addControl('searchForm', this.searchForm);
+
           // Map entities to local attributes
           entities.forEach((dataModel: Model<any>, supportField: string) => {
             this[supportField] = dataModel;
@@ -147,12 +155,20 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
   }
 
   public addAdresse(adresse: AdresseModel): void {
-    this.adresses.push(adresse);
+    if (this.addressIndex === undefined || this.addressIndex === null) {
+     this.adresses.push(adresse);
+    } else {
+      this.adresses.splice(this.addressIndex, 1, adresse);
+    }
+
+    this.addressIndex = null;
+
     if (adresse.getIsSiege()) {
       // Update control isSiege (disabled and false)
       this.adresseForm.controls.isSiege.disable();
       this.adresseForm.controls.isSiege.setValue(false);
     }
+    this.addressEditMode = false;
   }
 
   public getAdresseSize(): number {
@@ -160,7 +176,14 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
   }
 
   public resetAdresseForm(): void {
-    this.adresseForm.reset();
+    // Reset value forms
+    Object.keys(this.adresseForm.controls).forEach(key => {
+      if (key !== 'searchForm') {
+        this.adresseForm.controls[key].setValue('');
+      }
+    });
+
+    this.addressEditMode = true;
   }
 
   public removeAdresse(index: number): void {
@@ -178,6 +201,7 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   public updateAdresse(index: number): void {
     const adresse: AdresseModel = this.adresses[index];
+
     // Populate adresse form
     this.adresseForm.controls.isSiege.enable();
     this.adresseForm.controls.isSiege.setValue(adresse.getIsSiege());
@@ -186,6 +210,12 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
     this.adresseForm.controls.codePostal.setValue(adresse.getCodePostal());
     this.adresseForm.controls.ville.setValue(adresse.getVille());
 
+    // Clear validator on searchForm
+    this.searchForm.controls.zipOrName.clearValidators();
+
+    this.addressIndex = index;
+
+    this.addressEditMode = true;
   }
 
   public getContactSize(): number {
@@ -193,38 +223,54 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
   }
 
   public addContact(contact: ContactModel): void {
-    this.contacts.push(contact);
+    if (this.contactIndex === undefined || this.contactIndex === null) {
+      this.contacts.push(contact);
+     } else {
+       this.contacts.splice(this.contactIndex, 1, contact);
+     }
+
     this.contactForm.reset();
+    this.contactEditMode = false;
+    this.contactIndex = null;
+  }
+
+  public updateContact(index: number): void {
+    this.contactIndex = index;
+
+    const contact: ContactModel = this.contacts[index];
+
+    // Populate contact form
+    this.contactForm.controls.nom.setValue(contact.getNom());
+    this.contactForm.controls.prenom.setValue(contact.getPrenom());
+    this.contactForm.controls.email.setValue(contact.getEmail());
+    this.contactForm.controls.telephoneFixe.setValue(contact.getTelephoneFixe());
+    this.contactForm.controls.telephoneMobile.setValue(contact.getTelephoneMobile());
+
+    this.contactEditMode = true;
   }
 
   public removeContact(index: number): void {
     this.contacts.splice(index, 1);
+    this.contactEditMode = false;
   }
 
+  public resetContactForm(): void {
+    // Reset value forms
+    Object.keys(this.contactForm.controls).forEach(key => {
+      this.contactForm.controls[key].setValue('');
+    });
+
+    this.contactEditMode = true;
+  }
 
   public manageCotisationFields(): void {
     if (this.associationForm.controls.cotisationCTB.value) {
       const yearField: FormControl = new FormControl();
       yearField.setValidators(Validators.required);
       yearField.setValue(0);
-      this.associationForm.addControl('year-' + this.cotisations[0].toString(), yearField);
+      this.associationForm.addControl('year-' + this.cotisationYear, yearField);
     } else {
-      this.cotisations.forEach((cotisationYear: number) => {
-        this.associationForm.removeControl('year-' + cotisationYear.toString());
-        this.cotisations = [new Date().getFullYear()];
-      });
-    }
-  }
-
-  public addCotisationYear(): void {
-    this.cotisations.push(this.cotisations[this.cotisations.length - 1] - 1);
-    // Add a new field
-    const yearField: FormControl = new FormControl();
-    yearField.setValidators(Validators.required);
-    yearField.setValue(0);
-    this.associationForm.addControl('year-' + this.cotisations[this.cotisations.length - 1].toString(), yearField);
-    if (this.cotisations.length === 5) {
-      this.cotisationDone = true;
+      this.associationForm.removeControl('year-' + this.cotisationYear);
     }
   }
 
@@ -271,5 +317,24 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   }
 
-  private dump(): void {}
+  private setSearchForm(): void {
+    const validators: any[] = [
+      Validators.required,
+      Validators.minLength(2)
+    ];
+
+    // Add city search component
+    this.searchForm = this.formBuilder.group({
+      zipOrName: [
+        '',
+        Validators.compose(validators)
+      ],
+      zipCode: [
+        {value: '', disabled: true},
+      ],
+      name: [
+        {value: '', disabled: true},
+      ]
+    });
+  }
 }

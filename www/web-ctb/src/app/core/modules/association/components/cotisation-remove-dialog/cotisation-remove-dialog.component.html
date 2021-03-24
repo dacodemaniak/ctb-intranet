@@ -1,0 +1,11 @@
+<h2 mat-dialog-title>Cotisations</h2>
+<div mat-dialog-content>
+  <p>Etes-vous sûr de vouloir changer le statut des cotisations ?</p>
+  <blockquote>
+    Cette opération est irréversible et supprime l'ensembles des données déjà présentes.
+  </blockquote>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onNoClick()" cdkFocusInitial>Non</button>
+  <button mat-button [mat-dialog-close]="data">Oui</button>
+</div>

@@ -94,6 +94,8 @@ final class AssociationUpdDto implements TransformInterface {
         // Retrieve Domain
         $domaineId = $dataset['association']['domaine']['id'];
         $domaineRepository = $this->entityManager->getRepository(Domaine::class);
+        $anneeCotisationRepo = $this->entityManager->getRepository(AnneeCotisation::class);
+        
         $this->domaine = $domaineRepository->find($domaineId);
         
         // Retrieve Association

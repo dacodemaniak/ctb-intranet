@@ -9,7 +9,7 @@ import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 export class ContactListComponent implements OnInit {
   @Input() public contacts: ContactModel[];
   @Output() public removeContact: EventEmitter<number> = new EventEmitter();
-
+  @Output() public updateContact: EventEmitter<number> = new EventEmitter();
   constructor() { }
 
   ngOnInit(): void {
@@ -17,6 +17,10 @@ export class ContactListComponent implements OnInit {
 
   public remove(index: number): void {
     this.removeContact.emit(index);
+  }
+
+  public update(index: number): void {
+    this.updateContact.emit(index);
   }
 
 }

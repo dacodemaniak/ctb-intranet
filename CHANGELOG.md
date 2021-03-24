@@ -1,3 +1,14 @@
+### Version 1.1.4
+- Merge tag 'v-1.1.31' into devel
+- Remove cotisation array as creation
+- Manage cotisations and persistence
+- Fix adresse form while association update
+- Update address form management
+- Fix address replacement in list
+- Fix adress form management
+- Fix contact form while association creation
+- Update to version 1.1.4
+
 ### Version 1.1.31
 - Merge tag 'v-1.1.3' into devel
 - Fix AssociationUpd and add missing fields

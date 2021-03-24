@@ -97,9 +97,8 @@
         (updateAdresse)="updateAdresse($event)"
       ></app-adresse-list>
 
-      <div class="row">
+      <div class="row" *ngIf="addressEditMode">
         <app-adresse class="col md6 xs12" [form]="adresseForm" (adresseData)="addAdresse($event)"></app-adresse>
-        <!-- Here goes addresses tiles -->
       </div>
 
       <div class="button-bar row">
@@ -107,7 +106,7 @@
           class="col xs12"
           mat-raised-button
           color="success"
-          [disabled]="getAdresseSize() != 1"
+          [disabled]="getAdresseSize() != 1 || addressEditMode"
           type="button"
           (click)="resetAdresseForm()"
         >
@@ -118,9 +117,13 @@
 
     <!-- Contacts -->
     <mat-tab label="Contacts">
-      <app-contact-list [contacts]="contacts" (removeContact)="removeContact()"></app-contact-list>
+      <app-contact-list
+        [contacts]="contacts"
+        (removeContact)="removeContact($event)"
+        (updateContact)="updateContact($event)"
+      ></app-contact-list>
 
-      <div class="row">
+      <div class="row" *ngIf="contactEditMode">
         <app-contact class="col md6 xs12" [form]="contactForm" (contactData)="addContact($event)"></app-contact>
         <!-- Here goes addresses tiles -->
       </div>
@@ -130,7 +133,7 @@
           class="col xs12"
           mat-raised-button
           color="success"
-          [disabled]="getContactSize() !== 1"
+          [disabled]="getContactSize() !== 1 || contactEditMode"
           type="button"
           (click)="resetContactForm()"
         >
@@ -163,13 +166,11 @@
         </mat-slide-toggle>
       </div>
       <ng-container *ngIf="cotisationCTB.value">
-        <div class="row" *ngFor="let cotisation of cotisations">
-          <mat-form-field class="col xs12">
-            <mat-label>{{ cotisation }} (*)</mat-label>
-            <input matInput type="number" min="0" formControlName="year-{{ cotisation }}">
-            <mat-hint align="start">Cotisation pour l'année {{ cotisation }}</mat-hint>
-          </mat-form-field>
-        </div>
+        <mat-form-field class="col xs12">
+          <mat-label>{{ cotisationYear }} (*)</mat-label>
+          <input matInput type="number" min="0" formControlName="year-{{ cotisationYear }}">
+          <mat-hint align="start">Cotisation pour l'année {{ cotisationYear }}</mat-hint>
+        </mat-form-field>
       </ng-container>
     </mat-tab>
 

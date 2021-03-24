@@ -75,13 +75,27 @@ export class ContactModel implements Model<ContactModel> {
     this.nom = nom;
     return this;
   }
+
+  public getNom(): string {
+    return this.nom;
+  }
+
   public setPrenom(prenom: string): ContactModel {
     this.prenom = prenom;
     return this;
   }
+
+  public getPrenom(): string {
+    return this.prenom;
+  }
+
   public setEmail(email: string): ContactModel {
     this.email = email;
     return this;
+  }
+
+  public getEmail(): string {
+    return this.email;
   }
 
   public setTelephoneFixe(telephone: string): ContactModel {
@@ -89,11 +103,18 @@ export class ContactModel implements Model<ContactModel> {
     return this;
   }
 
+  public getTelephoneFixe(): string {
+    return this.telephoneFixe;
+  }
+
   public setTelephoneMobile(telephone: string): ContactModel {
     this.telephoneMobile = telephone;
     return this;
   }
 
+  public getTelephoneMobile(): string {
+    return this.telephoneMobile;
+  }
 
 
   public getValue(propertyName: string): any {

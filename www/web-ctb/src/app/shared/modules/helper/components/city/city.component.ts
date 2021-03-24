@@ -60,6 +60,9 @@ export class CityComponent implements OnInit, OnDestroy {
     this.searchForm.controls.zipOrName.clearValidators();
 
     this.zipOrName.setValue('');
+
+    // Replace field observation
+    this.observeZipOrNameField();
   }
 
   public clearCity(): void {
@@ -89,7 +92,7 @@ export class CityComponent implements OnInit, OnDestroy {
   public ngOnDestroy(): void {}
 
   private fetch(term: string): Observable<any> {
-    return this.associationService.fetchCities(term);
+    return term !== null ? this.associationService.fetchCities(term) : of([]);
   }
 
   private observeZipOrNameField(): void {
