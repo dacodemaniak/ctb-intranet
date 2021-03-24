@@ -30,13 +30,15 @@ class Domaine {
      *      "association_find_byid",
      *      "association_add",
      *      "all_domaine",
+     *      "domaine_update",
+     *      "domaine_add",
      *      "affected_domaine",
      *      "partial_name_domain", 
      *      "code_domain",
      *      "partial_domain",
      *      "all_poste"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      * )
      */

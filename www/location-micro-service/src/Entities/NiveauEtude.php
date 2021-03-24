@@ -24,8 +24,12 @@ class NiveauEtude
      * @ORM\Column(type="integer")
      *
      * @Api(
-     *  routes={"all_niveau"},
-     *  methods={"GET"}
+     *  routes={
+     *      "all_niveau",
+     *      "niveau_add",
+     *      "niveau_update"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $id;

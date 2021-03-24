@@ -140,7 +140,7 @@ class TypePoste extends ParamController {
     }
     
     private function save($entity): Entity {
-        $entity = $this->service->save($entity);
+        $this->service->save($entity);
         $this->service->commit();
         
         return $entity;

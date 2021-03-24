@@ -24,8 +24,12 @@ class TypePublic
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"all_typepublic_age"},
-     *  methods={"GET"}
+     *  routes={
+     *      "all_typepublic",
+     *      "typepublic_add",
+     *      "typepublic_update",
+     *  },
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $id;

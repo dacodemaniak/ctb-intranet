@@ -14,10 +14,18 @@ trait ParametrableEntityTrait {
      *  routes={
      *      "all_type_poste",
      *      "all_tranche_age",
-     *      "all_typepublic_age",
+     *      "trancheage_add",
+     *      "tranchage_update",
+     *      "all_typepublic",
+     *      "typepublic_add",
+     *      "typepublic_update",
      *      "all_mode_benevolat",
      *      "all_domaine",
      *      "affected_domaine",
+     *      "domaine_update",
+     *      "domaine_add",
+     *      "modebenevolat_add",
+     *      "modebenevolat_update",
      *      "association_short_list",
      *      "association_list",
      *      "poste_association_list",
@@ -26,9 +34,17 @@ trait ParametrableEntityTrait {
      *      "categorie_add",
      *      "categorie_update",
      *      "all_niveau",
+     *      "niveau_add",
+     *      "niveau_update",
      *      "all_situation",
+     *      "situation_add",
+     *      "situation_update",
      *      "all_prescripteur",
-     *      "all_poste"
+     *      "prescripteur_add",
+     *      "prescripteur_update",
+     *      "all_poste",
+     *      "typeposte_add",
+     *      "typeposte_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -44,10 +60,18 @@ trait ParametrableEntityTrait {
      *  routes={
      *      "all_type_poste",
      *      "all_tranche_age",
-     *      "all_typepublic_age",
+     *      "trancheage_add",
+     *      "tranchage_update",
+     *      "all_typepublic",
+     *      "typepublic_add",
+     *      "typepublic_update",
      *      "all_mode_benevolat",
      *      "all_domaine",
      *      "affected_domaine",
+     *      "domaine_update",
+     *      "domaine_add",
+     *      "modebenevolat_add",
+     *      "modebenevolat_update",
      *      "association_list",
      *      "association_short_list",
      *      "poste_association_list",
@@ -56,9 +80,17 @@ trait ParametrableEntityTrait {
      *      "categorie_add",
      *      "categorie_update",
      *      "all_niveau",
+     *      "niveau_add",
+     *      "niveau_update",
      *      "all_situation",
+     *      "situation_add",
+     *      "situation_update",
      *      "all_prescripteur",
-     *      "all_poste"
+     *      "prescripteur_add",
+     *      "prescripteur_update",
+     *      "all_poste",
+     *      "typeposte_add",
+     *      "typeposte_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -73,17 +105,33 @@ trait ParametrableEntityTrait {
      *  routes={
      *      "all_type_poste",
      *      "all_tranche_age",
-     *      "all_typepublic_age",
+     *      "trancheage_add",
+     *      "tranchage_update",
+     *      "all_typepublic",
+     *      "typepublic_add",
+     *      "typepublic_update",
      *      "all_mode_benevolat",
      *      "all_domaine",
+     *      "domaine_update",
+     *      "domaine_add",
+     *      "modebenevolat_add",
+     *      "modebenevolat_update",
      *      "poste_association_list",
      *      "all_categorie_professionnelle",
      *      "categorie_add",
      *      "categorie_update",
      *      "all_niveau",
+     *      "niveau_add",
+     *      "niveau_update",
      *      "all_situation",
+     *      "situation_add",
+     *      "situation_update",
      *      "all_prescripteur",
-     *      "all_poste"
+     *      "prescripteur_add",
+     *      "prescripteur_update",
+     *      "all_poste",
+     *      "typeposte_add",
+     *      "typeposte_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -99,8 +147,30 @@ trait ParametrableEntityTrait {
      *      "poste_association_list",
      *      "all_categorie_professionnelle",
      *      "all_domaine",
+     *      "domaine_update",
+     *      "domaine_add",
+     *      "modebenevolat_add",
+     *      "modebenevolat_update",
      *      "categorie_add",
      *      "categorie_update",
+     *      "all_niveau",
+     *      "niveau_add",
+     *      "niveau_update",
+     *      "all_situation",
+     *      "situation_add",
+     *      "situation_update",
+     *      "all_type_poste",
+     *      "typeposte_add",
+     *      "typeposte_update",
+     *      "all_typepublic",
+     *      "typepublic_add",
+     *      "typepublic_update",
+     *      "all_prescripteur",
+     *      "prescripteur_add",
+     *      "prescripteur_update",
+     *      "all_tranche_age",
+     *      "trancheage_add",
+     *      "tranchage_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -125,7 +195,7 @@ trait ParametrableEntityTrait {
         return $this->code;
     }
     
-    public function setDescription(string $description): self {
+    public function setDescription(?string $description): self {
         $this->description = $description;
         return $this;
     }
