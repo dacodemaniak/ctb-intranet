@@ -335,6 +335,10 @@ export class BenevoleModel implements Model<BenevoleModel> {
         }
       }
     }
+
+    if (data.hasOwnProperty('id')) {
+      this.id = data.id;
+    }
     return this;
   }
 
