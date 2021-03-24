@@ -41,6 +41,10 @@ final class BenevoleService {
         return $results;
     }
     
+    public function one(int $id): array {
+        return $this->dto->transform($this->repository->one($id));    
+    }
+    
     public function save(BenevoleAddDto $dto) {
         $this->repository->add($dto);
         

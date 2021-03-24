@@ -36,6 +36,20 @@ final class Benevole extends Controller {
     /**
      *
      * @AltoRoute(
+     *  path="/benevole/[i:id]",
+     *  name="one_benevole"
+     * )
+     *
+     **/
+    public function one(int $id): Response {
+        return new JsonResponse(
+            $this->service->one($id)
+        );
+    }
+    
+    /**
+     *
+     * @AltoRoute(
      *  method="POST",
      *  path="/benevole",
      *  name="benevole_add"

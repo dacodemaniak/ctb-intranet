@@ -34,6 +34,7 @@ class CategorieProfessionnelle {
 	 *     "all_categorie_professionnelle",
      *      "categorie_add",
      *      "categorie_update",
+     *      "one_benevole"
 	 *  },
 	 *  methods={"GET", "POST", "PUT"}
 	 * )
