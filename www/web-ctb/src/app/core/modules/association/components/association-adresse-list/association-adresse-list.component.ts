@@ -68,6 +68,13 @@ export class AssociationAdresseListComponent implements OnInit {
       if (adresse.hasOwnProperty(key)) {
         this.adresseForm.controls[key].setValue(adresse[key]);
       }
+
+      // Check if already a Siege address exists
+      if (this.adresses.filter((adresse: AdresseModel) => adresse.getIsSiege()).length) {
+        this.adresseForm.controls.isSiege.setValue(false);
+        this.adresseForm.controls.isSiege.disable();
+      }
+
       if (adresse.getId()) {
         this.adresseForm.controls.id.setValue(adresse.getId());
         this.adresseForm.controls.id.setValidators(Validators.required);
@@ -105,6 +112,9 @@ export class AssociationAdresseListComponent implements OnInit {
     } else {
       this.adresses.push(adresse);
     }
+    // Reset form as done
+    this.adresseForm.reset();
+    this.canAdd = this.adresses.length < 2;
   }
 
 }
