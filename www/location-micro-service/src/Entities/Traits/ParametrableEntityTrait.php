@@ -15,7 +15,7 @@ trait ParametrableEntityTrait {
      *      "all_type_poste",
      *      "all_tranche_age",
      *      "trancheage_add",
-     *      "tranchage_update",
+     *      "trancheage_update",
      *      "all_typepublic",
      *      "typepublic_add",
      *      "typepublic_update",
@@ -61,7 +61,7 @@ trait ParametrableEntityTrait {
      *      "all_type_poste",
      *      "all_tranche_age",
      *      "trancheage_add",
-     *      "tranchage_update",
+     *      "trancheage_update",
      *      "all_typepublic",
      *      "typepublic_add",
      *      "typepublic_update",
@@ -106,7 +106,7 @@ trait ParametrableEntityTrait {
      *      "all_type_poste",
      *      "all_tranche_age",
      *      "trancheage_add",
-     *      "tranchage_update",
+     *      "trancheage_update",
      *      "all_typepublic",
      *      "typepublic_add",
      *      "typepublic_update",
@@ -170,7 +170,7 @@ trait ParametrableEntityTrait {
      *      "prescripteur_update",
      *      "all_tranche_age",
      *      "trancheage_add",
-     *      "tranchage_update"
+     *      "trancheage_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
