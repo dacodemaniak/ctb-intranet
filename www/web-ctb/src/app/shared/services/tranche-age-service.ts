@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { take, map } from 'rxjs/operators';
 
 import { TrancheAgeModel } from '../models/tranche-age-model';
+import { ParamModelInterface } from '../interfaces/param-model.interface';
 
 import { environment } from '../../../environments/environment';
 import { FormControl } from '@angular/forms';
@@ -52,6 +53,24 @@ export class TrancheAgeService {
             return new TrancheAgeModel().deserialize(trancheAge);
           });
       })
+    );
+  }
+  public save(data: ParamModelInterface): Observable<HttpResponse<any>> {
+    if (data.id === 0) {
+      return this.httpClient.post<ParamModelInterface>(
+        `${environment.api}trancheage`,
+        data,
+        {
+          observe: 'response'
+        }
+      );
+    }
+    return this.httpClient.put<ParamModelInterface>(
+      `${environment.api}trancheage`,
+      data,
+      {
+        observe: 'response'
+      }
     );
   }
 
