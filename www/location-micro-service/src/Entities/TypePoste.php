@@ -24,8 +24,12 @@ class TypePoste
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"all_type_poste"},
-     *  methods={"GET"}
+     *  routes={
+     *      "all_type_poste",
+     *      "typeposte_add",
+     *      "typeposte_update"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $id;

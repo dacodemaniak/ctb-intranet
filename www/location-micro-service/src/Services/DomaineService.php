@@ -58,10 +58,11 @@ class DomaineService {
     /**
      * Insert or update a location
      *
-     * @param Location $location
+     * @param Domaine $domaine
      */
     public function save(Domaine $domaine) {
         $this->entityManager->persist($domaine);
+        return $domaine;
     }
     
     /**

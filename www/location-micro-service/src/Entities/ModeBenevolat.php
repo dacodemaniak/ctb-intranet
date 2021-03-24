@@ -24,8 +24,12 @@ class ModeBenevolat
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"all_mode_benevolat"},
-     *  methods={"GET"}
+     *  routes={
+     *      "all_mode_benevolat",
+     *      "modebenevolat_add",
+     *      "modebenevolat_update",
+     *  },
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $id;

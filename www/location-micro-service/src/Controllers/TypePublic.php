@@ -42,7 +42,7 @@ class TypePublic extends ParamController {
     /**
      * @AltoRoute(
      *  path="/typepublic",
-     *  name="all_typepublic_age"
+     *  name="all_typepublic"
      * )
      * @return Response
      */
@@ -137,7 +137,7 @@ class TypePublic extends ParamController {
     }
     
     private function save($entity): Entity {
-        $entity = $this->service->save($entity);
+        $this->service->save($entity);
         $this->service->commit();
         
         return $entity;

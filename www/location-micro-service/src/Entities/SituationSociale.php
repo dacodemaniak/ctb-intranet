@@ -25,8 +25,12 @@ class SituationSociale
      * @ORM\Column(type="integer")
      *
      * @Api(
-     *  routes={"all_situation"},
-     *  methods={"GET"}
+     *  routes={
+     *      "all_situation",
+     *      "situation_add",
+     *      "situation_update"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $id;

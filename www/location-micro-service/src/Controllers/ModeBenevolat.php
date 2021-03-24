@@ -17,6 +17,7 @@ use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
 
 use Ctb\Services\ModeBenevolatService;
+use Ctb\Services\Dto\ParamSaveDto;
 use Ctb\Controllers\Helpers\ParamController;
 use Ctb\Entities\Benevole;
 use Ctb\Entities\Poste;
@@ -136,7 +137,7 @@ class ModeBenevolat extends ParamController {
     }
     
     private function save($entity): Entity {
-        $entity = $this->service->save($entity);
+        $this->service->save($entity);
         $this->service->commit();
         
         return $entity;

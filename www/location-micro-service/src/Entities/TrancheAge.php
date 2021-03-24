@@ -25,8 +25,12 @@ class TrancheAge
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"all_tranche_age"},
-     *  methods={"GET"}
+     *  routes={
+     *      "all_tranche_age",
+     *      "trancheage_add",
+     *      "trancheage_update"
+     *  },
+     *  methods={"GET","POST", "PUT"}
      * )
      */
     private $id;
