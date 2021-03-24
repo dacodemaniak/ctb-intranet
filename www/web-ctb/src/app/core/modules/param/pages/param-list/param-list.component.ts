@@ -17,6 +17,7 @@ export class ParamListComponent implements OnInit {
 
   public service: any;
   private model: any;
+  private key: string;
 
   public dataSource: ParametreModel[];
 
@@ -50,6 +51,7 @@ export class ParamListComponent implements OnInit {
 
         fields.forEach((control: FormControl, name: string) => {
           if (name.startsWith('ParametreModel')) {
+            console.log(`Sets param control : ${name}`);
             name = name.split('-')[1];
             // Sets the default value from the model
             control.setValue('');
@@ -57,6 +59,10 @@ export class ParamListComponent implements OnInit {
           }
         });
 
+        if (this.formKey !== 'trancheAge') {
+          this.paramForm.removeControl('trancheInferieure');
+          this.paramForm.removeControl('trancheSuperieure');
+        }
         this.loading = false;
       });
   }

@@ -30,8 +30,12 @@ class Prescripteur{
 	 * @ORM\Column(type="integer")
 	 *
 	 * @Api(
-	 *  routes={"all_prescripteur"},
-	 *  methods={"GET"}
+	 *  routes={
+     *      "all_prescripteur",
+     *      "prescripteur_add",
+     *      "prescripteur_update",
+	 * },
+	 *  methods={"GET", "POST", "PUT"}
 	 * )
 	 */
 	private $id;

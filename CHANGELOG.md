@@ -1,3 +1,11 @@
+### Version 1.1.41
+- Merge tag 'v-1.1.4' into devel
+- Remove specific fields from param form
+- Update Params api
+- Add save method to tranche age manangement
+- Fix trancheage api annotations
+- Reset filters as assocation list load
+
 ### Version 1.1.4
 - Merge tag 'v-1.1.31' into devel
 - Remove cotisation array as creation

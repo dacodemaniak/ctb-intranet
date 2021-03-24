@@ -65,6 +65,9 @@ export class AssociationListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // Reset filters as page load
+    this.associationService.resetFilters();
+
     this.toolbarTitleService.setTitle('Liste des Associations');
     this.associationService.all()
       .subscribe((associations: AssociationModel[]) => {

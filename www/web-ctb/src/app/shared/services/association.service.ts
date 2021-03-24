@@ -158,4 +158,8 @@ export class AssociationService {
       this._filters.next(filters);
     }
   }
+
+  public resetFilters(): void {
+    this._filters.next(new Map());
+  }
 }
