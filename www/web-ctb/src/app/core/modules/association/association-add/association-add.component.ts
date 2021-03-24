@@ -37,11 +37,13 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
    */
   public cotisationYear: string = new Date().getFullYear().toString();
 
-  public searchForm: FormGroup;
+
 
   private adresses: any[] = [];
   public adresseForm: FormGroup;
+  private searchForm: FormGroup;
   private addressIndex: number;
+  public addressEditMode = true;
 
   private contacts: ContactModel[] = [];
   public contactForm: FormGroup;
@@ -135,6 +137,10 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
             }
           });
 
+          // Sets the city search Form
+          this.setSearchForm();
+          this.adresseForm.addControl('searchForm', this.searchForm);
+
           // Map entities to local attributes
           entities.forEach((dataModel: Model<any>, supportField: string) => {
             this[supportField] = dataModel;
@@ -160,6 +166,7 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
       this.adresseForm.controls.isSiege.disable();
       this.adresseForm.controls.isSiege.setValue(false);
     }
+    this.addressEditMode = false;
   }
 
   public getAdresseSize(): number {
@@ -167,7 +174,14 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
   }
 
   public resetAdresseForm(): void {
-    this.adresseForm.reset();
+    // Reset value forms
+    Object.keys(this.adresseForm.controls).forEach(key => {
+      if (key !== 'searchForm') {
+        this.adresseForm.controls[key].setValue('');
+      }
+    });
+    console.log(`${this.adresseForm.valid ? 'Formulaire valide' : 'Formulaire invalide'} `);
+    this.addressEditMode = true;
   }
 
   public removeAdresse(index: number): void {
@@ -185,6 +199,7 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   public updateAdresse(index: number): void {
     const adresse: AdresseModel = this.adresses[index];
+
     // Populate adresse form
     this.adresseForm.controls.isSiege.enable();
     this.adresseForm.controls.isSiege.setValue(adresse.getIsSiege());
@@ -193,7 +208,12 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
     this.adresseForm.controls.codePostal.setValue(adresse.getCodePostal());
     this.adresseForm.controls.ville.setValue(adresse.getVille());
 
+    // Clear validator on searchForm
+    this.searchForm.controls.zipOrName.clearValidators();
+
     this.addressIndex = index;
+
+    this.addressEditMode = true;
   }
 
   public getContactSize(): number {
@@ -264,5 +284,24 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   }
 
-  private dump(): void {}
+  private setSearchForm(): void {
+    const validators: any[] = [
+      Validators.required,
+      Validators.minLength(2)
+    ];
+
+    // Add city search component
+    this.searchForm = this.formBuilder.group({
+      zipOrName: [
+        '',
+        Validators.compose(validators)
+      ],
+      zipCode: [
+        {value: '', disabled: true},
+      ],
+      name: [
+        {value: '', disabled: true},
+      ]
+    });
+  }
 }
