@@ -17,6 +17,8 @@ import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-m
 import { PosteModel } from './../../../../shared/models/poste-model';
 import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { Observable } from 'rxjs';
+import { BenevoleDto } from '../helpers/benevole-dto';
+import { take } from 'rxjs/operators';
 
 
 @Component({
@@ -116,6 +118,12 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
                 this.form.addControl(name, control);
               }
             });
+
+            // Add the id
+            const idControl: FormControl = new FormControl();
+            idControl.setValue(this.model.getId());
+            this.form.addControl('id', idControl);
+
             // Change Permis status
             this.toggleTypePermis();
 
@@ -167,7 +175,28 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
     return this.fullLoaded && this.form.invalid;
   }
 
-  public validate(): void {}
+  public validate(): void {
+    const dto: BenevoleDto = new BenevoleDto();
+    dto
+    .addBenevole(this.form)
+    .addPrescripteur(this.form)
+    .addCategorie(this.form)
+    .addNiveau(this.form)
+    .addSituation(this.form)
+    .addModes(this.form)
+    .addTypesPoste(this.form)
+    .setCity(this.form);
+
+    console.log(`Update : ${JSON.stringify(dto.benevole)}`);
+
+    this.benevoleService.update(dto.benevole)
+    .pipe(
+      take(1)
+    )
+    .subscribe(() => {
+      this.router.navigate(['/', 'benevole', 'list']);
+    });
+  }
 
   public isModeSelected(mode: any): boolean {
     return this.model.getModes().findIndex( (obj: any) =>

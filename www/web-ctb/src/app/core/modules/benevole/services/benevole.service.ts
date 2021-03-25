@@ -23,6 +23,13 @@ export class BenevoleService {
     );
   }
 
+  public update(dto: BenevoleDtoInterface): Observable<any> {
+    return this.httpClient.put<BenevoleDtoInterface>(
+      `${environment.api}benevole`,
+      dto
+    );
+  }
+
   public all(): Observable<BenevoleModel[]> {
     return this.httpClient.get<any[]>(
       `${environment.api}benevole`
