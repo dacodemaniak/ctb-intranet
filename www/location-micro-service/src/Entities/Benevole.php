@@ -860,5 +860,11 @@ class Benevole {
         return $this;
     }
     
+    public function resetOrientations(): void {
+        foreach ($this->orientations as $orientation) {
+            $this->orientations->removeElement($orientation);
+        }
+    }
+    
 }
 

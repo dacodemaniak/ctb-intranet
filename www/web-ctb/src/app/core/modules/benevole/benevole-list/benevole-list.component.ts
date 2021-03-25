@@ -1,3 +1,4 @@
+import { RemoveDialogComponent } from './../components/remove-dialog/remove-dialog.component';
 import { Router } from '@angular/router';
 import { UserService } from './../../user/services/user.service';
 import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
@@ -14,6 +15,7 @@ import { MatSort } from '@angular/material/sort';
 import { UserModel } from './../../../../shared/models/user-model';
 
 import * as moment from 'moment';
+import { MatDialog } from '@angular/material/dialog';
 
 interface BenevoleInterface {
   id: number;
@@ -52,7 +54,8 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
     private userService: UserService,
     private benevoleService: BenevoleService,
     private toolbarTitleService: ToolbarTitleService,
-    private router: Router
+    private router: Router,
+    public dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -79,7 +82,7 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
             this.navigationLinks
               .set('add', ['benevole', 'add']);
             this.contextualMenu
-              .set('delete', { label: 'Supprimer', path: ['benevole', 'delete'] });
+              .set('delete', { label: 'Supprimer', path: ['benevole', 'delete'], isAction: true });
           }
           this.contextualMenu
             .set('update', { label: 'Mettre à jour', path: ['benevole', 'update'] })
@@ -122,13 +125,12 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
     return '';
   }
 
-    /**
+  /**
    * Navigate to some routes with some params
    */
      public navigateTo(target: string, ...args): void {
       let routeParams: any[] = [];
-
-      console.log(`${JSON.stringify(args)}`);
+      let isAnAction = false;
 
       if (this.navigationLinks.has(target)) {
         routeParams = this.navigationLinks.get(target);
@@ -139,6 +141,9 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
         }
       } else {
         if (this.contextualMenu.has(target)) {
+          if (this.contextualMenu.get(target).hasOwnProperty('isAction')) {
+            isAnAction = true;
+          }
           routeParams = this.contextualMenu.get(target).path;
           if (args) {
             args.forEach((arg) => {
@@ -147,7 +152,30 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
           }
         }
       }
-      this.router.navigate(routeParams);
+      if (!isAnAction) {
+        this.router.navigate(routeParams);
+      } else {
+        const datas: BenevoleInterface[] = [...this.dataSource.data];
+        const index: number = datas.findIndex((item: BenevoleInterface) => item.id === args[0]);
+        // Place Dialog then go...
+        const dialogRef = this.dialog.open(
+          RemoveDialogComponent,
+          {
+            width: '250px',
+            data: {item: datas[index], remove: true}
+          }
+        );
+        dialogRef.afterClosed().subscribe((result) => {
+          if (result !== undefined) {
+            this.benevoleService.remove(result.item.id).subscribe();
+            datas.splice(
+              index,
+              1
+            );
+            this.dataSource.data = datas;
+          }
+        });
+      }
     }
 
 }

@@ -1,6 +1,6 @@
 import { BenevoleModel } from './../../../../shared/models/benevole-model';
 import { BenevoleDtoInterface } from './../helpers/interfaces/benevole-dto-interface';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 import { environment } from './../../../../../environments/environment';
@@ -27,6 +27,15 @@ export class BenevoleService {
     return this.httpClient.put<BenevoleDtoInterface>(
       `${environment.api}benevole`,
       dto
+    );
+  }
+
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}benevole/${id}`,
+      {
+        observe: 'response'
+      }
     );
   }
 
