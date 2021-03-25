@@ -1,61 +1,73 @@
-import { Component, OnInit } from '@angular/core';
+import { BenevoleParamsService } from './../../../../shared/services/benevole-params.service';
+import { CategorieProfessionnelleModel } from './../../../../shared/models/categorie-professionnelle-model';
+import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BenevoleModel } from './../../../../shared/models/benevole-model';
-import { ModeBenevolatService } from 'src/app/shared/services/mode-benevolat.service';
-import { ToolbarTitleService } from 'src/app/shared/services/toolbar-title.service';
-import { TypePosteService } from 'src/app/shared/services/type-poste.service';
+
+import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
+import { TypePosteService } from './../../../../shared/services/type-poste.service';
 import { BenevoleService } from '../services/benevole.service';
-import { CategorieProfessionnelleService } from '../services/categorie-professionnelle.service';
-import { NiveauEtudeService } from '../services/niveau-etude.service';
-import { PrescripteurService } from '../services/prescripteur.service';
-import { SituationSocialeService } from '../services/situation-sociale.service';
 
 import { fields } from './../../../../shared/decorators/model-decorators';
+import { NiveauEtudeModel } from './../../../../shared/models/niveau-etude-model';
+import { PrescripteurModel } from './../../../../shared/models/prescripteur-model';
+import { SituationSocialeModel } from './../../../../shared/models/situation-sociale-model';
+import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
+import { PosteModel } from './../../../../shared/models/poste-model';
+import { TypePosteModel } from './../../../../shared/models/type-poste-model';
+import { Observable } from 'rxjs';
+
 
 @Component({
   selector: 'app-update-benevole',
   templateUrl: './update-benevole.component.html',
   styleUrls: ['./update-benevole.component.scss']
 })
-export class UpdateBenevoleComponent implements OnInit {
+export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy {
 
-  public identityForm: FormGroup;
-  public vehicleForm: FormGroup;
-  public situationForm: FormGroup;
-  public typePosteForm: FormGroup;
+  public fullLoaded = false;
+
+  public form: FormGroup;
 
   private benevoleSubscriber;
 
   private model: BenevoleModel;
 
+  public typesPoste: TypePosteModel[];
+  public modesBenevolat: ModeBenevolatModel[];
+
+  public situations;
+  public niveaux;
+  public categories;
+  public prescripteurs;
+
+  public postes: PosteModel[];
+
+  private selectedPostes: PosteModel[];
+
+
+  public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
+  public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
+  public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
+  public comparePrescripteur: ((p1: PrescripteurModel, p2: PrescripteurModel) => boolean) | null = this.compareByCode;
+
   constructor(
     private formBuilder: FormBuilder,
-    private categorieService: CategorieProfessionnelleService,
-    private situationService: SituationSocialeService,
-    private niveauService: NiveauEtudeService,
-    private typePosteService: TypePosteService,
-    private modeBenevolatService: ModeBenevolatService,
-    private prescripteurService: PrescripteurService,
+    private benevoleParamsService: BenevoleParamsService,
     private benevoleService: BenevoleService,
     private router: Router,
     private route: ActivatedRoute,
     private toolbarTitleService: ToolbarTitleService
   ) { }
 
-  public get i(): any {
-    return this.identityForm.controls;
+  public get f(): any {
+    return this.form.controls;
   }
 
-  public get v(): any {
-    return this.vehicleForm.controls;
-  }
+  ngOnInit(): void {}
 
-  public get t(): any {
-    return this.typePosteForm.controls;
-  }
-
-  ngOnInit(): void {
+  ngAfterViewInit(): void {
     this.toolbarTitleService.setTitle('Mise à jour des données Bénévole');
 
     this.route.data
@@ -63,61 +75,116 @@ export class UpdateBenevoleComponent implements OnInit {
         (data: {benevole: BenevoleModel}) => {
           this.model = data.benevole;
 
-          this.identityForm = this.formBuilder.group({});
-          this.vehicleForm = this.formBuilder.group({});
-          this.situationForm = this.formBuilder.group({});
-          this.typePosteForm = this.formBuilder.group({});
+          this.benevoleParamsService.getParams().subscribe((responsesList: any[]) => {
 
-          fields.forEach((control: FormControl, name: string) => {
-            if (name.startsWith('BenevoleModel')) {
-              name = name.split('-')[1];
-              // Sets the default value from the model
-              control.setValue(this.model[name]);
-              this.identityForm.addControl(name, control);
-            }
+            // Gets datas
+            this.typesPoste = responsesList[0];
+            this.modesBenevolat = responsesList[1];
+            this.situations = responsesList[2];
+            this.niveaux = responsesList[3];
+            this.categories = responsesList[4];
+            this.prescripteurs = responsesList[5];
 
-            if (name.startsWith('Step2')) {
-              name = name.split('-')[1];
-              // Sets the default value from the model
-              control.setValue(this.model[name]);
-              this.vehicleForm.addControl(name, control);
-            }
+            this.form = this.formBuilder.group({});
 
-            if (name.startsWith('Step3')) {
-              name = name.split('-')[1];
-              // Sets the default value from the model
-              control.setValue(this.model[name]);
-              this.situationForm.addControl(name, control);
-            }
+            fields.forEach((control: FormControl, name: string) => {
+              if (name.startsWith('BenevoleModel')) {
+                name = name.split('-')[1];
+                // Sets the default value from the model
+                control.setValue(this.model[name]);
+                this.form.addControl(name, control);
+              }
 
-            if (name.startsWith('Step4')) {
-              name = name.split('-')[1];
-              // Sets the default value from the model
-              control.setValue(this.model[name]);
-              this.typePosteForm.addControl(name, control);
-            }
+              if (name.startsWith('Step2')) {
+                name = name.split('-')[1];
+                // Sets the default value from the model
+                control.setValue(this.model[name]);
+                this.form.addControl(name, control);
+              }
+
+              if (name.startsWith('Step3')) {
+                name = name.split('-')[1];
+                // Sets the default value from the model
+                control.setValue(this.model[name]);
+                this.form.addControl(name, control);
+              }
+
+              if (name.startsWith('Step4')) {
+                name = name.split('-')[1];
+                // Sets the default value from the model
+                control.setValue(this.model[name]);
+                this.form.addControl(name, control);
+              }
+            });
+            // Change Permis status
+            this.toggleTypePermis();
+
+            // Change experience status
+            this.toggleExperience();
+
+            // Activate ZipCode and City
+            this.f.codePostal.enable();
+            this.f.ville.enable();
+
+            // Remove dateAccueil required status
+            this.f.dateAccueil.clearValidators();
+
+            console.log('Datas was loaded');
+            this.fullLoaded = true;
           });
-
-          // Add city search component
-          const searchForm = this.formBuilder.group({
-            zipOrName: [
-              '',
-              Validators.compose([
-                Validators.required,
-                Validators.minLength(2)
-              ])
-            ],
-            zipCode: [
-              {value: '', disabled: true},
-            ],
-            name: [
-              {value: '', disabled: true},
-            ]
-          });
-          this.identityForm.addControl('searchForm', searchForm);
-
         }
       );
   }
 
+  public toggleExperience(): void {
+    if (this.f.dejaPratique.value) {
+      this.f.experienceBenevolat.enable();
+      this.f.experienceBenevolat.setValidators(Validators.required);
+    } else {
+      this.f.experienceBenevolat.disable();
+      this.f.experienceBenevolat.setValue('');
+      this.f.experienceBenevolat.clearValidators();
+    }
+  }
+
+  public receiveCity(cityValue: any): void {
+    this.f.codePostal.setValue(cityValue.zipCode);
+    this.f.ville.setValue(cityValue.name);
+  }
+
+  public toggleTypePermis(): void {
+    if (this.f.permisConduire.value) {
+      this.f.typePermis.enable();
+      this.f.typePermis.setValidators(Validators.required);
+    } else {
+      this.f.typePermis.disable();
+      this.f.typePermis.setValue(0);
+      this.f.typePermis.clearValidators();
+    }
+  }
+
+  public isFormInvalid(): boolean {
+    return this.fullLoaded && this.form.invalid;
+  }
+
+  public validate(): void {}
+
+  public isModeSelected(mode: any): boolean {
+    return this.model.getModes().findIndex( (obj: any) =>
+      obj.code === mode.code
+    ) !== -1;
+  }
+
+  public isTypeSelected(type: any): boolean {
+    return this.model.getTypesPoste().findIndex( (obj: any) =>
+      obj.code === type.code
+    ) !== -1;
+  }
+
+  private compareByCode(m1: any, m2: any): boolean {
+    return m1 && m2 && m1.code === m2.code;
+  }
+
+  public ngOnDestroy(): void {
+  }
 }
