@@ -43,7 +43,8 @@ class Orientation {
     private $date;
     
     /**
-     * @ORM\ManyToOne(targetEntity=Benevole::class, inversedBy="orientations")
+     * @ORM\ManyToOne(targetEntity=Benevole::class, inversedBy="orientations", cascade={"remove"})
+     * @ORM\JoinColumn(name="benevole_id", referencedColumnName="id", onDelete="CASCADE")
      *
      * @var Benevole
      */
@@ -81,7 +82,7 @@ class Orientation {
     }
 
     /**
-     * @param DateTime $date
+     * @param \DateTime $date
      */
     public function setDate(\DateTime $date)
     {

@@ -91,5 +91,24 @@ final class Benevole extends Controller {
             200
         );
     }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/benevole/[i:id]",
+     *  name="benevole_delete"
+     * )
+     */
+    public function remove(int $id): Response {
+        $this->service->remove($id);
+        
+        return new JsonResponse(
+            [
+                'status' => 'Entity with id : ' . $id . ' was removed'
+            ],
+            200
+        );
+    }
 }
 
