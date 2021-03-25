@@ -773,7 +773,7 @@ class Benevole {
     /**
      * @param mixed $niveauEtude
      */
-    public function setNiveauEtude(NiveauEtude$niveauEtude)
+    public function setNiveauEtude(NiveauEtude $niveauEtude)
     {
         $this->niveauEtude = $niveauEtude;
     }
@@ -804,6 +804,12 @@ class Benevole {
         }
     }
     
+    public function resetModes() {
+        foreach ($this->modes as $mode) {
+            $this->modes->removeElement($mode);
+        }
+    }
+    
     public function getModes(): PersistentCollection {
         return $this->modes;
     }
@@ -815,6 +821,12 @@ class Benevole {
     public function removeTypePoste(TypePoste $type) {
         if ($this->typesPoste->contains($type)) {
             $this->typesPoste->remove($type);
+        }
+    }
+    
+    public function resetTypePoste() {
+        foreach ($this->typesPoste as $typePoste) {
+            $this->typesPoste->removeElement($typePoste);
         }
     }
     

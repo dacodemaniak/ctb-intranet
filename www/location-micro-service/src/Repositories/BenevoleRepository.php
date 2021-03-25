@@ -9,6 +9,7 @@ use IDea\Core\Http\Request\Request;
 use IDea\Kernel;
 use Ctb\Services\Dto\BenevoleAddDto;
 use Ctb\Entities\Orientation;
+use Ctb\Services\Dto\BenevoleUpdDto;
 
 class BenevoleRepository extends EntityRepository {
 
@@ -68,7 +69,15 @@ class BenevoleRepository extends EntityRepository {
             $this->_em->persist($benevole);
             $this->_em->flush();
         }
+    }
+    
+    public function update(BenevoleUpdDto $dto) {
+        $entities = $dto->dto();
+        // Save the Benevole entity...
+        $benevole = $entities['benevole'];
         
+        $this->_em->persist($benevole);
+        $this->_em->flush();
     }
 }
 
