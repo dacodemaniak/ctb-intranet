@@ -167,9 +167,7 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
         );
         dialogRef.afterClosed().subscribe((result) => {
           if (result !== undefined) {
-
-
-            console.log(`Have to ${target} on ${args} found at row ${index} : ${JSON.stringify(result)}`);
+            this.benevoleService.remove(result.item.id).subscribe();
             datas.splice(
               index,
               1
