@@ -1,19 +1,19 @@
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { ToolbarTitleService } from './shared/services/toolbar-title.service';
 import { Router } from '@angular/router';
 import { UserService } from './core/modules/user/services/user.service';
 import { environment } from './../environments/environment';
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, AfterViewChecked, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
+import { delay, take, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent implements AfterViewInit {
-  public title = 'CTB';
-  public toolbarTitle: BehaviorSubject<string>;
+export class AppComponent implements OnInit, AfterViewInit{
+  public title: Observable<string>;
 
   public isSidenavOpened = false;
 
@@ -29,8 +29,18 @@ export class AppComponent implements AfterViewInit {
     this.version = `${environment.version}`;
   }
 
+  ngOnInit(): void {
+    this.title = of('CTB');
+  }
+
   ngAfterViewInit(): void {
-    this.toolbarTitle = this.toolbarTitleService.title;
+    this.toolbarTitleService.title
+      .pipe(
+        delay(0),
+        tap((toolbarTitle: string) => {
+          this.title = of('CTB - ' + toolbarTitle);
+        })
+      ).subscribe();
   }
 
   public toggleMenuVisibility(): void {
