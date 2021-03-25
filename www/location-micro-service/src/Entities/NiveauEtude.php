@@ -27,7 +27,8 @@ class NiveauEtude
      *  routes={
      *      "all_niveau",
      *      "niveau_add",
-     *      "niveau_update"
+     *      "niveau_update",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

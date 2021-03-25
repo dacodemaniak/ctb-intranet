@@ -1,9 +1,10 @@
+import { BenevoleResolver } from './resolvers/benevole-resolver';
 import { BenevoleListComponent } from './benevole-list/benevole-list.component';
 import { AddBenevoleComponent } from './add-benevole/add-benevole.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HasAccessGuard } from '../user/guards/has-access.guard';
-
+import { UpdateBenevoleComponent } from './update-benevole/update-benevole.component';
 
 const routes: Routes = [
   {
@@ -19,6 +20,14 @@ const routes: Routes = [
   {
     path: 'add',
     component: AddBenevoleComponent,
+    canActivate: [ HasAccessGuard ]
+  },
+  {
+    path: 'update/:id',
+    component: UpdateBenevoleComponent,
+    resolve: {
+      benevole: BenevoleResolver
+    },
     canActivate: [ HasAccessGuard ]
   }
 ];

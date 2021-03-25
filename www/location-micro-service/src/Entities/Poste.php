@@ -27,7 +27,8 @@ class Poste
      *      "poste_add",
      *      "poste_update",
      *      "poste_association_list",
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -43,7 +44,8 @@ class Poste
      *      "poste_add",
      *      "poste_update",
      *      "poste_association_list",
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -55,7 +57,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -67,7 +70,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -79,7 +83,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -91,7 +96,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -103,7 +109,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -118,7 +125,8 @@ class Poste
      *      "poste_list",
      *      "poste_add",
      *      "poste_update",
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -130,7 +138,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -142,7 +151,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -154,7 +164,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -175,7 +186,13 @@ class Poste
      * @ORM\Column(type="date")
      * 
      * @Api(
-     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "poste_association_list",
+     *      "one_benevole"
+     *      },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -190,7 +207,8 @@ class Poste
      *      "poste_add",
      *      "poste_update",
      *      "poste_association_list",
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -203,7 +221,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -220,7 +239,8 @@ class Poste
      *      "poste_add",
      *      "poste_update",
      *      "poste_association_list",
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -237,7 +257,8 @@ class Poste
      *      "poste_add", 
      *      "poste_update", 
      *      "poste_association_list",
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -249,7 +270,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )
@@ -261,7 +283,8 @@ class Poste
      * 
      * @Api(
      *  routes={
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET"}
      * )

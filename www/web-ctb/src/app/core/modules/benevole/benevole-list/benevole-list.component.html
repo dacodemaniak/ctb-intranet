@@ -15,7 +15,7 @@
     <!-- Name -->
     <ng-container matColumnDef="nom">
       <th mat-header-cell *matHeaderCellDef mat-sort-header> Nom </th>
-      <td mat-cell *matCellDef="let row"> {{ row.nom }} </td>
+      <td mat-cell *matCellDef="let row">{{ row.nom }} </td>
     </ng-container>
 
     <!-- Prénom -->
@@ -34,6 +34,22 @@
     <ng-container matColumnDef="telephone">
       <th mat-header-cell *matHeaderCellDef> Téléphone </th>
       <td mat-cell *matCellDef="let row"> {{ row.telephone }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="action">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
+            <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)">
+              <span>{{ menuOption.value.label }}</span>
+            </button>
+          </ng-container>
+        </mat-menu>
+      </td>
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

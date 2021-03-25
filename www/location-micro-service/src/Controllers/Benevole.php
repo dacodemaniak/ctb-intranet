@@ -9,6 +9,7 @@ use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
+use Ctb\Services\Dto\BenevoleUpdDto;
 
 final class Benevole extends Controller {
     /**
@@ -36,6 +37,20 @@ final class Benevole extends Controller {
     /**
      *
      * @AltoRoute(
+     *  path="/benevole/[i:id]",
+     *  name="one_benevole"
+     * )
+     *
+     **/
+    public function one(int $id): Response {
+        return new JsonResponse(
+            $this->service->one($id)
+        );
+    }
+    
+    /**
+     *
+     * @AltoRoute(
      *  method="POST",
      *  path="/benevole",
      *  name="benevole_add"
@@ -51,6 +66,28 @@ final class Benevole extends Controller {
     public function save(BenevoleAddDto $dto, Request $request): Response {
         return new JsonResponse(
             $this->service->save($dto),
+            200
+        );
+    }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  method="PUT",
+     *  path="/benevole",
+     *  name="benevole_update"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\BenevoleUpdDto::class
+     * )
+     *
+     * Call save service method
+     * @return Response
+     */
+    public function update(BenevoleUpdDto $dto, Request $request): Response {
+        return new JsonResponse(
+            $this->service->update($dto),
             200
         );
     }

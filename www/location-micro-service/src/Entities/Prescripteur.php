@@ -34,6 +34,7 @@ class Prescripteur{
      *      "all_prescripteur",
      *      "prescripteur_add",
      *      "prescripteur_update",
+     *      "one_benevole"
 	 * },
 	 *  methods={"GET", "POST", "PUT"}
 	 * )

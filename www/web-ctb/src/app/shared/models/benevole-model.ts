@@ -193,12 +193,12 @@ export class BenevoleModel implements Model<BenevoleModel> {
     this.dejaPratique = false;
     this.experienceBenevolat = '';
     this.diffusionFiche = false;
-/*     this.situationSociale = null;
+    this.situationSociale = null;
     this.categorieProfessionnelle = null;
     this.niveauEtude = null;
     this.prescripteur = null;
     this.modes = [];
-    this.typesPoste = []; */
+    this.typesPoste = [];
   }
 
 
@@ -334,6 +334,10 @@ export class BenevoleModel implements Model<BenevoleModel> {
           });
         }
       }
+    }
+
+    if (data.hasOwnProperty('id')) {
+      this.id = data.id;
     }
     return this;
   }

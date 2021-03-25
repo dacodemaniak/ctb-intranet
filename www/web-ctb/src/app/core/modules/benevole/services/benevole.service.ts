@@ -23,6 +23,13 @@ export class BenevoleService {
     );
   }
 
+  public update(dto: BenevoleDtoInterface): Observable<any> {
+    return this.httpClient.put<BenevoleDtoInterface>(
+      `${environment.api}benevole`,
+      dto
+    );
+  }
+
   public all(): Observable<BenevoleModel[]> {
     return this.httpClient.get<any[]>(
       `${environment.api}benevole`
@@ -30,6 +37,17 @@ export class BenevoleService {
       take(1),
       map((benevoles: any[]) => {
         return benevoles.map((benevoleData: any) => new BenevoleModel().deserialize(benevoleData));
+      })
+    );
+  }
+
+  public one(id: number): Observable<BenevoleModel> {
+    return this.httpClient.get<any>(
+      `${environment.api}benevole/${id}`
+    ).pipe(
+      take(1),
+      map((benevole: any) => {
+        return new BenevoleModel().deserialize(benevole);
       })
     );
   }

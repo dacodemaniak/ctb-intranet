@@ -36,7 +36,8 @@ class Domaine {
      *      "partial_name_domain", 
      *      "code_domain",
      *      "partial_domain",
-     *      "all_poste"
+     *      "all_poste",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

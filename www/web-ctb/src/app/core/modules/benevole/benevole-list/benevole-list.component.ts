@@ -1,3 +1,5 @@
+import { Router } from '@angular/router';
+import { UserService } from './../../user/services/user.service';
 import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
@@ -8,6 +10,8 @@ import { BenevoleDataSource } from './../helpers/benevole-datasource';
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { DataSource } from '@angular/cdk/collections';
 import { MatSort } from '@angular/material/sort';
+
+import { UserModel } from './../../../../shared/models/user-model';
 
 import * as moment from 'moment';
 
@@ -34,14 +38,21 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
     'nom',
     'prenom',
     'email',
-    'telephone'
+    'telephone',
+    'action'
   ];
 
   public loading: boolean = true;
 
+  private navigationLinks: Map<string, Array<string>> = new Map();
+  private contextualMenu: Map<string, any> = new Map();
+  private user: UserModel;
+
   constructor(
+    private userService: UserService,
     private benevoleService: BenevoleService,
-    private toolbarTitleService: ToolbarTitleService
+    private toolbarTitleService: ToolbarTitleService,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
@@ -59,7 +70,23 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
           return tableData;
         });
         this.loading = false;
+
+        // Get connected user
+        this.userService.getUser().then((user: UserModel) => {
+          this.user = user;
+
+          if (user.getIsAdmin() || user.getAssociation() === null) {
+            this.navigationLinks
+              .set('add', ['benevole', 'add']);
+            this.contextualMenu
+              .set('delete', { label: 'Supprimer', path: ['benevole', 'delete'] });
+          }
+          this.contextualMenu
+            .set('update', { label: 'Mettre à jour', path: ['benevole', 'update'] })
+            .set('affectation', { label: 'Voir les affectations', path: ['benevole', 'affectation'] });
+        });
       });
+
   }
 
   ngAfterViewInit(): void {
@@ -95,5 +122,32 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
     return '';
   }
 
+    /**
+   * Navigate to some routes with some params
+   */
+     public navigateTo(target: string, ...args): void {
+      let routeParams: any[] = [];
+
+      console.log(`${JSON.stringify(args)}`);
+
+      if (this.navigationLinks.has(target)) {
+        routeParams = this.navigationLinks.get(target);
+        if (args) {
+          args.forEach((arg) => {
+            routeParams.push(arg);
+          });
+        }
+      } else {
+        if (this.contextualMenu.has(target)) {
+          routeParams = this.contextualMenu.get(target).path;
+          if (args) {
+            args.forEach((arg) => {
+              routeParams.push(arg);
+            });
+          }
+        }
+      }
+      this.router.navigate(routeParams);
+    }
 
 }

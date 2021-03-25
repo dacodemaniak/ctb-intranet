@@ -28,7 +28,8 @@ class Benevole {
      *      "association_list",
      *      "association_find_byid",
      *      "association_add",
-     *      "association_update"
+     *      "association_update",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -43,7 +44,8 @@ class Benevole {
      *      "all_benevole",
      *      "association_find_byid", 
      *      "contact_by_association_id",
-     *      "contact_association_update"
+     *      "contact_association_update",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -58,7 +60,8 @@ class Benevole {
      *      "all_benevole",
      *      "association_find_byid",
      *      "contact_by_association_id",
-     *      "contact_association_update"
+     *      "contact_association_update",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -68,6 +71,13 @@ class Benevole {
     /**
      * @ORM\Column(type="smallint", nullable=false)
      * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
+     * 
      * @var SmallIntType
      */
     private $genre;
@@ -75,6 +85,13 @@ class Benevole {
 
     /**
      * @ORM\Column(name="date_naissance", type="date", nullable=false)
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      * 
      * @var DateType
      */
@@ -88,7 +105,8 @@ class Benevole {
      *      "all_benevole",
      *      "association_find_byid",
      *      "contact_by_association_id",
-     *      "contact_association_update"
+     *      "contact_association_update",
+     *      "one_benevole",
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -103,7 +121,8 @@ class Benevole {
      *      "all_benevole",
      *      "association_find_byid",
      *      "contact_by_association_id",
-     *      "contact_association_update"
+     *      "contact_association_update",
+     *      "one_benevole",
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -118,7 +137,8 @@ class Benevole {
      *      "all_benevole",
      *      "association_find_byid",
      *      "contact_by_association_id",
-     *      "contact_association_update"
+     *      "contact_association_update",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -130,7 +150,13 @@ class Benevole {
      * @ORM\Column(name="experience_professionnelle", type="text")
      *
      * @Api(
-     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "poste_association_list",
+     *      "one_benevole"
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -140,7 +166,12 @@ class Benevole {
      * @ORM\Column(type="string", length=60, nullable=true)
      *
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "one_benevole"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -150,7 +181,12 @@ class Benevole {
      * @ORM\Column(type="string", length=60, nullable=true)
      *
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "one_benevole"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -160,7 +196,12 @@ class Benevole {
      * @ORM\Column(type="string", length=5)
      *
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "one_benevole"
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -170,7 +211,12 @@ class Benevole {
      * @ORM\Column(type="string", length=75)
      *
      * @Api(
-     *  routes={"association_find_byid", "contact_by_association_id", "contact_association_update"},
+     *  routes={
+     *      "association_find_byid",
+     *      "contact_by_association_id",
+     *      "contact_association_update",
+     *      "one_benevole",
+     *  },
      *  methods={"GET", "POST"}
      * )
      */
@@ -185,7 +231,8 @@ class Benevole {
      *      "all_benevole",
      *      "association_find_byid",
      *      "contact_by_association_id",
-     *      "contact_association_update"
+     *      "contact_association_update",
+     *      "one_benevole",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -196,22 +243,50 @@ class Benevole {
     
     /**
      * @ORM\Column(name="permis_conduire", type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      */
     private $permisConduire;
     
     /**
      * @ORM\Column(name="type_permis", type="smallint")
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      */
     private $typePermis;
     
     
     /**
      * @ORM\Column(name="vehicule_personnel", type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      */
     private $vehiculePersonnel;
     
     /**
      * @ORM\Column(name="deja_partique", type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      */
     private $dejaPratique;
     
@@ -220,7 +295,13 @@ class Benevole {
      * @ORM\Column(name="experience_benevolat", type="text")
      *
      * @Api(
-     *  routes={"poste_list", "poste_add", "poste_update", "poste_association_list"},
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "poste_association_list",
+     *      "one_benevole",
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -229,6 +310,13 @@ class Benevole {
     
     /**
      * @ORM\Column(name="diffusion_fiche", type="boolean")
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      */
     private $diffusionFiche;
     
@@ -236,7 +324,10 @@ class Benevole {
      * @ORM\ManyToMany(targetEntity=ModeBenevolat::class)
      *
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "one_benevole"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -246,7 +337,10 @@ class Benevole {
      * @ORM\ManyToMany(targetEntity=TypePoste::class)
      *
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "one_benevole",
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -255,24 +349,53 @@ class Benevole {
     /**
      * @ORM\ManyToOne(targetEntity=SituationSociale::class)
      * @ORM\JoinColumn(nullable=false)
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      */
     private $situationSociale;
     
     /**
      * @ORM\ManyToOne(targetEntity=NiveauEtude::class)
      * @ORM\JoinColumn(nullable=false)
+     * 
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      */
     private $niveauEtude;
     
     /**
      * @ORM\ManyToOne(targetEntity=CategorieProfessionnelle::class)
      * @ORM\JoinColumn(nullable=false)
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      */
     private $categorieProfessionnelle;
     
     /**
      * @ORM\ManyToOne(targetEntity=Prescripteur::class)
      * @ORM\JoinColumn(nullable=false)
+     * 
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
      */
     private $prescripteur;
     
@@ -280,7 +403,10 @@ class Benevole {
      * @ORM\OneToMany(targetEntity=Orientation::class, mappedBy="benevole")
      *
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "one_benevole"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -647,7 +773,7 @@ class Benevole {
     /**
      * @param mixed $niveauEtude
      */
-    public function setNiveauEtude(NiveauEtude$niveauEtude)
+    public function setNiveauEtude(NiveauEtude $niveauEtude)
     {
         $this->niveauEtude = $niveauEtude;
     }
@@ -678,6 +804,12 @@ class Benevole {
         }
     }
     
+    public function resetModes() {
+        foreach ($this->modes as $mode) {
+            $this->modes->removeElement($mode);
+        }
+    }
+    
     public function getModes(): PersistentCollection {
         return $this->modes;
     }
@@ -689,6 +821,12 @@ class Benevole {
     public function removeTypePoste(TypePoste $type) {
         if ($this->typesPoste->contains($type)) {
             $this->typesPoste->remove($type);
+        }
+    }
+    
+    public function resetTypePoste() {
+        foreach ($this->typesPoste as $typePoste) {
+            $this->typesPoste->removeElement($typePoste);
         }
     }
     
