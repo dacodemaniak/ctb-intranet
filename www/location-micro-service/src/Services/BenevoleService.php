@@ -3,6 +3,7 @@ namespace Ctb\Services;
 
 use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Services\Dto\BenevoleAddDto;
+use Ctb\Services\Dto\BenevoleUpdDto;
 use Ctb\Entities\Benevole;
 use Ctb\Services\Dto\BenevoleDto;
 
@@ -41,8 +42,20 @@ final class BenevoleService {
         return $results;
     }
     
+    public function one(int $id): array {
+        return $this->dto->transform($this->repository->one($id));    
+    }
+    
     public function save(BenevoleAddDto $dto) {
         $this->repository->add($dto);
+        
+        return [
+            'message' => 'Les données du bénévole ont bien été enregistrées.'
+        ];
+    }
+    
+    public function update(BenevoleUpdDto $dto) {
+        $this->repository->update($dto);
         
         return [
             'message' => 'Les données du bénévole ont bien été enregistrées.'

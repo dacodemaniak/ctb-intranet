@@ -77,7 +77,6 @@ export class AssociationListComponent implements OnInit {
         // Subscribe to filters
         this.associationService.filters
           .subscribe((filters: Map<string, any[]>) => {
-            console.log(`Filters was updated`);
             if (filters.size) {
               let filteredAssociations: AssociationModel[] = this.associations.filter(
                 (asso: AssociationModel) => asso.getIsActive() === this.activeAssociations
@@ -128,7 +127,7 @@ export class AssociationListComponent implements OnInit {
         this.navigationLinks
           .set('add', ['association', 'add']);
         this.contextualMenu
-          .set('delete', { label: 'Supprimer', path: ['association', 'delete'] })
+          .set('delete', { label: 'Supprimer', path: ['association', 'delete'] });
       }
       this.contextualMenu
         .set('update', { label: 'Mettre à jour', path: ['association', 'update'] })

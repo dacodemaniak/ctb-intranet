@@ -28,7 +28,8 @@ class SituationSociale
      *  routes={
      *      "all_situation",
      *      "situation_add",
-     *      "situation_update"
+     *      "situation_update",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

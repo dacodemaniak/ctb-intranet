@@ -27,7 +27,8 @@ class TypePoste
      *  routes={
      *      "all_type_poste",
      *      "typeposte_add",
-     *      "typeposte_update"
+     *      "typeposte_update",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

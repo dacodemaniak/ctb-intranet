@@ -208,15 +208,13 @@ export class AddBenevoleComponent implements OnInit {
       .setCity(this.identityForm)
       .setAffectations(this.selectedPostes);
 
-    console.log(`About to send : ${JSON.stringify(dto.benevole)}`);
-
     this.benevoleService.add(dto.benevole)
       .pipe(
         take(1)
       )
       .subscribe(() => {
         this.router.navigate(['/', 'benevole', 'list']);
-      })
+      });
   }
 
   private compareByCode(m1: any, m2: any): boolean {

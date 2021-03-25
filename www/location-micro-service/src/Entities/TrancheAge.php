@@ -28,7 +28,8 @@ class TrancheAge
      *  routes={
      *      "all_tranche_age",
      *      "trancheage_add",
-     *      "trancheage_update"
+     *      "trancheage_update",
+     *      "one_benevole"
      *  },
      *  methods={"GET","POST", "PUT"}
      * )
