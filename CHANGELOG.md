@@ -1,3 +1,18 @@
+### Version 1.1.42
+- Merge tag 'v-1.1.41' into devel
+- One Benevole implementation
+- Fix and beautify code
+- Routing to benevole update
+- Add contextual menu
+- Add one method to fetch one Benevole
+- Add Benevole update
+- Add resolving and form loading
+- Refactor params to forkJoin
+- Fix Toolbar title expression changes
+- API updates for Benevole update
+- Benevole frontend update
+- Upgrade to 1.1.42
+
 ### Version 1.1.41
 - Merge tag 'v-1.1.4' into devel
 - Remove specific fields from param form
