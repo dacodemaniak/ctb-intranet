@@ -61,5 +61,12 @@ final class BenevoleService {
             'message' => 'Les données du bénévole ont bien été enregistrées.'
         ];
     }
+    
+    public function remove(int $id) {
+        $benevole = $this->repository->find($id);
+        $benevole->resetOrientations();
+        $this->entityManager->remove($benevole);
+        $this->entityManager->flush();
+    }
 }
 

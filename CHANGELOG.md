@@ -1,3 +1,10 @@
+### Version 1.1.43
+- Merge tag 'v-1.1.42' into devel
+- Add remove dialog component
+- Fix Benevole removing with cascade
+- Update Benevole removing
+- Upgrade to 1.1.43
+
 ### Version 1.1.42
 - Merge tag 'v-1.1.41' into devel
 - One Benevole implementation
