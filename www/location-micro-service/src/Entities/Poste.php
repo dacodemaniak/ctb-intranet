@@ -230,7 +230,7 @@ class Poste
     private $association;
 
     /**
-     * @ORM\OneToMany(targetEntity=ModeBenevolat::class, mappedBy="postes")
+     * @ORM\ManyToOne(targetEntity=ModeBenevolat::class, inversedBy="postes")
      * @ORM\JoinColumn(nullable=false)
      * 
      * @Api(
@@ -293,7 +293,6 @@ class Poste
 
     public function __construct()
     {
-        $this->modes = new ArrayCollection();
         $this->tranches = new ArrayCollection();
         $this->publics = new ArrayCollection();
     }
@@ -486,7 +485,7 @@ class Poste
     /**
      * @return Collection|ModeBenevolat[]
      */
-    public function getMode(): PersistentCollection
+    public function getMode(): ModeBenevolat
     {
         return $this->mode;
     }

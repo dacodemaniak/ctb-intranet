@@ -87,8 +87,9 @@ export class PostePertinence implements PostePertinenceInterface {
 
     const agePertinence: number = this.poste.getTranches().filter(
       (trancheAge: TrancheAgeModel) => {
-        console.log(`Tranche : ${typeof trancheAge}`);
-        return trancheAge.trancheInferieure >= ageBenevole && trancheAge.getTrancheSuperieure() < ageBenevole
+        const tranche: TrancheAgeModel = new TrancheAgeModel().deserialize(trancheAge);
+        console.log(`Tranche : ${tranche instanceof TrancheAgeModel ? 'ok' : 'ko'}`);
+        return tranche.getTrancheInferieure() >= ageBenevole && tranche.getTrancheSuperieure() < ageBenevole
       }
     ).length;
 
@@ -199,7 +200,10 @@ export class PostePertinence implements PostePertinenceInterface {
   private modePertinence(): number {
     const modesPoste: ModeBenevolatModel = this.poste.getMode();
     return this.benevole.getModes().filter(
-      (mode: ModeBenevolatModel) => mode.id === modesPoste.getId()
+      (mode: ModeBenevolatModel) => {
+        const modeBenevolat: ModeBenevolatModel = new ModeBenevolatModel().deserialize(mode);
+        return modeBenevolat.getId() === modesPoste.getId()
+    }
     ).length ? 1 : 0;
   }
 
@@ -207,7 +211,10 @@ export class PostePertinence implements PostePertinenceInterface {
     const typePoste: TypePosteModel = this.poste.getType();
 
     return this.benevole.getTypesPoste().filter(
-      (type: TypePosteModel) => type.id === typePoste.getId()
+      (type: TypePosteModel) => {
+        const typePoste: TypePosteModel = new TypePosteModel().deserialize(type);
+        return typePoste.getId() === typePoste.getId();
+      }
     ).length ? 1 : 0;
   }
 }
