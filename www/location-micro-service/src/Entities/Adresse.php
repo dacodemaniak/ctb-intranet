@@ -41,7 +41,8 @@ class Adresse {
      *      "adresse_by_association_id",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
-     *      "adresse_association_update"
+     *      "adresse_association_update",
+     *      "all_poste"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -58,7 +59,8 @@ class Adresse {
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
-     *      "adresse_by_association_id"
+     *      "adresse_by_association_id",
+     *      "all_poste"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -75,7 +77,8 @@ class Adresse {
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
-     *      "adresse_by_association_id"
+     *      "adresse_by_association_id",
+     *      "all_poste"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -93,7 +96,8 @@ class Adresse {
      *      "adresse_association_add",
      *      "adresse_association_update",
      *      "adresse_by_association_id",
-     *      "all_cities"
+     *      "all_cities",
+     *      "all_poste"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -111,7 +115,8 @@ class Adresse {
      *      "adresse_association_add",
      *      "adresse_association_update",
      *      "adresse_by_association_id",
-     *      "all_cities"
+     *      "all_cities",
+     *      "all_poste"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -143,7 +148,8 @@ class Adresse {
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
-     *      "adresse_by_association_id"
+     *      "adresse_by_association_id",
+     *      "all_poste"
      *  },
      *  methods={"GET", "POST"}
      * )
