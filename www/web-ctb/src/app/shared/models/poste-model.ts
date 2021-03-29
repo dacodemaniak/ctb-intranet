@@ -263,6 +263,10 @@ export class PosteModel implements Model<PosteModel> {
     return this.mode;
   }
 
+  public getTranches(): TrancheAgeModel[] {
+    return this.tranches;
+  }
+
   public getAssociation(): AssociationModel {
     return this.association;
   }
@@ -275,25 +279,25 @@ export class PosteModel implements Model<PosteModel> {
     }
 
     if (data.hasOwnProperty('type')) {
-      this.type = new TypePosteModel().deserialize(data['type']);
+      this.type = new TypePosteModel().deserialize(data.type);
     }
 
     if (data.hasOwnProperty('mode')) {
-      this.mode = new ModeBenevolatModel().deserialize(data['mode']);
+      this.mode = new ModeBenevolatModel().deserialize(data.mode);
     }
 
     if (data.hasOwnProperty('association')) {
-      this.association = new AssociationModel().deserialize(data['association']);
+      this.association = new AssociationModel().deserialize(data.association);
     }
 
     if (data.hasOwnProperty('publics')) {
-      data['publics'].forEach((typePublic: TypePublicModel) => {
+      data.publics.forEach((typePublic: TypePublicModel) => {
         this.publics.push(new TypePublicModel().deserialize(typePublic));
       });
     }
 
     if (data.hasOwnProperty('tranches')) {
-      data['tranches'].forEach((trancheAge: TrancheAgeModel) => {
+      data.tranches.forEach((trancheAge: TrancheAgeModel) => {
         this.tranches.push(new TrancheAgeModel().deserialize(trancheAge));
       });
     }

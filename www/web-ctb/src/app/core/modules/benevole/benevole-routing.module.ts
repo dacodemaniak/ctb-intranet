@@ -1,3 +1,4 @@
+import { OrientationsComponent } from './orientations/orientations.component';
 import { BenevoleResolver } from './resolvers/benevole-resolver';
 import { BenevoleListComponent } from './benevole-list/benevole-list.component';
 import { AddBenevoleComponent } from './add-benevole/add-benevole.component';
@@ -25,6 +26,14 @@ const routes: Routes = [
   {
     path: 'update/:id',
     component: UpdateBenevoleComponent,
+    resolve: {
+      benevole: BenevoleResolver
+    },
+    canActivate: [ HasAccessGuard ]
+  },
+  {
+    path: 'affectation/:id',
+    component: OrientationsComponent,
     resolve: {
       benevole: BenevoleResolver
     },

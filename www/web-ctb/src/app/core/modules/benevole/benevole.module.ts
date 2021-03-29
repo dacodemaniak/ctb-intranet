@@ -16,8 +16,9 @@ import { MomentModule } from 'ngx-moment';
 import { BenevolePanelComponent } from './components/benevole-panel/benevole-panel.component';
 import { UpdateBenevoleComponent } from './update-benevole/update-benevole.component';
 import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.component';
+import { OrientationsComponent } from './orientations/orientations.component';
 @NgModule({
-  declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent, BenevolePanelComponent, UpdateBenevoleComponent, RemoveDialogComponent],
+  declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent, BenevolePanelComponent, UpdateBenevoleComponent, RemoveDialogComponent, OrientationsComponent],
   imports: [
     CommonModule,
     MaterialModule,
