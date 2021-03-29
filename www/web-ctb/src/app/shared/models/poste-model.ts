@@ -109,7 +109,7 @@ export class PosteModel implements Model<PosteModel> {
       'required'
     ]
   })
-  private tranches: any[];
+  private tranches: TrancheAgeModel[];
 
   /**
    * Types de publics
@@ -121,7 +121,7 @@ export class PosteModel implements Model<PosteModel> {
       'required'
     ]
   })
-  private publics: any[];
+  private publics: TypePublicModel[];
 
   private dateCreation: Date;
 
