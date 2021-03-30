@@ -13,6 +13,7 @@ import { HelperModule } from './../../../shared/modules/helper/helper.module';
 import { ListComponent } from './list/list.component';
 import { AssociationPanelComponent } from './components/association-panel/association-panel.component';
 import { UpdatePosteComponent } from './update-poste/update-poste.component';
+import { PosteListComponent } from './poste-list/poste-list.component';
 
 
 @NgModule({
@@ -20,7 +21,8 @@ import { UpdatePosteComponent } from './update-poste/update-poste.component';
     AddPosteComponent,
     ListComponent,
     AssociationPanelComponent,
-    UpdatePosteComponent
+    UpdatePosteComponent,
+    PosteListComponent
   ],
   imports: [
     CommonModule,
