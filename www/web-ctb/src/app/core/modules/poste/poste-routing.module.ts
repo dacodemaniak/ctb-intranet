@@ -1,3 +1,5 @@
+import { PosteResolver } from './resolvers/poste-resolver';
+import { UpdatePosteComponent } from './update-poste/update-poste.component';
 import { HasAccessGuard } from './../user/guards/has-access.guard';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
@@ -25,6 +27,14 @@ const routes: Routes = [
     component: AddPosteComponent,
     resolve: {
       association: AssociationResolver
+    },
+    canActivate: [ HasAccessGuard ]
+  },
+  {
+    path: 'update/:id',
+    component: UpdatePosteComponent,
+    resolve: {
+      poste: PosteResolver
     },
     canActivate: [ HasAccessGuard ]
   },

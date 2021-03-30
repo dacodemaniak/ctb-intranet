@@ -24,6 +24,13 @@ export class PosteService {
     );
   }
 
+  public update(dto: AddPosteDto): Observable<any> {
+    return this.httpClient.put<any>(
+      `${environment.api}poste`,
+      dto.poste
+    );
+  }
+
   public all(association: AssociationModel): Observable<PosteModel[]> {
     return this.httpClient.get<any[]>(
       `${environment.api}poste/${association.getId()}`,

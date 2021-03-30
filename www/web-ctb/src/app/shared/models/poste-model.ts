@@ -267,6 +267,10 @@ export class PosteModel implements Model<PosteModel> {
     return this.tranches;
   }
 
+  public getTypesPublic(): TypePublicModel[] {
+    return this.publics;
+  }
+
   public getAssociation(): AssociationModel {
     return this.association;
   }
