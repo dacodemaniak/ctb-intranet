@@ -1,0 +1,56 @@
+<div class="postes mat-elevation-z8">
+  <div class="spinner-container" *ngIf="loading">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" matSort>
+    <!-- Association -->
+    <ng-container matColumnDef="association">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Association </th>
+      <td mat-cell *matCellDef="let row"> {{ row.association.getNom() }} </td>
+    </ng-container>
+
+    <!-- Objet -->
+    <ng-container matColumnDef="objet">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Objet </th>
+      <td mat-cell *matCellDef="let row">{{ row.objet }} </td>
+    </ng-container>
+
+    <!-- Mode de Bénévolat -->
+    <ng-container matColumnDef="modeBenevolat">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Mode de Bénévolat </th>
+      <td mat-cell *matCellDef="let row"> {{ row.modeBenevolat.getLibelle() }} </td>
+    </ng-container>
+
+    <!-- Type de poste  -->
+    <ng-container matColumnDef="typePoste">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Type de Poste </th>
+      <td mat-cell *matCellDef="let row"> {{ row.typePoste.getLibelle() }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="action">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
+            <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)">
+              <span>{{ menuOption.value.label }}</span>
+            </button>
+          </ng-container>
+        </mat-menu>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    <!-- Row shown when there is no matching data. -->
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" colspan="4">No data matching the filter</td>
+    </tr>
+  </table>
+  <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+</div>

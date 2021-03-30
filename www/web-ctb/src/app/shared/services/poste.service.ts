@@ -31,6 +31,8 @@ export class PosteService {
     );
   }
 
+  public remove(id: number): void {}
+
   public all(association: AssociationModel): Observable<PosteModel[]> {
     return this.httpClient.get<any[]>(
       `${environment.api}poste/${association.getId()}`,

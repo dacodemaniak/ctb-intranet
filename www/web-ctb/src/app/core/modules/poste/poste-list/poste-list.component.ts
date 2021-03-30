@@ -1,0 +1,158 @@
+import { Router } from '@angular/router';
+import { TypePublicModel } from './../../../../shared/models/type-public-model';
+import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
+import { PosteService } from './../../../../shared/services/poste.service';
+import { UserService } from './../../user/services/user.service';
+import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
+import { PosteModel } from './../../../../shared/models/poste-model';
+import { Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import { AssociationModel } from './../../../../shared/models/association-model';
+import { TypePosteModel } from './../../../../shared/models/type-poste-model';
+import { UserModel } from './../../../../shared/models/user-model';
+import { MatDialog } from '@angular/material/dialog';
+import { RemoveDialogComponent } from './../components/remove-dialog/remove-dialog.component';
+
+interface PosteInterface {
+  id: number;
+  association: AssociationModel;
+  objet: string;
+  modeBenevolat: ModeBenevolatModel;
+  typePoste: TypePosteModel;
+}
+
+@Component({
+  selector: 'app-poste-list',
+  templateUrl: './poste-list.component.html',
+  styleUrls: ['./poste-list.component.scss']
+})
+export class PosteListComponent implements OnInit, AfterViewInit {
+
+  @ViewChild(MatSort) sort: MatSort;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+
+  public dataSource: MatTableDataSource<PosteInterface> = new MatTableDataSource();
+  public displayedColumns: string[] = [
+    'association',
+    'objet',
+    'modeBenevolat',
+    'typePoste',
+    'action'
+  ];
+
+  public loading: boolean = true;
+
+  private navigationLinks: Map<string, Array<string>> = new Map();
+  private contextualMenu: Map<string, any> = new Map();
+
+  constructor(
+    private toolbarTitleService: ToolbarTitleService,
+    private userService: UserService,
+    private posteService: PosteService,
+    private router: Router,
+    public dialog: MatDialog
+  ) { }
+
+  ngOnInit(): void {
+    this.posteService.postes().subscribe((postes: PosteModel[]) => {
+      this.dataSource.data = postes.map((poste: PosteModel) => {
+        const tableData: PosteInterface = {
+          id: poste.getId(),
+          association: poste.getAssociation(),
+          objet: poste.getDescription(),
+          modeBenevolat: poste.getMode(),
+          typePoste: poste.getType()
+        };
+        return tableData;
+      });
+
+      this.loading = false;
+
+      // Get connected user
+      this.userService.getUser().then((connectedUser: UserModel) => {
+        const user = connectedUser;
+
+        if (user.getIsAdmin() || user.getAssociation() === null) {
+          this.contextualMenu
+            .set('delete', { label: 'Supprimer', path: ['poste', 'delete'], isAction: true });
+        }
+        this.contextualMenu
+          .set('update', { label: 'Mettre à jour', path: ['poste', 'update'] });
+      });
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.toolbarTitleService.setTitle('Liste des Postes');
+
+    // Internationalization
+    this.paginator._intl.itemsPerPageLabel = 'Postes par page';
+    this.paginator._intl.getRangeLabel = (page: number, pageSize: number, length: number) => {
+      if (length === 0 && pageSize ===0) {
+        return `0 de ${length}`;
+      }
+      length = Math.max(length, 0);
+      const startIndex = page * pageSize;
+      const endIndex = startIndex < length ? Math.min(startIndex + pageSize, length) : startIndex + pageSize;
+      return `${startIndex + 1} - ${endIndex} sur ${length}`;
+    };
+
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+
+  /**
+   * Navigate to some routes with some params
+   */
+     public navigateTo(target: string, ...args): void {
+      let routeParams: any[] = [];
+      let isAnAction = false;
+
+      if (this.navigationLinks.has(target)) {
+        routeParams = this.navigationLinks.get(target);
+        if (args) {
+          args.forEach((arg) => {
+            routeParams.push(arg);
+          });
+        }
+      } else {
+        if (this.contextualMenu.has(target)) {
+          if (this.contextualMenu.get(target).hasOwnProperty('isAction')) {
+            isAnAction = true;
+          }
+          routeParams = this.contextualMenu.get(target).path;
+          if (args) {
+            args.forEach((arg) => {
+              routeParams.push(arg);
+            });
+          }
+        }
+      }
+      if (!isAnAction) {
+        this.router.navigate(routeParams);
+      } else {
+        const datas: PosteInterface[] = [...this.dataSource.data];
+        const index: number = datas.findIndex((item: PosteInterface) => item.id === args[0]);
+        // Place Dialog then go...
+        const dialogRef = this.dialog.open(
+          RemoveDialogComponent,
+          {
+            width: '250px',
+            data: {item: datas[index], remove: true}
+          }
+        );
+        dialogRef.afterClosed().subscribe((result) => {
+          if (result !== undefined) {
+            this.posteService.remove(result.item.id);
+            datas.splice(
+              index,
+              1
+            );
+            this.dataSource.data = datas;
+          }
+        });
+      }
+    }
+}
