@@ -1,3 +1,29 @@
+### Version 1.1.5
+- Merge tag 'v-1.1.43' into devel
+- Add api annotations
+- Add poste for benevole implementation
+- Make migration for mode Benevolat
+- Fix poste creation
+- Add route for a single poste
+- Add update poste component
+- Add resolver for single poste route
+- Frontend poste update and routing
+- Api Poste update
+- Add route to poste list
+- Add poste list component
+- Implements Poste Liste
+- Add isDeletable attribute
+- Add isDeletable attribute to Poste model
+- Manage delete contextual menu
+- Update Poste remove dialog
+- Api poste removing
+- Call to api Poste remove
+- Remove JSON dump on Param form
+- Front end param status management
+- Add isActive status toggle for params
+- Update isActive toggle status for params
+- Filter params on isActive status
+
 ### Version 1.1.43
 - Merge tag 'v-1.1.42' into devel
 - Add remove dialog component
