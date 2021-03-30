@@ -9,8 +9,13 @@ use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
 
 use Ctb\Services\Dto\PosteAddDto;
+use Ctb\Services\Dto\PosteUpdDto;
 use Ctb\Services\PosteService;
 use Ctb\Services\Reducers\PosteReducer;
+use Ctb\Services\Dto\PosteDto;
+use IDea\Kernel;
+use IDea\Core\ORM\EntityManager;
+use Ctb\Entities\Orientation;
 
 final class Poste extends Controller
 {
@@ -47,9 +52,40 @@ final class Poste extends Controller
      * )
      */
     public function postes(): Response {
+        $postes = array_filter($this->service->all(), [new PosteReducer(), 'isActive']);
+        
+        // Add isDeletable for each fetched poste
+        $entityManager = EntityManager::getEntityManager();
+        $orientationRepository = $entityManager->getRepository(Orientation::class);
+        
+        $allPostes = [];
+        foreach ($postes as $poste) {
+            $isDeletable = true;
+            if ($orientationRepository->hasDependency($poste['id'])) {
+                $isDeletable = false;
+            }
+            $poste['isDeletable'] = $isDeletable;
+            $allPostes[] = $poste;
+            
+        }
+        
         return new JsonResponse(
-            array_filter($this->service->all(), [new PosteReducer(), 'isActive'])
+            $allPostes
         );    
+    }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  path="/poste/single/[i:id]",
+     *  name="one_poste"
+     * )
+     *
+     **/
+    public function one(int $id): Response {
+        return new JsonResponse(
+            $this->service->one($id)
+        );
     }
     
     /**
@@ -70,6 +106,47 @@ final class Poste extends Controller
     public function save(PosteAddDto $dto, Request $request): Response {
         return new JsonResponse(
             $this->service->save($dto),
+            200
+        );
+    }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  method="PUT",
+     *  path="/poste",
+     *  name="poste_upd"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\PosteUpdDto::class
+     * )
+     *
+     * Call save service method
+     * @return Response
+     */
+    public function update(PosteUpdDto $dto, Request $request): Response {
+        return new JsonResponse(
+            $this->service->update($dto),
+            200
+        );
+    }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/poste/[i:id]",
+     *  name="poste_delete"
+     * )
+     */
+    public function remove(int $id): Response {
+        $this->service->remove($id);
+        
+        return new JsonResponse(
+            [
+                'status' => 'Entity with id : ' . $id . ' was removed'
+            ],
             200
         );
     }

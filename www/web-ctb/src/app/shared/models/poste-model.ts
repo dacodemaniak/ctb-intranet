@@ -127,6 +127,8 @@ export class PosteModel implements Model<PosteModel> {
 
   private isActive: boolean;
 
+  private isDeletable: boolean;
+
   public constructor() {
     this.id = 0;
     this.description = '';
@@ -145,6 +147,7 @@ export class PosteModel implements Model<PosteModel> {
     this.isActive = true;
     this.publics = [];
     this.tranches = [];
+    this.isDeletable = true;
   }
 
   public getId(): number {
@@ -267,8 +270,21 @@ export class PosteModel implements Model<PosteModel> {
     return this.tranches;
   }
 
+  public getTypesPublic(): TypePublicModel[] {
+    return this.publics;
+  }
+
   public getAssociation(): AssociationModel {
     return this.association;
+  }
+
+  public getIsDeletable(): boolean {
+    return this.isDeletable;
+  }
+
+  public setIsDeletable(isDeletable: boolean): PosteModel {
+    this.isDeletable = isDeletable;
+    return this;
   }
 
   deserialize(data: any): PosteModel {

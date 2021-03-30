@@ -1,12 +1,27 @@
 <?php
 namespace Ctb\Services\Dto;
 
-final class PosteDto extends Dto
-{
+use IDea\Core\Annotations\Readers\ApiReader;
+use IDea\Core\Helpers\ArrayHelper\ArrayHelper;
+use IDea\Core\ORM\EntityManager as EntityManager;
 
-    public function __construct()
-    {
+use Ctb\Services\Dto\Interfaces\Deletable;
+
+
+final class PosteDto extends Dto {
+
+    
+    private $entityManager;
+    
+    public function __construct() {
         parent::__construct();
+        $this->entityManager = EntityManager::getEntityManager()->getManager();
     }
+    
+    
+    public function transform($dataset): array {
+        return parent::transform($dataset);
+    }
+
 }
 

@@ -28,7 +28,8 @@ class ModeBenevolat
      *      "all_mode_benevolat",
      *      "modebenevolat_add",
      *      "modebenevolat_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "one_poste"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

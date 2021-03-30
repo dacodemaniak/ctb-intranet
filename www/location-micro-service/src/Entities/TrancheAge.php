@@ -29,7 +29,8 @@ class TrancheAge
      *      "all_tranche_age",
      *      "trancheage_add",
      *      "trancheage_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "one_poste"
      *  },
      *  methods={"GET","POST", "PUT"}
      * )
