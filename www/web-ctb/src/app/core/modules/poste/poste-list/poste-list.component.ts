@@ -21,6 +21,7 @@ interface PosteInterface {
   objet: string;
   modeBenevolat: ModeBenevolatModel;
   typePoste: TypePosteModel;
+  isDeletable: boolean;
 }
 
 @Component({
@@ -63,7 +64,8 @@ export class PosteListComponent implements OnInit, AfterViewInit {
           association: poste.getAssociation(),
           objet: poste.getDescription(),
           modeBenevolat: poste.getMode(),
-          typePoste: poste.getType()
+          typePoste: poste.getType(),
+          isDeletable: poste.getIsDeletable()
         };
         return tableData;
       });

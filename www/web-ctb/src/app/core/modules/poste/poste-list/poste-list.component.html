@@ -36,9 +36,17 @@
         </button>
         <mat-menu #menu="matMenu">
           <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
-            <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)">
-              <span>{{ menuOption.value.label }}</span>
-            </button>
+            <ng-container *ngIf="menuOption.key !== 'delete'">
+              <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)">
+                <span>{{ menuOption.value.label }}</span>
+              </button>
+            </ng-container>
+
+            <ng-container *ngIf="menuOption.key === 'delete'">
+              <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)" [disabled]="!row.isDeletable">
+                <span>{{ menuOption.value.label }}</span>
+              </button>
+            </ng-container>
           </ng-container>
         </mat-menu>
       </td>
