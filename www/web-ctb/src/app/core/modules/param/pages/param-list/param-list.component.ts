@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../../shared/services/toolbar-title.service';
 import { Title } from '@angular/platform-browser';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
@@ -30,6 +31,7 @@ export class ParamListComponent implements OnInit {
     private route: ActivatedRoute,
     private formBuilder: FormBuilder,
     private title: Title,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
   ngOnInit(): void {
@@ -39,6 +41,7 @@ export class ParamListComponent implements OnInit {
         this.model = data.paramStructure.model;
 
         this.title.setTitle(data.paramStructure.title + ' - ' + this.title.getTitle());
+        this.toolbarTitleService.setTitle(data.paramStructure.title);
         this.paramTitle = data.paramStructure.title;
         this.formKey = data.paramStructure.key;
 
@@ -47,11 +50,8 @@ export class ParamListComponent implements OnInit {
 
         this.dataSource = this.service.getAll();
 
-        console.log(`${JSON.stringify(this.dataSource)}`);
-
         fields.forEach((control: FormControl, name: string) => {
           if (name.startsWith('ParametreModel')) {
-            console.log(`Sets param control : ${name}`);
             name = name.split('-')[1];
             // Sets the default value from the model
             control.setValue('');
@@ -100,8 +100,17 @@ export class ParamListComponent implements OnInit {
     this.editMode = true;
   }
 
+  public toggleActiveStatus(data: ParametreModel, activeStatus: boolean): void {
+    const index: number = this.dataSource.findIndex((obj: ParametreModel) => obj.getId() === data.getId());
+    if ( index !== -1) {
+      this.service.toggleStatus(data.getId()).subscribe(() => {
+        data.setIsActive(activeStatus);
+        this.dataSource[index] = data;
+      });
+    }
+  }
+
   public persist(data: any): void {
-    console.log(`Sending : ${JSON.stringify(data)}`);
     if (data && data !== false) {
       // Process persistence
       this.service.save(data)

@@ -16,13 +16,13 @@ use Ctb\Entities\Domaine;
 class DomaineService {
     /**
      * Global Doctrine Entity Manager (persistence and more...)
-     * @var Doctrine\ORM\EntityManager
+     * @var \Doctrine\ORM\EntityManager
      */
     private $entityManager;
     
     /**
      * Domaine repository (interface between physical database and our own logic)
-     * @var IDea\Repositories\DomaineRepository
+     * @var Ctb\Repositories\DomaineRepository
      */
     private $repository;
     
@@ -55,6 +55,16 @@ class DomaineService {
     public function fromCode($partial): array {
         return $this->repository->fromCode($partial);
     }
+    
+    public function toggleStatus(int $id): Domaine {
+        $entity = $this->repository->find($id);
+        $entity->setIsActive(!$entity->getIsActive());
+        $this->save($entity);
+        $this->commit();
+        
+        return $entity;
+    }
+    
     /**
      * Insert or update a location
      *

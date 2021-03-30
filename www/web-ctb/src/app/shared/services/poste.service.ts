@@ -2,7 +2,7 @@ import { AddPosteDto } from './../../core/modules/poste/helpers/add-poste-dto';
 import { AddPosteInterface } from './../../core/modules/poste/helpers/interface/add-poste-interface';
 import { Injectable } from '@angular/core';
 import { environment } from './../../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PosteModel } from '../models/poste-model';
 import { map, take } from 'rxjs/operators';
@@ -24,6 +24,22 @@ export class PosteService {
     );
   }
 
+  public update(dto: AddPosteDto): Observable<any> {
+    return this.httpClient.put<any>(
+      `${environment.api}poste`,
+      dto.poste
+    );
+  }
+
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}poste/${id}`,
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public all(association: AssociationModel): Observable<PosteModel[]> {
     return this.httpClient.get<any[]>(
       `${environment.api}poste/${association.getId()}`,
@@ -42,6 +58,17 @@ export class PosteService {
       take(1),
       map((postes: any) => {
         return postes.map((poste: any) => new PosteModel().deserialize(poste));
+      })
+    );
+  }
+
+  public one(id: number): Observable<PosteModel> {
+    return this.httpClient.get<any>(
+      `${environment.api}poste/single/${id}`
+    ).pipe(
+      take(1),
+      map((poste: any) => {
+        return new PosteModel().deserialize(poste);
       })
     );
   }

@@ -109,7 +109,7 @@ export class AssociationUpdComponent implements OnInit {
   }
 
   public get domaines(): Domain[] {
-    return this.domaineService.getDomains();
+    return this.domaineService.getDomains().filter((obj: Domain) => obj.isIsActive());
   }
 
   private addCotisationFields(): void {
@@ -147,7 +147,6 @@ export class AssociationUpdComponent implements OnInit {
       );
 
       dialogRef.afterClosed().subscribe((result) => {
-        console.log(`Result : ${JSON.stringify(result)}`);
         this.cotisations = [];
         if (result !== undefined) {
           const asyncDelete: number[] = [];

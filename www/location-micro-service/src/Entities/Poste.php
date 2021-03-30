@@ -28,6 +28,7 @@ class Poste
      *      "poste_update",
      *      "poste_association_list",
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
@@ -45,6 +46,7 @@ class Poste
      *      "poste_update",
      *      "poste_association_list",
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
@@ -58,6 +60,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -71,6 +74,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -84,6 +88,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -97,6 +102,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -110,6 +116,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -126,6 +133,7 @@ class Poste
      *      "poste_add",
      *      "poste_update",
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
@@ -139,6 +147,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -152,6 +161,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -165,6 +175,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -174,13 +185,37 @@ class Poste
 
     /**
      * @ORM\Column(type="text", nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "all_poste",
+     *      "one_poste",
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $planning;
 
     /**
      * @ORM\Column(type="text", nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "poste_list",
+     *      "poste_add",
+     *      "poste_update",
+     *      "all_poste",
+     *      "one_poste",
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
-    private $acces_transport;
+    private $accesTransport;
 
     /**
      * @ORM\Column(type="date")
@@ -208,6 +243,7 @@ class Poste
      *      "poste_update",
      *      "poste_association_list",
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
@@ -222,6 +258,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -230,7 +267,7 @@ class Poste
     private $association;
 
     /**
-     * @ORM\OneToMany(targetEntity=ModeBenevolat::class, mappedBy="postes")
+     * @ORM\ManyToOne(targetEntity=ModeBenevolat::class, inversedBy="postes")
      * @ORM\JoinColumn(nullable=false)
      * 
      * @Api(
@@ -240,6 +277,7 @@ class Poste
      *      "poste_update",
      *      "poste_association_list",
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
@@ -258,6 +296,7 @@ class Poste
      *      "poste_update", 
      *      "poste_association_list",
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
@@ -271,6 +310,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -284,6 +324,7 @@ class Poste
      * @Api(
      *  routes={
      *      "all_poste",
+     *      "one_poste",
      *      "one_benevole"
      *  },
      *  methods={"GET"}
@@ -293,7 +334,6 @@ class Poste
 
     public function __construct()
     {
-        $this->modes = new ArrayCollection();
         $this->tranches = new ArrayCollection();
         $this->publics = new ArrayCollection();
     }
@@ -437,12 +477,12 @@ class Poste
 
     public function getAccesTransport(): ?string
     {
-        return $this->acces_transport;
+        return $this->accesTransport;
     }
 
     public function setAccesTransport(?string $acces_transport): self
     {
-        $this->acces_transport = $acces_transport;
+        $this->accesTransport = $acces_transport;
 
         return $this;
     }
@@ -486,7 +526,7 @@ class Poste
     /**
      * @return Collection|ModeBenevolat[]
      */
-    public function getMode(): PersistentCollection
+    public function getMode(): ModeBenevolat
     {
         return $this->mode;
     }
@@ -537,6 +577,13 @@ class Poste
         return $this;
     }
 
+    public function resetTranches(): self {
+        foreach ($this->tranches as $trancheAge) {
+            $this->removeTranch($trancheAge);
+        }
+        return $this;
+    }
+    
     /**
      * @return Collection|TypePublic[]
      */
@@ -560,6 +607,13 @@ class Poste
             $this->publics->removeElement($public);
         }
 
+        return $this;
+    }
+    
+    public function resetTypesPublic(): self {
+        foreach ($this->publics as $public) {
+            $this->removePublic($public);
+        }
         return $this;
     }
 }

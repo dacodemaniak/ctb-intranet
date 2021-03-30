@@ -109,7 +109,7 @@ export class PosteModel implements Model<PosteModel> {
       'required'
     ]
   })
-  private tranches: any[];
+  private tranches: TrancheAgeModel[];
 
   /**
    * Types de publics
@@ -121,11 +121,13 @@ export class PosteModel implements Model<PosteModel> {
       'required'
     ]
   })
-  private publics: any[];
+  private publics: TypePublicModel[];
 
   private dateCreation: Date;
 
   private isActive: boolean;
+
+  private isDeletable: boolean;
 
   public constructor() {
     this.id = 0;
@@ -145,6 +147,7 @@ export class PosteModel implements Model<PosteModel> {
     this.isActive = true;
     this.publics = [];
     this.tranches = [];
+    this.isDeletable = true;
   }
 
   public getId(): number {
@@ -263,8 +266,25 @@ export class PosteModel implements Model<PosteModel> {
     return this.mode;
   }
 
+  public getTranches(): TrancheAgeModel[] {
+    return this.tranches;
+  }
+
+  public getTypesPublic(): TypePublicModel[] {
+    return this.publics;
+  }
+
   public getAssociation(): AssociationModel {
     return this.association;
+  }
+
+  public getIsDeletable(): boolean {
+    return this.isDeletable;
+  }
+
+  public setIsDeletable(isDeletable: boolean): PosteModel {
+    this.isDeletable = isDeletable;
+    return this;
   }
 
   deserialize(data: any): PosteModel {
@@ -275,25 +295,25 @@ export class PosteModel implements Model<PosteModel> {
     }
 
     if (data.hasOwnProperty('type')) {
-      this.type = new TypePosteModel().deserialize(data['type']);
+      this.type = new TypePosteModel().deserialize(data.type);
     }
 
     if (data.hasOwnProperty('mode')) {
-      this.mode = new ModeBenevolatModel().deserialize(data['mode']);
+      this.mode = new ModeBenevolatModel().deserialize(data.mode);
     }
 
     if (data.hasOwnProperty('association')) {
-      this.association = new AssociationModel().deserialize(data['association']);
+      this.association = new AssociationModel().deserialize(data.association);
     }
 
     if (data.hasOwnProperty('publics')) {
-      data['publics'].forEach((typePublic: TypePublicModel) => {
+      data.publics.forEach((typePublic: TypePublicModel) => {
         this.publics.push(new TypePublicModel().deserialize(typePublic));
       });
     }
 
     if (data.hasOwnProperty('tranches')) {
-      data['tranches'].forEach((trancheAge: TrancheAgeModel) => {
+      data.tranches.forEach((trancheAge: TrancheAgeModel) => {
         this.tranches.push(new TrancheAgeModel().deserialize(trancheAge));
       });
     }

@@ -28,7 +28,8 @@ class TypePublic
      *      "all_typepublic",
      *      "typepublic_add",
      *      "typepublic_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "one_poste"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

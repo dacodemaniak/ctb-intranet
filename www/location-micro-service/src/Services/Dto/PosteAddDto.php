@@ -25,9 +25,14 @@ final class PosteAddDto implements TransformInterface
         'association',
         'type',
         'typePoste',
+        'type',
         'tranchesAge',
+        'tranches',
         'typesPublic',
-        'modeBenevolat'
+        'publics',
+        'modeBenevolat',
+        'mode',
+        'isDeletable'
         
     ];
     
@@ -46,7 +51,7 @@ final class PosteAddDto implements TransformInterface
         $posteData = $dataset['poste'];
         $poste = new Poste();
         foreach ($posteData as $property => $value) {
-            if ($this->notInRelations($property)) {
+            if ($this->notInRelations($property) && $property !== 'id') {
                 $setter = 'set' . ucfirst($property);
                 // Reflect the method
                 $method = new \ReflectionMethod($poste, $setter);

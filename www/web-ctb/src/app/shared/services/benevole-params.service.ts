@@ -30,7 +30,6 @@ export class BenevoleParamsService {
       this.niveauxEtude(),
       this.categories(),
       this.prescripteurs()
-
     ]);
   }
 

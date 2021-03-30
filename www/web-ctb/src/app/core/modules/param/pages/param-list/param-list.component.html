@@ -23,10 +23,10 @@
         <button mat-mini-fab color="accent" [disabled]="editMode" (click)="update(data)">
           <mat-icon>change_circle</mat-icon>
         </button>
-        <button mat-mini-fab color="warn" *ngIf="data.getIsDeletable()" [disabled]="editMode">
+        <button mat-mini-fab color="warn" *ngIf="data.getIsDeletable() && data.isIsActive()" [disabled]="editMode" (click)="toggleActiveStatus(data, false)">
           <mat-icon>delete</mat-icon>
         </button>
-        <button mat-mini-fab color="primary" *ngIf="!data.getIsDeletable() && !data.isIsActive()" [disabled]="editMode">
+        <button mat-mini-fab color="primary" *ngIf="data.getIsDeletable() && !data.isIsActive()" [disabled]="editMode" (click)="toggleActiveStatus(data, true)">
           <mat-icon>undo</mat-icon>
         </button>
       </div>

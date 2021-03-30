@@ -61,6 +61,16 @@ export class DomainService {
     );
   }
 
+  public toggleStatus(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.patch<any>(
+      `${environment.api}domaine/${id}`,
+      {},
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public alreadyExists(control: FormControl): Promise<any> {
     return new Promise((resolve: any) => {
       DomainService.httpClient.get<HttpResponse<any>>(

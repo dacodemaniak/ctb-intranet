@@ -5,4 +5,5 @@ export const environment = {
   version,
   appTitle: 'Centre Toulousain du Bénévolat (CTB)',
   api: 'https://apictb.ideafactory.fr/',
+  addressApi: 'https://api-adresse.data.gouv.fr/search/'
 };

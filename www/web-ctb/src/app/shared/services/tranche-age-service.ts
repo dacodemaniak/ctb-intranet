@@ -74,6 +74,16 @@ export class TrancheAgeService {
     );
   }
 
+  public toggleStatus(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.patch<any>(
+      `${environment.api}trancheage/${id}`,
+      {},
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public alreadyExists(control: FormControl): Promise<any> {
     return new Promise((resolve: any) => {
       TrancheAgeService.httpClient.get<HttpResponse<any>>(

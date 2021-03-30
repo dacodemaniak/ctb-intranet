@@ -29,7 +29,8 @@ class TrancheAge
      *      "all_tranche_age",
      *      "trancheage_add",
      *      "trancheage_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "one_poste"
      *  },
      *  methods={"GET","POST", "PUT"}
      * )
@@ -40,7 +41,10 @@ class TrancheAge
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"all_tranche_age"},
+     *  routes={
+     *      "all_tranche_age",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */
@@ -50,7 +54,10 @@ class TrancheAge
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"all_tranche_age"},
+     *  routes={
+     *      "all_tranche_age",
+     *      "all_poste"
+     *  },
      *  methods={"GET"}
      * )
      */

@@ -37,6 +37,15 @@ class CategorieProfessionnelleService {
 	    return $this->repository->byCode($code);
 	}
 	
+	public function toggleStatus(int $id): CategorieProfessionnelle {
+	    $entity = $this->repository->find($id);
+	    $entity->setIsActive(!$entity->getIsActive());
+	    $this->save($entity);
+	    $this->commit();
+	    
+	    return $entity;
+	}
+	
 	/**
 	 * Insert or update an entity
 	 *

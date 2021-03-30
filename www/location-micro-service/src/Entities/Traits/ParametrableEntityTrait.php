@@ -43,6 +43,7 @@ trait ParametrableEntityTrait {
      *      "prescripteur_add",
      *      "prescripteur_update",
      *      "all_poste",
+     *      "one_poste",
      *      "typeposte_add",
      *      "typeposte_update",
      *      "one_benevole"
@@ -90,6 +91,7 @@ trait ParametrableEntityTrait {
      *      "prescripteur_add",
      *      "prescripteur_update",
      *      "all_poste",
+     *      "one_poste",
      *      "typeposte_add",
      *      "typeposte_update",
      *      "one_benevole"
@@ -132,6 +134,7 @@ trait ParametrableEntityTrait {
      *      "prescripteur_add",
      *      "prescripteur_update",
      *      "all_poste",
+     *      "one_poste",
      *      "typeposte_add",
      *      "typeposte_update",
      *      "one_benevole"
@@ -152,6 +155,7 @@ trait ParametrableEntityTrait {
      *      "all_domaine",
      *      "domaine_update",
      *      "domaine_add",
+     *      "all_mode_benevolat",
      *      "modebenevolat_add",
      *      "modebenevolat_update",
      *      "categorie_add",
@@ -174,7 +178,8 @@ trait ParametrableEntityTrait {
      *      "all_tranche_age",
      *      "trancheage_add",
      *      "trancheage_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "one_poste",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

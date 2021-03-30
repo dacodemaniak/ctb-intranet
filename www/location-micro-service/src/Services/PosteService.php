@@ -6,6 +6,7 @@ use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Entities\Poste;
 use Ctb\Services\Dto\Dto;
 use Ctb\Services\Dto\PosteDto;
+use Ctb\Services\Dto\PosteUpdDto;
 use Ctb\Entities\Association;
 
 
@@ -44,8 +45,27 @@ final class PosteService
         );    
     }
     
+    public function one(int $id): array {
+        return $this->dto->transform($this->repository->one($id));
+    }
+    
     public function save(PosteAddDto $dto) {
         return $this->dto->transform($this->repository->add($dto->dto()));
+    }
+    
+    public function update(PosteUpdDto $dto): array {
+        $this->repository->update($dto->dto());
+        
+        return ['status' => 'Poste was updated'];
+    }
+    
+    public function remove(int $id) {
+        $entityManager = EntityManager::getEntityManager()->getManager();
+        
+        $poste = $this->repository->find($id);
+        
+        $entityManager->remove($poste);
+        $entityManager->flush();
     }
 }
 

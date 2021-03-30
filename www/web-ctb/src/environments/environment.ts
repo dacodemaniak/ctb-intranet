@@ -9,6 +9,7 @@ export const environment = {
   version,
   appTitle: 'Centre Toulousain du Bénévolat (CTB)',
   api: 'http://127.0.0.1:8003/',
+  addressApi: 'https://api-adresse.data.gouv.fr/search/'
 };
 
 /*

@@ -28,7 +28,8 @@ class TypePoste
      *      "all_type_poste",
      *      "typeposte_add",
      *      "typeposte_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "one_poste"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

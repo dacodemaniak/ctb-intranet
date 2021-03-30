@@ -1,3 +1,4 @@
+import { OrientationModel } from './orientation-model';
 import { PrescripteurModel } from './prescripteur-model';
 import { TypePosteModel } from './type-poste-model';
 import { ModeBenevolatModel } from './mode-benevolat-model';
@@ -173,6 +174,8 @@ export class BenevoleModel implements Model<BenevoleModel> {
   })
   private typesPoste: TypePosteModel[];
 
+  private orientations: OrientationModel[];
+
   public constructor() {
     this.nom = '';
     this.prenom = '';
@@ -199,6 +202,7 @@ export class BenevoleModel implements Model<BenevoleModel> {
     this.prescripteur = null;
     this.modes = [];
     this.typesPoste = [];
+    this.orientations = [];
   }
 
 
@@ -313,24 +317,32 @@ export class BenevoleModel implements Model<BenevoleModel> {
     return this.prescripteur;
   }
 
+  public getOrientations(): OrientationModel[] {
+    return this.orientations;
+  }
+
   public deserialize(data: any): BenevoleModel {
     for (const property in data) {
       if (this.hasOwnProperty(property)) {
         this[property] = data[property];
       } else {
-        if (property === "categorieProfessionnelle") {
+        if (property === 'categorieProfessionnelle') {
           this.categorieProfessionnelle = new CategorieProfessionnelleModel().deserialize(data[property]);
-        } else if (property === "situationSociale") {
+        } else if (property === 'situationSociale') {
           this.situationSociale = new SituationSocialeModel().deserialize(data[property]);
-        } else if (property === "niveauEtude") {
+        } else if (property === 'niveauEtude') {
           this.niveauEtude = new NiveauEtudeModel().deserialize(data[property]);
-        } else if (property === "modes") {
+        } else if (property === 'modes') {
           data[property].forEach((mode: any) => {
             this.modes.push(new ModeBenevolatModel().deserialize(mode));
           });
-        } else if (property === "typesPoste") {
+        } else if (property === 'typesPoste') {
           data[property].forEach((type: any) => {
             this.typesPoste.push(new TypePosteModel().deserialize(type));
+          });
+        } else if (property === 'orientations') {
+          data[property].forEach((orientation: any) => {
+            this.orientations.push(new OrientationModel().deserialize(orientation));
           });
         }
       }

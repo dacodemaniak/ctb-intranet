@@ -100,6 +100,18 @@ class Domaine extends ParamController {
     
     /**
      * @AltoRoute(
+     *  path="/domaine/[i:id]",
+     *  name="toggle_domaine",
+     *  method="PATCH"
+     * )
+     * @return Response
+     */
+    public function toggleStatus(int $id): Response {
+        return parent::toggleActiveStatus($id);
+    }
+    
+    /**
+     * @AltoRoute(
      *  path="/domaine/name/[a:partial]",
      *  name="partial_name_domain"
      * )

@@ -80,12 +80,12 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
           this.benevoleParamsService.getParams().subscribe((responsesList: any[]) => {
 
             // Gets datas
-            this.typesPoste = responsesList[0];
-            this.modesBenevolat = responsesList[1];
-            this.situations = responsesList[2];
-            this.niveaux = responsesList[3];
-            this.categories = responsesList[4];
-            this.prescripteurs = responsesList[5];
+            this.typesPoste = responsesList[0].filter((obj: TypePosteModel) => obj.isIsActive());
+            this.modesBenevolat = responsesList[1].filter((obj: ModeBenevolatModel) => obj.isIsActive());
+            this.situations = responsesList[2].filter((obj: SituationSocialeModel) => obj.isIsActive());
+            this.niveaux = responsesList[3].filter((obj: NiveauEtudeModel) => obj.isIsActive());
+            this.categories = responsesList[4].filter((obj: CategorieProfessionnelleModel) => obj.isIsActive());
+            this.prescripteurs = responsesList[5].filter((obj: PrescripteurModel) => obj.isIsActive());
 
             this.form = this.formBuilder.group({});
 

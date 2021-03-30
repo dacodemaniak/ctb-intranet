@@ -12,13 +12,19 @@ import { AddPosteComponent } from './add-poste/add-poste.component';
 import { HelperModule } from './../../../shared/modules/helper/helper.module';
 import { ListComponent } from './list/list.component';
 import { AssociationPanelComponent } from './components/association-panel/association-panel.component';
+import { UpdatePosteComponent } from './update-poste/update-poste.component';
+import { PosteListComponent } from './poste-list/poste-list.component';
+import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.component';
 
 
 @NgModule({
   declarations: [
     AddPosteComponent,
     ListComponent,
-    AssociationPanelComponent
+    AssociationPanelComponent,
+    UpdatePosteComponent,
+    PosteListComponent,
+    RemoveDialogComponent
   ],
   imports: [
     CommonModule,
