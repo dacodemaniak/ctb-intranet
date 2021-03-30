@@ -6,7 +6,23 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AssociationModel } from './../../../../shared/models/association-model';
 import { environment } from './../../../../../environments/environment';
 import { PosteService } from './../../../../shared/services/poste.service';
+import { MatTableDataSource } from '@angular/material/table';
+import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-model';
+import { TypePosteModel } from './../../../../shared/models/type-poste-model';
+import { PosteModel } from './../../../../shared/models/poste-model';
+import { RemoveDialogComponent } from './../components/remove-dialog/remove-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
+interface PosteInterface {
+  id: number;
+  dateCreation: Date;
+  description: string;
+  modeBenevolat: ModeBenevolatModel;
+  typePoste: TypePosteModel;
+  isActive: boolean;
+  isDeletable: boolean;
+  association: AssociationModel;
+}
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
@@ -15,7 +31,7 @@ import { PosteService } from './../../../../shared/services/poste.service';
 export class ListComponent implements OnInit {
 
   public associationModel: AssociationModel;
-  public dataSource: PosteDataSource;
+  public dataSource: MatTableDataSource<PosteInterface> = new MatTableDataSource();
 
   public displayedColumns: string[] = [
     'description',
@@ -29,12 +45,15 @@ export class ListComponent implements OnInit {
   private navigationLinks: Map<string, Array<string>> = new Map();
   private contextualMenu: Map<string, any> = new Map();
 
+  public loading = true;
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private titleService: Title,
     private associationPosteService: AssociationPosteService,
-    private posteService: PosteService
+    private posteService: PosteService,
+    public dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -43,23 +62,38 @@ export class ListComponent implements OnInit {
 
     this.contextualMenu
       .set('update', {label: 'Mettre à jour', path: ['poste', 'update']})
-      .set('delete', {label: 'Supprimer', path: ['poste', 'delete']});
+      .set('delete', {label: 'Supprimer', path: ['poste', 'delete'], isAction: true});
 
     this.route.data
       .subscribe((data: { association: AssociationModel}) => {
         this.associationModel = data.association;
         this.titleService.setTitle(`${this.associationModel.getNom()} - Liste des Postes - ${environment.appTitle}`);
 
-        this.dataSource = new PosteDataSource(this.posteService, this.associationModel);
-        this.dataSource.load();
+        this.posteService.postes().subscribe((postes: PosteModel[]) => {
+          this.dataSource.data = postes.map((poste: PosteModel) => {
+            const tableData: PosteInterface = {
+              id: poste.getId(),
+              description: poste.getDescription(),
+              dateCreation: poste.getDateCreation(),
+              modeBenevolat: poste.getMode(),
+              typePoste: poste.getType(),
+              isDeletable: poste.getIsDeletable(),
+              isActive: poste.getIsActive(),
+              association: this.associationModel
+            };
+            return tableData;
+          });
+        });
       });
+      this.loading = false;
   }
 
-  /**
+ /**
    * Navigate to some routes with some params
    */
   public navigateTo(target: string, ...args): void {
     let routeParams: any[] = [];
+    let isAnAction = false;
 
     if (this.navigationLinks.has(target)) {
       routeParams = this.navigationLinks.get(target);
@@ -70,6 +104,9 @@ export class ListComponent implements OnInit {
       }
     } else {
       if (this.contextualMenu.has(target)) {
+        if (this.contextualMenu.get(target).hasOwnProperty('isAction')) {
+          isAnAction = true;
+        }
         routeParams = this.contextualMenu.get(target).path;
         if (args) {
           args.forEach((arg) => {
@@ -78,6 +115,29 @@ export class ListComponent implements OnInit {
         }
       }
     }
-    this.router.navigate(routeParams);
+    if (!isAnAction) {
+      this.router.navigate(routeParams);
+    } else {
+      const datas: PosteInterface[] = [...this.dataSource.data];
+      const index: number = datas.findIndex((item: PosteInterface) => item.id === args[0]);
+      // Place Dialog then go...
+      const dialogRef = this.dialog.open(
+        RemoveDialogComponent,
+        {
+          width: '250px',
+          data: {item: datas[index], remove: true}
+        }
+      );
+      dialogRef.afterClosed().subscribe((result) => {
+        if (result !== undefined) {
+          this.posteService.remove(result.item.id).subscribe();
+          datas.splice(
+            index,
+            1
+          );
+          this.dataSource.data = datas;
+        }
+      });
+    }
   }
 }
