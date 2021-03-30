@@ -136,6 +136,18 @@ class ModeBenevolat extends ParamController {
             );
     }
     
+    /**
+     * @AltoRoute(
+     *  path="/modebenevolat/[i:id]",
+     *  name="toggle_mode",
+     *  method="PATCH"
+     * )
+     * @return Response
+     */
+    public function toggleStatus(int $id): Response {
+        return parent::toggleActiveStatus($id);
+    }
+    
     private function save($entity): Entity {
         $this->service->save($entity);
         $this->service->commit();

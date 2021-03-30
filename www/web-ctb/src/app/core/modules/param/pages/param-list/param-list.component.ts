@@ -103,9 +103,10 @@ export class ParamListComponent implements OnInit {
   public toggleActiveStatus(data: ParametreModel, activeStatus: boolean): void {
     const index: number = this.dataSource.findIndex((obj: ParametreModel) => obj.getId() === data.getId());
     if ( index !== -1) {
-      data.setIsActive(activeStatus);
-      console.log(`Change status for ${index} : ${JSON.stringify(data)}`);
-      this.dataSource[index] = data;
+      this.service.toggleStatus(data.getId()).subscribe(() => {
+        data.setIsActive(activeStatus);
+        this.dataSource[index] = data;
+      });
     }
   }
 

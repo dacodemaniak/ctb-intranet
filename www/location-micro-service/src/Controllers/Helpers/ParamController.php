@@ -55,5 +55,19 @@ abstract class ParamController extends Controller {
             200
             );
     }
+    
+    public function toggleActiveStatus(int $id): Response {
+        $results = $this->service->toggleStatus($id);
+        if ($results) {
+            return new JsonResponse(
+                $this->dto->transform($results)
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'Bad request'],
+            424
+        );
+    }
 }
 

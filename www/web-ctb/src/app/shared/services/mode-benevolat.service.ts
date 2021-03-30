@@ -75,6 +75,15 @@ export class ModeBenevolatService {
     );
   }
 
+  public toggleStatus(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.patch<any>(
+      `${environment.api}modebenevolat/${id}`,
+      {},
+      {
+        observe: 'response'
+      }
+    );
+  }
   public alreadyExists(control: FormControl): Promise<any> {
     return new Promise((resolve: any) => {
       ModeBenevolatService.httpClient.get<HttpResponse<any>>(

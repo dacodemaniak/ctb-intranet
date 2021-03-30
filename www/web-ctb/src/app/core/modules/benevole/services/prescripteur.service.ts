@@ -42,6 +42,16 @@ export class PrescripteurService {
     );
   }
 
+  public toggleStatus(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.patch<any>(
+      `${environment.api}prescripteur/${id}`,
+      {},
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public save(data: ParamModelInterface): Observable<HttpResponse<any>> {
     if (data.id === 0) {
       return this.httpClient.post<ParamModelInterface>(

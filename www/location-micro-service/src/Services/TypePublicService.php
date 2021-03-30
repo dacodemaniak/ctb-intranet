@@ -48,6 +48,15 @@ class TypePublicService {
         return $this->repository->byCode($code);
     }
     
+    public function toggleStatus(int $id): TypePublic {
+        $entity = $this->repository->find($id);
+        $entity->setIsActive(!$entity->getIsActive());
+        $this->save($entity);
+        $this->commit();
+        
+        return $entity;
+    }
+    
     /**
      * Insert or update a location
      *

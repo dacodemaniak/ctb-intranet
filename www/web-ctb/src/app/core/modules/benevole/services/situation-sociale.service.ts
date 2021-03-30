@@ -41,6 +41,16 @@ export class SituationSocialeService {
     );
   }
 
+  public toggleStatus(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.patch<any>(
+      `${environment.api}situation/${id}`,
+      {},
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public save(data: ParamModelInterface): Observable<HttpResponse<any>> {
     if (data.id === 0) {
       return this.httpClient.post<ParamModelInterface>(
