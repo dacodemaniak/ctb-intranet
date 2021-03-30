@@ -1,1 +1,11 @@
-<p>remove-dialog works!</p>
+<h2 mat-dialog-title>Suppression</h2>
+<div mat-dialog-content>
+  <p>Etes-vous sûr de vouloir supprimer  le poste {{ data.item.objet }} ?</p>
+  <blockquote>
+    Cette opération est irréversible.
+  </blockquote>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onNoClick()" cdkFocusInitial>Non</button>
+  <button mat-button [mat-dialog-close]="data">Oui</button>
+</div>
