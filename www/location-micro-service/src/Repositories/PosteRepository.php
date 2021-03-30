@@ -40,6 +40,11 @@ class PosteRepository extends EntityRepository
         return $dto;
     }
     
+    public function update(Poste $dto) {
+        $this->_em->persist($dto);
+        $this->_em->flush();
+    }
+    
     public function getAssociationPostes(int $associationId) {
         $queryStatement = "SELECT p, tp 
             FROM \Ctb\Entities\Poste p JOIN p.type tp JOIN p.association a

@@ -6,6 +6,7 @@ use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Entities\Poste;
 use Ctb\Services\Dto\Dto;
 use Ctb\Services\Dto\PosteDto;
+use Ctb\Services\Dto\PosteUpdDto;
 use Ctb\Entities\Association;
 
 
@@ -50,6 +51,12 @@ final class PosteService
     
     public function save(PosteAddDto $dto) {
         return $this->dto->transform($this->repository->add($dto->dto()));
+    }
+    
+    public function update(PosteUpdDto $dto): array {
+        $this->repository->update($dto->dto());
+        
+        return ['status' => 'Poste was updated'];
     }
 }
 

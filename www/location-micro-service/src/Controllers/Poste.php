@@ -9,6 +9,7 @@ use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
 
 use Ctb\Services\Dto\PosteAddDto;
+use Ctb\Services\Dto\PosteUpdDto;
 use Ctb\Services\PosteService;
 use Ctb\Services\Reducers\PosteReducer;
 
@@ -84,6 +85,28 @@ final class Poste extends Controller
     public function save(PosteAddDto $dto, Request $request): Response {
         return new JsonResponse(
             $this->service->save($dto),
+            200
+        );
+    }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  method="PUT",
+     *  path="/poste",
+     *  name="poste_upd"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\PosteUpdDto::class
+     * )
+     *
+     * Call save service method
+     * @return Response
+     */
+    public function update(PosteUpdDto $dto, Request $request): Response {
+        return new JsonResponse(
+            $this->service->update($dto),
             200
         );
     }

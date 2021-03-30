@@ -577,6 +577,13 @@ class Poste
         return $this;
     }
 
+    public function resetTranches(): self {
+        foreach ($this->tranches as $trancheAge) {
+            $this->removeTranch($trancheAge);
+        }
+        return $this;
+    }
+    
     /**
      * @return Collection|TypePublic[]
      */
@@ -600,6 +607,13 @@ class Poste
             $this->publics->removeElement($public);
         }
 
+        return $this;
+    }
+    
+    public function resetTypesPublic(): self {
+        foreach ($this->publics as $public) {
+            $this->removePublic($public);
+        }
         return $this;
     }
 }
