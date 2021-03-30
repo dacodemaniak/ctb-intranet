@@ -1,3 +1,4 @@
+import { PosteListComponent } from './poste-list/poste-list.component';
 import { PosteResolver } from './resolvers/poste-resolver';
 import { UpdatePosteComponent } from './update-poste/update-poste.component';
 import { HasAccessGuard } from './../user/guards/has-access.guard';
@@ -13,6 +14,11 @@ const routes: Routes = [
     path: '',
     redirectTo: 'list',
     pathMatch: 'full'
+  },
+  {
+    path: 'list',
+    component: PosteListComponent,
+    canActivate: [HasAccessGuard]
   },
   {
     path: 'list/:id',
