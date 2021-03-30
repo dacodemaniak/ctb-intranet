@@ -34,7 +34,7 @@ final class BenevoleAddDto implements TransformInterface {
     }
     
     public function transform($dataset): ?array {
-        $benevoleData = $dataset['benevole'];
+        $benevoleData = $this->_filter($dataset['benevole']);
         $benevole = new Benevole();
         
         foreach ($benevoleData as $property => $value) {
@@ -105,6 +105,27 @@ final class BenevoleAddDto implements TransformInterface {
             return $success[0];
         }
         return false;
+    }
+    
+    private function _filter(array $datas): array {
+        $excludes = [
+            'situationSociale',
+            'categorieProfessionnelle',
+            'niveauEtude',
+            'prescripteur',
+            'modes',
+            'typesPoste',
+            'orientations'
+        ];
+        
+        $filteredDatas = [];
+        
+        foreach ($datas as $key => $value) {
+            if (!in_array($key, $excludes)) {
+                $filteredDatas[$key] = $value;
+            }
+        }
+        return $filteredDatas;
     }
 }
 
