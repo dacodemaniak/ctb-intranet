@@ -155,6 +155,7 @@ trait ParametrableEntityTrait {
      *      "all_domaine",
      *      "domaine_update",
      *      "domaine_add",
+     *      "all_mode_benevolat",
      *      "modebenevolat_add",
      *      "modebenevolat_update",
      *      "categorie_add",

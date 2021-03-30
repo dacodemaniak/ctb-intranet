@@ -60,10 +60,10 @@ export class UpdatePosteComponent implements OnInit, AfterViewInit {
             this.model = data.poste;
 
             // Gather all results
-            this.typePosteList = responseList[0];
-            this.trancheAgeList = responseList[1];
-            this.typePublicList = responseList[2];
-            this.modeBenevolatList = responseList[3];
+            this.typePosteList = responseList[0].filter((obj: TypePosteModel) => obj.isIsActive());
+            this.trancheAgeList = responseList[1].filter((obj: TrancheAgeModel) => obj.isIsActive());
+            this.typePublicList = responseList[2].filter((obj: TypePublicModel) => obj.isIsActive());
+            this.modeBenevolatList = responseList[3].filter((obj: ModeBenevolatModel) => obj.isIsActive());
 
             this.form = this.formBuilder.group({});
 
