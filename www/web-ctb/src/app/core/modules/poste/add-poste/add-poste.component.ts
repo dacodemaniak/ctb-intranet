@@ -56,19 +56,19 @@ export class AddPosteComponent implements OnInit {
     this.model = new PosteModel();
 
     this.typePosteService.all().subscribe((typesPostes: TypePosteModel[]) => {
-      this.typesPoste = typesPostes;
+      this.typesPoste = typesPostes.filter((obj: TypePosteModel) => obj.isIsActive());
     });
 
     this.trancheAgeService.all().subscribe((tranchesAge: TrancheAgeModel[]) => {
-      this.tranchesAge = tranchesAge;
+      this.tranchesAge = tranchesAge.filter((obj: TrancheAgeModel) => obj.isIsActive());
     });
 
     this.typePublicService.all().subscribe((typesPublic: TypePublicModel[]) => {
-      this.typesPublic = typesPublic;
+      this.typesPublic = typesPublic.filter((obj: TypePublicModel) => obj.isIsActive());
     });
 
     this.modeBenevolatService.all().subscribe((modeBenevolat: ModeBenevolatModel[]) => {
-      this.modeBenevolat = modeBenevolat;
+      this.modeBenevolat = modeBenevolat.filter((obj: ModeBenevolatModel) => obj.isIsActive());
     });
 
     fields.forEach((control: FormControl, name: string) => {

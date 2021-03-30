@@ -31,7 +31,8 @@ final class PosteAddDto implements TransformInterface
         'typesPublic',
         'publics',
         'modeBenevolat',
-        'mode'
+        'mode',
+        'isDeletable'
         
     ];
     

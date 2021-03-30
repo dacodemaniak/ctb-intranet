@@ -99,7 +99,7 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
   }
 
   public get domaines(): Domain[] {
-    return this.domaineService.getDomains();
+    return this.domaineService.getDomains().filter((domain: Domain) => domain.isIsActive());
   }
 
 

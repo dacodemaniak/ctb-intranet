@@ -60,6 +60,16 @@ export class NiveauEtudeService {
     );
   }
 
+  public toggleStatus(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.patch<any>(
+      `${environment.api}niveau/${id}`,
+      {},
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public alreadyExists(control: FormControl): Promise<any> {
     return new Promise((resolve: any) => {
       NiveauEtudeService.httpClient.get<HttpResponse<any>>(

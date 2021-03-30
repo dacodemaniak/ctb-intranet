@@ -80,19 +80,19 @@ export class AddBenevoleComponent implements OnInit {
   }
 
   public get situations(): SituationSocialeModel[] {
-    return this.situationService.getAll();
+    return this.situationService.getAll().filter((obj: SituationSocialeModel) => obj.isIsActive());
   }
 
   public get niveaux(): NiveauEtudeModel[] {
-    return this.niveauService.getAll();
+    return this.niveauService.getAll().filter((obj: NiveauEtudeModel) => obj.isIsActive());
   }
 
   public get categories(): CategorieProfessionnelleModel[] {
-    return this.categorieService.getAll();
+    return this.categorieService.getAll().filter((obj: CategorieProfessionnelleModel) => obj.isIsActive());
   }
 
   public get prescripteurs(): PrescripteurModel[] {
-    return this.prescripteurService.getAll();
+    return this.prescripteurService.getAll().filter((obj: PrescripteurModel) => obj.isIsActive());
   }
 
   ngOnInit(): void {
@@ -107,11 +107,11 @@ export class AddBenevoleComponent implements OnInit {
     this.model = new BenevoleModel();
 
     this.typePosteService.all().subscribe((typesPostes: TypePosteModel[]) => {
-      this.typesPoste = typesPostes;
+      this.typesPoste = typesPostes.filter((obj: TypePosteModel) => obj.isIsActive());
     });
 
     this.modeBenevolatService.all().subscribe((modeBenevolat: ModeBenevolatModel[]) => {
-      this.modesBenevolat = modeBenevolat;
+      this.modesBenevolat = modeBenevolat.filter((obj: ModeBenevolatModel) => obj.isIsActive());
     });
 
     fields.forEach((control: FormControl, name: string) => {
