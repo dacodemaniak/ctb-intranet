@@ -12,6 +12,10 @@ use Ctb\Services\Dto\PosteAddDto;
 use Ctb\Services\Dto\PosteUpdDto;
 use Ctb\Services\PosteService;
 use Ctb\Services\Reducers\PosteReducer;
+use Ctb\Services\Dto\PosteDto;
+use IDea\Kernel;
+use IDea\Core\ORM\EntityManager;
+use Ctb\Entities\Orientation;
 
 final class Poste extends Controller
 {
@@ -48,8 +52,25 @@ final class Poste extends Controller
      * )
      */
     public function postes(): Response {
+        $postes = array_filter($this->service->all(), [new PosteReducer(), 'isActive']);
+        
+        // Add isDeletable for each fetched poste
+        $entityManager = EntityManager::getEntityManager();
+        $orientationRepository = $entityManager->getRepository(Orientation::class);
+        
+        $allPostes = [];
+        foreach ($postes as $poste) {
+            $isDeletable = true;
+            if ($orientationRepository->hasDependency($poste['id'])) {
+                $isDeletable = false;
+            }
+            $poste['isDeletable'] = $isDeletable;
+            $allPostes[] = $poste;
+            
+        }
+        
         return new JsonResponse(
-            array_filter($this->service->all(), [new PosteReducer(), 'isActive'])
+            $allPostes
         );    
     }
     

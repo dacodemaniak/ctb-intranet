@@ -3,8 +3,11 @@ namespace Ctb\Entities;
 
 use Doctrine\ORM\Mapping as ORM;
 use IDea\Core\Annotations\Api as Api;
+
+use Ctb\Repositories\OrientationRepository;
+
 /**
- * @ORM\Entity
+ * @ORM\Entity(repositoryClass=OrientationRepository::class)
  * @ORM\Table(
  *  name="orientation",
  *  uniqueConstraints= {
