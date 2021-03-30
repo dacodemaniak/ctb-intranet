@@ -44,6 +44,10 @@ final class PosteService
         );    
     }
     
+    public function one(int $id): array {
+        return $this->dto->transform($this->repository->one($id));
+    }
+    
     public function save(PosteAddDto $dto) {
         return $this->dto->transform($this->repository->add($dto->dto()));
     }

@@ -57,6 +57,10 @@ class PosteRepository extends EntityRepository
         return $this->findAll();
     }
     
+    public function one(int $id): Poste {
+        return $this->find($id);
+    }
+    
     public function hasDependency(string $childColName, int $id): bool {
         $queryStatement = "SELECT p FROM \Ctb\Entities\Poste p JOIN p." . $childColName . " c WHERE c.id = :id";
         
