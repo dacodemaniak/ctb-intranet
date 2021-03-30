@@ -50,6 +50,7 @@ class ModeBenevolat extends ParamController {
         return parent::all();
     }
     
+    
     /**
      * @AltoRoute(
      *  path="/modebenevolat/[a:code]",
