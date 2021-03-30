@@ -58,5 +58,14 @@ final class PosteService
         
         return ['status' => 'Poste was updated'];
     }
+    
+    public function remove(int $id) {
+        $entityManager = EntityManager::getEntityManager()->getManager();
+        
+        $poste = $this->repository->find($id);
+        
+        $entityManager->remove($poste);
+        $entityManager->flush();
+    }
 }
 

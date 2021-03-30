@@ -131,5 +131,24 @@ final class Poste extends Controller
             200
         );
     }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/poste/[i:id]",
+     *  name="poste_delete"
+     * )
+     */
+    public function remove(int $id): Response {
+        $this->service->remove($id);
+        
+        return new JsonResponse(
+            [
+                'status' => 'Entity with id : ' . $id . ' was removed'
+            ],
+            200
+        );
+    }
 }
 
