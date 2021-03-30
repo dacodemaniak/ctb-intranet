@@ -45,4 +45,15 @@ export class PosteService {
       })
     );
   }
+
+  public one(id: number): Observable<PosteModel> {
+    return this.httpClient.get<any>(
+      `${environment.api}poste/single/${id}`
+    ).pipe(
+      take(1),
+      map((poste: any) => {
+        return new PosteModel().deserialize(poste);
+      })
+    );
+  }
 }
