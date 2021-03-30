@@ -147,7 +147,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
         );
         dialogRef.afterClosed().subscribe((result) => {
           if (result !== undefined) {
-            this.posteService.remove(result.item.id);
+            this.posteService.remove(result.item.id).subscribe();
             datas.splice(
               index,
               1
