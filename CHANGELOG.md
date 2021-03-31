@@ -1,3 +1,13 @@
+### Version 1.1.51
+- Merge tag 'v-1.1.5' into devel
+- Update Mode Benevolat controller
+- Refactor Association Postes to enable removing
+- Merge tag 'v-posteRemoving' into devel
+- Fix BenevoleAddDto
+- Merge tag 'v-benevoleAddFix' into devel
+- Add Association suppression fullstack
+- Patch to 1.1.51
+
 ### Version 1.1.5
 - Merge tag 'v-1.1.43' into devel
 - Add api annotations
