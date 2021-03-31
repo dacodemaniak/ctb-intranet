@@ -3,7 +3,7 @@ import { environment } from './../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { take, map } from 'rxjs/operators';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { AssociationDto } from './../../core/modules/association/helpers/association-dto';
 
 @Injectable({
@@ -85,10 +85,18 @@ export class AssociationService {
   }
 
   public update(dto: AssociationDto): Observable<any> {
-    console.log(`${environment.api}association/${dto.getId()}`);
     return this.httpClient.put<AssociationDto>(
       `${environment.api}association/${dto.getId()}`,
       dto.association
+    );
+  }
+
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}association/${id}`,
+      {
+        observe: 'response'
+      }
     );
   }
 

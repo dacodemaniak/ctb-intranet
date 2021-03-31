@@ -88,7 +88,7 @@ export class ListComponent implements OnInit {
       this.loading = false;
   }
 
- /**
+  /**
    * Navigate to some routes with some params
    */
   public navigateTo(target: string, ...args): void {

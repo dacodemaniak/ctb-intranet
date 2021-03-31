@@ -110,6 +110,27 @@ final class Association  extends Controller {
             200
         );
     }
+    
+    
+    /**
+     *
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/association/[i:id]",
+     *  name="association_delete"
+     * )
+     *
+     * Call save service method
+     * @return Response
+     */
+    public function remove(int $id, Request $request): Response {
+        $result = $this->service->remove($id);
+        return new JsonResponse(
+            ['message' => $result['message']],
+            $result['status']
+        );
+    }
+    
     /**
      * @AltoRoute(
      *  method="GET",
