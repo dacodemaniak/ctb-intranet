@@ -24,6 +24,7 @@ use Ctb\Entities\Association;
 use Ctb\Entities\Domaine;
 use Ctb\Entities\MotsCles;
 use Ctb\Entities\User;
+use Doctrine\ORM\ORMInvalidArgumentException;
 
 /**
  * @method Association|null find($id, $lockMode = null, $lockVersion = null)
@@ -199,6 +200,61 @@ class AssociationRepository extends EntityRepository
         
         
         return $association;
+    }
+    
+    public function remove(int $id): array {
+        $entity = $this->find($id);
+        
+        if ($entity === null) {
+            return [
+                'message' => 'Association with id : ' . $id . ' was not found',
+                'status' => 404
+            ];
+        }
+        
+        if ($entity->getPostes()->count() > 0) {
+            return [
+                'message' => 'Postes are attached to this association. Please remove Postes before to remove it',
+                'status' => 403
+            ];
+        }
+        
+        try {
+            $contacts = $entity->getContacts();
+            foreach ($contacts as $contact) {
+                $this->_em->remove($contact);
+                $entity->removeContact($contact);
+            }
+            $adresses = $entity->getAdresses();
+            foreach ($adresses as $adresse) {
+                $this->_em->remove($adresse);
+                $entity->removeAdresse($adresse);
+            }
+            $cotisations = $entity->getCotisations();
+            foreach ($cotisations as $cotisation) {
+                $this->_em->remove($cotisation);
+                $entity->removeCotisation($cotisation);
+            }
+            $this->_em->remove($entity);
+            $this->_em->flush();
+        } catch(ORMInvalidArgumentException $e) {
+            return [
+                'message' => $e->getMessage(),
+                'status' => 520
+            ];
+        } catch (\Doctrine\ORM\ORMException $e) {
+            return [
+                'message' => $e->getMessage(),
+                'status' => 520
+            ];
+        }
+        
+        
+        
+        return [
+            'message' => 'Association was deleted',
+            'status' => 200
+        ];
     }
     
     public function hasDependency(string $childColName, int $id): bool {

@@ -21,6 +21,7 @@ import { ContactListComponent } from './components/contact/contact-list/contact-
 import { AdresseUpdateComponent } from './components/adresse-update/adresse-update.component';
 import { AssociationAdresseListComponent } from './components/association-adresse-list/association-adresse-list.component';
 import { CotisationRemoveDialogComponent } from './components/cotisation-remove-dialog/cotisation-remove-dialog.component';
+import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.component';
 
 
 @NgModule({
@@ -40,7 +41,8 @@ import { CotisationRemoveDialogComponent } from './components/cotisation-remove-
     ContactListComponent,
     AdresseUpdateComponent,
     AssociationAdresseListComponent,
-    CotisationRemoveDialogComponent
+    CotisationRemoveDialogComponent,
+    RemoveDialogComponent
   ],
   imports: [
     CommonModule,

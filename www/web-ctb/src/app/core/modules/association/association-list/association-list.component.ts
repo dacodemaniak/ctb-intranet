@@ -1,3 +1,5 @@
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { HttpResponse } from '@angular/common/http';
 import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { StrategyFactory } from './../helpers/strategies/strategy-factory';
 import { FilterStrategyInterface } from './../helpers/strategies/filter-strategy.interface';
@@ -15,7 +17,8 @@ import { tap } from 'rxjs/operators';
 import { UserService } from '../../user/services/user.service';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-
+import { RemoveDialogComponent } from './../components/remove-dialog/remove-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 interface AssociationInterface {
   id: number;
   nom: string;
@@ -59,7 +62,9 @@ export class AssociationListComponent implements OnInit {
     private associationService: AssociationService,
     private router: Router,
     private userService: UserService,
-    private toolbarTitleService: ToolbarTitleService
+    private toolbarTitleService: ToolbarTitleService,
+    public dialog: MatDialog,
+    private snackBar: MatSnackBar
   ) {
     this.titleService.setTitle(`Liste des Associations - ${environment.appTitle}`);
   }
@@ -127,7 +132,7 @@ export class AssociationListComponent implements OnInit {
         this.navigationLinks
           .set('add', ['association', 'add']);
         this.contextualMenu
-          .set('delete', { label: 'Supprimer', path: ['association', 'delete'] });
+          .set('delete', { label: 'Supprimer', path: ['association', 'delete'], isAction: true });
       }
       this.contextualMenu
         .set('update', { label: 'Mettre à jour', path: ['association', 'update'] })
@@ -157,30 +162,75 @@ export class AssociationListComponent implements OnInit {
     return this.user && (this.user.getIsAdmin() || this.user.getAssociation() === null);
   }
 
-  /**
+/**
    * Navigate to some routes with some params
    */
-  public navigateTo(target: string, ...args): void {
-    let routeParams: any[] = [];
+ public navigateTo(target: string, ...args): void {
+  let routeParams: any[] = [];
+  let isAnAction = false;
 
-    if (this.navigationLinks.has(target)) {
-      routeParams = this.navigationLinks.get(target);
+  if (this.navigationLinks.has(target)) {
+    routeParams = this.navigationLinks.get(target);
+    if (args) {
+      args.forEach((arg) => {
+        routeParams.push(arg);
+      });
+    }
+  } else {
+    if (this.contextualMenu.has(target)) {
+      if (this.contextualMenu.get(target).hasOwnProperty('isAction')) {
+        isAnAction = true;
+      }
+      routeParams = this.contextualMenu.get(target).path;
       if (args) {
         args.forEach((arg) => {
           routeParams.push(arg);
         });
       }
-    } else {
-      if (this.contextualMenu.has(target)) {
-        routeParams = this.contextualMenu.get(target).path;
-        if (args) {
-          args.forEach((arg) => {
-            routeParams.push(arg);
-          });
-        }
-      }
     }
-    this.router.navigate(routeParams);
   }
+  if (!isAnAction) {
+    this.router.navigate(routeParams);
+  } else {
+    const datas: AssociationInterface[] = [...this.dataSource.data];
+    const index: number = datas.findIndex((item: AssociationInterface) => item.id === args[0]);
+    // Place Dialog then go...
+    const dialogRef = this.dialog.open(
+      RemoveDialogComponent,
+      {
+        width: '250px',
+        data: {item: datas[index], remove: true}
+      }
+    );
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result !== undefined) {
+        this.associationService.remove(result.item.id).subscribe((response: HttpResponse<any>) => {
+          if (response.status === 200) {
+            this.snackBar.open(
+              response.body.message,
+              'Ok',
+              {
+                duration: 2000
+              }
+            );
+            datas.splice(
+              index,
+              1
+            );
+            this.dataSource.data = datas;
+          } else {
+            this.snackBar.open(
+              response.body.message,
+              'Erreur',
+              {
+                duration: 2000
+              }
+            );
+          }
+        });
+      }
+    });
+  }
+}
 
 }

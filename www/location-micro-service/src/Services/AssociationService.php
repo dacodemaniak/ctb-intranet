@@ -138,6 +138,10 @@ class AssociationService {
         return $this->dto->transform($results);
     }
     
+    public function remove(int $id): array {
+        return $this->repository->remove($id); 
+    }
+    
     public function removeCotisations(int $id, array $cotisations): void {
         $association = $this->repository->find($id);
         
