@@ -6,6 +6,7 @@ use Ctb\Services\Dto\BenevoleAddDto;
 use Ctb\Services\Dto\BenevoleUpdDto;
 use Ctb\Entities\Benevole;
 use Ctb\Services\Dto\BenevoleDto;
+use Ctb\Services\Dto\BenevoleOrientationDto;
 
 final class BenevoleService {
     /**
@@ -45,6 +46,11 @@ final class BenevoleService {
     public function one(int $id): array {
         return $this->dto->transform($this->repository->one($id));    
     }
+    
+    public function addOrientation(BenevoleOrientationDto $dto): array {
+        return $this->repository->addOrientation($dto->dto());    
+    }
+    
     
     public function save(BenevoleAddDto $dto) {
         $this->repository->add($dto);

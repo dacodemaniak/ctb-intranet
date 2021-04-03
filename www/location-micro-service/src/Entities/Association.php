@@ -31,7 +31,8 @@ class Association
      *      "user_register",
      *      "user_list",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -53,7 +54,8 @@ class Association
      *      "user_register",
      *      "user_list",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -75,7 +77,8 @@ class Association
      *      "user_register",
      *      "user_list",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

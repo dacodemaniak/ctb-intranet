@@ -39,6 +39,19 @@ export class BenevoleService {
     );
   }
 
+  public addOrientation(benevoleId: number, posteId: number): Observable<HttpResponse<any>> {
+    return this.httpClient.post(
+      `${environment.api}benevole/orientation`,
+      {
+        benevole: benevoleId,
+        poste: posteId
+      },
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public all(): Observable<BenevoleModel[]> {
     return this.httpClient.get<any[]>(
       `${environment.api}benevole`

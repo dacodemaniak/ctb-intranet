@@ -5,5 +5,11 @@ ul {
     span {
       font-weight: bold;
     }
+    &.row {
+      &.title {
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+    }
   }
 }
