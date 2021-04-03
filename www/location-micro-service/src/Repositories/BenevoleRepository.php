@@ -46,6 +46,38 @@ class BenevoleRepository extends EntityRepository {
         return $this->find($id);    
     }
     
+    public function addOrientation(array $dto): array {
+        $orientation = $dto['orientation'];
+        $benevole = $dto['benevole'];
+        $poste = $dto['poste'];
+        
+        try {
+            $this->_em->persist($orientation);
+            $this->_em->flush();
+            
+            $benevole->addOrientation($orientation);
+            
+            $this->_em->flush();
+            
+            return [
+                'message' => ['message' => 'Orientation was added'],
+                'status' => 200
+            ];
+
+        } catch (\Doctrine\ORM\ORMInvalidArgumentException $e) {
+            return [
+                'message' => ['message' => $e->getMessage()],
+                'status' => 400
+            ];
+        } catch (\Doctrine\ORM\ORMException $e) {
+            return [
+                'message' => ['message' => $e->getMessage()],
+                'status' => 400
+            ];
+        }
+        
+    }
+    
     public function add(BenevoleAddDto $dto) {
         $entities = $dto->dto();
         // Save the Benevole entity...
