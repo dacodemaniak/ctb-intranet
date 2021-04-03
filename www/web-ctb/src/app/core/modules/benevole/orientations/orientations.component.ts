@@ -1,4 +1,3 @@
-import { PosteModel } from 'src/app/shared/models/poste-model';
 import { BenevoleService } from './../services/benevole.service';
 import { PostePertinence } from './../helpers/poste-pertinence';
 import { OrientationModel } from './../../../../shared/models/orientation-model';
