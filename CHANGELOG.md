@@ -1,3 +1,11 @@
+### Version 1.1.6
+- Merge tag 'v-1.1.51' into devel
+- Add Orientation management for One Benevole
+- Fix duplicate importe for PosteModel
+- Add free hand search frontend
+- Implements free search api and frontend service
+- Upgrade to 1.1.6
+
 ### Version 1.1.51
 - Merge tag 'v-1.1.5' into devel
 - Update Mode Benevolat controller
