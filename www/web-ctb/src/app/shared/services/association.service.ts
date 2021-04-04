@@ -17,14 +17,29 @@ export class AssociationService {
 
   private _filters: BehaviorSubject<Map<string, any[]>> = new BehaviorSubject(new Map());
 
+  private _activeAssociation: boolean = true;
+
   constructor(private httpClient: HttpClient) { }
 
   public getId(): number {
     return this.association.getId();
   }
 
+  public get activeAssociation(): boolean {
+    return this._activeAssociation;
+  }
+
+  public set activeAssociation(isActive: boolean) {
+    this._activeAssociation = isActive;
+  }
+
   public get filters(): BehaviorSubject<Map<string, any[]>> {
     return this._filters;
+  }
+
+  public notifyActiveStatusChange(activeStatus: boolean): void {
+    this._activeAssociation = !activeStatus;
+    this.addFilter('active', [this._activeAssociation]);
   }
 
   public all(): Observable<AssociationModel[]> {
@@ -61,6 +76,25 @@ export class AssociationService {
         return response.map((association) => {
           return new AssociationModel().deserialize(association);
         });
+      })
+    );
+  }
+
+  public find(term: string): Observable<number[]> {
+    const searchTerm = encodeURIComponent(term);
+
+    return this.httpClient.get<number[]>(
+      `${environment.api}association/${searchTerm}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      take(1),
+      map((response) => {
+        if (response.status === 200) {
+          return response.body.map((data: any) => data.id);
+        }
+        return [];
       })
     );
   }

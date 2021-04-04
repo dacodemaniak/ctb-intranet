@@ -1,3 +1,4 @@
+import { FormGroup, FormBuilder, AbstractControl } from '@angular/forms';
 import { FormControl } from '@angular/forms';
 import { AssociationService } from './../../../../../shared/services/association.service';
 import { AssociationModel } from './../../../../../shared/models/association-model';
@@ -7,7 +8,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserService } from '../../../user/services/user.service';
 import { Observable, of } from 'rxjs';
-import { take } from 'rxjs/operators';
+import { catchError, debounceTime, distinctUntilChanged, map, switchMap, take, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-association-panel',
@@ -24,16 +25,28 @@ export class AssociationPanelComponent implements OnInit {
   public domains: Domain[] = [];
   public domainsControl: FormControl = new FormControl();
 
+  public activeAssociationFilter: boolean = false;
+
+  public searchForm: FormGroup;
+
   constructor(
     private router: Router,
     private userService: UserService,
-    private associationService: AssociationService
+    private associationService: AssociationService,
+    private formBuilder: FormBuilder
   ) { }
 
   ngOnInit(): void {
+    this.searchForm = this.formBuilder.group({
+      term: [
+        ''
+      ]
+    });
+
+    this.observeTerm();
+
     this.userService.getUser().then((user: UserModel) => {
       this.user = of(user);
-      console.log(`Association : ${user.getAssociation().getId()}`);
     });
     // Fetch associations cities
     this.associationService.associationCities()
@@ -55,6 +68,15 @@ export class AssociationPanelComponent implements OnInit {
       });
   }
 
+  public changeActiveAssociationFilter(): void {
+    this.activeAssociationFilter = !this.activeAssociationFilter;
+    this.associationService.notifyActiveStatusChange(this.activeAssociationFilter);
+  }
+
+  public termFilter(term: string): void {
+    console.log(`Term was updated : ${term}`);
+  }
+
   public goToAdd(): void {
     this.router.navigate(['association', 'add']).then((result) => {
       console.log(result ? 'Let me go to add' : 'breaking bad');
@@ -68,15 +90,54 @@ export class AssociationPanelComponent implements OnInit {
   }
 
   public selectedCities(): void {
-    this.associationService.addFilter('cities', this.citiesControl.value);
+    if (this.citiesControl.value.length) {
+      this.associationService.addFilter('cities', this.citiesControl.value);
+    } else {
+      this.associationService.removeFilter('cities');
+    }
   }
 
   public selectedDomain(): void {
-    console.log(`Domain : ${JSON.stringify(this.domainsControl.value)}`);
     if (this.domainsControl.value !== undefined) {
       this.associationService.addFilter('domain', [this.domainsControl.value]);
     } else {
       this.associationService.removeFilter('domain');
+    }
+  }
+
+  public get term(): AbstractControl {
+    return this.searchForm.controls.term;
+  }
+
+  public clearTerm(): void {
+    this.term.setValue('');
+    this.associationService.removeFilter('keywords');
+  }
+
+  private observeTerm(): void {
+    // Observe changes on field
+    const results = this.searchForm.controls.term.valueChanges
+      .pipe(
+        debounceTime(500),
+        distinctUntilChanged(),
+        map(
+          (result: any) => this.fetch(result)
+        )
+      ).subscribe();
+  }
+
+  private fetch(term: string): void {
+    if (term.length) {
+      this.associationService.find(term).subscribe((ids: number[]) => {
+        const associationIds: number[] = ids;
+        if (associationIds.length) {
+          this.associationService.addFilter('keywords', associationIds);
+        } else {
+          this.associationService.removeFilter('keywords');
+        }
+      });
+    } else {
+      this.associationService.removeFilter('keywords');
     }
   }
 }
