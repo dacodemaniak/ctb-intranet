@@ -26,12 +26,14 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
+     *      "association_by_keyword",
      *      "all_poste",
      *      "one_poste",
      *      "user_register",
      *      "user_list",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -48,12 +50,14 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
+     *      "association_by_keyword",
      *      "all_poste",
      *      "one_poste",
      *      "user_register",
      *      "user_list",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -70,12 +74,14 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
+     *      "association_by_keyword",
      *      "all_poste",
      *      "one_poste",
      *      "user_register",
      *      "user_list",
      *      "user_signin",
-     *      "authorization"
+     *      "authorization",
+     *      "one_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -191,7 +197,13 @@ class Association
      * @ORM\Column(type="date")
      * 
      * @Api(
-     *  routes={"association_short_list", "association_list", "association_add", "association_update"},
+     *  routes={
+     *      "association_short_list",
+     *      "association_list",
+     *      "association_add",
+     *      "association_update",
+     *      "association_by_keyword"
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -205,6 +217,7 @@ class Association
      *      "association_short_list",
      *      "association_list",
      *      "association_find_byid",
+     *      "association_by_keyword",
      *      "all_poste"
      *  },
      *  methods={"GET"}
@@ -228,6 +241,7 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
+     *      "association_by_keyword",
      *      "all_poste",
      *      "user_register",
      *      "user_list",
@@ -249,6 +263,7 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
+     *      "association_by_keyword",
      *      "all_poste",
      *      "user_register",
      *      "user_list",
@@ -270,6 +285,7 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
+     *      "association_by_keyword",
      *      "all_poste",
      *      "user_register",
      *      "user_list",
@@ -336,6 +352,7 @@ class Association
      *      "association_list",
      *      "association_find_byid",
      *      "association_add",
+     *      "association_by_keyword",
      *      "all_poste"
      *  },
      *  methods={"GET", "POST"}

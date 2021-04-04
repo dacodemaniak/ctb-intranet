@@ -1,6 +1,17 @@
 <ng-container *ngIf="model">
   <!-- Orientations done block -->
-  <ng-container *ngIf="model.getOrientations().length else noOrientation">
+  <ng-container *ngIf="affectedPostes.length else noOrientation">
+    <h2>Orientations confiées</h2>
+    <ul class="affected-postes">
+      <li class="row title">
+        <div class="col xs12 m6">Poste</div>
+        <div class="col xs12 m6">Association</div>
+      </li>
+      <li *ngFor="let poste of affectedPostes" class="row">
+        <div class="col xs12 m6">{{ poste.getDescription() }}</div>
+        <div class="col xs12 m6">{{ poste.getAssociation().getNom() }}</div>
+      </li>
+    </ul>
     <mat-divider></mat-divider>
   </ng-container>
 
@@ -11,7 +22,7 @@
 
   <!-- Other postes -->
   <ng-container *ngIf="allPostes && allPostes.length else noAvailablePostes">
-    {{ allPostes.length }} postes disponibles
+    {{ allPostes.length }} poste(s) disponible(s)
 
     <mat-accordion
       displayMode="default"
@@ -21,11 +32,18 @@
     >
       <mat-expansion-panel [hideToggle]="false">
         <mat-expansion-panel-header>
-          <mat-panel-title>{{ posteInterface.poste.getDescription() }} ({{ posteInterface.globalPertinence | number: '1.2-2'}}%)</mat-panel-title>
+          <mat-panel-title>
+            {{ posteInterface.poste.getDescription() }} ({{ posteInterface.globalPertinence | number: '1.2-2'}}%)<br>
+            {{ posteInterface.poste.getAssociation().getNom() }}
+          </mat-panel-title>
           <mat-panel-description>
             <mat-progress-bar mode="determinate" [value]="posteInterface.globalPertinence"></mat-progress-bar>
           </mat-panel-description>
         </mat-expansion-panel-header>
+        <!-- Affectation button -->
+        <button mat-button color="primary" (click)="doOrientation(posteInterface)">
+          Orienter
+        </button>
         <!-- Details of evaluations -->
         <ul>
           <li>

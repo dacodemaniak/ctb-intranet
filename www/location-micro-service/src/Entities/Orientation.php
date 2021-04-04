@@ -24,7 +24,10 @@ class Orientation {
      * @ORM\Column(type="integer")
      *
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "one_benevole"
+     *  },
      *  methods={"GET"}
      * )
      *
@@ -37,7 +40,10 @@ class Orientation {
      * @ORM\Column(type="datetime")
      *
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "one_benevole"
+     *  },
      *  methods={"GET"}
      * )
      *
@@ -49,6 +55,14 @@ class Orientation {
      * @ORM\ManyToOne(targetEntity=Benevole::class, inversedBy="orientations", cascade={"remove"})
      * @ORM\JoinColumn(name="benevole_id", referencedColumnName="id", onDelete="CASCADE")
      *
+     *
+     * @Api(
+     *  routes={
+     *      "association_find_byid"
+     *  },
+     *  methods={"GET"}
+     * )
+     * 
      * @var Benevole
      */
     private $benevole;
@@ -57,7 +71,10 @@ class Orientation {
      * @ORM\ManyToOne(targetEntity="Poste")
      *
      * @Api(
-     *  routes={"association_find_byid"},
+     *  routes={
+     *      "association_find_byid",
+     *      "one_benevole"
+     *  },
      *  methods={"GET"}
      * )
      *

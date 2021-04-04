@@ -149,6 +149,30 @@ final class Association  extends Controller {
     }
     
     /**
+     * @AltoRoute(
+     *  path="/association/[aa:partial]",
+     *  name="association_by_keyword"
+     * )
+     *
+     * @return Response
+     */
+    public function byKeywords(string $keyword): Response {
+        $results = $this->service->byKeywords($keyword);
+        
+        if (count($results)) {
+            return new JsonResponse(
+                $results,
+                200
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'Aucune association ne correspond à votre demande'],
+            404
+        );
+    }
+    
+    /**
      * Remove a keyword from the keywords list
      * 
      * @AltoRoute(

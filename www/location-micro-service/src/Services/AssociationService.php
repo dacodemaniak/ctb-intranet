@@ -97,6 +97,40 @@ class AssociationService {
         
         return count($associations) ? true : false;
     }
+    
+    public function byKeywords(string $keyword): array {
+        $results = $this->repository->shortList();
+        
+        $founded = [];
+        
+        // Loop over all associations to find keywords in :
+        //  - nom,
+        //  - objet,
+        //  - Mots-clés
+        foreach ($results as $association) {
+            $found = false;
+            
+            if (stripos($association->getNom(), $keyword) !== false) {
+                $found = true;
+            }
+            
+            if (stripos($association->getObjet(), $keyword) !== false) {
+                $found = true;
+            }
+            
+            foreach ($association->getMotsCles() as $motcle) {
+                if (stripos($motcle->getMotCle(), $keyword)) {
+                    $found = true;
+                }
+            }
+            
+            if ($found) {
+                $founded[] = ['id' => $association->getId()];
+            }
+        }
+        return $founded;
+    }
+    
     /**
      * Removes a keyword instance from the Association keywords list
      * 

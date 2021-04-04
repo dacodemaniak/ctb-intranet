@@ -10,7 +10,7 @@ import { AssociationModel } from './../../../../shared/models/association-model'
 import { AssociationService } from './../../../../shared/services/association.service';
 import { environment } from './../../../../../environments/environment';
 import { Title } from '@angular/platform-browser';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { tap } from 'rxjs/operators';
@@ -33,7 +33,7 @@ interface AssociationInterface {
 })
 
 
-export class AssociationListComponent implements OnInit {
+export class AssociationListComponent implements OnInit, AfterViewInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
@@ -74,6 +74,7 @@ export class AssociationListComponent implements OnInit {
     this.associationService.resetFilters();
 
     this.toolbarTitleService.setTitle('Liste des Associations');
+
     this.associationService.all()
       .subscribe((associations: AssociationModel[]) => {
 
@@ -84,13 +85,17 @@ export class AssociationListComponent implements OnInit {
           .subscribe((filters: Map<string, any[]>) => {
             if (filters.size) {
               let filteredAssociations: AssociationModel[] = this.associations.filter(
-                (asso: AssociationModel) => asso.getIsActive() === this.activeAssociations
+                (asso: AssociationModel) => asso.getIsActive() === this.associationService.activeAssociation
               );
               filters.forEach((datas: any[], filterType: string) => {
-                const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
-                filteredAssociations = filterStrategy.filter(filteredAssociations, datas);
+                if (filterType !== 'active') {
+                  const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
+
+                  filteredAssociations = filterStrategy.filter(filteredAssociations, datas);
+                }
               });
               this.loading = true;
+
               this.dataSource.data = filteredAssociations.map((associationData: AssociationModel) => {
                 const association: AssociationInterface = {
                   id: associationData.getId(),
@@ -105,7 +110,7 @@ export class AssociationListComponent implements OnInit {
             } else {
               this.loading = true;
               this.dataSource.data = this.associations.filter(
-                (asso: AssociationModel) => asso.getIsActive() === this.activeAssociations
+                (asso: AssociationModel) => asso.getIsActive() === this.associationService.activeAssociation
               ).map((associationData: AssociationModel) => {
                 const association: AssociationInterface = {
                   id: associationData.getId(),

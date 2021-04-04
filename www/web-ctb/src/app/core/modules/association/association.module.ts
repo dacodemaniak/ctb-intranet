@@ -1,5 +1,5 @@
 import { HelperModule } from './../../../shared/modules/helper/helper.module';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MaterialModule } from './../../../shared/ui/material/material.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -48,6 +48,7 @@ import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.
     CommonModule,
     AssociationRoutingModule,
     MaterialModule,
+    FormsModule,
     ReactiveFormsModule,
     ContenteditableModule,
     HelperModule
