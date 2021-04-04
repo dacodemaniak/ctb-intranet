@@ -29,6 +29,7 @@ class Domaine {
      *      "association_list",
      *      "association_find_byid",
      *      "association_add",
+     *      "association_by_keyword",
      *      "all_domaine",
      *      "domaine_update",
      *      "domaine_add",

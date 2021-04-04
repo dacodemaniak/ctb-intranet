@@ -128,12 +128,14 @@ export class AssociationPanelComponent implements OnInit {
 
   private fetch(term: string): void {
     if (term.length) {
-      const associationIds: number[] = this.associationService.find(term);
-      if (associationIds.length) {
-        this.associationService.addFilter('keywords', associationIds);
-      } else {
-        this.associationService.removeFilter('keywords');
-      }
+      this.associationService.find(term).subscribe((ids: number[]) => {
+        const associationIds: number[] = ids;
+        if (associationIds.length) {
+          this.associationService.addFilter('keywords', associationIds);
+        } else {
+          this.associationService.removeFilter('keywords');
+        }
+      });
     } else {
       this.associationService.removeFilter('keywords');
     }

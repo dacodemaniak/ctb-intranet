@@ -80,8 +80,23 @@ export class AssociationService {
     );
   }
 
-  public find(term: string): number[] {
-    return [2, 11, 21];
+  public find(term: string): Observable<number[]> {
+    const searchTerm = encodeURIComponent(term);
+
+    return this.httpClient.get<number[]>(
+      `${environment.api}association/${searchTerm}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      take(1),
+      map((response) => {
+        if (response.status === 200) {
+          return response.body.map((data: any) => data.id);
+        }
+        return [];
+      })
+    );
   }
 
   public byId(id: number): Observable<AssociationModel> {
