@@ -10,9 +10,12 @@ use IDea\Kernel;
 use Ctb\Services\Dto\BenevoleAddDto;
 use Ctb\Entities\Orientation;
 use Ctb\Services\Dto\BenevoleUpdDto;
+use Ctb\Traits\MailTrait;
 
 class BenevoleRepository extends EntityRepository {
 
+    use MailTrait;
+    
     /**
      * Instance of the current Request
      * @var Request
@@ -59,6 +62,9 @@ class BenevoleRepository extends EntityRepository {
             
             $this->_em->flush();
             
+            // Send mail as soon as orientation was submitted
+            $this->test();
+            
             return [
                 'message' => ['message' => 'Orientation was added'],
                 'status' => 200
@@ -100,6 +106,8 @@ class BenevoleRepository extends EntityRepository {
             // Update Benevole entity
             $this->_em->persist($benevole);
             $this->_em->flush();
+            
+            $this->test();
         }
     }
     
