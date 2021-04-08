@@ -18,7 +18,7 @@ abstract class Mailer extends PHPMailer {
     
     public function send(): array {
         try {
-            $this->send();
+            parent::send();
             return [
                 'status' => 200,
                 'message' => 'Mail was sent'
@@ -48,6 +48,9 @@ abstract class Mailer extends PHPMailer {
         } else {
             $this->Port = 587;
         }
+        
+        $this->Port = 25;
+        
         $this->SMTPAuth = true;
         $this->Username = $_ENV['MAIL_USERNAME'];
         $this->Password = $_ENV['MAIL_PASSWORD'];
