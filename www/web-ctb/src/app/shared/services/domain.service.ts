@@ -30,6 +30,7 @@ export class DomainService {
   }
 
   public fetch(): Observable<any> {
+    this.domains = [];
     return this.httpClient.get<Domain[]>(
       `${environment.api}domaine`
     ).pipe(
