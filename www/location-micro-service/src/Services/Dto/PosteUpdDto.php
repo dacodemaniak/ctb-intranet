@@ -52,7 +52,7 @@ final class PosteUpdDto implements TransformInterface
         $poste = $this->entityManager->getRepository(Poste::class)->find($posteData['id']);
         
         foreach ($posteData as $property => $value) {
-            if ($this->notInRelations($property) && $property !== 'id') {
+            if ($this->notInRelations($property) && $property !== 'id' && $property !== 'isDeletable') {
                 $setter = 'set' . ucfirst($property);
                 // Reflect the method
                 $method = new \ReflectionMethod($poste, $setter);
