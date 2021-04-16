@@ -1,3 +1,11 @@
+### Version 1.1.61
+- Merge tag 'v-1.1.6' into devel
+- Add PHPMailer to Kernel, Service and Trait for mailing
+- Fix Port and parent send invocation
+- Fix Benevole and Poste update backend DTO
+- Fix Domain duplication
+- Updgrade do 1.1.61
+
 ### Version 1.1.6
 - Merge tag 'v-1.1.51' into devel
 - Add Orientation management for One Benevole
