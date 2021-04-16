@@ -107,7 +107,8 @@ final class BenevoleUpdDto implements TransformInterface {
             'niveauEtude',
             'prescripteur',
             'modes',
-            'typesPoste'
+            'typesPoste',
+            'orientations'
         ];
         
         $filteredDatas = [];
