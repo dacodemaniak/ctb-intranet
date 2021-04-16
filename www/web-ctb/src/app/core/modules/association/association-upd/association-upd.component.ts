@@ -18,6 +18,8 @@ import { Domain } from './../../../../shared/models/domain';
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { entities } from './../../../../shared/decorators/many-to-one-decorator';
 import { Cotisation } from 'src/app/shared/models/cotisation';
+import { take } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-association-upd',
@@ -36,6 +38,8 @@ export class AssociationUpdComponent implements OnInit {
   public cotisationDone = false;
 
   public keywords: KeywordModel[] = [];
+
+  public domaines: Domain[] = [];
 
   public compareDomain: ((d1: Domain, d2: Domain) => boolean) | null = this.compareById;
 
@@ -62,6 +66,7 @@ export class AssociationUpdComponent implements OnInit {
 
           this.keywords = this.model.getMotsCles();
 
+          this.getDomaines();
 
 
           fields.forEach((control: FormControl, name: string) => {
@@ -108,8 +113,9 @@ export class AssociationUpdComponent implements OnInit {
     }
   }
 
-  public get domaines(): Domain[] {
-    return this.domaineService.getDomains().filter((obj: Domain) => obj.isIsActive());
+  private getDomaines(): void {
+    this.domaines = this.domaineService.getDomains()
+      .filter((domain: Domain) => domain.isIsActive());
   }
 
   private addCotisationFields(): void {
@@ -193,6 +199,7 @@ export class AssociationUpdComponent implements OnInit {
   }
 
   private compareById(d1: Domain, d2: Domain): boolean {
+
     return d1 && d2 && d1.getId() === d2.getId();
   }
 }
