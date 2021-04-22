@@ -25,6 +25,16 @@ export class AccueillantService {
     );
   }
 
+  public add(data: any): Observable<HttpResponse<any>> {
+    return this.httpClient.post<AccueillantModel>(
+      `${environment.api}accueillant`,
+      data,
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public remove(id: number): Observable<HttpResponse<any>> {
     return of(null);
   }
