@@ -38,6 +38,12 @@ class AccueillantRepository extends EntityRepository
         
     }
     
+    public function add(Accueillant $entity): Accueillant {
+        $this->_em->persist($entity);
+        $this->_em->flush();
+        
+        return $entity;
+    }
 
     // /**
     //  * @return Contact[] Returns an array of Contact objects

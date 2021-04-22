@@ -400,7 +400,7 @@ class Accueillant
         return $this->sortie;
     }
     
-    public function setSortie(\DateTimeInterface $date): self
+    public function setSortie(?\DateTimeInterface $date): self
     {
         $this->sortie = $date;
         

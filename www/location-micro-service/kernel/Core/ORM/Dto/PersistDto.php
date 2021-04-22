@@ -103,20 +103,21 @@ abstract class PersistDto implements TransformInterface {
         }
     }
     
-    private function toDateTime(string $date): ?\DateTimeInterface {
-        $tries = [];
-        
-        $tries[] = \DateTime::createFromFormat("Y-m-d\TH:i:s",$date);
-        $tries[] = \DateTime::createFromFormat("Y-m-d\TH:i:s.u",$date);
-        $tries[] = \DateTime::createFromFormat("Y-m-d\TH:i:s.uP",$date);
-        $tries[] = \DateTime::createFromFormat("Y-m-d\TH:i:sP",$date);
-        $tries[] = \DateTime::createFromFormat(DATE_ATOM,$date);
-        
-        $success = array_values(array_filter($tries));
-        if(count($success) > 0) {
-            return $success[0];
+    private function toDateTime(?string $date): ?\DateTimeInterface {
+        if ($date !== null) {
+            $tries = [];
+            
+            $tries[] = \DateTime::createFromFormat("Y-m-d\TH:i:s",$date);
+            $tries[] = \DateTime::createFromFormat("Y-m-d\TH:i:s.u",$date);
+            $tries[] = \DateTime::createFromFormat("Y-m-d\TH:i:s.uP",$date);
+            $tries[] = \DateTime::createFromFormat("Y-m-d\TH:i:sP",$date);
+            $tries[] = \DateTime::createFromFormat(DATE_ATOM,$date);
+            
+            $success = array_values(array_filter($tries));
+            if(count($success) > 0) {
+                return $success[0];
+            }
         }
-        
         return null;
     }
 }

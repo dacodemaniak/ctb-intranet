@@ -67,9 +67,10 @@ final class Accueillant extends Controller{
      * @return Response
      */
     public function save(\Ctb\Services\Dto\AccueillantPersistDto $dto): Response {
+        $result = $this->service->save($dto->dto()[0]);
         return new JsonResponse(
-            ['message' => $dto->dto()[0]->getOccupation()],
-            200
+            ['message' => $result['message']],
+            $result['status']
         );
     }
     
