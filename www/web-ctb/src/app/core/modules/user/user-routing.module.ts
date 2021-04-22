@@ -1,3 +1,4 @@
+import { AccueillantListComponent } from './pages/accueillant-list/accueillant-list.component';
 import { SigninComponent } from './pages/signin/signin.component';
 import { UserUpdateComponent } from './pages/user-update/user-update.component';
 import { UserAddComponent } from './pages/user-add/user-add.component';
@@ -5,6 +6,8 @@ import { UserListComponent } from './pages/user-list/user-list.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HasUserGuard } from './guards/has-user.guard';
+import { AccueillantAddComponent } from './pages/accueillant-add/accueillant-add.component';
+import { AccueillantUpdateComponent } from './pages/accueillant-update/accueillant-update.component';
 
 
 const routes: Routes = [
@@ -31,6 +34,21 @@ const routes: Routes = [
   {
     path: 'signin',
     component: SigninComponent
+  },
+  {
+    path: 'accueillant/list',
+    component: AccueillantListComponent,
+    canActivate: [HasUserGuard]
+  },
+  {
+    path: 'accueillant/add',
+    component: AccueillantAddComponent,
+    canActivate: [HasUserGuard]
+  },
+  {
+    path: 'accueillant/upd/:id',
+    component: AccueillantUpdateComponent,
+    canActivate: [HasUserGuard]
   },
   {
     path: '**',

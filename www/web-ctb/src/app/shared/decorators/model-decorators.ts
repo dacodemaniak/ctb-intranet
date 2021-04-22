@@ -33,3 +33,35 @@ export const Field = (content?: any) => (target: any, propertyKey: string) => {
 
   fields.set(property, control);
 };
+
+export const Get = () => {
+  return (target: {} | any, propertyKey: PropertyKey): any => {
+    console.log(`Try to get ${String(propertyKey)} value`);
+    const property: string = '_' + String(propertyKey);
+    const descriptor = {
+      get(this: any) {
+        return this[String(propertyKey)];
+      },
+      enumerable: true,
+      configurable: true
+    };
+    Object.defineProperty(target, property, descriptor);
+  };
+};
+
+export const Set = (newValue: any) => {
+  return (target: Object, propertyKey: PropertyKey) => {
+
+    const property: string = '_' + String(propertyKey);
+
+    const descriptor = {
+      set(this: any) {
+        console.log(`Set value ${newValue} for : ${String(propertyKey)}`);
+        this[String(propertyKey)] = newValue;
+      },
+      enumerable: true,
+      configurable: true
+    };
+    Object.defineProperty(target, property, descriptor);
+  };
+};
