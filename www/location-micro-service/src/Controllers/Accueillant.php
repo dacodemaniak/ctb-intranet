@@ -22,6 +22,19 @@ final class Accueillant extends Controller{
     public function __construct(AccueillantService $service) {}
     
     /**
+     *
+     * @AltoRoute(
+     *  path="/accueillant",
+     *  name="all_accueillant"
+     * )
+     *
+     **/
+    public function all(): Response {
+        return new JsonResponse(
+            $this->service->all()
+        );
+    }
+    /**
      * @AltoRoute(
      *  method="GET",
      *  path="/accueillant/user/[i:id]",

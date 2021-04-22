@@ -31,6 +31,17 @@ class AccueillantService {
         $this->repository = EntityManager::getEntityManager()->getRepository(Accueillant::class);
     }
     
+    public function all(): array {
+        $results = $this->repository->all();
+        
+        // Deserialize results according Api settings
+        if (count($results)) {
+            return $this->dto->transform($results);
+        }
+        
+        return $results;
+    }
+    
     /**
      * Get a complete list of contact from Association id
      * @param int $id

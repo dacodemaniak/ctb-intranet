@@ -23,6 +23,14 @@ class AccueillantRepository extends EntityRepository
         parent::__construct($em, $class);
     }
 
+    public function all(): array {
+        return $this->findAll();
+    }
+    
+    public function one(int $id): Accueillant {
+        return $this->find($id);
+    }
+    
     public function fromUser(int $id): Accueillant {
         // Get the Association
         $user = $this->_em->getRepository(User::class)->find($id);
