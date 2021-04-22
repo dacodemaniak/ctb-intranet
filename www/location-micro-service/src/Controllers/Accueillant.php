@@ -1,0 +1,64 @@
+<?php
+namespace Ctb\Controllers;
+
+use IDea\Core\Http\Response\Response;
+use IDea\Core\Http\Response\JsonResponse;
+use IDea\Core\Http\Request\Request;
+use IDea\Core\Annotations\AltoRoute;
+use IDea\Core\Annotations\Body;
+use IDea\Core\Controller\Controller;
+
+use Ctb\Services\AccueillantService;
+
+
+final class Accueillant extends Controller{
+
+    /**
+     * Service for Contact entity management
+     * @var AccueillantService
+     */
+    private $service;
+    
+    public function __construct(AccueillantService $service) {}
+    
+    /**
+     * @AltoRoute(
+     *  method="GET",
+     *  path="/accueillant/user/[i:id]",
+     *  name="accueillant_by_user_id"
+     * )
+     *
+     * @param int $id
+     * @return Response
+     */
+    public function byUserId(int $id): Response {
+        return new JsonResponse(
+            $this->service->byUserId($id),
+            200
+        );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  method="POST",
+     *  path="/accueillant",
+     *  name="accueillant_add"
+     * )
+     *
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AccueillantPersistDto::class
+     * )
+     * 
+     * @param $contact Contact Entity from frontend
+     * @return Response
+     */
+    public function save(\Ctb\Services\Dto\AccueillantPersistDto $dto): Response {
+        return new JsonResponse(
+            ['message' => $dto->dto()[0]->getOccupation()],
+            200
+        );
+    }
+    
+ }
+

@@ -116,6 +116,13 @@ class User {
      */
     private $association;
     
+    /**
+     * @ORM\OneToOne(targetEntity=Accueillant::class)
+     * @ORM\JoinColumn(name="accueillant_id", nullable=true)
+     * @var Accueillant
+     */
+    private $accueillant;
+    
     public function __construct() {
         $this->isAdmin = false;
     }
@@ -191,6 +198,16 @@ class User {
     
     public function getSalt(): string {
         return $this->salt;
+    }
+    
+    public function setAccueillant(Accueillant $accueillant): self {
+        $this->accueillant = $accueillant;
+        
+        return $this;
+    }
+    
+    public function getAccueillant(): ?Accueillant {
+        return $this->accueillant;
     }
 }
 

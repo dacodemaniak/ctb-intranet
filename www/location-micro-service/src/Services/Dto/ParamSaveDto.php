@@ -13,7 +13,7 @@ final class ParamSaveDto implements TransformInterface {
         return $this->paramContent;
     }
     
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         $this->paramContent = $dataset;
         
         return null;

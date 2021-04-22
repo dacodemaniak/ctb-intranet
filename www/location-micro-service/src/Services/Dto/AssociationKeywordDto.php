@@ -34,7 +34,7 @@ final class AssociationKeywordDto implements TransformInterface {
      * {@inheritDoc}
      * @see \IDea\Core\Serializer\Transform\TransformInterface::transform()
      */
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         
         $this->association = $this->entityManager->getRepository(Association::class)->find($dataset['associationId']);
         $this->keyword = $this->entityManager->getRepository(MotsCles::class)->find($dataset['keywordId']);

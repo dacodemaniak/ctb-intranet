@@ -19,7 +19,7 @@ final class PosteDto extends Dto {
     }
     
     
-    public function transform($dataset): array {
+    public function transform($dataset, $entity=null): array {
         return parent::transform($dataset);
     }
 

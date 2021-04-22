@@ -27,7 +27,7 @@ class ContactUpdDto implements TransformInterface {
         return $this->contact;
     }
     
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         if ($dataset['id'] !== '') {
             $this->contact = $this->entityManager->getRepository(Contact::class)->find($dataset["id"]);
         } else {
@@ -49,7 +49,6 @@ class ContactUpdDto implements TransformInterface {
                 }
                 $this->contact->$setter($value);
             }
-
         }
         return null;
     }
