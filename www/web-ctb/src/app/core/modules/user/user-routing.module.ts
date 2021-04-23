@@ -9,6 +9,7 @@ import { HasUserGuard } from './guards/has-user.guard';
 import { AccueillantAddComponent } from './pages/accueillant-add/accueillant-add.component';
 import { AccueillantUpdateComponent } from './pages/accueillant-update/accueillant-update.component';
 import { AccueillantResolver } from './resolvers/accueillant-resolver';
+import { UserResolver } from './resolvers/user-resolver';
 
 const routes: Routes = [
   {
@@ -27,8 +28,11 @@ const routes: Routes = [
     canActivate: [HasUserGuard]
   },
   {
-    path: 'update',
+    path: 'update/:id',
     component: UserUpdateComponent,
+    resolve: {
+      user: UserResolver
+    },
     canActivate: [HasUserGuard]
   },
   {

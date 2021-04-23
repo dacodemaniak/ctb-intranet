@@ -43,6 +43,17 @@ export class UserService {
     );
   }
 
+  public one(id: number): Observable<UserModel> {
+    return this.httpClient.get<UserModel>(
+      `${environment.api}user/single/${id}`
+    ).pipe(
+      take(1),
+      map((user: any) => {
+        return new UserModel().deserialize(user);
+      })
+    );
+  }
+
   public getUser(): Promise<UserModel> {
     return new Promise((resolve) => {
       if (this.user) {

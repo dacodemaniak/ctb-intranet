@@ -1,4 +1,3 @@
-import { Model } from './../models/model';
 import 'reflect-metadata';
 import { FormControl, Validators } from '@angular/forms';
 
