@@ -30,7 +30,8 @@ class User {
      *      "user_register",
      *      "user_signin",
      *      "authorization",
-     *      "user_list"
+     *      "user_list",
+     *      "user_single"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -45,7 +46,8 @@ class User {
      *      "user_register",
      *      "user_signin",
      *      "authorization",
-     *      "user_list"
+     *      "user_list",
+     *      "user_single"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -60,7 +62,8 @@ class User {
      *      "user_register",
      *      "user_signin",
      *      "authorization",
-     *      "user_list"
+     *      "user_list",
+     *      "user_single"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -109,7 +112,8 @@ class User {
      *      "user_register",
      *      "user_signin",
      *      "authorization",
-     *      "user_list"
+     *      "user_list",
+     *      "user_single"
      *  },
      *  methods={"GET", "POST"}
      * )

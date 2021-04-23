@@ -135,7 +135,6 @@ class User extends Controller {
      *  path="/user",
      *  name="user_list"
      * )
-     *
      */
     public function all(): Response {
         $results = $this->service->all();
@@ -148,7 +147,20 @@ class User extends Controller {
         return new JsonResponse(
             $final
         );  
-        
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/user/single/[i:id]",
+     *  name="user_single"
+     * )
+     */
+    public function one(int $id): Response {
+        $dto = new UserDto();
+        return new JsonResponse(
+            $dto->transform($this->service->byId($id)),
+            200
+        );
     }
 }
 
