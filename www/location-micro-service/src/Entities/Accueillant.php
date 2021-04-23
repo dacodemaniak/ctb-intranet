@@ -19,11 +19,11 @@ class Accueillant
      * 
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "contact_by_association_id",
-     *      "contact_association_update",
-     *      "contact_association_add",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -35,11 +35,11 @@ class Accueillant
      * 
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "contact_by_association_id",
-     *      "contact_association_update",
-     *      "contact_association_add",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -51,11 +51,11 @@ class Accueillant
      * 
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "contact_by_association_id",
-     *      "contact_association_update",
-     *      "contact_association_add",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -67,11 +67,11 @@ class Accueillant
      * 
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "contact_by_association_id",
-     *      "contact_association_update",
-     *      "contact_association_add",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -83,11 +83,11 @@ class Accueillant
      * 
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "contact_by_association_id",
-     *      "contact_association_update",
-     *      "contact_association_add",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -99,12 +99,12 @@ class Accueillant
      * 
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "contact_by_association_id",
-     *      "contact_association_update",
-     *      "contact_association_add",
-     *      "all_poste"
-     *   },
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
+     *  },
      *  methods={"GET", "POST", "PUT"}
      * )
      */
@@ -116,13 +116,11 @@ class Accueillant
      *
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "association_short_list",
-     *      "adresse_by_association_id",
-     *      "adresse_association_add",
-     *      "adresse_association_update",
-     *      "adresse_by_association_id",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -134,13 +132,11 @@ class Accueillant
      *
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "association_short_list",
-     *      "adresse_by_association_id",
-     *      "adresse_association_add",
-     *      "adresse_association_update",
-     *      "adresse_by_association_id",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -152,13 +148,11 @@ class Accueillant
      *
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "association_short_list",
-     *      "adresse_by_association_id",
-     *      "adresse_association_add",
-     *      "adresse_association_update",
-     *      "adresse_by_association_id",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -170,13 +164,11 @@ class Accueillant
      *
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "association_short_list",
-     *      "adresse_by_association_id",
-     *      "adresse_association_add",
-     *      "adresse_association_update",
-     *      "adresse_by_association_id",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -188,13 +180,11 @@ class Accueillant
      *
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "association_short_list",
-     *      "adresse_by_association_id",
-     *      "adresse_association_add",
-     *      "adresse_association_update",
-     *      "adresse_by_association_id",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -206,13 +196,11 @@ class Accueillant
      *
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "association_short_list",
-     *      "adresse_by_association_id",
-     *      "adresse_association_add",
-     *      "adresse_association_update",
-     *      "adresse_by_association_id",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -224,13 +212,11 @@ class Accueillant
      *
      * @Api(
      *  routes={
-     *      "association_find_byid",
-     *      "association_short_list",
-     *      "adresse_by_association_id",
-     *      "adresse_association_add",
-     *      "adresse_association_update",
-     *      "adresse_by_association_id",
-     *      "all_poste"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -242,11 +228,11 @@ class Accueillant
      *
      * @Api(
      *  routes={
-     *      "association_short_list",
-     *      "association_list",
-     *      "association_add",
-     *      "association_update",
-     *      "association_by_keyword"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -258,11 +244,11 @@ class Accueillant
      *
      * @Api(
      *  routes={
-     *      "association_short_list",
-     *      "association_list",
-     *      "association_add",
-     *      "association_update",
-     *      "association_by_keyword"
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

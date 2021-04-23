@@ -25,7 +25,7 @@ final class Accueillant extends Controller{
      *
      * @AltoRoute(
      *  path="/accueillant",
-     *  name="all_accueillant"
+     *  name="accueillant_all"
      * )
      *
      **/
@@ -34,6 +34,21 @@ final class Accueillant extends Controller{
             $this->service->all()
         );
     }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  path="/accueillant/[i:id]",
+     *  name="accueillant_one"
+     * )
+     *
+     **/
+    public function one(int $id): Response {
+        return new JsonResponse(
+            $this->service->one($id)
+        );
+    }
+    
     /**
      * @AltoRoute(
      *  method="GET",
@@ -63,10 +78,31 @@ final class Accueillant extends Controller{
      *  dto=\Ctb\Services\Dto\AccueillantPersistDto::class
      * )
      * 
-     * @param $contact Contact Entity from frontend
      * @return Response
      */
     public function save(\Ctb\Services\Dto\AccueillantPersistDto $dto): Response {
+        $result = $this->service->save($dto->dto()[0]);
+        return new JsonResponse(
+            ['message' => $result['message']],
+            $result['status']
+        );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  method="PUT",
+     *  path="/accueillant",
+     *  name="accueillant_update"
+     * )
+     *
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AccueillantPersistDto::class
+     * )
+     *
+     * @return Response
+     */
+    public function update(\Ctb\Services\Dto\AccueillantPersistDto $dto): Response {
         $result = $this->service->save($dto->dto()[0]);
         return new JsonResponse(
             ['message' => $result['message']],

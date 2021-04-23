@@ -42,6 +42,17 @@ class AccueillantService {
         return $results;
     }
     
+    public function one(int $id): array {
+        $results = $this->repository->one($id);
+        
+        // Deserialize results according Api settings
+        if ($results) {
+            return $this->dto->transform($results);
+        }
+        
+        return $results;
+    }
+    
     /**
      * Get a complete list of contact from Association id
      * @param int $id
