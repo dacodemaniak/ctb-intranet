@@ -4,6 +4,7 @@ namespace Ctb\Services\Dto;
 use ReallySimpleJWT\Token;
 
 use IDea\Core\Config\Environment;
+use IDea\Kernel;
 
 final class UserDto extends Dto
 {
@@ -20,9 +21,17 @@ final class UserDto extends Dto
         new Environment();
         $expirationTime = time() + (3600 * 24);
         
-        $result['token'] = Token::create($result['id'], $_ENV['TOKEN_SECRET'], $expirationTime, 'localhost');
+        $request = Kernel::create()->getRequest();
         
-        return $this->removeId($result);
+        $route = $request->getMatchingRoute()->name();
+        
+        if ($route !== 'user_single') {
+            $result['token'] = Token::create($result['id'], $_ENV['TOKEN_SECRET'], $expirationTime, 'localhost');
+            
+            return $this->removeId($result);
+        } else {
+            return $result;
+        }
         
     }
     
