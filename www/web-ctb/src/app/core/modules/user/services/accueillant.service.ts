@@ -25,10 +25,30 @@ export class AccueillantService {
     );
   }
 
+  public one(id: number): Observable<AccueillantModel> {
+    return this.httpClient.get<AccueillantModel>(
+      `${environment.api}accueillant/${id}`
+    )
+    .pipe(
+      take(1),
+      map((response: any) => new AccueillantModel().deserialize(response))
+    );
+  }
+
   public add(data: any): Observable<HttpResponse<any>> {
     return this.httpClient.post<AccueillantModel>(
       `${environment.api}accueillant`,
       data,
+      {
+        observe: 'response'
+      }
+    );
+  }
+
+  public update(data: AccueillantModel): Observable<HttpResponse<any>> {
+    return this.httpClient.put<AccueillantModel>(
+      `${environment.api}accueillant`,
+      {accueillant: data},
       {
         observe: 'response'
       }

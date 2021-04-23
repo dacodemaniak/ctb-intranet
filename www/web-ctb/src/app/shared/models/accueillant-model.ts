@@ -215,8 +215,20 @@ export class AccueillantModel implements Model<AccueillantModel> {
   public deserialize(data: any): AccueillantModel {
     for (const property in data) {
       if (this.hasOwnProperty(property)) {
-        this[property] = data[property];
+        if (property === 'entree' || property === 'sortie') {
+          if (data[property] !== null) {
+            this[property] = moment(data[property]);
+          } else {
+            this[property] = null;
+          }
+        } else {
+          this[property] = data[property];
+        }
       }
+    }
+
+    if (data.hasOwnProperty('id')) {
+      this.id = data.id;
     }
     return this;
   }

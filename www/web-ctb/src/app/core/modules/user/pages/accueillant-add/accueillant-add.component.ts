@@ -77,7 +77,11 @@ export class AccueillantAddComponent implements OnInit {
   }
 
   public validate(): void {
-    this.accueillantService.add(this.form.value)
+    this.form.removeControl('searchForm');
+
+    this.accueillantService.add(
+      {accueillant: this.form.getRawValue()}
+    )
       .pipe(
         take(1)
       )

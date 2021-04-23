@@ -19,6 +19,7 @@ import { AccueillantAddComponent } from './pages/accueillant-add/accueillant-add
 import { AccueillantListComponent } from './pages/accueillant-list/accueillant-list.component';
 import { AccueillantUpdateComponent } from './pages/accueillant-update/accueillant-update.component';
 import { AccueillantPanelComponent } from './components/accueillant-panel/accueillant-panel.component';
+import { MomentModule } from 'ngx-moment';
 
 @NgModule({
   declarations: [
@@ -39,7 +40,8 @@ import { AccueillantPanelComponent } from './components/accueillant-panel/accuei
     MaterialModule,
     HttpClientModule,
     RouterModule,
-    HelperModule
+    HelperModule,
+    MomentModule,
   ]
 })
 export class UserModule { }
