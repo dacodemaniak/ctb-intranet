@@ -38,6 +38,20 @@ final class Accueillant extends Controller{
     /**
      *
      * @AltoRoute(
+     *  path="/accueillant/active",
+     *  name="accueillant_active"
+     * )
+     *
+     **/
+    public function active(): Response {
+        return new JsonResponse(
+            $this->service->active()
+        );
+        
+    }
+    /**
+     *
+     * @AltoRoute(
      *  path="/accueillant/[i:id]",
      *  name="accueillant_one"
      * )
@@ -65,6 +79,7 @@ final class Accueillant extends Controller{
             200
         );
     }
+    
     
     /**
      * @AltoRoute(

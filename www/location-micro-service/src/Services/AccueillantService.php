@@ -5,6 +5,7 @@ use IDea\Core\ORM\EntityManager as EntityManager;
 use Ctb\Entities\Contact;
 use Ctb\Services\Dto\AccueillantDto;
 use Ctb\Entities\Accueillant;
+use Ctb\Services\Reducers\AccueillantReducer;
 
 class AccueillantService {
 
@@ -37,6 +38,18 @@ class AccueillantService {
         // Deserialize results according Api settings
         if (count($results)) {
             return $this->dto->transform($results);
+        }
+        
+        return $results;
+    }
+    
+    public function active(): array {
+        $results = $this->repository->all();
+        
+        // Deserialize results according Api settings
+        if (count($results)) {
+            $accueillants = $this->dto->transform($results);
+            return array_filter($accueillants, [new AccueillantReducer(), 'isActive']);
         }
         
         return $results;

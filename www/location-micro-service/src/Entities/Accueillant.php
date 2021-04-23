@@ -23,7 +23,8 @@ class Accueillant
      *      "accueillant_by_user_id",
      *      "accueillant_add",
      *      "accueillant_one",
-     *      "accueillant_update"
+     *      "accueillant_update",
+     *      "accueillant_active"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -39,7 +40,8 @@ class Accueillant
      *      "accueillant_by_user_id",
      *      "accueillant_add",
      *      "accueillant_one",
-     *      "accueillant_update"
+     *      "accueillant_update",
+     *      "accueillant_active"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -55,7 +57,8 @@ class Accueillant
      *      "accueillant_by_user_id",
      *      "accueillant_add",
      *      "accueillant_one",
-     *      "accueillant_update"
+     *      "accueillant_update",
+     *      "accueillant_active"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -216,7 +219,8 @@ class Accueillant
      *      "accueillant_by_user_id",
      *      "accueillant_add",
      *      "accueillant_one",
-     *      "accueillant_update"
+     *      "accueillant_update",
+     *      "accueillant_active"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -232,7 +236,7 @@ class Accueillant
      *      "accueillant_by_user_id",
      *      "accueillant_add",
      *      "accueillant_one",
-     *      "accueillant_update"
+     *      "accueillant_update",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
