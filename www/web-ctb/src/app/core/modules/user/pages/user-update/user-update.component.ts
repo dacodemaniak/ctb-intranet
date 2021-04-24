@@ -64,7 +64,17 @@ export class UserUpdateComponent implements OnInit, AfterViewInit {
   }
 
   public update(): void {
-    console.log(`About to send ${JSON.stringify(this.form.value)}`);
+    const dto: any = {
+      user: {
+        id: this.c.id.value,
+        username: this.c.username.value,
+        email: this.c.email.value,
+        association: {
+          id: this.c.association.value.id
+        }
+      }
+    };
+    console.log(`About to send ${JSON.stringify(dto)}`);
   }
 
   private setValidationMessages(): void {

@@ -54,6 +54,16 @@ export class UserService {
     );
   }
 
+  public update(dto: any): Observable<HttpResponse<any>> {
+    return this.httpClient.put<any>(
+      `${environment.api}user`,
+      dto,
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public getUser(): Promise<UserModel> {
     return new Promise((resolve) => {
       if (this.user) {
