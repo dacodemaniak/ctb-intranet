@@ -162,5 +162,27 @@ class User extends Controller {
             200
         );
     }
+    
+    /**
+     * @AltoRoute(
+     *  method="PUT",
+     *  path="/user",
+     *  name="user_update"
+     * )
+     *
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\UserPersistDto::class
+     * )
+     *
+     * @return Response
+     */
+    public function update(\Ctb\Services\Dto\UserPersistDto $dto): Response {
+        $result = $this->service->update($dto->dto()[0]);
+        return new JsonResponse(
+            ['message' => $result['message']],
+            $result['status']
+        );
+    }
 }
 

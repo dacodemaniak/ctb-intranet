@@ -38,6 +38,7 @@ abstract class PersistDto implements TransformInterface {
                 $persistentEntity = $this->getPersistentEntity($dataset, $entity);
                 
                 foreach ($dataset as $property => $value) {
+                    $doSet = true;
                     if ($property !== "id") {
                         $setter = 'set' . ucfirst($property);
                         
@@ -45,6 +46,7 @@ abstract class PersistDto implements TransformInterface {
                         $method = new \ReflectionMethod($persistentEntity, $setter);
                         $parameters = $method->getParameters();
                         if ($parameters[0]->getClass() !== null) {
+                            
                             if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
                                 if ($value === '') {
                                     $value = new \DateTime();
@@ -55,11 +57,25 @@ abstract class PersistDto implements TransformInterface {
                             } else {
                                 if ($this->isAnEntity(strtolower($parameters[0]->getClass()->getName()))) {
                                     $class = Kernel::create()::$appNameSpace . 'Entities\\' . $this->entities[$property];
-                                    self::transform($dataset[$property], $class);
+                                    
+                                    $entityContent = $dataset[$property];
+                                    if (array_key_exists('id', $entityContent)) {
+                                        if ($entityContent['id'] === 0 || $entityContent['id'] === null) {
+                                            $value = null;
+                                            $doSet = false;
+                                        } else {
+                                            // Load entity from it's id
+                                            $repo = $this->entityManager->getRepository($class);
+                                            $value = $repo->find($entityContent['id']);
+                                        }
+                                    }
+                                    //self::transform($dataset[$property], $class);
                                 }
                             }
                         }
-                        $persistentEntity->$setter($value);
+                        if ($doSet) {
+                            $persistentEntity->$setter($value);
+                        }
                     }
                 }
                 $this->dto[] = $persistentEntity;
@@ -85,7 +101,9 @@ abstract class PersistDto implements TransformInterface {
     private function isAnEntity(string $item): bool {
         $entities = array_keys($this->entities);
         
-        return in_array($item, $entities);
+        $itemParts = explode('\\', $item);
+        $class = $itemParts[count($itemParts) - 1];
+        return in_array($class, $entities);
     }
     
     private function loadEntities() {
