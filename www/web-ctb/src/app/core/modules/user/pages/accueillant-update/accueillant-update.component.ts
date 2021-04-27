@@ -69,6 +69,10 @@ export class AccueillantUpdateComponent implements OnInit, AfterViewInit {
           this.form.setValidators([
             GreaterThan(this.f.entree, this.f.sortie)
           ]);
+
+          // Disabled code
+          this.form.controls.code.disable();
+
           this.fullLoaded = true;
         }
       );

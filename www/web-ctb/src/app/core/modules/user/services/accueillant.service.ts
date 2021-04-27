@@ -4,15 +4,18 @@ import { Observable, of } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 import { environment } from './../../../../../environments/environment';
 import { HttpClient, HttpEvent, HttpHeaders, HttpResponse } from '@angular/common/http';
+import { FormControl } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AccueillantService {
-
+  private static http: HttpClient;
   constructor(
     private httpClient: HttpClient
-  ) { }
+  ) {
+    AccueillantService.http = this.httpClient;
+  }
 
   public all(): Observable<AccueillantModel[]> {
     return this.httpClient.get<AccueillantModel[]>(
@@ -57,5 +60,26 @@ export class AccueillantService {
 
   public remove(id: number): Observable<HttpResponse<any>> {
     return of(null);
+  }
+
+  public alreadyExists(control: FormControl): Promise<any> {
+    return new Promise((resolve: any) => {
+      AccueillantService.http.get<HttpResponse<any>>(
+        `${environment.api}accueillant/check/${control.value}`,
+        {
+          observe: 'response'
+        }
+      ).pipe(
+        take(1)
+      ).subscribe((response: HttpResponse<any>) => {
+        if (response.status === 200) {
+          resolve(null);
+        } else {
+          resolve({alreadyExists: true});
+        }
+      }, (error: any) => {
+        resolve({alreadyExists: true});
+      });
+    });
   }
 }

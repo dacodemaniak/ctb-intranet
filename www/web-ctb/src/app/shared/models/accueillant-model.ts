@@ -11,6 +11,14 @@ export class AccueillantModel implements Model<AccueillantModel> {
       'required'
     ]
   })
+  private code = '';
+
+  @Field({
+    placeholder: 'AccueillantModel',
+    validators: [
+      'required'
+    ]
+  })
   private nom = '';
 
   @Field({
@@ -90,6 +98,14 @@ export class AccueillantModel implements Model<AccueillantModel> {
     return this.id;
   }
 
+  public getCode(): string {
+    return this.code;
+  }
+
+  public setCode(code: string): AccueillantModel {
+    this.code = code;
+    return this;
+  }
   public getNom(): string {
     return this.nom;
   }

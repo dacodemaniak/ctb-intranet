@@ -1,11 +1,27 @@
 <form [formGroup]="form" (ngSubmit)="validate()">
   <div class="row">
+    <mat-form-field class="col xs12">
+      <mat-label appRequiredField>Code</mat-label>
+      <input matInput formControlName="code">
+      <mat-hint align="start">Code</mat-hint>
+      <mat-error *ngIf="c.code.touched && c.code.errors">
+        <span class="form-error" *ngIf="c.code.hasError('required')">
+          Le code ne peut être vide
+        </span>
+        <span class="form-error" *ngIf="c.code.hasError('alreadyExists')">
+          Ce code est déjà utilisé
+        </span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
     <mat-form-field class="col m6 xs12">
       <mat-label appRequiredField>Nom</mat-label>
       <input matInput formControlName="nom">
       <mat-hint align="start">Nom</mat-hint>
       <mat-error *ngIf="c.nom.touched && c.nom.errors">
-        <span class="form-error" *ngIf="nom.hasError('required')">
+        <span class="form-error" *ngIf="c.nom.hasError('required')">
           Le nom ne peut être vide
         </span>
       </mat-error>

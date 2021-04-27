@@ -25,7 +25,9 @@ export class AccueillantAddComponent implements OnInit {
     private accueillantService: AccueillantService,
     private router: Router,
     private snackBar: MatSnackBar
-  ) { }
+  ) {
+    console.log(`I'm add component`);
+  }
 
   public get c(): any {
     return this.form.controls;
@@ -69,6 +71,9 @@ export class AccueillantAddComponent implements OnInit {
     this.form.setValidators([
       GreaterThan(this.c.entree, this.c.sortie)
     ]);
+
+    // Sets async unique validator on code
+    this.form.controls.code.setAsyncValidators(this.accueillantService.alreadyExists);
   }
 
   public receiveCity(cityValue: any): void {

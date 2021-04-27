@@ -1,6 +1,13 @@
 <ng-container *ngIf="fullLoaded else loader">
   <form [formGroup]="form" (ngSubmit)="validate()">
     <div class="row">
+      <mat-form-field class="col xs12">
+        <mat-label appRequiredField>Code</mat-label>
+        <input matInput formControlName="code">
+      </mat-form-field>
+    </div>
+
+    <div class="row">
       <mat-form-field class="col m6 xs12">
         <mat-label appRequiredField>Nom</mat-label>
         <input matInput formControlName="nom">
