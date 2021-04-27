@@ -111,7 +111,7 @@ final class AssociationAddDto implements TransformInterface {
         return $this->cotisations;
     }
     
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         
         $domaineId = $dataset['association']['domaine']['id'];
         $domaineRepository = $this->entityManager->getRepository(Domaine::class);

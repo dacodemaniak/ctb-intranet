@@ -8,6 +8,6 @@ interface TransformInterface {
      * @param mixed | null $dataset
      * @return array|NULL
      */
-    public function transform($dataset): ?array;
+    public function transform($dataset, $entity=null): ?array;
 }
 

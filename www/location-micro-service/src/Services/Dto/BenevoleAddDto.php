@@ -33,7 +33,7 @@ final class BenevoleAddDto implements TransformInterface {
         return $this->dto;
     }
     
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         $benevoleData = $this->_filter($dataset['benevole']);
         $benevole = new Benevole();
         

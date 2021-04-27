@@ -1,1 +1,51 @@
-<p>user-update works!</p>
+<ng-container *ngIf="form; else loader">
+  <form [formGroup]="form" (ngSubmit)="update()">
+    <div class="row">
+        <mat-form-field class="col xs12">
+          <input matInput type="text" placeholder="Nom d'utilisateur" formControlName="username">
+          <mat-error>
+            <ng-container *ngFor="let validation of validationMessages.username">
+              <div *ngIf="c.username.hasError(validation.type) && (c.username.dirty || c.username.touched)">
+                {{ validation.message }}
+              </div>
+            </ng-container>
+          </mat-error>
+        </mat-form-field>
+    </div>
+
+    <div class="row">
+        <mat-form-field class="col xs12 md6">
+          <input matInput type="email" placeholder="E-Mail" formControlName="email">
+          <mat-error>
+            <ng-container *ngFor="let validation of validationMessages.email">
+              <div *ngIf="c.email.hasError(validation.type) && (c.email.dirty || c.email.touched)">
+                {{ validation.message }}
+              </div>
+            </ng-container>
+          </mat-error>
+        </mat-form-field>
+    </div>
+
+
+    <div class="row">
+      <mat-form-field class="col xs12" appearance="fill">
+        <mat-label>Association gérée</mat-label>
+        <mat-select formControlName="association" [compareWith]="compareAssociation">
+          <mat-option *ngFor="let association of associations" [value]="association">
+            [{{ association.getSigle() }}] {{ association.getNom() }}
+          </mat-option>
+        </mat-select>
+        <mat-hint align="start">Sélectionnez...</mat-hint>
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <input type="hidden" formControlName="id">
+      <button class="col xs12 md2" [disabled]="form.invalid" mat-raised-button color="primary">Mettre à jour</button>
+    </div>
+  </form>
+</ng-container>
+
+<ng-template #loader>
+  <mat-spinner></mat-spinner>
+</ng-template>

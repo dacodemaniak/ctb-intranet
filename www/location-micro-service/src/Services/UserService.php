@@ -93,6 +93,21 @@ class UserService {
         $this->entityManager->persist($entity);
     }
     
+    public function update(User $entity): array {
+        try {
+            $entity = $this->entityManager->persist($entity);
+            $this->commit();
+            return [
+                'message' => 'Les données ont bien été mises à jour',
+                'status' => 200
+            ];
+        } catch (\Exception $e) {
+            return [
+                'message' => $e->getMessage(),
+                'status' => 500
+            ];
+        }
+    }
     /**
      * Commit the transaction
      */

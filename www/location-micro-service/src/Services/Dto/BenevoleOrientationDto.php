@@ -34,7 +34,7 @@ final class BenevoleOrientationDto implements TransformInterface {
         return $this->dto;
     }
     
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         
         $benevole = $this->entityManager->getRepository(Benevole::class)->find($dataset['benevole']);
         $poste = $this->entityManager->getRepository(Poste::class)->find($dataset['poste']);

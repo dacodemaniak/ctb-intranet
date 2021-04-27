@@ -27,7 +27,7 @@ class AdresseUpdDto implements TransformInterface {
         return $this->adresse;
     }
     
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         
         if ($dataset['id'] !== "") {
             $this->adresse = $this->entityManager->getRepository(Adresse::class)->find($dataset["id"]);

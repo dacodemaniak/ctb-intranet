@@ -89,7 +89,6 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
             .set('affectation', { label: 'Voir les affectations', path: ['benevole', 'affectation'] });
         });
       });
-
   }
 
   ngAfterViewInit(): void {

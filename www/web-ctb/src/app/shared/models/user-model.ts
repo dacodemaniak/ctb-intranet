@@ -1,18 +1,34 @@
 import { AssociationModel } from './association-model';
 import { Model } from './model';
+import { Field } from './../decorators/model-decorators';
 
 export class UserModel implements Model<UserModel> {
 
   private id?: number;
 
+  @Field({
+    placeholder: 'UserModel',
+    validators: [
+      'required'
+    ]
+  })
   private username: string;
 
+  @Field({
+    placeholder: 'UserModel',
+    validators: [
+      'required'
+    ]
+  })
   private email: string;
 
   private isAdmin: boolean;
 
   private password: string;
 
+  @Field({
+    placeholder: 'UserModel'
+  })
   private association: AssociationModel;
 
   private token: string;

@@ -33,7 +33,7 @@ final class BenevoleUpdDto implements TransformInterface {
         return $this->dto;
     }
     
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         $benevoleData = $this->_filter($dataset['benevole']);
         $benevole = $this->entityManager->getRepository(Benevole::class)->find($benevoleData['id']);
         
