@@ -400,6 +400,19 @@ class Benevole {
     private $prescripteur;
     
     /**
+     * @ORM\ManyToOne(targetEntity=Accueillant::class)
+     * @ORM\JoinColumn(nullable=false)
+     *
+     * @Api(
+     *  routes={
+     *      "one_benevole"
+     *  },
+     *  methods={"GET", "POST"}
+     * )
+     */
+    private $accueillant;
+    
+    /**
      * @ORM\OneToMany(targetEntity=Orientation::class, mappedBy="benevole")
      *
      * @Api(
@@ -794,6 +807,16 @@ class Benevole {
         $this->prescripteur = $prescripteur;
     }
 
+    public function getAccueillant(): Accueillant {
+        return $this->accueillant;
+    }
+    
+    public function setAccueillant(Accueillant $accueillant): self {
+        $this->accueillant = $accueillant;
+        
+        return $this;
+    }
+    
     public function addMode(ModeBenevolat $mode) {
         $this->modes->add($mode);
     }

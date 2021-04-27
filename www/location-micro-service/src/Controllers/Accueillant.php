@@ -38,6 +38,21 @@ final class Accueillant extends Controller{
     /**
      *
      * @AltoRoute(
+     *  path="/accueillant/shortlist",
+     *  name="accueillant_shortlist"
+     * )
+     *
+     **/
+    
+    public function shortList(): Response {
+        return new JsonResponse(
+            $this->service->shortList()
+            );
+    }
+    
+    /**
+     *
+     * @AltoRoute(
      *  path="/accueillant/active",
      *  name="accueillant_active"
      * )

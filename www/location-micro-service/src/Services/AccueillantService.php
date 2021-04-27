@@ -43,6 +43,10 @@ class AccueillantService {
         return $results;
     }
     
+    public function shortList(): array {
+        return $this->active();
+    }
+    
     public function active(): array {
         $results = $this->repository->all();
         
