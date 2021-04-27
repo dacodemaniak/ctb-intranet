@@ -28,6 +28,18 @@ export class AccueillantService {
     );
   }
 
+
+  public shortList(): Observable<AccueillantModel[]> {
+    return this.httpClient.get<AccueillantModel[]>(
+      `${environment.api}accueillant/shortlist`
+    ).pipe(
+      take(1),
+      map((accueillants: AccueillantModel[]) => {
+        return accueillants.map((accueillant) => new AccueillantModel().deserialize(accueillant));
+      })
+    );
+  }
+
   public one(id: number): Observable<AccueillantModel> {
     return this.httpClient.get<AccueillantModel>(
       `${environment.api}accueillant/${id}`

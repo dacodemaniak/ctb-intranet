@@ -11,6 +11,7 @@ use Ctb\Entities\TypePoste;
 use Ctb\Entities\ModeBenevolat;
 use Ctb\Entities\Poste;
 use Ctb\Entities\NiveauEtude;
+use Ctb\Entities\Accueillant;
 
 final class BenevoleUpdDto implements TransformInterface {
 
@@ -59,6 +60,7 @@ final class BenevoleUpdDto implements TransformInterface {
         
         // Sets parent entities
         $benevole->setPrescripteur($this->entityManager->getRepository(Prescripteur::class)->find($dataset['prescripteur']['id']));
+        $benevole->setAccueillant($this->entityManager->getRepository(Accueillant::class)->find($dataset['accueillant']['id']));
         $benevole->setCategorieProfessionnelle($this->entityManager->getRepository(CategorieProfessionnelle::class)->find($dataset['categorie']['id']));
         $situationSociale = $this->entityManager->getRepository(SituationSociale::class)->find($dataset['situation']['id']);
         $benevole->setSituationSociale($situationSociale);
@@ -106,6 +108,7 @@ final class BenevoleUpdDto implements TransformInterface {
             'categorieProfessionnelle',
             'niveauEtude',
             'prescripteur',
+            'accueillant',
             'modes',
             'typesPoste',
             'orientations'

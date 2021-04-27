@@ -1,3 +1,4 @@
+import { AccueillantService } from './../../user/services/accueillant.service';
 import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { Router } from '@angular/router';
 import { BenevoleDto } from './../helpers/benevole-dto';
@@ -21,6 +22,7 @@ import { PrescripteurService } from './../services/prescripteur.service';
 import { BenevoleService } from './../services/benevole.service';
 import { PosteModel } from './../../../../shared/models/poste-model';
 import { take } from 'rxjs/operators';
+import { AccueillantModel } from './../../../../shared/models/accueillant-model';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -41,12 +43,15 @@ export class AddBenevoleComponent implements OnInit {
 
   public postes: PosteModel[];
 
+  public accueillants: AccueillantModel[];
+
   private selectedPostes: PosteModel[];
 
   public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
   public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
   public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
   public comparePrescripteur: ((p1: PrescripteurModel, p2: PrescripteurModel) => boolean) | null = this.compareByCode;
+  public compareAccueillant: ((a1: AccueillantModel, a2: AccueillantModel) => boolean) | null = this.compareByCode;
 
 
   constructor(
@@ -57,6 +62,7 @@ export class AddBenevoleComponent implements OnInit {
     private typePosteService: TypePosteService,
     private modeBenevolatService: ModeBenevolatService,
     private prescripteurService: PrescripteurService,
+    private accueillantService: AccueillantService,
     private benevoleService: BenevoleService,
     private router: Router,
     private toolbarTitleService: ToolbarTitleService
@@ -95,6 +101,13 @@ export class AddBenevoleComponent implements OnInit {
     return this.prescripteurService.getAll().filter((obj: PrescripteurModel) => obj.isIsActive());
   }
 
+  public getAccueillants(): void {
+    this.accueillantService.shortList()
+    .pipe(
+      take(1)
+    ).subscribe((accueillants: AccueillantModel[]) => this.accueillants = accueillants);
+  }
+
   ngOnInit(): void {
 
     this.toolbarTitleService.setTitle('Créer une fiche Bénévole');
@@ -113,6 +126,8 @@ export class AddBenevoleComponent implements OnInit {
     this.modeBenevolatService.all().subscribe((modeBenevolat: ModeBenevolatModel[]) => {
       this.modesBenevolat = modeBenevolat.filter((obj: ModeBenevolatModel) => obj.isIsActive());
     });
+
+    this.getAccueillants();
 
     fields.forEach((control: FormControl, name: string) => {
       if (name.startsWith('BenevoleModel')) {
@@ -200,6 +215,7 @@ export class AddBenevoleComponent implements OnInit {
       .addBenevole(this.identityForm)
       .addBenevole(this.vehicleForm)
       .addPrescripteur(this.identityForm)
+      .addAccueillant(this.identityForm)
       .addCategorie(this.situationForm)
       .addNiveau(this.situationForm)
       .addSituation(this.situationForm)

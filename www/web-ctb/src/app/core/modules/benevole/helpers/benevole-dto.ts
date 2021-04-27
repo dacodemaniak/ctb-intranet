@@ -7,7 +7,8 @@ import { PrescripteurModel } from '../../../../shared/models/prescripteur-model'
 import { BenevoleModel } from './../../../../shared/models/benevole-model';
 import { BenevoleDtoInterface } from './interfaces/benevole-dto-interface';
 import { FormGroup } from '@angular/forms';
-import { PosteModel } from 'src/app/shared/models/poste-model';
+import { PosteModel } from './../../../../shared/models/poste-model';
+import { AccueillantModel } from './../../../../shared/models/accueillant-model';
 export class BenevoleDto {
   private dto: BenevoleDtoInterface;
 
@@ -15,6 +16,7 @@ export class BenevoleDto {
     this.dto = {
       benevole: new BenevoleModel(),
       prescripteur: new PrescripteurModel(),
+      accueillant: new AccueillantModel(),
       categorie: new CategorieProfessionnelleModel(),
       situation: new SituationSocialeModel(),
       niveau: new NiveauEtudeModel(),
@@ -35,6 +37,11 @@ export class BenevoleDto {
 
   public addPrescripteur(form: FormGroup): BenevoleDto {
     this.dto.prescripteur = this.dto.prescripteur.deserialize(form.controls.prescripteur.value);
+    return this;
+  }
+
+  public addAccueillant(form: FormGroup): BenevoleDto {
+    this.dto.accueillant = this.dto.accueillant.deserialize(form.controls.accueillant.value);
     return this;
   }
 

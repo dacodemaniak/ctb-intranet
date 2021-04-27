@@ -1,3 +1,4 @@
+import { AccueillantModel } from './../../../../../shared/models/accueillant-model';
 import { ModeBenevolatModel } from './../../../../../shared/models/mode-benevolat-model';
 import { TypePosteModel } from './../../../../../shared/models/type-poste-model';
 import { SituationSocialeModel } from './../../../../../shared/models/situation-sociale-model';
@@ -8,6 +9,7 @@ import { BenevoleModel } from './../../../../../shared/models/benevole-model';
 export interface BenevoleDtoInterface {
   benevole: BenevoleModel;
   prescripteur: PrescripteurModel;
+  accueillant: AccueillantModel;
   categorie: CategorieProfessionnelleModel;
   niveau: NiveauEtudeModel;
   situation: SituationSocialeModel;
