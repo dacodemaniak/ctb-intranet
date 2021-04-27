@@ -32,6 +32,23 @@ class Accueillant
     private $id;
 
     /**
+     * @ORM\Column(type="string", length=3, unique=true)
+     *
+     * @Api(
+     *  routes={
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update",
+     *      "accueillant_active"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
+     */
+    private $code;
+    
+    /**
      * @ORM\Column(type="string", length=75)
      * 
      * @Api(
@@ -265,6 +282,15 @@ class Accueillant
         return $this->id;
     }
 
+    public function getCode(): ?string {
+        return $this->code;    
+    }
+    
+    public function setCode(string $code): self {
+        $this->code = $code;
+        return $this;
+    }
+    
     public function getNom(): ?string
     {
         return $this->nom;

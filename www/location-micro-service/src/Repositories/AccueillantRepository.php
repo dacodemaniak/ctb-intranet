@@ -45,6 +45,10 @@ class AccueillantRepository extends EntityRepository
         return $entity;
     }
 
+    public function byCode(string $code): ?Accueillant {
+        return $this->findOneBy(['code' => $code]);
+    }
+    
     // /**
     //  * @return Contact[] Returns an array of Contact objects
     //  */

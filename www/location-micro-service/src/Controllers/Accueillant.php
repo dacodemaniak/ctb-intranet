@@ -65,6 +65,17 @@ final class Accueillant extends Controller{
     
     /**
      * @AltoRoute(
+     *  path="/accueillant/check/[a:code]",
+     *  name="accueillant_check"
+     * )
+     * @return Response
+     */
+    public function byCode(string $code): Response {
+        return new JsonResponse($this->service->byCode($code));
+    }
+    
+    /**
+     * @AltoRoute(
      *  method="GET",
      *  path="/accueillant/user/[i:id]",
      *  name="accueillant_by_user_id"

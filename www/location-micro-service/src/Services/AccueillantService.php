@@ -66,6 +66,22 @@ class AccueillantService {
         return $results;
     }
     
+    public function byCode(string $code): array {
+        $result = $this->repository->byCode($code);
+        
+        if ($result !== null) {
+            return [
+                'message' => 'Accueillant code already used',
+                'status' => 409
+            ];
+        }
+        
+        return [
+            'message' => 'Code available',
+            'status' => 200
+        ];
+    }
+    
     /**
      * Get a complete list of contact from Association id
      * @param int $id
