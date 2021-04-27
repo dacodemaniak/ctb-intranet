@@ -19,6 +19,8 @@ import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { Observable } from 'rxjs';
 import { BenevoleDto } from '../helpers/benevole-dto';
 import { take } from 'rxjs/operators';
+import { AccueillantService } from '../../user/services/accueillant.service';
+import { AccueillantModel } from './../../../../shared/models/accueillant-model';
 
 
 @Component({
@@ -43,6 +45,7 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
   public niveaux;
   public categories;
   public prescripteurs;
+  public accueillants: AccueillantModel[];
 
   public postes: PosteModel[];
 
@@ -53,11 +56,13 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
   public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
   public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
   public comparePrescripteur: ((p1: PrescripteurModel, p2: PrescripteurModel) => boolean) | null = this.compareByCode;
+  public compareAccueillant: ((a1: AccueillantModel, a2: AccueillantModel) => boolean) | null = this.compareByCode;
 
   constructor(
     private formBuilder: FormBuilder,
     private benevoleParamsService: BenevoleParamsService,
     private benevoleService: BenevoleService,
+    private accueillantService: AccueillantService,
     private router: Router,
     private route: ActivatedRoute,
     private toolbarTitleService: ToolbarTitleService
@@ -65,6 +70,13 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
 
   public get f(): any {
     return this.form.controls;
+  }
+
+  public getAccueillants(): void {
+    this.accueillantService.shortList()
+    .pipe(
+      take(1)
+    ).subscribe((accueillants: AccueillantModel[]) => this.accueillants = accueillants);
   }
 
   ngOnInit(): void {}
@@ -78,6 +90,7 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
           this.model = data.benevole;
 
           this.benevoleParamsService.getParams().subscribe((responsesList: any[]) => {
+          this.getAccueillants();
 
             // Gets datas
             this.typesPoste = responsesList[0].filter((obj: TypePosteModel) => obj.isIsActive());
