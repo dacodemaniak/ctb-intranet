@@ -90,9 +90,15 @@
           </div>
 
           <div class="row">
-            <mat-slide-toggle formControlName="diffusionFiche" class="col m2 xs6">
-              Diffusion de la fiche autorisée
-            </mat-slide-toggle>
+            <mat-form-field class="col m6 xs12" appearance="fill">
+              <mat-label appRequiredField>Accueillant</mat-label>
+              <mat-select formControlName="accueillant" [compareWith]="compareAccueillant">
+                <mat-option *ngFor="let accueillant of accueillants" [value]="accueillant">
+                  [{{ accueillant.getCode() }}] {{ accueillant.getNom() }} {{ accueillant.getPrenom() }}
+                </mat-option>
+              </mat-select>
+              <mat-hint align="start">Sélectionnez...</mat-hint>
+            </mat-form-field>
 
             <mat-form-field class="col m6 xs12" appearance="fill">
               <mat-label appRequiredField>Comment avez-vous connu le CTB ?</mat-label>
@@ -103,6 +109,12 @@
               </mat-select>
               <mat-hint align="start">Sélectionnez...</mat-hint>
             </mat-form-field>
+          </div>
+
+          <div class="row">
+            <mat-slide-toggle formControlName="diffusionFiche" class="col m2 xs6">
+              Diffusion de la fiche autorisée
+            </mat-slide-toggle>
           </div>
         </fieldset>
       </mat-tab>

@@ -290,6 +290,7 @@ class AssociationRepository extends EntityRepository
         }
         return $queryBuilder;
     }
+
     
     /**
      * Define main columns to return according api definition

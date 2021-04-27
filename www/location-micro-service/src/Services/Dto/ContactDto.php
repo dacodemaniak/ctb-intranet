@@ -17,7 +17,7 @@ final class ContactDto implements TransformInterface {
         $this->request = Kernel::create()->getRequest();
     }
     
-    public function transform($dataset): array {
+    public function transform($dataset, $entity=null): array {
         $dto = [];
         $datas = [];
         

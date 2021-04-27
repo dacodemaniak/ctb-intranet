@@ -29,7 +29,7 @@ final class AssociationCotisationsDto implements TransformInterface {
      * {@inheritDoc}
      * @see \IDea\Core\Serializer\Transform\TransformInterface::transform()
      */
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         foreach ($dataset as $cotisationAssociationId) {
             $this->cotisations[] = $this->entityManager->getRepository(CotisationAssociation::class)->find($cotisationAssociationId);
         }

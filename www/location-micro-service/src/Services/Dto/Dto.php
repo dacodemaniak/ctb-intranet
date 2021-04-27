@@ -23,7 +23,7 @@ abstract class Dto implements TransformInterface {
      * @param array $dataset
      * @return array
      */
-    public function transform($dataset): array {
+    public function transform($dataset, $entity=null): array {
         
         $dto = [];
         $datas = [];

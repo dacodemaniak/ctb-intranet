@@ -66,7 +66,7 @@ final class ParamDto extends Dto implements Deletable {
         return $isDeletable;
     }
     
-    public function transform($dataset): array {
+    public function transform($dataset, $entity=null): array {
         $paramSet = [];
         
         if (is_countable($dataset)) {

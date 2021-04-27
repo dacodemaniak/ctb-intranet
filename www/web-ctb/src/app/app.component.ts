@@ -1,3 +1,4 @@
+import { AccueillantModel } from './shared/models/accueillant-model';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { ToolbarTitleService } from './shared/services/toolbar-title.service';
 import { Router } from '@angular/router';

@@ -45,7 +45,7 @@ final class PosteUpdDto implements TransformInterface
         return $this->dto;    
     }
     
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         
         $posteData = $dataset['poste'];
         

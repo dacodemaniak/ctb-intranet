@@ -11,6 +11,7 @@ use Ctb\Entities\TypePoste;
 use Ctb\Entities\ModeBenevolat;
 use Ctb\Entities\Poste;
 use Ctb\Entities\NiveauEtude;
+use Ctb\Entities\Accueillant;
 
 final class BenevoleAddDto implements TransformInterface {
 
@@ -33,7 +34,7 @@ final class BenevoleAddDto implements TransformInterface {
         return $this->dto;
     }
     
-    public function transform($dataset): ?array {
+    public function transform($dataset, $entity=null): ?array {
         $benevoleData = $this->_filter($dataset['benevole']);
         $benevole = new Benevole();
         
@@ -56,6 +57,7 @@ final class BenevoleAddDto implements TransformInterface {
         
         // Sets parent entities
         $benevole->setPrescripteur($this->entityManager->getRepository(Prescripteur::class)->find($dataset['prescripteur']['id']));
+        $benevole->setAccueillant($this->entityManager->getRepository(Accueillant::class)->find($dataset['accueillant']['id']));
         $benevole->setCategorieProfessionnelle($this->entityManager->getRepository(CategorieProfessionnelle::class)->find($dataset['categorie']['id']));
         $benevole->setSituationSociale($this->entityManager->getRepository(SituationSociale::class)->find($dataset['situation']['id']));
         $benevole->setNiveauEtude($this->entityManager->getRepository(NiveauEtude::class)->find($dataset['niveau']['id']));
@@ -113,6 +115,7 @@ final class BenevoleAddDto implements TransformInterface {
             'categorieProfessionnelle',
             'niveauEtude',
             'prescripteur',
+            'accueillant',
             'modes',
             'typesPoste',
             'orientations'

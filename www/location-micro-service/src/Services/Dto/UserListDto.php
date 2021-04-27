@@ -12,7 +12,7 @@ final class UserListDto extends Dto
         parent::__construct();
     }
     
-    public function transform($dataset): array {
+    public function transform($dataset, $entity=null): array {
         return parent::transform($dataset);
         
     }

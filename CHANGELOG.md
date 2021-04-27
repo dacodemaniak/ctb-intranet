@@ -1,3 +1,29 @@
+### Version 1.1.7
+- Merge tag 'v-1.1.61' into devel
+- API DTO refactoring
+- Update api accueillant stack
+- Add frontend accueillant stack
+- Call accueillant post api
+- Fix null date api
+- API accueillant update
+- Frontend update accueillant
+- Add active accueillant and reducer
+- Update decorator (remove poor methods)
+- Add user single api route
+- User resolver and route update
+- Get the ID of user if route match user_single
+- Make user update form
+- Update generic persistence DTO
+- Update user and service
+- Add code property and unique checking
+- Update accueillant add and update forms (code)
+- Add Accueillant relationship with Benevole
+- Update add benevole form for Accueillant selection
+- Update Accueillant api annotation benevole update
+- Update benevole updating form
+- Add accueillant to update dto
+- Upgrade version number
+
 ### Version 1.1.61
 - Merge tag 'v-1.1.6' into devel
 - Add PHPMailer to Kernel, Service and Trait for mailing

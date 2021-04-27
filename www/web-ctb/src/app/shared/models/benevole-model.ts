@@ -9,6 +9,7 @@ import { NiveauEtudeModel } from './niveau-etude-model';
 import { SituationSocialeModel } from './situation-sociale-model';
 
 import * as moment from 'moment';
+import { AccueillantModel } from './accueillant-model';
 export class BenevoleModel implements Model<BenevoleModel> {
 
   private id?: number;
@@ -71,6 +72,14 @@ export class BenevoleModel implements Model<BenevoleModel> {
     ]
   })
   private prescripteur: PrescripteurModel;
+
+  @Field({
+    placeholder: 'BenevoleModel',
+    validators: [
+      'required'
+    ]
+  })
+  private accueillant: AccueillantModel;
 
   @Field({
     placeholder: 'BenevoleModel'
@@ -200,6 +209,7 @@ export class BenevoleModel implements Model<BenevoleModel> {
     this.categorieProfessionnelle = null;
     this.niveauEtude = null;
     this.prescripteur = null;
+    this.accueillant = null;
     this.modes = [];
     this.typesPoste = [];
     this.orientations = [];
@@ -315,6 +325,10 @@ export class BenevoleModel implements Model<BenevoleModel> {
 
   public getPrescripteur(): PrescripteurModel {
     return this.prescripteur;
+  }
+
+  public getAccueillant(): AccueillantModel {
+    return this.accueillant;
   }
 
   public getOrientations(): OrientationModel[] {
