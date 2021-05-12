@@ -29,7 +29,8 @@ class Poste
      *      "poste_association_list",
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -47,7 +48,8 @@ class Poste
      *      "poste_association_list",
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -259,7 +261,8 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET"}
      * )

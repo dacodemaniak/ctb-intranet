@@ -26,7 +26,8 @@ class Orientation {
      * @Api(
      *  routes={
      *      "association_find_byid",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET"}
      * )
@@ -42,7 +43,8 @@ class Orientation {
      * @Api(
      *  routes={
      *      "association_find_byid",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET"}
      * )
@@ -58,7 +60,8 @@ class Orientation {
      *
      * @Api(
      *  routes={
-     *      "association_find_byid"
+     *      "association_find_byid",
+     *      "all_orientation"
      *  },
      *  methods={"GET"}
      * )
@@ -73,7 +76,8 @@ class Orientation {
      * @Api(
      *  routes={
      *      "association_find_byid",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET"}
      * )
