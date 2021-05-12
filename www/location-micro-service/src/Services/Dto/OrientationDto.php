@@ -42,7 +42,7 @@ final class OrientationDto extends Dto {
             if ($poste['id'] == $posteStructure['id']) {
                 $posteExists = true;
                 $poste = $posteStructure;
-                $posteStructure['orientation'][] = [
+                $posteStructure['orientations'][] = [
                     'id' => $result['id'],
                     'date' => $result['date'],
                     'benevole' => $result['benevole']
@@ -52,7 +52,7 @@ final class OrientationDto extends Dto {
         }
         
         // In all case
-        $poste['orientation'][] = [
+        $poste['orientations'][] = [
             'id' => $result['id'],
             'date' => $result['date'],
             'benevole' => $result['benevole']
