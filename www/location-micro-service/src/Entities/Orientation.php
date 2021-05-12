@@ -112,7 +112,14 @@ class Orientation {
     
     /**
      * @ORM\Column(name="reponse_association", type="boolean", nullable=true)
-     *
+     * 
+     * @Api(
+     *  routes={
+     *      "all_orientation"
+     *  },
+     *  methods={"GET"}
+     * )
+     * 
      * @var bool
      */
     private $reponseAssociation;
@@ -126,6 +133,13 @@ class Orientation {
     
     /**
      * @ORM\Column(name="reponse_benevole", type="boolean", nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "all_orientation"
+     *  },
+     *  methods={"GET"}
+     * )
      * 
      * @var bool
      */
