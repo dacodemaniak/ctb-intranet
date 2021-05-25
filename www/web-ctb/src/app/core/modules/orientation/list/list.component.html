@@ -1,1 +1,7 @@
-<p>list works!</p>
+<ng-container *ngIf="orientations; else loading">
+
+</ng-container>
+
+<ng-template #loading>
+  Loading...
+</ng-template>
