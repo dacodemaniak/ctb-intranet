@@ -1,0 +1,22 @@
+<form [formGroup]="form">
+  <h3>Motif de refus {{ data.scope }}</h3>
+  <div mat-dialog-content>
+    <mat-form-field>
+      <input matInput formControlName="motif">
+      <mat-error *ngIf="c.motif.errors && c.motif.dirty || c.motif.touched">
+        Le motif de refus est obligatoire.
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div mat-dialog-actions>
+    <button mat-button (click)="onNoClick()">Annuler</button>
+    <button
+      mat-button
+      color="primary"
+      [mat-dialog-close]="motif"
+      [disabled]="form.invalid"
+    >Valider</button>
+  </div>
+  {{ form.value | json }}
+</form>

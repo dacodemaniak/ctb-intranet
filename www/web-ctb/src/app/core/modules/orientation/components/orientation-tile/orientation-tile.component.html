@@ -1,0 +1,24 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      {{ orientation.getDescription() }}
+    </mat-card-title>
+    <mat-card-subtitle>
+      Proposé par : {{ orientation.getAssociation().getNom()}}
+    </mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <ng-container *ngFor="let attribution of orientation.getOrientations()">
+      <div class="attribution">
+        <p>Bénévole : {{ attribution.benevole.getNom()}} {{ attribution.benevole.getPrenom() }}</p>
+        <blockquote>
+          Orientation du : {{ attribution.date | amDateFormat: 'DD-MM-YYYY' }}
+        </blockquote>
+        <mat-radio-group [value]="attribution.reponseBenevole" (change)="reponseBenevole($event)">
+          <mat-radio-button value="0">Refusé par le bénévole</mat-radio-button>
+          <mat-radio-button value="1">Accepté par le bénévole</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </ng-container>
+  </mat-card-content>
+</mat-card>

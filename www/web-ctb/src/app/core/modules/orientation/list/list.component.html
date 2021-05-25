@@ -1,5 +1,8 @@
 <ng-container *ngIf="orientations; else loading">
-
+  <app-orientation-tile
+    *ngFor="let orientation of orientations"
+    [orientation]="orientation"
+  ></app-orientation-tile>
 </ng-container>
 
 <ng-template #loading>

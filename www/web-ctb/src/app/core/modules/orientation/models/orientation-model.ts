@@ -21,6 +21,18 @@ export class OrientationModel implements Model<OrientationModel> {
 
   private orientations: InstructionInterface[] = [];
 
+  public getDescription(): string {
+    return this.description;
+  }
+
+  public getAssociation(): AssociationModel {
+    return this.association;
+  }
+
+  public getOrientations(): InstructionInterface[] {
+    return this.orientations;
+  }
+
   public deserialize(datas: any): OrientationModel {
     this.id = datas.id;
     this.description = datas.description;
