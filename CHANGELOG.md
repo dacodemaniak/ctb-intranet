@@ -1,3 +1,23 @@
+### Version 1.1.8
+- Merge tag 'v-1.1.7' into devel
+- Add Orientation Module
+- Update docker compose network link
+- Import OrientationModule to app Module
+- Update Orientation DTO to return proper data structure
+- Fix attribute orientations name
+- Fix Association and Benevole response
+- Clean Benevole List code
+- Add Instruction Orientation service and model
+- Container on template for Orientation Instruction List
+- Add Motif Refus dialog component
+- Orientation instruction api stack
+- IHM orientation instruction
+- Add Body annotation
+- Angular code cleaning
+- Orientation instruction persistence
+- Update instruction view
+- Updgrade to 1.1.8
+
 ### Version 1.1.7
 - Merge tag 'v-1.1.61' into devel
 - API DTO refactoring
