@@ -10,10 +10,10 @@ use IDea\Core\Http\Request\Request;
 use IDea\Kernel;
 
 /**
- * @method Poste|null find($id, $lockMode = null, $lockVersion = null)
- * @method Poste|null findOneBy(array $criteria, array $orderBy = null)
- * @method Poste[]    findAll()
- * @method Poste[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @method Orientation|null find($id, $lockMode = null, $lockVersion = null)
+ * @method Orientation|null findOneBy(array $criteria, array $orderBy = null)
+ * @method Orientation[]    findAll()
+ * @method Orientation[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
 class OrientationRepository extends EntityRepository
 {

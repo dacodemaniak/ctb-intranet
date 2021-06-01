@@ -21,7 +21,7 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
   public model: BenevoleModel;
 
   public allPostes: PostePertinence[];
-  private affectedPostes: PosteModel[] = [];
+  public affectedPostes: PosteModel[] = [];
 
   private allPostesSusbcription: Subscription;
 

@@ -26,7 +26,8 @@ class Orientation {
      * @Api(
      *  routes={
      *      "association_find_byid",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET"}
      * )
@@ -42,7 +43,8 @@ class Orientation {
      * @Api(
      *  routes={
      *      "association_find_byid",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET"}
      * )
@@ -58,7 +60,8 @@ class Orientation {
      *
      * @Api(
      *  routes={
-     *      "association_find_byid"
+     *      "association_find_byid",
+     *      "all_orientation"
      *  },
      *  methods={"GET"}
      * )
@@ -73,7 +76,8 @@ class Orientation {
      * @Api(
      *  routes={
      *      "association_find_byid",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET"}
      * )
@@ -81,6 +85,86 @@ class Orientation {
      * @var Poste
      */
     private $poste;
+    
+    /**
+     * @ORM\ManyToOne(targetEntity="ModeBenevolat")
+     * @ORM\JoinColumn(name="mode_benevolat_id", nullable=true)
+     *
+     * @Api(
+     *  routes={
+     *      "association_find_byid",
+     *      "one_benevole"
+     *  },
+     *  methods={"GET"}
+     * )
+     *
+     * @var ModeBenevolat
+     */
+    private $mode;
+    
+    
+    /**
+     * @ORM\Column(name="activite_confiee", type="text", nullable=true)
+     * 
+     * @var string
+     */
+    private $activiteConfiee;
+    
+    /**
+     * @ORM\Column(name="reponse_association", type="boolean", nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "all_orientation"
+     *  },
+     *  methods={"GET"}
+     * )
+     * 
+     * @var bool
+     */
+    private $reponseAssociation;
+    
+    /**
+     * @ORM\Column(name="motif_refus_association", type="string", length=128, nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "all_orientation"
+     *  },
+     *  methods={"GET"}
+     * )
+     * 
+     * @var string
+     */
+    private $motifRefusAssociation;
+    
+    /**
+     * @ORM\Column(name="reponse_benevole", type="boolean", nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "all_orientation"
+     *  },
+     *  methods={"GET"}
+     * )
+     * 
+     * @var bool
+     */
+    private $reponseBenevole;
+    
+    /**
+     * @ORM\Column(name="motif_refus_benevole", type="string", length=128, nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "all_orientation"
+     *  },
+     *  methods={"GET"}
+     * )
+     *  
+     * @var string
+     */
+    private $motifRefusBenevole;
     
     public function __construct() {
         $this->date = new \DateTime();
@@ -138,6 +222,73 @@ class Orientation {
     public function setPoste(Poste $poste)
     {
         $this->poste = $poste;
+    }
+    
+    /**
+     * 
+     * @param ModeBenevolat $mode
+     * @return self
+     */
+    public function setModeBenevolat(ModeBenevolat $mode): self {
+        $this->mode = $mode;
+        
+        return $this;
+    }
+    
+    public function getModeBenevolat(): ?ModeBenevolat {
+        return $this->mode;
+    }
+    
+    public function setReponseAssociation(?bool $reponse): self {
+        $this->reponseAssociation = $reponse;
+        
+        return $this;
+    }
+    
+    public function getReponseAssociation(): ?bool {
+        return $this->reponseAssociation;
+    }
+    
+    public function setMotifRefusAssociation(?string $motif): self {
+        $this->motifRefusAssociation = $motif;
+        
+        return $this;
+    }
+    
+    public function getMotifRefusAssociation(): ?string {
+        return $this->motifRefusAssociation;
+    }
+    
+    public function setReponseBenevole(?bool $reponse): self {
+        $this->reponseBenevole = $reponse;
+        
+        return $this;
+    }
+    
+    public function getReponseBenevole(): ?bool {
+        return $this->reponseBenevole;
+    }
+    
+    public function setMotifRefusBenevole(?string $motif): self {
+        $this->motifRefusBenevole = $motif;
+        
+        return $this;
+    }
+    
+    public function getMotifRefusBenevole(): ?string {
+        return $this->motifRefusBenevole;
+    }
+    
+    public function setActiviteConfiee(string $activite): self {
+        $this->activiteConfiee = $activite;
+        
+        return $this;
+    }
+    
+
+    
+    public function getActiviteConfiee(): ?string {
+        return $this->activiteConfiee;
     }
     
 }

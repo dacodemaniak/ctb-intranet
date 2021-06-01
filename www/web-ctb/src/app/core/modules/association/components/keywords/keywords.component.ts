@@ -22,6 +22,7 @@ export class KeywordsComponent implements OnInit {
   public addKeyword = false;
   public keywordControl: FormControl = new FormControl();
 
+  public contentEditable = true;
 
   public results$: Observable<KeywordModel[]>;
 

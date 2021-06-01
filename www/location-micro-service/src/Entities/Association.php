@@ -33,7 +33,8 @@ class Association
      *      "user_list",
      *      "user_signin",
      *      "authorization",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -57,7 +58,8 @@ class Association
      *      "user_list",
      *      "user_signin",
      *      "authorization",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -81,7 +83,8 @@ class Association
      *      "user_list",
      *      "user_signin",
      *      "authorization",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
