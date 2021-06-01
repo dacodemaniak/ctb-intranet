@@ -43,7 +43,9 @@ export class OrientationModel implements Model<OrientationModel> {
         id: element.id,
         date: moment(element.date),
         reponseAssociation: element.reponseAssociation,
+        motifRefusAssociation: element.motifRefusAssociation,
         reponseBenevole: element.reponseBenevole,
+        motifRefusBenevole: element.motifRefusBenevole,
         benevole: new BenevoleModel().deserialize(element.benevole)
       });
     });
@@ -57,6 +59,8 @@ interface InstructionInterface {
   id: number;
   date: moment.Moment;
   reponseAssociation: boolean;
+  motifRefusAssociation: string;
   reponseBenevole: boolean;
+  motifRefusBenevole: string;
   benevole: BenevoleModel;
 }

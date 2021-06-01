@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
@@ -31,5 +31,15 @@ export class OrientationService {
           });
         })
       );
+  }
+
+  public update(attribution: any): Observable<HttpResponse<any>> {
+    return this.httpClient.put(
+      `${environment.api}orientation/${attribution.id}`,
+      attribution,
+      {
+        observe: 'response'
+      }
+    );
   }
 }
