@@ -16,8 +16,16 @@
         </blockquote>
 
         <mat-radio-group class="radio-group" [value]="attribution.reponseBenevole" (change)="reponseBenevole($event, attribution)">
-          <mat-radio-button class="radio-item" value="0">Refusé par le bénévole</mat-radio-button>
-          <mat-radio-button class="radio-item" value="1">Accepté par le bénévole</mat-radio-button>
+          <mat-radio-button
+            class="radio-item"
+            [checked]="!attribution.reponseBenevole && attribution.reponseBenevole !== null"
+            value="0"
+          >Refusé par le bénévole</mat-radio-button>
+          <mat-radio-button
+            class="radio-item"
+            [checked]="attribution.reponseBenevole && attribution.reponseBenevole !== null"
+            value="1"
+          >Accepté par le bénévole</mat-radio-button>
         </mat-radio-group>
 
         <blockquote class="motif" *ngIf="attribution.motifRefusBenevole">
@@ -25,8 +33,16 @@
         </blockquote>
 
         <mat-radio-group class="radio-group" [value]="attribution.reponseAssociation" (change)="reponseAssociation($event, attribution)">
-          <mat-radio-button class="radio-item" value="0">Refusé par l'Association</mat-radio-button>
-          <mat-radio-button class="radio-item" value="1">Accepté par l'Association</mat-radio-button>
+          <mat-radio-button
+            class="radio-item"
+            [checked]="!attribution.reponseAssociation && attribution.reponseAssociation !== null"
+            value="0"
+          >Refusé par l'Association</mat-radio-button>
+          <mat-radio-button
+            class="radio-item"
+            [checked]="attribution.reponseAssociation && attribution.reponseAssociation !== null"
+            value="1"
+          >Accepté par l'Association</mat-radio-button>
         </mat-radio-group>
 
         <blockquote class="motif" *ngIf="attribution.motifRefusAssociation">

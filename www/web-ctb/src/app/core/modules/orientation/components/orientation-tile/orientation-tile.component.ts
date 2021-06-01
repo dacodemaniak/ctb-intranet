@@ -26,6 +26,7 @@ export class OrientationTileComponent implements OnInit {
   }
 
   public reponseBenevole(response: MatRadioChange, attribution: any): void {
+    attribution.reponseBenevole = +response.value;
     if (+response.value === 0) {
       // Open a dialog to get motivation
       const dialogRef = this.dialog.open(
@@ -76,6 +77,7 @@ export class OrientationTileComponent implements OnInit {
   }
 
   public reponseAssociation(response: MatRadioChange, attribution: any): void {
+    attribution.reponseAssociation = +response.value;
     if (+response.value === 0) {
       // Open a dialog to get motivation
       const dialogRef = this.dialog.open(
