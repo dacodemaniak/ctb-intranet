@@ -11,7 +11,7 @@ import { Component, OnInit } from '@angular/core';
 export class UserListComponent implements OnInit {
   public dataSource: any;
   public displayedColumns: string[] = ['username', 'email', 'association', 'action'];
-  private contextualMenu: Map<string, any> = new Map();
+  public contextualMenu: Map<string, any> = new Map();
   public navigationLinks: Map<string, Array<string>> = new Map();
 
   constructor(
@@ -35,8 +35,8 @@ export class UserListComponent implements OnInit {
   }
 
   /**
- * Navigate to some routes with some params
- */
+   * Navigate to some routes with some params
+   */
   public navigateTo(target: string, ...args): void {
     let routeParams: any[] = [];
 

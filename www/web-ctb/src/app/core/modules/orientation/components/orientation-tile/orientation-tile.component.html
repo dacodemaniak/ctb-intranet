@@ -1,0 +1,54 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      {{ orientation.getDescription() }}
+    </mat-card-title>
+    <mat-card-subtitle>
+      Proposé par : {{ orientation.getAssociation().getNom()}}
+    </mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <ng-container *ngFor="let attribution of orientation.getOrientations()">
+      <div class="attribution">
+        <p>Bénévole : {{ attribution.benevole.getNom()}} {{ attribution.benevole.getPrenom() }}</p>
+        <blockquote>
+          Orientation du : {{ attribution.date | amDateFormat: 'DD-MM-YYYY' }}
+        </blockquote>
+
+        <mat-radio-group class="radio-group" [value]="attribution.reponseBenevole" (change)="reponseBenevole($event, attribution)">
+          <mat-radio-button
+            class="radio-item"
+            [checked]="!attribution.reponseBenevole && attribution.reponseBenevole !== null"
+            value="0"
+          >Refusé par le bénévole</mat-radio-button>
+          <mat-radio-button
+            class="radio-item"
+            [checked]="attribution.reponseBenevole && attribution.reponseBenevole !== null"
+            value="1"
+          >Accepté par le bénévole</mat-radio-button>
+        </mat-radio-group>
+
+        <blockquote class="motif" *ngIf="attribution.motifRefusBenevole">
+          Motif : {{ attribution.motifRefusBenevole }}
+        </blockquote>
+
+        <mat-radio-group class="radio-group" [value]="attribution.reponseAssociation" (change)="reponseAssociation($event, attribution)">
+          <mat-radio-button
+            class="radio-item"
+            [checked]="!attribution.reponseAssociation && attribution.reponseAssociation !== null"
+            value="0"
+          >Refusé par l'Association</mat-radio-button>
+          <mat-radio-button
+            class="radio-item"
+            [checked]="attribution.reponseAssociation && attribution.reponseAssociation !== null"
+            value="1"
+          >Accepté par l'Association</mat-radio-button>
+        </mat-radio-group>
+
+        <blockquote class="motif" *ngIf="attribution.motifRefusAssociation">
+          Motif : {{ attribution.motifRefusAssociation }}
+        </blockquote>
+      </div>
+    </ng-container>
+  </mat-card-content>
+</mat-card>

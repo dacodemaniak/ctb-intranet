@@ -29,7 +29,8 @@ class Benevole {
      *      "association_find_byid",
      *      "association_add",
      *      "association_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -45,7 +46,8 @@ class Benevole {
      *      "association_find_byid", 
      *      "contact_by_association_id",
      *      "contact_association_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET", "POST"}
      * )
@@ -61,7 +63,8 @@ class Benevole {
      *      "association_find_byid",
      *      "contact_by_association_id",
      *      "contact_association_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_orientation"
      *  },
      *  methods={"GET", "POST"}
      * )

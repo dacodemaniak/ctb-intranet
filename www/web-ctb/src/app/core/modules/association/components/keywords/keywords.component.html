@@ -1,6 +1,6 @@
 <p>Mots-clés</p>
 <div id="keywords" class="row">
-  <div #editable contenteditable="true" [formControl]="keywordControl" class="col xs4"></div>
+  <div #editable [contenteditable]="contentEditable" [formControl]="keywordControl" class="col xs4"></div>
 
   <div class="col xs1" *ngIf="addKeyword" (click)="add()">
     <mat-icon>done_outline</mat-icon>
@@ -29,7 +29,7 @@
   </div>
   <mat-selection-list class="col xs12" #keywordSelection>
     <mat-list-option *ngFor="let keyword of results$ | async" [value]="keyword">
-      {{ keyword.motCle }}
+      {{ keyword.getMotCle() }}
     </mat-list-option>
   </mat-selection-list>
   <!-- Add button -->

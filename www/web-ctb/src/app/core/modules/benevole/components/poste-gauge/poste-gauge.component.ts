@@ -10,13 +10,13 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 })
 export class PosteGaugeComponent implements OnInit {
 
-  @Output() public selectedPostes: EventEmitter<PosteModel> = new EventEmitter();
+  @Output() public selectedPostes: EventEmitter<PosteModel[]> = new EventEmitter();
 
   public panelOpenState = false;
 
   public postes: PosteModel[];
 
-  private filteredNumber: number;
+  public filteredNumber: number;
 
   public ratio: (value: number) => string;
   public value: number;

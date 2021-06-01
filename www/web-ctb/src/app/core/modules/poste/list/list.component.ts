@@ -43,7 +43,7 @@ export class ListComponent implements OnInit {
   ];
 
   private navigationLinks: Map<string, Array<string>> = new Map();
-  private contextualMenu: Map<string, any> = new Map();
+  public contextualMenu: Map<string, any> = new Map();
 
   public loading = true;
 
@@ -85,7 +85,7 @@ export class ListComponent implements OnInit {
           });
         });
       });
-      this.loading = false;
+    this.loading = false;
   }
 
   /**

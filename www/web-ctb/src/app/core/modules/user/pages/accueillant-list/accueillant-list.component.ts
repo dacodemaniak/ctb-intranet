@@ -42,7 +42,7 @@ export class AccueillantListComponent implements OnInit {
   public loading: boolean = true;
 
   private navigationLinks: Map<string, Array<string>> = new Map();
-  private contextualMenu: Map<string, any> = new Map();
+  public contextualMenu: Map<string, any> = new Map();
 
   constructor(
     private accueillantService: AccueillantService,

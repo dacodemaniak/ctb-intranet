@@ -93,7 +93,7 @@
     <mat-tab label="Adresses">
       <app-adresse-list
         [adresses]="adresses"
-        (removeAdresse)="removeAdresse()"
+        (removeAdresse)="removeAdresse($event)"
         (updateAdresse)="updateAdresse($event)"
       ></app-adresse-list>
 
@@ -105,7 +105,7 @@
         <button
           class="col xs12"
           mat-raised-button
-          color="success"
+          color="primary"
           [disabled]="getAdresseSize() != 1 || addressEditMode"
           type="button"
           (click)="resetAdresseForm()"
@@ -132,7 +132,7 @@
         <button
           class="col xs12"
           mat-raised-button
-          color="success"
+          color="primary"
           [disabled]="getContactSize() !== 1 || contactEditMode"
           type="button"
           (click)="resetContactForm()"
