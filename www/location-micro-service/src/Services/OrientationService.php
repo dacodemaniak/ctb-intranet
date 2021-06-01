@@ -39,7 +39,7 @@ final class OrientationService {
         } catch(\Exception $e) {
             return [
                 'message' => $e->getMessage(),
-                'status' => 
+                'status' => 400
             ];
         }
     }

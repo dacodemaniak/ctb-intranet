@@ -12,6 +12,7 @@ use IDea\Core\Controller\Controller;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Annotations\AltoRoute;
+use IDea\Core\Annotations\Body;
 
 use Ctb\Services\OrientationService;
 use Ctb\Services\Dto\AttributionUpdDto;
