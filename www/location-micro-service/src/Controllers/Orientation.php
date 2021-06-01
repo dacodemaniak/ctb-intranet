@@ -14,6 +14,7 @@ use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Annotations\AltoRoute;
 
 use Ctb\Services\OrientationService;
+use Ctb\Services\Dto\AttributionUpdDto;
 
 /**
  * Description of Orientation
@@ -36,6 +37,25 @@ class Orientation extends Controller {
     public function all(): Response {
         return new JsonResponse(
             $this->service->all()
+        );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  method="PUT",
+     *  path="/orientation/[i:id]",
+     *  name="orientation_upd"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AttributionUpdDto::class
+     * )
+     * 
+     * @return Response
+     */
+    public function update(AttributionUpdDto $dto, int $id): Response {
+        return new JsonResponse(
+            ['message' => 'Mise à jour effectuée']
         );
     }
     

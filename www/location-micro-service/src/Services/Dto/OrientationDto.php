@@ -51,7 +51,9 @@ final class OrientationDto extends Dto {
             'id' => $result['id'],
             'date' => $result['date'],
             'reponseAssociation' => $result['reponseAssociation'],
+            'motifRefusAssociation' => $result['motifRefusAssociation'],
             'reponseBenevole' => $result['reponseBenevole'],
+            'motifRefusBenevole' => $result['motifRefusBenevole'],
             'benevole' => $result['benevole']
         ];
         

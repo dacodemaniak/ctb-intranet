@@ -127,6 +127,13 @@ class Orientation {
     /**
      * @ORM\Column(name="motif_refus_association", type="string", length=128, nullable=true)
      * 
+     * @Api(
+     *  routes={
+     *      "all_orientation"
+     *  },
+     *  methods={"GET"}
+     * )
+     * 
      * @var string
      */
     private $motifRefusAssociation;
@@ -148,6 +155,13 @@ class Orientation {
     /**
      * @ORM\Column(name="motif_refus_benevole", type="string", length=128, nullable=true)
      * 
+     * @Api(
+     *  routes={
+     *      "all_orientation"
+     *  },
+     *  methods={"GET"}
+     * )
+     *  
      * @var string
      */
     private $motifRefusBenevole;
@@ -235,7 +249,7 @@ class Orientation {
         return $this->reponseAssociation;
     }
     
-    public function setMotifRefusAssociation(string $motif): self {
+    public function setMotifRefusAssociation(?string $motif): self {
         $this->motifRefusAssociation = $motif;
         
         return $this;
@@ -255,7 +269,7 @@ class Orientation {
         return $this->reponseBenevole;
     }
     
-    public function setMotifRefusBenevole(string $motif): self {
+    public function setMotifRefusBenevole(?string $motif): self {
         $this->motifRefusBenevole = $motif;
         
         return $this;
