@@ -30,8 +30,8 @@ final class OrientationService {
     
     public function save(Orientation $orientation): array {
         try {
-            $this->repository->persist($orientation);
-            \Doctrine\ORM\EntityManager::getEntityManager()->flush();
+            EntityManager::getEntityManager()->getManager()->persist($orientation);
+            EntityManager::getEntityManager()->getManager()->flush();
             return [
                 'message' => 'L\'orientation a bien été mise à jour',
                 'status' => 201

@@ -239,7 +239,7 @@ class Orientation {
         return $this->mode;
     }
     
-    public function setReponseAssociation(bool $reponse): self {
+    public function setReponseAssociation(?bool $reponse): self {
         $this->reponseAssociation = $reponse;
         
         return $this;
@@ -259,7 +259,7 @@ class Orientation {
         return $this->motifRefusAssociation;
     }
     
-    public function setReponseBenevole(bool $reponse): self {
+    public function setReponseBenevole(?bool $reponse): self {
         $this->reponseBenevole = $reponse;
         
         return $this;

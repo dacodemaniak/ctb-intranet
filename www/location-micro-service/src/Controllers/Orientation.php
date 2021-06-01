@@ -54,9 +54,12 @@ class Orientation extends Controller {
      * 
      * @return Response
      */
-    public function update(AttributionUpdDto $dto, int $id): Response {
+    public function update(int $id, AttributionUpdDto $dto): Response {
+        $result = $this->service->save($dto->dto());
+        
         return new JsonResponse(
-            ['message' => 'Mise à jour effectuée']
+            ['message' => $result['message']],
+            $result['status']
         );
     }
     
