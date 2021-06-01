@@ -47,7 +47,7 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
   public loading = true;
 
   private navigationLinks: Map<string, Array<string>> = new Map();
-  private contextualMenu: Map<string, any> = new Map();
+  public contextualMenu: Map<string, any> = new Map();
   private user: UserModel;
 
   constructor(

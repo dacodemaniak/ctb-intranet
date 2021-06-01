@@ -1,3 +1,4 @@
+import { DataSource } from '@angular/cdk/collections';
 import { FormGroup, FormBuilder, AbstractControl } from '@angular/forms';
 import { FormControl } from '@angular/forms';
 import { AssociationService } from './../../../../../shared/services/association.service';
@@ -17,7 +18,7 @@ import { catchError, debounceTime, distinctUntilChanged, map, switchMap, take, t
 })
 export class AssociationPanelComponent implements OnInit {
   public user: Observable<UserModel>;
-  @Input() private associations: AssociationModel[];
+  @Input() public associations: DataSource<any>;
 
   public cities: any[];
   public citiesControl: FormControl = new FormControl();
@@ -25,7 +26,7 @@ export class AssociationPanelComponent implements OnInit {
   public domains: Domain[] = [];
   public domainsControl: FormControl = new FormControl();
 
-  public activeAssociationFilter: boolean = false;
+  public activeAssociationFilter = false;
 
   public searchForm: FormGroup;
 

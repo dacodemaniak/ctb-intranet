@@ -50,10 +50,10 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
   ];
 
   private navigationLinks: Map<string, Array<string>> = new Map();
-  private contextualMenu: Map<string, any> = new Map();
+  public contextualMenu: Map<string, any> = new Map();
   private user: UserModel;
 
-  public loading: boolean = true;
+  public loading = true;
 
   private activeAssociations = true;
 
@@ -167,7 +167,7 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
     return this.user && (this.user.getIsAdmin() || this.user.getAssociation() === null);
   }
 
-/**
+  /**
    * Navigate to some routes with some params
    */
  public navigateTo(target: string, ...args): void {

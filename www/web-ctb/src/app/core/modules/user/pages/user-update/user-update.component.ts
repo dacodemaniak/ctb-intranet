@@ -18,6 +18,8 @@ export class UserUpdateComponent implements OnInit, AfterViewInit {
   private model: UserModel;
   public validationMessages: any;
 
+  public associations: AssociationModel[];
+
   public compareAssociation: ((a1: AssociationModel, a2: AssociationModel) => boolean) | null = this.compareById;
 
   constructor(

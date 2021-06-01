@@ -9,7 +9,7 @@
               <input matInput formControlName="nom">
               <mat-hint align="start">Nom</mat-hint>
               <mat-error *ngIf="f.nom.touched && f.nom.errors">
-                <span class="form-error" *ngIf="nom.hasError('required')">
+                <span class="form-error" *ngIf="f.nom.hasError('required')">
                   Le nom ne peut être vide
                 </span>
               </mat-error>

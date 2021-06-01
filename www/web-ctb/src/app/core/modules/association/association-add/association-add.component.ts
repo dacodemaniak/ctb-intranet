@@ -39,13 +39,13 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
 
 
-  private adresses: any[] = [];
+  public adresses: any[] = [];
   public adresseForm: FormGroup;
   private searchForm: FormGroup;
   private addressIndex: number;
   public addressEditMode = true;
 
-  private contacts: ContactModel[] = [];
+  public contacts: ContactModel[] = [];
   public contactForm: FormGroup;
   private contactIndex: number;
   public contactEditMode = true;

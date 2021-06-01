@@ -43,10 +43,10 @@ export class PosteListComponent implements OnInit, AfterViewInit {
     'action'
   ];
 
-  public loading: boolean = true;
+  public loading = true;
 
   private navigationLinks: Map<string, Array<string>> = new Map();
-  private contextualMenu: Map<string, any> = new Map();
+  public contextualMenu: Map<string, any> = new Map();
 
   constructor(
     private toolbarTitleService: ToolbarTitleService,
@@ -92,7 +92,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
     // Internationalization
     this.paginator._intl.itemsPerPageLabel = 'Postes par page';
     this.paginator._intl.getRangeLabel = (page: number, pageSize: number, length: number) => {
-      if (length === 0 && pageSize ===0) {
+      if (length === 0 && pageSize === 0) {
         return `0 de ${length}`;
       }
       length = Math.max(length, 0);
