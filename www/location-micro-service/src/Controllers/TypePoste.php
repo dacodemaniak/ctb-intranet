@@ -25,6 +25,7 @@ use Ctb\Entities\Benevole;
 use Ctb\Entities\Poste;
 
 use Ctb\Entities\TypePoste as Entity;
+use IDea\Core\ORM\EntityManager;
 
 class TypePoste extends ParamController {
     
@@ -51,6 +52,43 @@ class TypePoste extends ParamController {
      */
     public function all(): Response {
         return parent::all();
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/affected/association/typeposte",
+     *  name="affected_type_poste"
+     * )
+     * @return Response
+     */
+    public function affectedType(): Response {
+        
+        $results = $this->service->all();
+        
+        $types = [];
+        
+        $repository = EntityManager::getEntityManager()->getRepository(Entity::class);
+        $posteRepository = EntityManager::getEntityManager()->getRepository(Poste::class);
+        foreach ($results as $type) {
+            $typePoste = $repository->find($type['id']);
+            if (count($typePoste->getPostes())) {
+                foreach($typePoste->getPostes() as $poste) {
+                    $types = $this->_populate($types, $type);
+                }
+            }
+        }
+        
+        if ($results) {
+            return new JsonResponse(
+                $this->dto->transform($types)
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'No match found'],
+            404
+        );
+        
     }
     
     /**
@@ -156,5 +194,19 @@ class TypePoste extends ParamController {
         $this->service->commit();
         
         return $entity;
+    }
+    
+    private function _populate(array $types, array $type): array {
+        $found = false;
+        foreach ($types as $existingType) {
+            if ($type['id'] === $existingType['id']) {
+                $found = true;
+            }
+        }
+        if (!$found) {
+            $types[] = $type;
+        }
+        
+        return $types;
     }
 }

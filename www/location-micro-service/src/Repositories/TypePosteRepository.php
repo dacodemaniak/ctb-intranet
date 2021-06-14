@@ -38,6 +38,7 @@ class TypePosteRepository extends CommonRepository {
         try {
             return $query->execute();
         } catch (\Doctrine\ORM\Query\QueryException $e) {
+            echo $e->getMessage();
             return [];
         }
     }

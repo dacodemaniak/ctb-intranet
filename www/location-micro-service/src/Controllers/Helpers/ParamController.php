@@ -28,16 +28,17 @@ abstract class ParamController extends Controller {
     
     public function all(): Response {
         $results = $this->service->all();
+        
         if ($results) {
             return new JsonResponse(
                 $this->dto->transform($results)
-                );
+            );
         }
         
         return new JsonResponse(
             ['message' => 'No match found'],
             404
-            );
+        );
     }
     
     public function byCode(string $code): Response {

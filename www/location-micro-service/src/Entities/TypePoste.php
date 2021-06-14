@@ -28,6 +28,7 @@ class TypePoste
      *      "all_type_poste",
      *      "typeposte_add",
      *      "typeposte_update",
+     *      "affected_type_poste",
      *      "one_benevole",
      *      "one_poste"
      *  },
@@ -38,6 +39,12 @@ class TypePoste
 
     /**
      * @ORM\OneToMany(targetEntity=Poste::class, mappedBy="type")
+     * 
+     * @Api(
+     *  routes={
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      */
     private $postes;
 
