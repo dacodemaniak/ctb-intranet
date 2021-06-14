@@ -336,7 +336,6 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
-     *      "all_poste",
      *      "association_short_list"
      *  },
      *  methods={"GET"}
