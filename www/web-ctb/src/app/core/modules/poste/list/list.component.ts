@@ -69,7 +69,7 @@ export class ListComponent implements OnInit {
         this.associationModel = data.association;
         this.titleService.setTitle(`${this.associationModel.getNom()} - Liste des Postes - ${environment.appTitle}`);
 
-        this.posteService.postes().subscribe((postes: PosteModel[]) => {
+        this.posteService.all(this.associationModel).subscribe((postes: PosteModel[]) => {
           this.dataSource.data = postes.map((poste: PosteModel) => {
             const tableData: PosteInterface = {
               id: poste.getId(),
