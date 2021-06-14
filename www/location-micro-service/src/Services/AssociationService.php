@@ -114,6 +114,10 @@ class AssociationService {
                 $found = true;
             }
             
+            if (stripos($association->getSigle(), $keyword) !== false) {
+                $found = true;
+            }
+            
             if (stripos($association->getObjet(), $keyword) !== false) {
                 $found = true;
             }

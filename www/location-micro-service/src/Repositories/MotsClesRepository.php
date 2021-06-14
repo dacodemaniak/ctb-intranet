@@ -78,7 +78,7 @@ class MotsClesRepository extends EntityRepository
         
         try {
             return $query->execute();
-        } catch (Doctrine\ORM\Query\QueryException $e) {
+        } catch (\Doctrine\ORM\Query\QueryException $e) {
             return [];
         }
     }

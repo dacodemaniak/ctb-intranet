@@ -24,6 +24,7 @@ class MotsCles
      *  routes={
      *      "partial_keyword",
      *      "association_find_byid",
+     *      "keyword_associations",
      *      "all_poste"
      *  },
      *  methods={"GET"}
@@ -38,6 +39,7 @@ class MotsCles
      *  routes={
      *      "partial_keyword",
      *      "association_find_byid",
+     *      "keyword_associations",
      *      "all_poste"
      *  },
      *  methods={"GET"}

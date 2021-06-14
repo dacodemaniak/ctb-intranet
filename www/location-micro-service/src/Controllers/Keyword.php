@@ -55,4 +55,30 @@ class Keyword extends Controller {
             404
         );
     }
+    
+    /**
+     * @AltoRoute(
+     *  path="/keyword/associations/[aa:partial]",
+     *  name="keyword_associations"
+     * )
+     *
+     * Returns association ids list from partial keyword
+     * @return Response
+     */
+    public function associations(string $partial): Response {
+        $results = $this->keywordService->contains($partial);
+        
+        echo 'Results count : ' . count($results) . ' for ' . $partial . "\n";
+        if (count($results)) {
+            return new JsonResponse(
+                $results
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'Aucune association ne correspond à ce mot-clé'],
+            404
+        );
+
+    }
 }
