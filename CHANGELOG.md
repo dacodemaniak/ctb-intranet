@@ -1,3 +1,8 @@
+### Version 1.1.821
+- Merge tag 'v-1.1.82' into devel
+- Change Poste call api for association list
+- Updgrade package to 1.1.821
+
 ### Version 1.1.82
 - Merge tag 'v-1.1.81' into devel
 - Add route for affected types poste
