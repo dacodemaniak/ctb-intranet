@@ -149,6 +149,7 @@ export class AssociationModel implements Model<AssociationModel> {
     this.cotisations = [];
     this.adresses = [];
     this.contacts = [];
+    this.typesPostes = [];
   }
 
   public getId(): number {
@@ -206,6 +207,10 @@ export class AssociationModel implements Model<AssociationModel> {
     return this.contacts;
   }
 
+  public getTypesPoste(): TypePosteModel[] {
+    return this.typesPostes;
+  }
+
   public getIsActive(): boolean {
     return this.isActive;
   }
@@ -259,15 +264,22 @@ export class AssociationModel implements Model<AssociationModel> {
           data.contacts.forEach((contact: any) => {
             this.contacts.push(new ContactModel().deserialize(contact));
           });
-        } else if (property === 'postes') {
-          data.postes.array.forEach((poste) => {
-            this.typesPostes.push(new TypePosteModel().deserialize(poste.type));
-          });
         } else {
           this[property] = data[property];
         }
+      } else {
+        // Special handling for postes
+        if (property === 'postes') {
+          console.log(`Fetch postes AssociationModel`);
+          data.postes.forEach((poste) => {
+            this.typesPostes.push(new TypePosteModel().deserialize(poste.type));
+          });
+        }
       }
     }
+
+
+
     return this;
   }
 }
