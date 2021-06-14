@@ -1,3 +1,4 @@
+import { TypePosteModel } from './type-poste-model';
 import { KeywordModel } from './keyword-model';
 import { Domain } from './../models/domain';
 import { ContactModel } from './contact-model';
@@ -129,6 +130,8 @@ export class AssociationModel implements Model<AssociationModel> {
 
   private cotisations: Cotisation[];
 
+  private typesPostes: TypePosteModel[];
+
   public constructor() {
     this.id = 0;
     this.dateCreation = new Date();
@@ -255,6 +258,10 @@ export class AssociationModel implements Model<AssociationModel> {
           // Deserialize contacts
           data.contacts.forEach((contact: any) => {
             this.contacts.push(new ContactModel().deserialize(contact));
+          });
+        } else if (property === 'postes') {
+          data.postes.array.forEach((poste) => {
+            this.typesPostes.push(new TypePosteModel().deserialize(poste.type));
           });
         } else {
           this[property] = data[property];
