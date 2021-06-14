@@ -40,7 +40,7 @@ class EntityManager {
      * Defines proxy directory for entities, default null
      * @var string
      */
-    private $proxyDir = null;
+    private $proxyDir = '';
     
     /**
      * Defines cache directory
@@ -84,6 +84,8 @@ class EntityManager {
         $this->entityPathes = [
             join(DIRECTORY_SEPARATOR, [__DIR__, "..", "..", "..", "src", "Entities"])
         ];
+        
+        $this->proxyDir = join(DIRECTORY_SEPARATOR, [__DIR__, "..", "..", "..", "lib", "Api", "Proxies"]);
         
         $this->dbConfiguration["driver"] = $_ENV["DB_DRIVER"];
         $this->dbConfiguration["host"] = $_ENV["DB_HOST"];
