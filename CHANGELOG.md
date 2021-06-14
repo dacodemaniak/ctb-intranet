@@ -1,3 +1,8 @@
+### Version 1.1.822
+- Merge tag 'v-1.1.821' into devel
+- Fix circular dependencies for postes listing
+- Upgrade package to 1.1.822
+
 ### Version 1.1.821
 - Merge tag 'v-1.1.82' into devel
 - Change Poste call api for association list
