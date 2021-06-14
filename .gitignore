@@ -8,6 +8,7 @@ logs
 www/api-ctb/vendor
 www/api-ctb/var
 www/location-micro-service/vendor
+www/location-micro-service/lib
 
 # Eclipse configurations
 www/location-micro-service/.buildpath
