@@ -51,6 +51,7 @@ class AssociationService {
     public function shortList(): array {
         $results = $this->repository->shortList();
         
+        
         // Deserialize results according Api settings
         if (count($results)) {
             return $this->dto->transform($results);

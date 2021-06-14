@@ -30,7 +30,8 @@ class Poste
      *      "all_poste",
      *      "one_poste",
      *      "one_benevole",
-     *      "all_orientation"
+     *      "all_orientation",
+     *      "association_short_list"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -262,7 +263,8 @@ class Poste
      *      "all_poste",
      *      "one_poste",
      *      "one_benevole",
-     *      "all_orientation"
+     *      "all_orientation",
+     *      "affected_type_poste",
      *  },
      *  methods={"GET"}
      * )
@@ -281,7 +283,7 @@ class Poste
      *      "poste_association_list",
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -300,7 +302,8 @@ class Poste
      *      "poste_association_list",
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_short_list"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -314,7 +317,7 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
      *  },
      *  methods={"GET"}
      * )

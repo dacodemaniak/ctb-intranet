@@ -58,6 +58,17 @@
             </mat-select>
           </mat-form-field>
 
+          <!-- By Types de poste filtering -->
+          <mat-form-field class="col xs12 m3">
+            <mat-label>Par Types de poste</mat-label>
+            <mat-select [formControl]="typesPosteControl" (selectionChange)="selectedTypePoste()">
+              <mat-option>Tous</mat-option>
+              <mat-option *ngFor="let typePoste of typesPoste" [value]="typePoste">
+                {{ typePoste.getCode() }} {{ typePoste.getLibelle() }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
           <!-- Free hand filtering -->
           <form [formGroup]="searchForm" class="col xs12 m3">
             <mat-form-field>

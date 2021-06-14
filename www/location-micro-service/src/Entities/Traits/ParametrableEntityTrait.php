@@ -13,6 +13,7 @@ trait ParametrableEntityTrait {
      * @Api(
      *  routes={
      *      "all_type_poste",
+     *      "affected_type_poste",
      *      "all_tranche_age",
      *      "trancheage_add",
      *      "trancheage_update",
@@ -62,6 +63,7 @@ trait ParametrableEntityTrait {
      * @Api(
      *  routes={
      *      "all_type_poste",
+     *      "affected_type_poste",
      *      "all_tranche_age",
      *      "trancheage_add",
      *      "trancheage_update",
@@ -110,6 +112,7 @@ trait ParametrableEntityTrait {
      * @Api(
      *  routes={
      *      "all_type_poste",
+     *      "affected_type_poste",
      *      "all_tranche_age",
      *      "trancheage_add",
      *      "trancheage_update",
@@ -169,6 +172,7 @@ trait ParametrableEntityTrait {
      *      "situation_add",
      *      "situation_update",
      *      "all_type_poste",
+     *      "affected_type_poste",
      *      "typeposte_add",
      *      "typeposte_update",
      *      "all_typepublic",
