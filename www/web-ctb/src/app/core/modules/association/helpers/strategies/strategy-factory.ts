@@ -1,6 +1,8 @@
+
 import { CitiesFilterStrategy } from './cities-filter-strategy';
 import { DomainFilterStrategy } from './domain-filter-strategy';
 import { KeywordsFilterStrategy } from './keywords-filter-strategy';
+import { TypePosteFilterStrategy } from './type-poste-filter-strategy';
 
 import { FilterStrategyInterface } from './filter-strategy.interface';
 
@@ -14,6 +16,8 @@ export class StrategyFactory {
         return new DomainFilterStrategy();
       case 'keywords':
         return new KeywordsFilterStrategy();
+      case 'typePoste':
+        return new TypePosteFilterStrategy();
     }
   }
 }

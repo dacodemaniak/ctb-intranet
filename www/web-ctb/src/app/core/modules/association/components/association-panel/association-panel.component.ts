@@ -1,3 +1,4 @@
+import { TypePosteModel } from './../../../../../shared/models/type-poste-model';
 import { DataSource } from '@angular/cdk/collections';
 import { FormGroup, FormBuilder, AbstractControl } from '@angular/forms';
 import { FormControl } from '@angular/forms';
@@ -25,6 +26,9 @@ export class AssociationPanelComponent implements OnInit {
 
   public domains: Domain[] = [];
   public domainsControl: FormControl = new FormControl();
+
+  public typesPoste: TypePosteModel[] = [];
+  public typesPosteControl: FormControl = new FormControl();
 
   public activeAssociationFilter = false;
 
@@ -67,6 +71,17 @@ export class AssociationPanelComponent implements OnInit {
           this.domains.push(new Domain().deserialize(domain));
         });
       });
+
+    // Fetch affected Types de Poste
+    this.associationService.affectedPostes()
+      .pipe(
+        take(1)
+      )
+      .subscribe((typesposte: any[]) => {
+        typesposte.forEach((typeposte: any) => {
+          this.typesPoste.push(new TypePosteModel().deserialize(typeposte));
+        });
+      });
   }
 
   public changeActiveAssociationFilter(): void {
@@ -103,6 +118,14 @@ export class AssociationPanelComponent implements OnInit {
       this.associationService.addFilter('domain', [this.domainsControl.value]);
     } else {
       this.associationService.removeFilter('domain');
+    }
+  }
+
+  public selectedTypePoste(): void {
+    if (this.typesPosteControl.value !== undefined) {
+      this.associationService.addFilter('typePoste', [this.typesPosteControl.value]);
+    } else {
+      this.associationService.removeFilter('typePoste');
     }
   }
 

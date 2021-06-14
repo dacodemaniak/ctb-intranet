@@ -93,7 +93,10 @@ final class ParamDto extends Dto implements Deletable {
             $annotations = $reader->read()->getPropertyAnnotations();
             
             foreach ($annotations as $property => $annotation) {
+                
                 if ($annotation !== null) {
+                    
+                    
                     if ($this->request->getMatchingRoute()->check($annotation)) {
                         $getter = 'get' . $property;
                         if (is_object($dataset->$getter())) {

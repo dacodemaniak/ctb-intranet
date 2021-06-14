@@ -1,3 +1,12 @@
+### Version 1.1.82
+- Merge tag 'v-1.1.81' into devel
+- Add route for affected types poste
+- Fetch affected types de poste
+- Add Types Poste to Association short list
+- Update association Model to manage types poste
+- Add TypePoste filter strategy
+- Bump package to 1.1.82
+
 ### Version 1.1.81
 - Merge tag 'v-1.1.8' into devel
 - Add route for getting associations by keyword

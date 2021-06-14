@@ -332,6 +332,15 @@ class Association
     
     /**
      * @ORM\OneToMany(targetEntity=Poste::class, mappedBy="association")
+     * 
+     * @Api(
+     *  routes={
+     *      "association_find_byid",
+     *      "all_poste",
+     *      "association_short_list"
+     *  },
+     *  methods={"GET"}
+     * )
      */
     private $postes;
 
@@ -341,7 +350,7 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
-     *      "all_poste"
+     *      "all_poste",
      *  },
      *  methods={"GET"}
      * )
