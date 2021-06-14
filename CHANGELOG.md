@@ -1,3 +1,10 @@
+### Version 1.1.81
+- Merge tag 'v-1.1.8' into devel
+- Add route for getting associations by keyword
+- Update Proxies path
+- Ignore lib folder
+- Add by Sigle keyword search
+
 ### Version 1.1.8
 - Merge tag 'v-1.1.7' into devel
 - Add Orientation Module
