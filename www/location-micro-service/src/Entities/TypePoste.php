@@ -30,7 +30,8 @@ class TypePoste
      *      "typeposte_update",
      *      "affected_type_poste",
      *      "one_benevole",
-     *      "one_poste"
+     *      "one_poste",
+     *      "association_short_list"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
