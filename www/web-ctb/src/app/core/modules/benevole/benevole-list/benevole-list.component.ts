@@ -49,6 +49,7 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
   private navigationLinks: Map<string, Array<string>> = new Map();
   public contextualMenu: Map<string, any> = new Map();
   private user: UserModel;
+  public benevoleList: BenevoleModel[] = [];
 
   constructor(
     private userService: UserService,
@@ -61,6 +62,8 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.benevoleService.all()
       .subscribe((results: BenevoleModel[]) => {
+        this.benevoleList = results;
+
         this.dataSource.data = results.map((benevole: BenevoleModel) => {
           const tableData: BenevoleInterface = {
             id: benevole.getId(),

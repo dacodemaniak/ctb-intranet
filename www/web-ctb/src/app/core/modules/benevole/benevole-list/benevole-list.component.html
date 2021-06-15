@@ -3,7 +3,7 @@
     <mat-spinner></mat-spinner>
   </div>
 
-  <app-benevole-panel></app-benevole-panel>
+  <app-benevole-panel [benevoles]="benevoleList"></app-benevole-panel>
 
   <table mat-table [dataSource]="dataSource" matSort>
     <!-- Name -->
