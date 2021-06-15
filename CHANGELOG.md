@@ -1,3 +1,10 @@
+### Version 1.1.9
+- Merge tag 'v-1.1.822' into devel
+- Update Api annotations for Benevole filtering
+- Add TypePoste filtering on Benevole Panel
+- Add Strategies for Benevole filtering
+- Upgrade package to 1.1.9
+
 ### Version 1.1.822
 - Merge tag 'v-1.1.821' into devel
 - Fix circular dependencies for postes listing
