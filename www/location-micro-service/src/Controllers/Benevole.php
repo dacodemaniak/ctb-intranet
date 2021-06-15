@@ -135,5 +135,29 @@ final class Benevole extends Controller {
             200
         );
     }
+    
+    /**
+     * @AltoRoute(
+     *  path="/benevole/[aa:partial]",
+     *  name="benevole_by_keyword"
+     * )
+     *
+     * @return Response
+     */
+    public function byKeywords(string $keyword): Response {
+        $results = $this->service->byKeywords($keyword);
+        
+        if (count($results)) {
+            return new JsonResponse(
+                $results,
+                200
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'Aucun bénévole ne correspond à votre demande'],
+            404
+        );
+    }
 }
 
