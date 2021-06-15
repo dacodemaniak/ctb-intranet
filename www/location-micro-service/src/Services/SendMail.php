@@ -2,6 +2,7 @@
 namespace Ctb\Services;
 
 use IDea\Core\Mailer\Mailer;
+use IDea\Core\Config\Environment;
 
 final class SendMail extends Mailer {
 
@@ -15,15 +16,36 @@ final class SendMail extends Mailer {
         return parent::send();
     }
     
+    public function to(string $address, string $friendlyName) {
+        $this->addAddress($address, $friendlyName); 
+    }
+    
+    public function cc(string $address, string $friendlyName) {
+        $this->addCc($address, $friendlyName);
+    }
+    
+    public function bcc(string $address, string $friendlyName) {
+        $this->addCc($address, $friendlyName);
+    }
+    
+    public function setSubject(string $subject) {
+        $this->Subject = $subject;
+    }
+    
+    public function setContent(string $content) {
+        $this->msgHTML($content);
+    }
+    
     private function setConfig() {
-        $this->setFrom('jean-luc.a@ideafactory.fr', 'Centre Toulousain du Bénévolat');
-        $this->addReplyTo('jean-luc.a@ideafactory.fr', 'Centre Toulousain du Bénévolat');
+        new Environment();
         
-        $this->addAddress('jla.webprojet@gmail.com', 'Association Test');
+        $this->setFrom($_ENV['FROM_ADDRESS'], $_ENV['FROM_NAME']);
+        $this->addReplyTo($_ENV['FROM_ADDRESS'], $_ENV['FROM_NAME']);
         
-        $this->Subject = 'SendMail test';
         
-        $this->msgHTML('<h1>Send Mail Test</h1>');
+        
+        $this->CharSet = 'UTF-8';
+        
     }
 }
 

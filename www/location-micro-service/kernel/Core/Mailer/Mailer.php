@@ -1,9 +1,9 @@
 <?php
 namespace IDea\Core\Mailer;
 
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
-use PHPMailer\PHPMailer\Exception;
+use \PHPMailer\PHPMailer\PHPMailer;
+use \PHPMailer\PHPMailer\SMTP;
+use \PHPMailer\PHPMailer\Exception;
 
 
 use IDea\Core\Config\Environment;
@@ -17,6 +17,7 @@ abstract class Mailer extends PHPMailer {
     }
     
     public function send(): array {
+        
         try {
             parent::send();
             return [

@@ -62,7 +62,6 @@ class BenevoleRepository extends EntityRepository {
             
             $this->_em->flush();
             
-            // Send mail as soon as orientation was submitted
             $this->test();
             
             return [

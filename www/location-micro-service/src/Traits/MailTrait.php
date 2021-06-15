@@ -6,6 +6,9 @@ use Ctb\Services\SendMail;
 trait MailTrait {
     public function test(): array {
         $mailer = new SendMail();
+        $mailer->to('jla.webprojet@gmail.com', 'Association Test');
+        $mailer->setSubject('Test Mail');
+        $mailer->setContent('<h1>Test d\'envoi de mail</h1>');
         
         return $mailer->send();
     }
