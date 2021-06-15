@@ -343,6 +343,7 @@ class Benevole {
      *  routes={
      *      "association_find_byid",
      *      "one_benevole",
+     *      "all_benevole"
      *  },
      *  methods={"GET"}
      * )

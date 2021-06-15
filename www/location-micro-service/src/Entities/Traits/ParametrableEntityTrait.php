@@ -48,7 +48,8 @@ trait ParametrableEntityTrait {
      *      "one_poste",
      *      "typeposte_add",
      *      "typeposte_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -98,7 +99,8 @@ trait ParametrableEntityTrait {
      *      "one_poste",
      *      "typeposte_add",
      *      "typeposte_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "all_benevole"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

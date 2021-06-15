@@ -29,6 +29,7 @@ class TypePoste
      *      "typeposte_add",
      *      "typeposte_update",
      *      "affected_type_poste",
+     *      "all_benevole",
      *      "one_benevole",
      *      "one_poste",
      *      "association_short_list"
