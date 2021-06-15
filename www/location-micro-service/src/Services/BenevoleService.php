@@ -74,5 +74,34 @@ final class BenevoleService {
         $this->entityManager->remove($benevole);
         $this->entityManager->flush();
     }
+    
+    public function byKeywords(string $keyword): array {
+        $results = $this->repository->all();
+        
+        $founded = [];
+        
+        // Loop over all Benevoles to find keywords in :
+        //  - nom,
+        //  - objet,
+        //  - Mots-clés
+        foreach ($results as $benevole) {
+            $found = false;
+            
+            if (stripos($benevole->getNom(), $keyword) !== false) {
+                $found = true;
+            }
+            
+            if (stripos($benevole->getPrenom(), $keyword) !== false) {
+                $found = true;
+            }
+            
+            
+            if ($found) {
+                $founded[] = ['id' => $benevole->getId()];
+            }
+        }
+        
+        return $founded;
+    }
 }
 

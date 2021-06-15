@@ -189,6 +189,7 @@ export class AssociationService {
       `${environment.api}affected/association/typeposte`
     );
   }
+
   public addFilter(filterType: string, filterDatas: any[]): void {
     const filters: Map<string, any> = this._filters.getValue();
 

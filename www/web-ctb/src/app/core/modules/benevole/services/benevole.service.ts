@@ -4,13 +4,15 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 import { environment } from './../../../../../environments/environment';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BenevoleService {
+
+  private _filters: BehaviorSubject<Map<string, any[]>> = new BehaviorSubject(new Map());
 
   constructor(
     private httpClient: HttpClient
@@ -72,5 +74,55 @@ export class BenevoleService {
         return new BenevoleModel().deserialize(benevole);
       })
     );
+  }
+
+  public get filters(): BehaviorSubject<Map<string, any[]>> {
+    return this._filters;
+  }
+
+  public find(term: string): Observable<number[]> {
+    const searchTerm = encodeURIComponent(term);
+
+    return this.httpClient.get<number[]>(
+      `${environment.api}benevole/${searchTerm}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      take(1),
+      map((response) => {
+        if (response.status === 200) {
+          return response.body.map((data: any) => data.id);
+        }
+        return [];
+      })
+    );
+  }
+
+  public affectedPostes(): Observable<any> {
+    return this.httpClient.get<any[]>(
+      `${environment.api}affected/benevole/typeposte`
+    );
+  }
+
+  public addFilter(filterType: string, filterDatas: any[]): void {
+    const filters: Map<string, any> = this._filters.getValue();
+
+    filters.set(filterType, filterDatas);
+
+    this._filters.next(filters);
+  }
+
+  public removeFilter(filterType: string): void {
+    const filters: Map<string, any> = this._filters.getValue();
+
+    if (filters.has(filterType)) {
+      filters.delete(filterType);
+      this._filters.next(filters);
+    }
+  }
+
+  public resetFilters(): void {
+    this._filters.next(new Map());
   }
 }
