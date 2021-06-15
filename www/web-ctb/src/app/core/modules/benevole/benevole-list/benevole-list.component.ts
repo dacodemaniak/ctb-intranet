@@ -14,6 +14,9 @@ import { MatSort } from '@angular/material/sort';
 
 import { UserModel } from './../../../../shared/models/user-model';
 
+import { FilterStrategyInterface } from './../helpers/strategies/filter-strategy.interface';
+import { StrategyFactory } from './../helpers/strategies/strategy-factory';
+
 import * as moment from 'moment';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -63,19 +66,24 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
     this.benevoleService.all()
       .subscribe((results: BenevoleModel[]) => {
         this.benevoleList = results;
+        let filteredBenevoles: BenevoleModel[] = results;
 
-        this.dataSource.data = results.map((benevole: BenevoleModel) => {
-          const tableData: BenevoleInterface = {
-            id: benevole.getId(),
-            dateAccueil: benevole.getDateAccueil(),
-            nom: benevole.getNom(),
-            prenom: benevole.getPrenom(),
-            email: benevole.getEmail(),
-            telephone: this.getPhones(benevole)
-          };
-          return tableData;
+        this.benevoleService.filters
+        .subscribe((filters: Map<string, any[]>) => {
+          this.loading = true;
+          if (filters.size) {
+            filters.forEach((datas: any[], filterType: string) => {
+                const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
+
+                filteredBenevoles = filterStrategy.filter(this.benevoleList, datas);
+            });
+            this.setDataSource(filteredBenevoles);
+          } else {
+            this.setDataSource(results);
+          }
         });
-        this.loading = false;
+
+
 
         // Get connected user
         this.userService.getUser().then((user: UserModel) => {
@@ -180,4 +188,18 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
       }
     }
 
+    private setDataSource(results: BenevoleModel[]): void {
+      this.dataSource.data = results.map((benevole: BenevoleModel) => {
+        const tableData: BenevoleInterface = {
+          id: benevole.getId(),
+          dateAccueil: benevole.getDateAccueil(),
+          nom: benevole.getNom(),
+          prenom: benevole.getPrenom(),
+          email: benevole.getEmail(),
+          telephone: this.getPhones(benevole)
+        };
+        return tableData;
+      });
+      this.loading = false;
+    }
 }

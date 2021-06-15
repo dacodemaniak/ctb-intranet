@@ -37,7 +37,6 @@ export class BenevolePanelComponent implements OnInit {
         this.typesPoste.push(model);
       }
     });
-    console.log(`${JSON.stringify(this.typesPoste)}`);
   }
 
   public searchForm: FormGroup;
