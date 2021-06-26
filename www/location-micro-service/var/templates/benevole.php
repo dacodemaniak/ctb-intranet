@@ -6,7 +6,7 @@
 </p>
 
 <p>
-    Son téléphone : <?= $associationPhone ?> et son adresse e-mail <?= $assocationEmail ?>(.
+    Son téléphone : <?= $associationPhone ?> et son adresse e-mail <?= $assocationEmail ?>.
 </p>
 <p>
     Il vous appartient de prendre contact avec elle, afin de fixer un rendez-vous d’accueil.

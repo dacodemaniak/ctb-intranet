@@ -62,7 +62,8 @@ class BenevoleRepository extends EntityRepository {
             
             $this->_em->flush();
             
-            $this->test();
+            // Send both mails : Bénévole and Association
+            $this->sendOrientation($orientation);
             
             return [
                 'message' => ['message' => 'Orientation was added'],

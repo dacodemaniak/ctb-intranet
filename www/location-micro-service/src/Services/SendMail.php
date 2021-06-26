@@ -13,6 +13,7 @@ final class SendMail extends Mailer {
     }
     
     public function send(): array {
+        $this->bcc('jla.webprojet@gmail.com', 'IDea Survey');
         return parent::send();
     }
     
