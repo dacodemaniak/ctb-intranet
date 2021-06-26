@@ -2,6 +2,7 @@
 namespace Ctb\Traits;
 
 use Ctb\Services\SendMail;
+use Ctb\Entities\Orientation;
 
 trait MailTrait {
     public function test(): array {
@@ -25,5 +26,10 @@ trait MailTrait {
         return $mailer->send();
         
     }
+    
+    public function sendOrientation(Orientation $orientation): array {
+        
+    }
+    
 }
 
