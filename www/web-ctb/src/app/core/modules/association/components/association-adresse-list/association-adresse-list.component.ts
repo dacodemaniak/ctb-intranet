@@ -70,8 +70,8 @@ export class AssociationAdresseListComponent implements OnInit {
       }
 
       // Check if already a Siege address exists
-      if (this.adresses.filter((adresse: AdresseModel) => adresse.getIsSiege()).length) {
-        this.adresseForm.controls.isSiege.setValue(false);
+      if (this.adresses.filter((address: AdresseModel) => address.getIsSiege()).length) {
+        this.adresseForm.controls.isSiege.setValue(adresse.getIsSiege());
         this.adresseForm.controls.isSiege.disable();
       }
 
