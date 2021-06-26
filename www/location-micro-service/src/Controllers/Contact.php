@@ -83,5 +83,26 @@ final class Contact extends Controller{
             $response["status"]
         );
     }
+    
+    /**
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/contact/association/[i:id]",
+     *  name="contact_association_delete"
+     * )
+     *
+     *
+     *
+     * @param $id int Id of the contact to delete
+     * @return Response
+     */
+    public function remove(int $id): Response {
+        $response = $this->service->remove($id);
+        
+        return new JsonResponse(
+            $response["message"],
+            $response["status"]
+        );
+    }
 }
 

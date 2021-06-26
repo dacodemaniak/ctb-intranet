@@ -30,6 +30,29 @@ class ContactRepository extends EntityRepository
         
     }
     
+    public function remove(int $id): array {
+        $entity = $this->find($id);
+        
+        if ($entity !== null) {
+            $association = $entity->getAssociation();
+            $association->removeContact($entity);
+            
+            $this->_em->remove($entity);
+            
+            $this->_em->flush();
+            
+            return [
+                'message' => 'Le contact a bien été supprimé',
+                'status' => 200
+            ];
+        }
+        return [
+            'message' => 'Aucun contact trouvé',
+            'status' => 404
+        ];
+    }
+    
+    
     // /**
     //  * @return Contact[] Returns an array of Contact objects
     //  */
