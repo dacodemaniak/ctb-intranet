@@ -45,6 +45,11 @@ export class HomeParamComponent implements OnInit {
     {
       id: 'trancheAge',
       label: 'Tranches d\'âge'
+    },
+    // Mots-clés
+    {
+      id: 'keyword',
+      label: 'Mots-Clés'
     }
   ];
 
