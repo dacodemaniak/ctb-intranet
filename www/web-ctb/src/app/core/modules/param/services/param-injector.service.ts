@@ -7,6 +7,8 @@ import { NiveauEtudeStrategy } from './../strategy/niveau-etude-strategy';
 import { ModeStrategy } from './../strategy/mode-strategy';
 import { DomaineStrategy } from './../strategy/domaine-strategy';
 import { CategorySrategy } from './../strategy/category-strategy';
+import { KeywordStrategy } from './../strategy/keyword-strategy';
+
 import { Strategy } from './../strategy/strategy.interface';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -29,7 +31,8 @@ export class ParamInjectorService {
       .set('situation', new SituationSocialeStragegy())
       .set('typePoste', new TypePosteStragegy())
       .set('typePublic', new TypePublicStragegy())
-      .set('trancheAge', new TrancheAgeStragegy());
+      .set('trancheAge', new TrancheAgeStragegy())
+      .set('keyword', new KeywordStrategy());
   }
 
   public load(paramId: string): Observable<any> {

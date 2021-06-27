@@ -9,8 +9,17 @@ import { map, take } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class KeywordService {
+  private static httpClient: HttpClient;
   private keywords: KeywordModel[] = [];
-  constructor(private httpClient: HttpClient) {}
+  private datas: KeywordModel[] = [];
+
+  constructor(private httpClient: HttpClient) {
+    KeywordService.httpClient = this.httpClient;
+  }
+
+  public getAll(): KeywordModel[] {
+    return this.datas;
+  }
 
   public fetch(searchTerm: string): Observable<any[]> {
     searchTerm = encodeURIComponent(searchTerm);
@@ -26,14 +35,16 @@ export class KeywordService {
     );
   }
 
-  private hydrate(): void {
-    this.keywords.push(new KeywordModel()
-      .deserialize({id: 1, motCle: 'Blih'}));
-
-    this.keywords.push(new KeywordModel()
-      .deserialize({id: 2, motCle: 'Blah'}));
-
-    this.keywords.push(new KeywordModel()
-      .deserialize({id: 1, motCle: 'Bluh'}));
+  public all(): Observable<any> {
+    return this.httpClient.get<KeywordModel[]>(
+      `${environment.api}keyword`
+    ).pipe(
+      take(1),
+      map((results) => {
+        results.map((result: any) => {
+          this.datas.push(new KeywordModel().deserialize(result));
+        });
+      })
+    );
   }
 }
