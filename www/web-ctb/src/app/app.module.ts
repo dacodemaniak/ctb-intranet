@@ -21,6 +21,7 @@ import { RequiredFieldDirective } from './shared/directives/required-field.direc
 
 import { MomentModule } from 'ngx-moment';
 import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
+import { BackButtonDirective } from './shared/directives/back-button.directive';
 
 export function initializeApp(appInitService: AppInitService): any {
   return (): Promise<void> => {
@@ -31,6 +32,7 @@ export function initializeApp(appInitService: AppInitService): any {
 @NgModule({
   declarations: [
     AppComponent,
+    BackButtonDirective,
   ],
   imports: [
     BrowserModule,
