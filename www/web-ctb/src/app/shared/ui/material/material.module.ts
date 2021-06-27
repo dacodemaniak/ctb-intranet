@@ -26,12 +26,13 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatCardModule } from '@angular/material/card';
-import { MatMomentDateModule, MAT_MOMENT_DATE_FORMATS }  from '@angular/material-moment-adapter';
+import { MatMomentDateModule, MAT_MOMENT_DATE_FORMATS } from '@angular/material-moment-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MAT_DATE_LOCALE, MAT_DATE_FORMATS, DateAdapter } from '@angular/material/core';
 import { MomentUtcDateAdapter } from './services/moment-utc-date-adapter';
+import { UpdateDialogComponent } from './update-dialog/update-dialog.component';
 @NgModule({
-  declarations: [],
+  declarations: [UpdateDialogComponent],
   imports: [
     CommonModule,
   ],
@@ -60,6 +61,7 @@ import { MomentUtcDateAdapter } from './services/moment-utc-date-adapter';
     MatChipsModule,
     MatDialogModule,
     MatCardModule,
+    UpdateDialogComponent
   ],
   providers: [
     {

@@ -1,3 +1,4 @@
+import { AppUpdateService } from './shared/services/app-update.service';
 import { AccueillantModel } from './shared/models/accueillant-model';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { ToolbarTitleService } from './shared/services/toolbar-title.service';
@@ -24,7 +25,8 @@ export class AppComponent implements OnInit, AfterViewInit{
     private titleService: Title,
     private toolbarTitleService: ToolbarTitleService,
     private userService: UserService,
-    private router: Router
+    private router: Router,
+    private appUpdateService: AppUpdateService
   ) {
     this.titleService.setTitle(`${environment.appTitle}`);
     this.version = `${environment.version}`;
