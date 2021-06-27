@@ -20,6 +20,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { RequiredFieldDirective } from './shared/directives/required-field.directive';
 
 import { MomentModule } from 'ngx-moment';
+import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
 
 export function initializeApp(appInitService: AppInitService): any {
   return (): Promise<void> => {
@@ -46,6 +47,7 @@ export function initializeApp(appInitService: AppInitService): any {
     HttpClientModule,
     ReactiveFormsModule,
     MomentModule.forRoot(),
+    BackButtonDisableModule.forRoot(),
   ],
   providers: [
     {
