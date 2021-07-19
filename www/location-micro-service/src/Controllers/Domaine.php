@@ -267,11 +267,4 @@ class Domaine extends ParamController {
             $this->dto->transform($this->save($entity))
             );
     }
-    
-    private function save($entity): Entity {
-        $entity = $this->service->save($entity);
-        $this->service->commit();
-        
-        return $entity;
-    }
 }

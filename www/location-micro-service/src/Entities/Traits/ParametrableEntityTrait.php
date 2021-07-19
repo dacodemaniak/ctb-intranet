@@ -30,6 +30,7 @@ trait ParametrableEntityTrait {
      *      "association_short_list",
      *      "association_list",
      *      "association_by_keyword",
+     *      "association_find_byid",
      *      "poste_association_list",
      *      "association_add",
      *      "all_categorie_professionnelle",
@@ -49,7 +50,12 @@ trait ParametrableEntityTrait {
      *      "typeposte_add",
      *      "typeposte_update",
      *      "one_benevole",
-     *      "all_benevole"
+     *      "all_benevole",
+     *      "partial_keyword",
+     *      "keyword_associations",
+     *      "keyword_all",
+     *      "keyword_add",
+     *      "keyword_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -81,6 +87,7 @@ trait ParametrableEntityTrait {
      *      "association_list",
      *      "association_short_list",
      *      "association_by_keyword",
+     *      "association_find_byid",
      *      "poste_association_list",
      *      "association_add",
      *      "all_categorie_professionnelle",
@@ -100,7 +107,12 @@ trait ParametrableEntityTrait {
      *      "typeposte_add",
      *      "typeposte_update",
      *      "one_benevole",
-     *      "all_benevole"
+     *      "all_benevole",
+     *      "partial_keyword",
+     *      "keyword_associations",
+     *      "keyword_all",
+     *      "keyword_add",
+     *      "keyword_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -144,7 +156,12 @@ trait ParametrableEntityTrait {
      *      "one_poste",
      *      "typeposte_add",
      *      "typeposte_update",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "partial_keyword",
+     *      "keyword_associations",
+     *      "keyword_all",
+     *      "keyword_add",
+     *      "keyword_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -188,6 +205,11 @@ trait ParametrableEntityTrait {
      *      "trancheage_update",
      *      "one_benevole",
      *      "one_poste",
+     *      "partial_keyword",
+     *      "keyword_associations",
+     *      "keyword_all",
+     *      "keyword_add",
+     *      "keyword_update"
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

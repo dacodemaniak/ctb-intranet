@@ -145,11 +145,4 @@ class SituationSociale extends ParamController {
     public function toggleStatus(int $id): Response {
         return parent::toggleActiveStatus($id);
     }
-    
-    private function save($entity): Entity {
-        $this->service->save($entity);
-        $this->service->commit();
-        
-        return $entity;
-    }
 }
