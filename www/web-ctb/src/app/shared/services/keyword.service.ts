@@ -51,6 +51,12 @@ export class KeywordService {
     );
   }
 
+  public allKeywords(): Observable<any[]> {
+    return this.httpClient.get<any[]>(
+      `${environment.api}keyword`
+    );
+  }
+
   public save(data: ParamModelInterface): Observable<HttpResponse<any>> {
     if (data.id === 0) {
       return this.httpClient.post<ParamModelInterface>(

@@ -40,7 +40,8 @@
             <mat-hint align="start">Objet</mat-hint>
           </mat-form-field>
 
-          <app-keywords [keywords]="keywords" class="col m6 xs12"></app-keywords>
+          <app-select-keywords (selectedKeywords)="getKeywords()" [keywords]="keywords" class="col m6 xs12"></app-select-keywords>
+
         </div>
 
         <div class="row">

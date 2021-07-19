@@ -1,0 +1,11 @@
+<form [formGroup]="keywordsForm" class="row" *ngIf="allKeywords.length">
+  <div  class="col m3 xs12">
+    <mat-label appRequiredField>Mots-clés</mat-label>
+    <mat-selection-list formControlName="keywords" (selectionChange)="emitSelection()">
+      <mat-list-option *ngFor="let keyword of allKeywords" [value]="keyword">
+        {{ keyword.getLibelle() }}
+      </mat-list-option>
+    </mat-selection-list>
+  </div>
+  <mat-hint align="start">Sélectionnez les mots-clés</mat-hint>
+</form>
