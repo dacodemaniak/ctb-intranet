@@ -6,6 +6,7 @@ use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 
 use Ctb\Services\Dto\ParamDto;
+use Ctb\Services\Dto\ParamSaveDto;
 
 abstract class ParamController extends Controller {
     /**
@@ -69,6 +70,63 @@ abstract class ParamController extends Controller {
             ['message' => 'Bad request'],
             424
         );
+    }
+    
+    public function addParam(ParamSaveDto $dto, $entity): Response {
+        
+        foreach ($dto->paramContent() as $property => $value) {
+            if ($property !== 'id') {
+                $setter = 'set' . ucfirst($property);
+                if (method_exists($entity, $setter)) {
+                    // Reflect the method
+                    $method = new \ReflectionMethod($entity, $setter);
+                    $parameters = $method->getParameters();
+                    if ($parameters[0]->getClass() !== null) {
+                        if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
+                            $value = new \DateTime();
+                        }
+                    }
+                    $entity->$setter($value);
+                }
+            }
+        }
+        
+        return new JsonResponse(
+            $this->dto->transform($this->save($entity))
+            );
+    }
+    
+    /**
+     * @return Response
+     */
+    public function updateParam(ParamSaveDto $dto, $entity): Response {
+        
+        foreach ($dto->paramContent() as $property => $value) {
+            if ($property !== 'id') {
+                $setter = 'set' . ucfirst($property);
+                if (method_exists($entity, $setter)) {
+                    // Reflect the method
+                    $method = new \ReflectionMethod($entity, $setter);
+                    $parameters = $method->getParameters();
+                    if ($parameters[0]->getClass() !== null) {
+                        if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
+                            $value = new \DateTime();
+                        }
+                    }
+                    $entity->$setter($value);
+                }
+            }
+        }
+        return new JsonResponse(
+            $this->dto->transform($this->save($entity))
+            );
+    }
+    
+    protected function save($entity) {
+        $this->service->save($entity);
+        $this->service->commit();
+        
+        return $entity;
     }
 }
 

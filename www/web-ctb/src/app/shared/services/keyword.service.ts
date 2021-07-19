@@ -1,16 +1,28 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { KeywordModel } from './../models/keyword-model';
 import { Observable, of } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { map, take } from 'rxjs/operators';
+import { ParamModelInterface } from '../interfaces/param-model.interface';
+import { FormControl } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
 })
 export class KeywordService {
+  private static httpClient: HttpClient;
   private keywords: KeywordModel[] = [];
-  constructor(private httpClient: HttpClient) {}
+  private datas: KeywordModel[] = [];
+
+  constructor(private httpClient: HttpClient) {
+    KeywordService.httpClient = this.httpClient;
+    this.all().subscribe();
+  }
+
+  public getAll(): KeywordModel[] {
+    return this.datas;
+  }
 
   public fetch(searchTerm: string): Observable<any[]> {
     searchTerm = encodeURIComponent(searchTerm);
@@ -26,14 +38,66 @@ export class KeywordService {
     );
   }
 
-  private hydrate(): void {
-    this.keywords.push(new KeywordModel()
-      .deserialize({id: 1, motCle: 'Blih'}));
+  public all(): Observable<any> {
+    return this.httpClient.get<KeywordModel[]>(
+      `${environment.api}keyword`
+    ).pipe(
+      take(1),
+      map((results) => {
+        results.map((result: any) => {
+          this.datas.push(new KeywordModel().deserialize(result));
+        });
+      })
+    );
+  }
 
-    this.keywords.push(new KeywordModel()
-      .deserialize({id: 2, motCle: 'Blah'}));
+  public save(data: ParamModelInterface): Observable<HttpResponse<any>> {
+    if (data.id === 0) {
+      return this.httpClient.post<ParamModelInterface>(
+        `${environment.api}keyword`,
+        data,
+        {
+          observe: 'response'
+        }
+      );
+    }
+    return this.httpClient.put<ParamModelInterface>(
+      `${environment.api}keyword`,
+      data,
+      {
+        observe: 'response'
+      }
+    );
+  }
 
-    this.keywords.push(new KeywordModel()
-      .deserialize({id: 1, motCle: 'Bluh'}));
+  public toggleStatus(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.patch<any>(
+      `${environment.api}keyword/${id}`,
+      {},
+      {
+        observe: 'response'
+      }
+    );
+  }
+
+  public alreadyExists(control: FormControl): Promise<any> {
+    return new Promise((resolve: any) => {
+      KeywordService.httpClient.get<HttpResponse<any>>(
+        `${environment.api}keyword/${control.value}`,
+        {
+          observe: 'response'
+        }
+      ).pipe(
+        take(1)
+      ).subscribe((response: HttpResponse<any>) => {
+        if (response.status === 200) {
+          resolve(null);
+        } else {
+          resolve({alreadyExists: true});
+        }
+      }, (error: any) => {
+        resolve({alreadyExists: true});
+      });
+    });
   }
 }

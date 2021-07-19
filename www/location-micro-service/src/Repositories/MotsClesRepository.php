@@ -10,29 +10,43 @@ use Doctrine\ORM\QueryBuilder;
 use IDea\Core\Annotations\Readers\ApiReader;
 use IDea\Core\Http\Request\Request;
 use IDea\Kernel;
-
+use IDea\Core\ORM\Repository\CommonRepository;
 /**
  * @method MotsCles|null find($id, $lockMode = null, $lockVersion = null)
  * @method MotsCles|null findOneBy(array $criteria, array $orderBy = null)
  * @method MotsCles[]    findAll()
  * @method MotsCles[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class MotsClesRepository extends EntityRepository
+class MotsClesRepository extends CommonRepository
 {
-    
-    /**
-     * Instance of the current Request
-     * @var Request
-     */
-    private $request;
     
     public function __construct(EntityManagerInterface $em, ClassMetadata $class)
     {
         parent::__construct($em, $class);
         
         $this->request = Kernel::create()->getRequest();
+        
+        parent::__construct($em, $class);
+        
+        $this->class = MotsCles::class;
+        $this->alias = 'd';
     }
 
+    /**
+     * Returns all of Domaine
+     * @return array
+     */
+    public function all(): array {
+        $query = $this->setQuery()->getQuery();
+        
+        try {
+            return $query->execute();
+        } catch (\Doctrine\ORM\Query\QueryException $e) {
+            echo $e->getMessage();
+            return [];
+        }
+    }
+    
     // /**
     //  * @return MotsCles[] Returns an array of MotsCles objects
     //  */

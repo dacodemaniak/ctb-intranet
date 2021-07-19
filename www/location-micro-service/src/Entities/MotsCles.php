@@ -3,18 +3,23 @@
 namespace Ctb\Entities;
 
 
-use Ctb\Repositories\MotsClesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+
 use IDea\Core\Annotations\Api as Api;
+
+use Ctb\Repositories\MotsClesRepository;
+use Ctb\Entities\Traits\ParametrableEntityTrait;
+
+
 
 /**
  * @ORM\Entity(repositoryClass=MotsClesRepository::class)
  * @ORM\Table(name="mots_cles")
  */
-class MotsCles
-{
+class MotsCles {
+    use ParametrableEntityTrait;
     /**
      * @ORM\Id()
      * @ORM\GeneratedValue()
@@ -23,29 +28,18 @@ class MotsCles
      * @Api(
      *  routes={
      *      "partial_keyword",
+     *      "keyword_all",
+     *      "keyword_add",
+     *      "keyword_update",
      *      "association_find_byid",
      *      "keyword_associations",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $id;
 
-    /**
-     * @ORM\Column(type="string", length=150)
-     * 
-     * @Api(
-     *  routes={
-     *      "partial_keyword",
-     *      "association_find_byid",
-     *      "keyword_associations",
-     *      "all_poste"
-     *  },
-     *  methods={"GET"}
-     * )
-     */
-    private $motCle;
 
     /**
      * @ORM\ManyToMany(targetEntity=Association::class, mappedBy="motsCles")
@@ -55,23 +49,12 @@ class MotsCles
     public function __construct()
     {
         $this->associations = new ArrayCollection();
+        $this->isActive = true;
     }
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getMotCle(): ?string
-    {
-        return $this->motCle;
-    }
-
-    public function setMotCle(string $motCle): self
-    {
-        $this->motCle = $motCle;
-
-        return $this;
     }
 
     /**
