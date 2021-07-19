@@ -35,6 +35,7 @@ import { UpdateDialogComponent } from './update-dialog/update-dialog.component';
   declarations: [UpdateDialogComponent],
   imports: [
     CommonModule,
+    MatDialogModule,
   ],
   exports: [
     MatToolbarModule,
