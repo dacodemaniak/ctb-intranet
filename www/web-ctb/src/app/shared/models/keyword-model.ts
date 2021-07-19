@@ -1,8 +1,8 @@
 import { Model } from './model';
+import { ParametreModel } from './parametre-model';
 
-export class KeywordModel implements Model<KeywordModel> {
-
-  private id?: number;
+import { Field } from './../decorators/model-decorators';
+export class KeywordModel extends ParametreModel implements Model<KeywordModel> {
 
   private motCle: string;
 
