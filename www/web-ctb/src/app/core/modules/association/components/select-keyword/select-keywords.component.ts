@@ -17,6 +17,9 @@ export class SelectKeywordsComponent implements OnInit {
   public keywordsForm: FormGroup = this.formBuilder.group({
     keywords: []
   });
+
+  private selection: KeywordModel[] = [];
+
   constructor(
     private keywordService: KeywordService,
     private formBuilder: FormBuilder
@@ -34,8 +37,17 @@ export class SelectKeywordsComponent implements OnInit {
       });
   }
 
-  public emitSelection(): any {
-    console.log(`Got ${JSON.stringify(this.keywordsForm.controls.keywords.value)}`);
-    this.selectedKeywords.emit(this.keywordsForm.controls.keywords.value);
+  public emitSelection(event): any {
+    console.log(`Got ${JSON.stringify(event.source.selected)}`);
+    if (event.source.selected) {
+      this.selection.push(event.source.value);
+    } else {
+      const source: KeywordModel = event.source.value;
+      this.selection.splice(
+        this.selection.findIndex((keyword: KeywordModel) => keyword.getId() === source.getId()),
+        1
+      );
+    }
+    this.selectedKeywords.emit(this.selection);
   }
 }
