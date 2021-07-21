@@ -1,11 +1,16 @@
 <form [formGroup]="keywordsForm" class="row" *ngIf="allKeywords.length">
   <div  class="col xs12">
     <mat-form-field>
-      <mat-select multiple placeholder="Mots-Clés" formControlName="keywords">
+      <mat-select
+        multiple
+        placeholder="Mots-Clés"
+        formControlName="keywords"
+        [compareWith]="compareKeywords"
+      >
         <mat-option
           *ngFor="let keyword of allKeywords"
           [value]="keyword"
-           (onSelectionChange)="emitSelection($event)"
+          (onSelectionChange)="emitSelection($event)"
         >
           {{ keyword.getLibelle() }}
         </mat-option>
