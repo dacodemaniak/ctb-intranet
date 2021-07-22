@@ -7,11 +7,13 @@ export class TypePosteModel extends ParametreModel implements Model<TypePosteMod
   private postes: PosteModel[];
 
   deserialize(data: any): TypePosteModel {
-    Object.assign(this, data);
+    if (data) {
+      Object.assign(this, data);
 
-    if (data.hasOwnProperty('id')) {
-      // tslint:disable-next-line:no-string-literal
-      this['id'] = data.id;
+      if (data.hasOwnProperty('id')) {
+        // tslint:disable-next-line:no-string-literal
+        this['id'] = data.id;
+      }
     }
     return this;
   }

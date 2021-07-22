@@ -271,9 +271,7 @@ export class AssociationModel implements Model<AssociationModel> {
         // Special handling for postes
         if (property === 'postes') {
           data.postes.forEach((poste) => {
-            if (poste) {
-              this.typesPostes.push(new TypePosteModel().deserialize(poste.type));
-            }
+            this.typesPostes.push(new TypePosteModel().deserialize(poste.type));
           });
         }
       }
