@@ -69,6 +69,19 @@
             </mat-select>
           </mat-form-field>
 
+          <!-- By Keywords filtering -->
+          <ng-container *ngIf="motscles.length">
+            <mat-form-field class="col xs12 m3">
+              <mat-label>Par Mots-Clés</mat-label>
+              <mat-select [formControl]="motsclesControl" (selectionChange)="selectedKeyword()">
+                <mat-option>Tous</mat-option>
+                <mat-option *ngFor="let keyword of motscles" [value]="keyword">
+                  {{ keyword.getCode() }} {{ keyword.getLibelle() }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </ng-container>
+
           <!-- Free hand filtering -->
           <form [formGroup]="searchForm" class="col xs12 m3">
             <mat-form-field>

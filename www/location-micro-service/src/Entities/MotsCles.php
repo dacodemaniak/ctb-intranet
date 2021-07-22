@@ -33,6 +33,7 @@ class MotsCles {
      *      "keyword_update",
      *      "association_find_byid",
      *      "keyword_associations",
+     *      "affected_mots_cles",
      *      "all_poste"
      *  },
      *  methods={"GET", "POST", "PUT"}

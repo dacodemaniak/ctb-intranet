@@ -118,6 +118,10 @@ export class AssociationUpdComponent implements OnInit {
       .filter((domain: Domain) => domain.isIsActive());
   }
 
+  public getKeywords(keywords: KeywordModel[]): void {
+    this.keywords = keywords;
+  }
+
   private addCotisationFields(): void {
     this.cotisations.splice(0, 1);
     this.model.getCotisations()
@@ -131,7 +135,7 @@ export class AssociationUpdComponent implements OnInit {
     });
     // Determine if add year is available
     const lastControl: string[] = this.cotisations[this.cotisations.length - 1].split('-');
-    const lastYear: number = parseInt(lastControl[lastControl.length - 1]);
+    const lastYear: number = parseInt(lastControl[lastControl.length - 1], 10);
     if (lastYear === this.currentYear) {
       this.cotisationDone = true;
     }

@@ -1,3 +1,4 @@
+import { KeywordModel } from './../../../../../shared/models/keyword-model';
 import { TypePosteModel } from './../../../../../shared/models/type-poste-model';
 import { DataSource } from '@angular/cdk/collections';
 import { FormGroup, FormBuilder, AbstractControl } from '@angular/forms';
@@ -30,6 +31,9 @@ export class AssociationPanelComponent implements OnInit {
   public typesPoste: TypePosteModel[] = [];
   public typesPosteControl: FormControl = new FormControl();
 
+  public motscles: KeywordModel[] = [];
+  public motsclesControl: FormControl = new FormControl();
+
   public activeAssociationFilter = false;
 
   public searchForm: FormGroup;
@@ -61,6 +65,7 @@ export class AssociationPanelComponent implements OnInit {
       .subscribe((cities: any[]) => {
         this.cities = cities;
       });
+
     // Fetch affected domains
     this.associationService.associationDomains()
       .pipe(
@@ -81,6 +86,20 @@ export class AssociationPanelComponent implements OnInit {
         typesposte.forEach((typeposte: any) => {
           this.typesPoste.push(new TypePosteModel().deserialize(typeposte));
         });
+      });
+
+    // Fetch affected keywords
+    this.associationService.affectedKeywords()
+      .pipe(
+        take(1)
+      )
+      .subscribe((keywords: any[]) => {
+        keywords.forEach((keyword: any) => {
+          this.motscles.push(new KeywordModel().deserialize(keyword));
+        });
+      },
+      (error: any) => {
+        console.log(`No keywords where found`);
       });
   }
 
@@ -126,6 +145,14 @@ export class AssociationPanelComponent implements OnInit {
       this.associationService.addFilter('typePoste', [this.typesPosteControl.value]);
     } else {
       this.associationService.removeFilter('typePoste');
+    }
+  }
+
+  public selectedKeyword(): void {
+    if (this.motsclesControl.value !== undefined) {
+      this.associationService.addFilter('keyword', [this.motsclesControl.value]);
+    } else {
+      this.associationService.removeFilter('keyword');
     }
   }
 

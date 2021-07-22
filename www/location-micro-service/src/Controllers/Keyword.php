@@ -13,6 +13,7 @@ use IDea\Core\Controller\Controller;
 use IDea\Core\Http\Response\Response;
 use IDea\Core\Http\Response\JsonResponse;
 use IDea\Core\Http\Request\Request;
+use IDea\Core\ORM\EntityManager;
 use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
 
@@ -171,6 +172,56 @@ class Keyword extends ParamController {
             ['message' => 'Aucune association ne correspond à ce mot-clé'],
             404
         );
-
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/affected/association/motscles",
+     *  name="affected_mots_cles"
+     * )
+     * @return Response
+     */
+    public function affected(): Response {
+        
+        $results = $this->service->all();
+        
+        $motscles = [];
+        
+        $repository = EntityManager::getEntityManager()->getRepository(Entity::class);
+        $associationRepository = EntityManager::getEntityManager()->getRepository(Association::class);
+        foreach ($results as $motcle) {
+            $keyword = $repository->find($motcle['id']);
+            if (count($keyword->getAssociations())) {
+                foreach($keyword->getAssociations() as $association) {
+                    $motscles = $this->_populate($motscles, $keyword);
+                }
+            }
+        }
+        
+        if (count($motscles)) {
+            return new JsonResponse(
+                $this->dto->transform($motscles)
+            );
+        }
+        
+        return new JsonResponse(
+            ['message' => 'No match found'],
+            404
+        );
+        
+    }
+    
+    private function _populate(array $params, array $param): array {
+        $found = false;
+        foreach ($params as $existingType) {
+            if ($type['id'] === $existingType['id']) {
+                $found = true;
+            }
+        }
+        if (!$found) {
+            $params[] = $param;
+        }
+        
+        return $params;
     }
 }

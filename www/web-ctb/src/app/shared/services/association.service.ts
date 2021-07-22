@@ -15,9 +15,9 @@ export class AssociationService {
    */
   private association: AssociationModel = null;
 
-  private _filters: BehaviorSubject<Map<string, any[]>> = new BehaviorSubject(new Map());
+  private _filters: BehaviorSubject<Map<string, any[]>> = new BehaviorSubject<Map<string, any[]>>(new Map());
 
-  private _activeAssociation: boolean = true;
+  private _activeAssociation = true;
 
   constructor(private httpClient: HttpClient) { }
 
@@ -187,6 +187,12 @@ export class AssociationService {
   public affectedPostes(): Observable<any> {
     return this.httpClient.get<any[]>(
       `${environment.api}affected/association/typeposte`
+    );
+  }
+
+  public affectedKeywords(): Observable<any> {
+    return this.httpClient.get<any>(
+      `${environment.api}affected/association/motscles`
     );
   }
 

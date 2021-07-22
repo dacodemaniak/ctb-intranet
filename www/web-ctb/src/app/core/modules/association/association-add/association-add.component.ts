@@ -287,6 +287,10 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
     return isComplete;
   }
 
+  public getKeywords(keywords: KeywordModel[]): void {
+    this.keywords = keywords;
+  }
+
   public validate(): void {
 
     const dto: AssociationDto = new AssociationDto();

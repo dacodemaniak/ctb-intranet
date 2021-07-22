@@ -1,3 +1,4 @@
+import { SelectKeywordsComponent } from './components/select-keyword/select-keywords.component';
 import { HelperModule } from './../../../shared/modules/helper/helper.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MaterialModule } from './../../../shared/ui/material/material.module';
@@ -31,6 +32,7 @@ import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.
     AssociationAddComponent,
     RequiredFieldDirective,
     KeywordsComponent,
+    SelectKeywordsComponent,
     KeywordDirective,
     ContactComponent,
     ContactUpdateComponent,
