@@ -350,6 +350,8 @@ class Association
      *  routes={
      *      "association_find_byid",
      *      "all_poste",
+     *      "/association/list",
+     *      "association_short_list",
      *  },
      *  methods={"GET"}
      * )
