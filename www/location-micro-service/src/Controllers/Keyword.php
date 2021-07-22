@@ -23,6 +23,7 @@ use Ctb\Controllers\Helpers\ParamController;
 use Ctb\Entities\Association;
 use Ctb\Services\Dto\ParamSaveDto;
 use Ctb\Entities\MotsCles as Entity;
+use Ctb\Entities\MotsCles;
 
 class Keyword extends ParamController {
     
@@ -211,15 +212,21 @@ class Keyword extends ParamController {
         
     }
     
-    private function _populate(array $params, array $param): array {
+    private function _populate(array $params, MotsCles $param): array {
         $found = false;
         foreach ($params as $existingType) {
-            if ($type['id'] === $existingType['id']) {
+            if ($param->getId() === $existingType->getId()) {
                 $found = true;
             }
         }
         if (!$found) {
-            $params[] = $param;
+            $params[] = [
+                'id' => $param->getId(),
+                'code' => $param->getCode(),
+                'libelle' => $param->getLibelle(),
+                'description' => $param->getDescription(),
+                'isActive' => $param->getIsActive()
+            ];
         }
         
         return $params;

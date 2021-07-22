@@ -32,6 +32,8 @@ class MotsCles {
      *      "keyword_add",
      *      "keyword_update",
      *      "association_find_byid",
+     *      "/association/list",
+     *      "association_short_list",
      *      "keyword_associations",
      *      "affected_mots_cles",
      *      "all_poste"

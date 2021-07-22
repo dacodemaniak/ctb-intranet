@@ -89,6 +89,7 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
               );
               filters.forEach((datas: any[], filterType: string) => {
                 if (filterType !== 'active') {
+                  console.log(`Loading strategy based on : ${filterType}`);
                   const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
 
                   filteredAssociations = filterStrategy.filter(filteredAssociations, datas);
