@@ -220,22 +220,9 @@ class AssociationRepository extends EntityRepository
         }
         
         try {
-            $contacts = $entity->getContacts();
-            foreach ($contacts as $contact) {
-                $this->_em->remove($contact);
-                $entity->removeContact($contact);
-            }
-            $adresses = $entity->getAdresses();
-            foreach ($adresses as $adresse) {
-                $this->_em->remove($adresse);
-                $entity->removeAdresse($adresse);
-            }
-            $cotisations = $entity->getCotisations();
-            foreach ($cotisations as $cotisation) {
-                $this->_em->remove($cotisation);
-                $entity->removeCotisation($cotisation);
-            }
-            $this->_em->remove($entity);
+
+            $entity->setIsActive(false);
+            $this->_em->persist($entity);
             $this->_em->flush();
         } catch(ORMInvalidArgumentException $e) {
             return [
@@ -252,7 +239,7 @@ class AssociationRepository extends EntityRepository
         
         
         return [
-            'message' => 'Association was deleted',
+            'message' => 'L\'Association a été désactivée.',
             'status' => 200
         ];
     }
