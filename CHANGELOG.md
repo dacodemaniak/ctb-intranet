@@ -1,3 +1,8 @@
+### Version 1.2.1
+- Merge tag 'v-1.2.0' into devel
+- Poste deserialization fix
+- Fix TypesPostes deserialization
+
 ### Version 1.2.0
 - Merge tag 'v-1.1.9' into devel
 - Added php-template dependency
