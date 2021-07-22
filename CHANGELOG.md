@@ -1,3 +1,26 @@
+### Version 1.2.0
+- Merge tag 'v-1.1.9' into devel
+- Added php-template dependency
+- Update mail manager
+- Update mail templates and traits
+- Create mail templates and send it
+- Fix Association Adresses
+- Fix contact list
+- Added byCode in CommonRepository
+- Disable back button
+- Back button management
+- Implements an app update dialog
+- Add keyword badge to param list
+- Add keyword strategy for params
+- Param backend refactoring
+- Keyword frontend model
+- Update management
+- Update Keyword backend methods
+- Add select keywords component
+- Keywords as params on association add
+- Update Association update form to reflect keywords as params
+- Reset keywords on assocation update
+
 ### Version 1.1.9
 - Merge tag 'v-1.1.822' into devel
 - Update Api annotations for Benevole filtering
