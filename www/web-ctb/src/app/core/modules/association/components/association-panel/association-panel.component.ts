@@ -150,9 +150,9 @@ export class AssociationPanelComponent implements OnInit {
 
   public selectedKeyword(): void {
     if (this.motsclesControl.value !== undefined) {
-      this.associationService.addFilter('keyword', [this.motsclesControl.value]);
+      this.associationService.addFilter('keywords', [this.motsclesControl.value]);
     } else {
-      this.associationService.removeFilter('keyword');
+      this.associationService.removeFilter('keywords');
     }
   }
 
