@@ -1,3 +1,10 @@
+### Version 1.2.11
+- Merge tag 'v-1.2.1' into devel
+- Update affected keyword fetching
+- Fix strategy keywords
+- Fetch keywords from association list
+- Correct implementation for keywords filtering strategy
+
 ### Version 1.2.1
 - Merge tag 'v-1.2.0' into devel
 - Poste deserialization fix
