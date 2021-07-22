@@ -4,6 +4,7 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { AdresseService } from './../../../../../shared/services/adresse.service';
 import { AdresseModel } from './../../../../../shared/models/adresse-model';
 import { MatSnackBar, MatSnackBarRef } from '@angular/material/snack-bar';
+import { take } from 'rxjs/operators';
 
 @Component({
   selector: 'app-adresse-update',
@@ -46,8 +47,12 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
   public onSubmit(): void {
     if (this.form.valid) {
       const values: any = this.form.getRawValue();
+      console.log(`Adress to update : ${JSON.stringify(values)}`);
       values.associationId = this.associationId;
       this.adresseService.save(values)
+        .pipe(
+          take(1)
+        )
         .subscribe((response) => {
           this.updatedAdresse.emit(new AdresseModel().deserialize(response));
           const toast: MatSnackBarRef<any> = this.snackBar.open(

@@ -46,5 +46,16 @@
       >
         {{ c.id.value !== '' ? 'Mettre à jour' : 'Ajouter'}}
       </button>
+      <ng-container *ngIf="c.id.value !== ''">
+            <button
+              class="col xs12"
+              mat-raised-button
+              type="button"
+              color="warn"
+              (click)="delete()"
+            >
+              Supprimer
+            </button>
+      </ng-container>
     </div>
   </form>

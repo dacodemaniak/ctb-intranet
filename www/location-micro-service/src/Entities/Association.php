@@ -724,6 +724,13 @@ class Association
         return $this;
     }
 
+    public function resetKeywords(): self {
+        foreach ($this->motsCles as $keyword) {
+            $this->removeMotsCle($keyword);
+        }
+        return $this;
+    }
+    
     public function getDomaine(): ?Domaine
     {
         return $this->domaine;

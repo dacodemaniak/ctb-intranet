@@ -62,5 +62,27 @@ class ContactService {
             ];
         }
     }
+    
+    public function remove(int $id): array {
+        try {
+            $this->repository->remove($id);
+            $this->entityManager->flush();
+            return [
+                "status" => 200,
+                "message" => 'Le contact a bien été supprimé'
+            ];
+        } catch (\Doctrine\ORM\ORMInvalidArgumentException $e) {
+            return [
+                "status" => 500,
+                "message" => $e->getMessage()
+            ];
+            
+        } catch (\Doctrine\ORM\ORMException $e) {
+            return [
+                "status" => 500,
+                "message" => $e->getMessage()
+            ];
+        }
+    }
 }
 

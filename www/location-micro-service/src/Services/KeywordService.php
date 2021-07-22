@@ -30,6 +30,14 @@ class KeywordService {
         $this->repository = EntityManager::getEntityManager()->getRepository(MotsCles::class);
     }
     
+    public function all(): array {
+        return $this->repository->all();    
+    }
+    
+    public function byCode(string $code): array {
+        return $this->repository->byCode($code);
+    }
+    
     /**
      * Return the first 20 keywords matching partial content
      * @return array
@@ -37,6 +45,15 @@ class KeywordService {
     public function contains(string $partial): array {
        
         return $this->repository->fromName($partial);
+    }
+    
+    /**
+     * Insert or update a location
+     *
+     * @param MotsCles $entity
+     */
+    public function save(MotsCles $entity) {
+        $this->entityManager->persist($entity);
     }
     
     /**

@@ -134,7 +134,7 @@ class Adresse {
      *      "adresse_association_add",
      *      "adresse_association_update",
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $siteWeb;
@@ -151,7 +151,7 @@ class Adresse {
      *      "adresse_by_association_id",
      *      "all_poste"
      *  },
-     *  methods={"GET", "POST"}
+     *  methods={"GET", "POST", "PUT"}
      * )
      */
     private $email;

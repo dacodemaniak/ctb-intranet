@@ -65,5 +65,9 @@ abstract class CommonRepository extends EntityRepository
         return $queryBuilder;
         
     }
+    
+    public function byCode(string $code): array {
+        return $this->findBy(['code' => $code]);
+    }
 }
 

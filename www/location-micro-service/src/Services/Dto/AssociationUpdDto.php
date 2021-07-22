@@ -46,6 +46,11 @@ final class AssociationUpdDto implements TransformInterface {
      */
     private $cotisations;
     
+    private $propertyFilters = [
+        'id',
+        'typesPostes'
+    ];
+    
     public function __construct() {
         $this->entityManager = \IDea\Core\ORM\EntityManager::getEntityManager()->getManager();
         
@@ -121,6 +126,7 @@ final class AssociationUpdDto implements TransformInterface {
         }
         
         // Keywords
+        $this->association->resetKeywords();
         $keywords = $dataset['keywords'];
         $keywordRepository = $this->entityManager->getRepository(MotsCles::class);
         foreach ($keywords as $keyword) {
@@ -171,7 +177,8 @@ final class AssociationUpdDto implements TransformInterface {
             'motsCles',
             'cotisations',
             'adresses',
-            'contacts'
+            'contacts',
+            'typesPostes'
         ];
         foreach ($association as $key => $value) {
             if (!in_array($key, $filterKeys)) {

@@ -1,4 +1,5 @@
 <ng-container *ngIf="contacts.length">
+  <h2> Liste des Contacts</h2>
   <div class="row" *ngFor="let contact of contacts; let index=index">
     <div class="col xs4">{{ contact.getValue('nom') }} {{ contact.getValue('prenom') }}</div>
     <div class="col xs4">{{ contact.getValue('email') }}</div>

@@ -14,10 +14,9 @@ import { FormControl } from '@angular/forms';
   providedIn: 'root'
 })
 export class TrancheAgeService {
+  private static httpClient: HttpClient;
 
   private datas: TrancheAgeModel[] = [];
-
-  private static httpClient: HttpClient;
 
   constructor(
     private httpClient: HttpClient

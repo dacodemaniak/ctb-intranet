@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -42,5 +42,14 @@ export class ContactService {
         contactData
       );
     }
+  }
+
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}contact/association/${id}`,
+      {
+        observe: 'response'
+      }
+    );
   }
 }

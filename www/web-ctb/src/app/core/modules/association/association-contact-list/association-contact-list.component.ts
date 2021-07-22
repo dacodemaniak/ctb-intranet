@@ -68,9 +68,11 @@ export class AssociationContactListComponent implements OnInit {
     if (contact.getId()) {
       console.log(`Contact with id : ${JSON.stringify(contact.getId())}`);
       this.contactForm.controls.id.setValidators(Validators.required);
+      this.contactForm.controls.id.setValue(contact.getId());
     } else {
       console.log(`Contact without id : ${JSON.stringify(contact)}`);
       this.contactForm.controls.id.clearValidators();
+      this.contactForm.controls.id.setValue('');
     }
   }
 
@@ -80,6 +82,13 @@ export class AssociationContactListComponent implements OnInit {
       this.contacts[index] = contact;
     } else {
       this.contacts.push(contact);
+    }
+  }
+
+  public removeContact(id: number): void {
+    const index: number = this.contacts.findIndex((obj: any) => obj.id === id);
+    if (index !== -1) {
+      this.contacts.splice(index, 1);
     }
   }
 }
