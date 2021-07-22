@@ -138,7 +138,7 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
         this.navigationLinks
           .set('add', ['association', 'add']);
         this.contextualMenu
-          .set('delete', { label: 'Supprimer', path: ['association', 'delete'], isAction: true });
+          .set('delete', { label: 'Désactiver', path: ['association', 'delete'], isAction: true });
       }
       this.contextualMenu
         .set('update', { label: 'Mettre à jour', path: ['association', 'update'] })
