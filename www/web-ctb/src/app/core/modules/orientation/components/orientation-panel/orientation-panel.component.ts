@@ -20,4 +20,8 @@ export class OrientationPanelComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  public selectedAssociation(): void {}
+
+  public selectedBenevole(): void {}
+
 }
