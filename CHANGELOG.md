@@ -1,3 +1,18 @@
+### Version 1.2.2
+- Merge tag 'v-1.2.11' into devel
+- Switch to soft association delete
+- Move message to soft delete
+- Add Orientation Panel component
+- Add Association and Benevole controls
+- Add orientation panel to list
+- Add Selected action methods
+- Populate Filtering lists
+- Add orientation filtering strategies
+- Implements filtering logic
+- Apply Orientation filtering to list
+- Move directive to set
+- Fix filtering triggering methods
+
 ### Version 1.2.11
 - Merge tag 'v-1.2.1' into devel
 - Update affected keyword fetching
