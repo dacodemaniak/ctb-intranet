@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-orientation-panel',
@@ -6,6 +7,13 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./orientation-panel.component.scss']
 })
 export class OrientationPanelComponent implements OnInit {
+  @Input() public orientations: any[] = [];
+
+  public associations: any[] = [];
+  public associationsControl: FormControl = new FormControl();
+
+  public benevoles: any[] = [];
+  public benevolesControl: FormControl = new FormControl();
 
   constructor() { }
 
