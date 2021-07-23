@@ -14,8 +14,9 @@
       <mat-form-field class="col xs12 m3">
         <mat-label>Par Association</mat-label>
         <mat-select [formControl]="associationsControl" (selectionChange)="selectedAssociation()">
+          <mat-option>Toutes</mat-option>
           <mat-option *ngFor="let association of associations" [value]="association">
-            {{ association.sigle }} {{ association.nom }}
+            {{ association.getSigle() }} {{ association.getNom() }}
           </mat-option>
         </mat-select>
       </mat-form-field>
