@@ -1,3 +1,4 @@
+import { OrientationService } from './../../services/orientation.service';
 import { AssociationModel } from './../../../../../shared/models/association-model';
 import { BenevoleModel } from './../../../../../shared/models/benevole-model';
 import { Component, Input, OnInit } from '@angular/core';
@@ -17,15 +18,29 @@ export class OrientationPanelComponent implements OnInit {
   public benevoles: BenevoleModel[] = [];
   public benevolesControl: FormControl = new FormControl();
 
-  constructor() { }
+  constructor(
+    private orientationService: OrientationService
+  ) { }
 
   ngOnInit(): void {
     this._populate();
   }
 
-  public selectedAssociation(): void {}
+  public selectedAssociation(): void {
+    if (this.associationsControl.value.length) {
+      this.orientationService.addFilter('association', this.associationsControl.value);
+    } else {
+      this.orientationService.removeFilter('association');
+    }
+  }
 
-  public selectedBenevole(): void {}
+  public selectedBenevole(): void {
+    if (this.benevolesControl.value.length) {
+      this.orientationService.addFilter('benevole', this.benevolesControl.value);
+    } else {
+      this.orientationService.removeFilter('benevole');
+    }
+  }
 
   private _populate(): void {
     this.orientations.forEach((attribution: any) => {

@@ -1,6 +1,6 @@
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import {
   take,
   map
@@ -13,6 +13,7 @@ import { OrientationModel } from './../models/orientation-model';
   providedIn: 'root'
 })
 export class OrientationService {
+  private _filters: BehaviorSubject<Map<string, any[]>> = new BehaviorSubject<Map<string, any[]>>(new Map());
 
   constructor(
     private httpClient: HttpClient
@@ -41,5 +42,26 @@ export class OrientationService {
         observe: 'response'
       }
     );
+  }
+
+  public addFilter(filterType: string, value: any): void {
+    const filters: Map<string, any> = this._filters.getValue();
+
+    filters.set(filterType, [value]);
+
+    this._filters.next(filters);
+  }
+
+  public removeFilter(filterType: string): void {
+    const filters: Map<string, any> = this._filters.getValue();
+
+    if (filters.has(filterType)) {
+      filters.delete(filterType);
+      this._filters.next(filters);
+    }
+  }
+
+  public resetFilters(): void {
+    this._filters.next(new Map());
   }
 }
