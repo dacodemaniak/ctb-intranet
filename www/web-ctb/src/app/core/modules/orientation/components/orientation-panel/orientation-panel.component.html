@@ -1,1 +1,35 @@
-<p>orientation-panel works!</p>
+<mat-accordion [ngClass]="{'headers-align': true}">
+  <mat-expansion-panel>
+    <mat-expansion-panel-header color="primary">
+      <mat-panel-title>
+        Orientations
+      </mat-panel-title>
+      <mat-panel-description>
+        Filtrer les Orientations
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+
+    <!-- By Associations filtering -->
+    <div class="row">
+      <mat-form-field class="col xs12 m3">
+        <mat-label>Par Association</mat-label>
+        <mat-select [formControl]="associationsControl" (selectionChange)="selectedAssociation()">
+          <mat-option *ngFor="let association of associations" [value]="association">
+            {{ association.sigle }} {{ association.nom }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- By Bénévole filtering -->
+      <mat-form-field class="col xs12 m3">
+        <mat-label>Par Bénévole</mat-label>
+        <mat-select [formControl]="benevolesControl" (selectionChange)="selectedBenevole()">
+          <mat-option>Tous</mat-option>
+          <mat-option *ngFor="let benevole of benevoles" [value]="benevole">
+            {{ benevole.getPrenom() }} {{ benevole.getNom() }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </mat-expansion-panel>
+</mat-accordion>
