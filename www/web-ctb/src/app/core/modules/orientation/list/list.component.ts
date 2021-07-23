@@ -12,8 +12,8 @@ import { ToolbarTitleService } from './../../../../shared/services/toolbar-title
   styleUrls: ['./list.component.scss']
 })
 export class ListComponent implements OnInit, AfterViewInit {
-  public orientations: OrientationModel[];
-  private allOrientations: OrientationModel[];
+  public orientations: OrientationModel[] = [];
+  private allOrientations: OrientationModel[] = [];
 
   constructor(
     private service: OrientationService,
@@ -21,31 +21,37 @@ export class ListComponent implements OnInit, AfterViewInit {
   ) { }
 
   ngOnInit(): void {
-    this.service.all()
-      .pipe(
-        take(1)
-      )
-      .subscribe((instructions: OrientationModel[]) => {
-        this.orientations = instructions;
-        this.allOrientations = [...instructions];
-      });
 
-    this.service.filters.subscribe((filters: Map<string, any[]>) => {
-      if (filters.size) {
-        let filteredOrientations: OrientationModel[] = [...this.allOrientations];
-        filters.forEach((datas: any[], filterType: string) => {
-          const strategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
-          filteredOrientations = strategy.filter(filteredOrientations, datas);
-        });
-        this.orientations = filteredOrientations;
-      } else {
-        this.orientations = [...this.allOrientations];
-      }
-    });
+
   }
 
   ngAfterViewInit(): void {
     this.toolbarTitleService.setTitle('Instructions des Orientations');
+    this.service.all()
+    .pipe(
+      take(1)
+    )
+    .subscribe((instructions: OrientationModel[]) => {
+      this.orientations = instructions;
+      this.allOrientations = instructions;
+      console.log(`All orientations was : ${JSON.stringify(this.allOrientations)}`);
+
+      // Filtering subscription
+      this.service.filters.subscribe((filters: Map<string, any[]>) => {
+        if (filters.size) {
+          console.log('Applying filters');
+          let filteredOrientations: OrientationModel[] = [...this.allOrientations];
+          filters.forEach((datas: any[], filterType: string) => {
+            const strategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
+            filteredOrientations = strategy.filter(filteredOrientations, datas);
+          });
+          this.orientations = filteredOrientations;
+        } else {
+          console.log('No filter to apply, restoring');
+          this.orientations = [...this.allOrientations];
+        }
+      });
+    });
   }
 
 }

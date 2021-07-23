@@ -1,3 +1,4 @@
+import { OrientationModel } from './../../models/orientation-model';
 import { OrientationService } from './../../services/orientation.service';
 import { AssociationModel } from './../../../../../shared/models/association-model';
 import { BenevoleModel } from './../../../../../shared/models/benevole-model';
@@ -10,7 +11,11 @@ import { FormControl } from '@angular/forms';
   styleUrls: ['./orientation-panel.component.scss']
 })
 export class OrientationPanelComponent implements OnInit {
-  @Input() public orientations: any[] = [];
+  @Input() public set orientations(datas: OrientationModel[]) {
+    this.allOrientations = datas;
+    this._populate();
+  }
+  private allOrientations: OrientationModel[];
 
   public associations: AssociationModel[] = [];
   public associationsControl: FormControl = new FormControl();
@@ -22,12 +27,11 @@ export class OrientationPanelComponent implements OnInit {
     private orientationService: OrientationService
   ) { }
 
-  ngOnInit(): void {
-    this._populate();
-  }
+  ngOnInit(): void {}
 
   public selectedAssociation(): void {
     if (this.associationsControl.value.length) {
+      console.log(`Set filter with : ${this.associationsControl.value}`);
       this.orientationService.addFilter('association', this.associationsControl.value);
     } else {
       this.orientationService.removeFilter('association');
@@ -43,7 +47,7 @@ export class OrientationPanelComponent implements OnInit {
   }
 
   private _populate(): void {
-    this.orientations.forEach((attribution: any) => {
+    this.allOrientations.forEach((attribution: any) => {
       const association: AssociationModel = new AssociationModel().deserialize(attribution.association);
       this._hydrateAssociations(association);
       attribution.orientations.forEach((orientation: any) => {
