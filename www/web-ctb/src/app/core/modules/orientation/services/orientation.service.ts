@@ -44,7 +44,7 @@ export class OrientationService {
     );
   }
 
-  public get filters(): BehaviorSubject<Map<string, any[]> {
+  public get filters(): BehaviorSubject<Map<string, any[]>> {
     return this._filters;
   }
 
