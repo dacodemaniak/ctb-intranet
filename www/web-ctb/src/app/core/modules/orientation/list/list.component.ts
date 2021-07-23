@@ -1,3 +1,5 @@
+import { StrategyFactory } from './../helpers/strategy-factory';
+import { FilterStrategyInterface } from './../helpers/filter-strategy-interface';
 import { OrientationModel } from './../models/orientation-model';
 import { OrientationService } from './../services/orientation.service';
 import { Component, OnInit, AfterViewInit } from '@angular/core';
@@ -11,6 +13,7 @@ import { ToolbarTitleService } from './../../../../shared/services/toolbar-title
 })
 export class ListComponent implements OnInit, AfterViewInit {
   public orientations: OrientationModel[];
+  private allOrientations: OrientationModel[];
 
   constructor(
     private service: OrientationService,
@@ -24,7 +27,21 @@ export class ListComponent implements OnInit, AfterViewInit {
       )
       .subscribe((instructions: OrientationModel[]) => {
         this.orientations = instructions;
+        this.allOrientations = [...instructions];
       });
+
+    this.service.filters.subscribe((filters: Map<string, any[]>) => {
+      if (filters.size) {
+        let filteredOrientations: OrientationModel[] = [...this.allOrientations];
+        filters.forEach((datas: any[], filterType: string) => {
+          const strategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
+          filteredOrientations = strategy.filter(filteredOrientations, datas);
+        });
+        this.orientations = filteredOrientations;
+      } else {
+        this.orientations = [...this.allOrientations];
+      }
+    });
   }
 
   ngAfterViewInit(): void {
