@@ -8,10 +8,11 @@ import { OrientationRoutingModule } from './orientation-routing.module';
 import { ListComponent } from './list/list.component';
 import { OrientationTileComponent } from './components/orientation-tile/orientation-tile.component';
 import { MotivationRefusComponent } from './components/motivation-refus/motivation-refus.component';
+import { OrientationPanelComponent } from './components/orientation-panel/orientation-panel.component';
 
 
 @NgModule({
-  declarations: [ListComponent, OrientationTileComponent, MotivationRefusComponent],
+  declarations: [ListComponent, OrientationTileComponent, MotivationRefusComponent, OrientationPanelComponent],
   imports: [
     CommonModule,
     OrientationRoutingModule,
