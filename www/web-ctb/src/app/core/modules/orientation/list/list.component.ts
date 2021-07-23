@@ -20,10 +20,7 @@ export class ListComponent implements OnInit, AfterViewInit {
     private toolbarTitleService: ToolbarTitleService,
   ) { }
 
-  ngOnInit(): void {
-
-
-  }
+  ngOnInit(): void {}
 
   ngAfterViewInit(): void {
     this.toolbarTitleService.setTitle('Instructions des Orientations');
@@ -34,12 +31,10 @@ export class ListComponent implements OnInit, AfterViewInit {
     .subscribe((instructions: OrientationModel[]) => {
       this.orientations = instructions;
       this.allOrientations = instructions;
-      console.log(`All orientations was : ${JSON.stringify(this.allOrientations)}`);
 
       // Filtering subscription
       this.service.filters.subscribe((filters: Map<string, any[]>) => {
         if (filters.size) {
-          console.log('Applying filters');
           let filteredOrientations: OrientationModel[] = [...this.allOrientations];
           filters.forEach((datas: any[], filterType: string) => {
             const strategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
@@ -47,7 +42,6 @@ export class ListComponent implements OnInit, AfterViewInit {
           });
           this.orientations = filteredOrientations;
         } else {
-          console.log('No filter to apply, restoring');
           this.orientations = [...this.allOrientations];
         }
       });

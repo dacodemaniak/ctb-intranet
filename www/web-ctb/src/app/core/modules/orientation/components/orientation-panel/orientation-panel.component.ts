@@ -30,8 +30,7 @@ export class OrientationPanelComponent implements OnInit {
   ngOnInit(): void {}
 
   public selectedAssociation(): void {
-    if (this.associationsControl.value.length) {
-      console.log(`Set filter with : ${this.associationsControl.value}`);
+    if (this.associationsControl.value instanceof AssociationModel) {
       this.orientationService.addFilter('association', this.associationsControl.value);
     } else {
       this.orientationService.removeFilter('association');
@@ -39,7 +38,7 @@ export class OrientationPanelComponent implements OnInit {
   }
 
   public selectedBenevole(): void {
-    if (this.benevolesControl.value.length) {
+    if (this.benevolesControl.value instanceof BenevoleModel) {
       this.orientationService.addFilter('benevole', this.benevolesControl.value);
     } else {
       this.orientationService.removeFilter('benevole');
