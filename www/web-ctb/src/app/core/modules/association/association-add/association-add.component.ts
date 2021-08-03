@@ -287,6 +287,10 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
     }
   }
 
+  public getCotisations(cotisations: number[]): void {
+    console.log(`Receive ${cotisations}`);
+  }
+
   /**
    * Check for main address
    */

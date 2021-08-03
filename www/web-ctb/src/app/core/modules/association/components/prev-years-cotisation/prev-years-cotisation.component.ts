@@ -1,5 +1,5 @@
 import { FormGroup, FormControl, Validators, FormArray } from '@angular/forms';
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-prev-years-cotisation',
@@ -8,6 +8,8 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PrevYearsCotisationComponent implements OnInit {
+
+  @Output() public cotisations: EventEmitter<number[]> = new EventEmitter<number[]>();
 
   public form: FormGroup = new FormGroup({});
   public formArray: FormArray = new FormArray([]);
@@ -33,6 +35,18 @@ export class PrevYearsCotisationComponent implements OnInit {
       this.cotisationYears.push('Année ' + currentYear);
     }
     this.form.addControl('years', this.formArray);
+
+    // Survey years control to emit content
+    this.years.valueChanges
+      .subscribe((values: string[]) => {
+        this.cotisations.emit(
+          values
+            .filter((obj: any) => {
+              return obj !== 0;
+            })
+            .map((obj: string) => +obj)
+        );
+      });
   }
 
 }
