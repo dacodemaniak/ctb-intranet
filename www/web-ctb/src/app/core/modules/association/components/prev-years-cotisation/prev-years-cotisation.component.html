@@ -1,1 +1,14 @@
-<p>prev-years-cotisation works!</p>
+<form [formGroup]="form">
+  <div formArrayName="years">
+    <mat-form-field *ngFor="let year of years.controls; index as i">
+      <label mat-label>
+        {{ getYear() }}
+      </label>
+      <input
+        matInput
+        type="text"
+        formControlName="{{i}}"
+      >
+    </mat-form-field>
+  </div>
+</form>
