@@ -1,3 +1,5 @@
+import { UserModel } from './../../../../shared/models/user-model';
+import { UserService } from './../../user/services/user.service';
 import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 import { AdresseModel } from './../../../../shared/models/adresse-model';
 import { ContactModel } from './../../../../shared/models/contact-model';
@@ -28,6 +30,8 @@ import {
 })
 export class AssociationAddComponent implements OnInit, AfterViewInit {
 
+  public user: UserModel;
+
   public associationForm: FormGroup;
 
   public isAssociationContactHidden = true;
@@ -54,6 +58,8 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   public model: AssociationModel;
 
+  public addPreviousCotisationYears: FormControl = new FormControl(false);
+
   public compareDomain: ((d1: Domain, d2: Domain) => boolean) | null = this.compareByCode;
 
   constructor(
@@ -63,7 +69,8 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     private router: Router,
     private route: ActivatedRoute,
-    private toolbarTitleService: ToolbarTitleService
+    private toolbarTitleService: ToolbarTitleService,
+    private userService: UserService
   ) { }
 
   public getControl(controlName: string): AbstractControl | null {
@@ -104,6 +111,10 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
 
   ngOnInit(): void {
+    this.userService.getUser()
+      .then((user: UserModel) => {
+        this.user = user;
+    });
 
     this.route.data
       .subscribe(
@@ -269,8 +280,10 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
       yearField.setValidators(Validators.required);
       yearField.setValue(0);
       this.associationForm.addControl('year-' + this.cotisationYear, yearField);
+      this.associationForm.addControl('addPreviousCotisationYears', this.addPreviousCotisationYears);
     } else {
       this.associationForm.removeControl('year-' + this.cotisationYear);
+      this.associationForm.removeControl('addPreviousCotisationYears');
     }
   }
 
