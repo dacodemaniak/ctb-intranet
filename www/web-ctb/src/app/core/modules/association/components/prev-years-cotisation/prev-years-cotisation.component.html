@@ -1,8 +1,8 @@
 <form [formGroup]="form">
   <div formArrayName="years">
-    <mat-form-field *ngFor="let year of years.controls; index as i">
+    <mat-form-field *ngFor="let control of years.controls; index as i">
       <label mat-label>
-        {{ getYear() }}
+        {{ cotisationYears[i] }}
       </label>
       <input
         matInput
@@ -12,3 +12,4 @@
     </mat-form-field>
   </div>
 </form>
+{{ years.value | json }}
