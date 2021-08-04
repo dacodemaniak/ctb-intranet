@@ -39,7 +39,7 @@ export class AccueillantListComponent implements OnInit {
     'action'
   ];
 
-  public loading: boolean = true;
+  public loading = true;
 
   private navigationLinks: Map<string, Array<string>> = new Map();
   public contextualMenu: Map<string, any> = new Map();
@@ -56,6 +56,9 @@ export class AccueillantListComponent implements OnInit {
     this.accueillantService.all()
     .subscribe((results: AccueillantModel[]) => {
       this.dataSource.data = results.map((accueillant: AccueillantModel) => {
+
+        this.toolbarTitleService.setTitle('Liste des Accueillants');
+
         const tableData: AccueillantInterface = {
           id: accueillant.getId(),
           entree: accueillant.getEntree(),
