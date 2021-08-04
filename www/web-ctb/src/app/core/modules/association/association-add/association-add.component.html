@@ -172,6 +172,19 @@
           <input matInput type="number" min="0" formControlName="year-{{ cotisationYear }}">
           <mat-hint align="start">Cotisation pour l'année {{ cotisationYear }}</mat-hint>
         </mat-form-field>
+
+        <ng-container *ngIf="(user && user.getIsAdmin())">
+          <input type="checkbox" formControlName="addPreviousCotisationYears">
+          <label>
+            Ajouter les années précédentes
+          </label>
+          <ng-container *ngIf="associationForm.controls.addPreviousCotisationYears.value">
+            <app-prev-years-cotisation
+              (cotisations)="getCotisations($event)"
+              [formArray]="formArray"
+            ></app-prev-years-cotisation>
+          </ng-container>
+        </ng-container>
       </ng-container>
     </mat-tab>
 

@@ -1,0 +1,15 @@
+<form [formGroup]="form">
+  <div formArrayName="years">
+    <mat-form-field *ngFor="let control of years.controls; index as i">
+      <label mat-label>
+        {{ cotisationYears[i] }}
+      </label>
+      <input
+        matInput
+        type="text"
+        formControlName="{{i}}"
+      >
+    </mat-form-field>
+  </div>
+</form>
+{{ years.value | json }}
