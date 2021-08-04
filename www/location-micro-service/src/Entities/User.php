@@ -31,7 +31,8 @@ class User {
      *      "user_signin",
      *      "authorization",
      *      "user_list",
-     *      "user_single"
+     *      "user_single",
+     *      "accueillant_all",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -47,7 +48,8 @@ class User {
      *      "user_signin",
      *      "authorization",
      *      "user_list",
-     *      "user_single"
+     *      "user_single",
+     *      "accueillant_all",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -63,7 +65,8 @@ class User {
      *      "user_signin",
      *      "authorization",
      *      "user_list",
-     *      "user_single"
+     *      "user_single",
+     *      "accueillant_all",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )

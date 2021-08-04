@@ -289,6 +289,16 @@ class Accueillant
      * @ORM\OneToOne(targetEntity="Accueillant", inversedBy="accueillant")
      * @ORM\JoinColumn(name="user_id", referencedColumnName="id", nullable=true)
      * 
+     * @Api(
+     *  routes={
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
      * @var User
      */
     private $user;
