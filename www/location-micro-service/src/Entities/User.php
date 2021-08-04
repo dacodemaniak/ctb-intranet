@@ -121,7 +121,7 @@ class User {
     private $association;
     
     /**
-     * @ORM\OneToOne(targetEntity=Accueillant::class)
+     * @ORM\OneToOne(targetEntity=Accueillant::class, mappedBy="user")
      * @ORM\JoinColumn(name="accueillant_id", nullable=true)
      * @var Accueillant
      */

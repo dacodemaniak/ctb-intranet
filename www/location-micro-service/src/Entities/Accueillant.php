@@ -285,6 +285,13 @@ class Accueillant
      */
     private $sortie;
 
+    /**
+     * @ORM\OneToOne(targetEntity="Accueillant", inversedBy="accueillant")
+     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", nullable=true)
+     * 
+     * @var User
+     */
+    private $user;
 
     public function getId(): ?int
     {
@@ -466,6 +473,15 @@ class Accueillant
         $this->occupation = $occupation;
         
         return $this;
+    }
+    
+    public function setUser(User $user): self {
+        $this->user = $user;
+        return $this;
+    }
+    
+    public function getUser(): ?User {
+        return $this->user;
     }
     
 }
