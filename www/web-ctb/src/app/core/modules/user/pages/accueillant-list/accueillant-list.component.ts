@@ -18,6 +18,7 @@ interface AccueillantInterface {
   prenom: string;
   telephone: string;
   email: string;
+  user: UserModel;
 }
 
 @Component({
@@ -44,6 +45,8 @@ export class AccueillantListComponent implements OnInit {
   private navigationLinks: Map<string, Array<string>> = new Map();
   public contextualMenu: Map<string, any> = new Map();
 
+  public isAdmin = false;
+
   constructor(
     private accueillantService: AccueillantService,
     private userService: UserService,
@@ -65,7 +68,8 @@ export class AccueillantListComponent implements OnInit {
           nom: accueillant.getNom(),
           prenom: accueillant.getPrenom(),
           email: accueillant.getEmail(),
-          telephone: this.getPhones(accueillant)
+          telephone: this.getPhones(accueillant),
+          user: accueillant.getUser()
         };
         return tableData;
       });
@@ -73,7 +77,7 @@ export class AccueillantListComponent implements OnInit {
 
       // Get connected user
       this.userService.getUser().then((user: UserModel) => {
-
+        this.isAdmin = user.getIsAdmin();
         if (user.getIsAdmin() || user.getAssociation() === null) {
           this.navigationLinks
             .set('add', ['user', 'accueillant', 'add']);
@@ -152,4 +156,8 @@ export class AccueillantListComponent implements OnInit {
         });
       }
     }
+
+    public addAccount(id: number): void {}
+
+    public updateAccount(id: number): void {}
 }

@@ -48,6 +48,20 @@
               <span>{{ menuOption.value.label }}</span>
             </button>
           </ng-container>
+          <button
+            mat-menu-item
+            *ngIf="isAdmin && row.user"
+            (click)="updateAccount(row.id)"
+          >
+              <span>Mettre à jour le compte d'utilisateur</span>
+          </button>
+          <button
+            mat-menu-item
+            *ngIf="isAdmin && !row.user"
+            (click)="addAccount(row.id)"
+          >
+              <span>Ajouter un compte d'utilisateur</span>
+          </button>
         </mat-menu>
       </td>
     </ng-container>
