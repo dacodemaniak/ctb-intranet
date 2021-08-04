@@ -68,7 +68,7 @@ export class AssociationDto {
       if (key.startsWith('year')) {
         const keySplit: string[] = key.split('-');
         const yearIndex: number = keySplit.length === 3 ? 2 : 1;
-        const idIndex: number = 1;
+        const idIndex = 1;
 
         const cotisation: Cotisation = new Cotisation()
           .setAnnee(+keySplit[yearIndex])
@@ -80,6 +80,18 @@ export class AssociationDto {
       }
     });
 
+    return this;
+  }
+
+  public addPreviousCotisations(cotisations: number[]): AssociationDto {
+    let year: number = new Date().getFullYear() - 1;
+    for (const montant of cotisations) {
+      const cotisation: Cotisation = new Cotisation()
+        .setAnnee(year)
+        .setMontant(montant);
+      year--;
+      this.dto.cotisations.push(cotisation);
+    }
     return this;
   }
 }
