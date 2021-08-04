@@ -1,3 +1,4 @@
+import { UserModel } from './user-model';
 import { Model } from './model';
 import { Field } from './../decorators/model-decorators';
 import * as moment from 'moment';
@@ -93,6 +94,8 @@ export class AccueillantModel implements Model<AccueillantModel> {
     placeholder: 'AccueillantModel'
   })
   private isActive = true;
+
+  private user: UserModel = null;
 
   public getId(): number {
     return this.id;
@@ -228,6 +231,15 @@ export class AccueillantModel implements Model<AccueillantModel> {
     return this;
   }
 
+  public getUser(): UserModel {
+    return this.user;
+  }
+
+  public setUser(user: UserModel): AccueillantModel {
+    this.user = user;
+    return this;
+  }
+
   public deserialize(data: any): AccueillantModel {
     for (const property in data) {
       if (this.hasOwnProperty(property)) {
@@ -235,10 +247,14 @@ export class AccueillantModel implements Model<AccueillantModel> {
           if (data[property] !== null) {
             this[property] = moment(data[property]);
           } else {
-            this[property] = null;
+              this[property] = null;
           }
         } else {
-          this[property] = data[property];
+          if (property === 'user' && data.user !== null) {
+            this.user = new UserModel().deserialize(data.user);
+          } else {
+            this[property] = data[property];
+          }
         }
       }
     }
