@@ -1,3 +1,12 @@
+### Version 1.2.3
+- Merge tag 'v-1.2.2' into devel
+- Add PrevYearsCotisation component
+- Manage form array
+- Update changeDetection and label evaluation
+- Output previous cotisation years value
+- Passing formArray from parent component
+- Add previous cotisation method
+
 ### Version 1.2.2
 - Merge tag 'v-1.2.11' into devel
 - Switch to soft association delete
