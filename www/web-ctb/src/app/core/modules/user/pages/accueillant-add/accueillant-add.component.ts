@@ -25,16 +25,14 @@ export class AccueillantAddComponent implements OnInit {
     private accueillantService: AccueillantService,
     private router: Router,
     private snackBar: MatSnackBar
-  ) {
-    console.log(`I'm add component`);
-  }
+  ) {}
 
   public get c(): any {
     return this.form.controls;
   }
 
   ngOnInit(): void {
-    this.toolbarTitleService.setTitle('Créer une fiche Bénévole');
+    this.toolbarTitleService.setTitle('Créer une fiche Accueillant');
 
     this.form = this.formBuilder.group({});
 
