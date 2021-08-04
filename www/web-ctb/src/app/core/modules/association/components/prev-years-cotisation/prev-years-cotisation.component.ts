@@ -1,5 +1,5 @@
 import { FormGroup, FormControl, Validators, FormArray } from '@angular/forms';
-import { ChangeDetectionStrategy, Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 
 @Component({
   selector: 'app-prev-years-cotisation',
@@ -10,9 +10,10 @@ import { ChangeDetectionStrategy, Component, OnInit, Output, EventEmitter } from
 export class PrevYearsCotisationComponent implements OnInit {
 
   @Output() public cotisations: EventEmitter<number[]> = new EventEmitter<number[]>();
+  @Input() public formArray: FormArray = new FormArray([]);
 
   public form: FormGroup = new FormGroup({});
-  public formArray: FormArray = new FormArray([]);
+
   public year: number = new Date().getFullYear();
   public cotisationYears: string[] = [];
 
@@ -23,16 +24,15 @@ export class PrevYearsCotisationComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this._init();
+  }
+
+  public _init(): void {
+
     let currentYear: number = new Date().getFullYear() - 1;
-    this.cotisationYears.push('Année ' + currentYear);
     for (let i = 0; i < 4; i++) {
-      const control: FormControl = new FormControl(0);
-      control.setValidators(Validators.min(0));
-      this.formArray.push(
-        control
-      );
-      currentYear--;
       this.cotisationYears.push('Année ' + currentYear);
+      currentYear--;
     }
     this.form.addControl('years', this.formArray);
 
@@ -48,5 +48,4 @@ export class PrevYearsCotisationComponent implements OnInit {
         );
       });
   }
-
 }

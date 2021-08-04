@@ -181,6 +181,7 @@
           <ng-container *ngIf="associationForm.controls.addPreviousCotisationYears.value">
             <app-prev-years-cotisation
               (cotisations)="getCotisations($event)"
+              [formArray]="formArray"
             ></app-prev-years-cotisation>
           </ng-container>
         </ng-container>

@@ -1,3 +1,4 @@
+import { PrevYearsCotisationComponent } from './../components/prev-years-cotisation/prev-years-cotisation.component';
 import { UserModel } from './../../../../shared/models/user-model';
 import { UserService } from './../../user/services/user.service';
 import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
@@ -11,8 +12,8 @@ import { Model } from './../../../../shared/models/model';
 import { entities } from './../../../../shared/decorators/many-to-one-decorator';
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { AssociationModel } from './../../../../shared/models/association-model';
-import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators } from '@angular/forms';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, FormControl, AbstractControl, Validators, FormArray } from '@angular/forms';
 import { DomainService } from './../../../../shared/services/domain.service';
 import { Domain } from './../../../../shared/models/domain';
 import {
@@ -30,6 +31,8 @@ import {
 })
 export class AssociationAddComponent implements OnInit, AfterViewInit {
 
+  public formArray: FormArray = new FormArray([]);
+
   public user: UserModel;
 
   public associationForm: FormGroup;
@@ -40,7 +43,7 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
    * Manage cotisation state
    */
   public cotisationYear: string = new Date().getFullYear().toString();
-
+  private previousCotisations: number[] = [];
 
 
   public adresses: any[] = [];
@@ -158,6 +161,9 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
           entities.forEach((dataModel: Model<any>, supportField: string) => {
             this[supportField] = dataModel;
           });
+
+          // Init form array for cotisations
+          this._initFormArray();
         });
   }
 
@@ -289,6 +295,7 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
   public getCotisations(cotisations: number[]): void {
     console.log(`Receive ${cotisations}`);
+    this.previousCotisations = [...cotisations];
   }
 
   /**
@@ -317,7 +324,9 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
       .addCotisations(this.associationForm)
       .addContacts(this.contacts)
       .addAdresses(this.adresses);
-
+    if (this.cotisationCTB.value) {
+      dto.addPreviousCotisations(this.previousCotisations);
+    }
     this.associationService.save(dto.association)
 
       .subscribe((response: any) => {
@@ -357,5 +366,16 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
         {value: '', disabled: true},
       ]
     });
+  }
+
+  private _initFormArray(): void {
+
+    for (let i = 0; i < 4; i++) {
+      const control: FormControl = new FormControl(0);
+      control.setValidators(Validators.min(0));
+      this.formArray.push(
+        control
+      );
+    }
   }
 }
