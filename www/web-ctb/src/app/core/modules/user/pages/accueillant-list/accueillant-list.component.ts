@@ -5,7 +5,7 @@ import { UserModel } from './../../../../../shared/models/user-model';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { RemoveDialogComponent } from './../../components/remove-dialog/remove-dialog.component';
-import { Router } from '@angular/router';
+import { NavigationExtras, Router } from '@angular/router';
 import { ToolbarTitleService } from './../../../../../shared/services/toolbar-title.service';
 import { MatSort } from '@angular/material/sort';
 import { MatPaginator } from '@angular/material/paginator';
@@ -47,6 +47,8 @@ export class AccueillantListComponent implements OnInit {
 
   public isAdmin = false;
 
+  private accueillants: AccueillantModel[];
+
   constructor(
     private accueillantService: AccueillantService,
     private userService: UserService,
@@ -58,6 +60,8 @@ export class AccueillantListComponent implements OnInit {
   ngOnInit(): void {
     this.accueillantService.all()
     .subscribe((results: AccueillantModel[]) => {
+      this.accueillants = [...results];
+
       this.dataSource.data = results.map((accueillant: AccueillantModel) => {
 
         this.toolbarTitleService.setTitle('Liste des Accueillants');
@@ -157,7 +161,21 @@ export class AccueillantListComponent implements OnInit {
       }
     }
 
-    public addAccount(id: number): void {}
+    public addAccount(id: number): void {
+      const accueillant: AccueillantModel = this.accueillants
+        .find((obj: AccueillantModel) => obj.getId() === id);
+
+      const extra: NavigationExtras = {
+        queryParams: accueillant
+      };
+
+      this.router.navigate(
+        ['/', 'user', 'add-account'],
+        {
+          state: {accueillant: extra}
+        }
+      );
+    }
 
     public updateAccount(id: number): void {}
 }
