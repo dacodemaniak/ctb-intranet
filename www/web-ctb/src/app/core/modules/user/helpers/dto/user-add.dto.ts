@@ -1,6 +1,6 @@
 import { EnigmaService } from './../../../../../shared/services/enigma.service';
-import { FormGroup } from "@angular/forms";
-import { UserAddDtoInterface } from "./../interfaces/user-add.dto";
+import { FormGroup } from '@angular/forms';
+import { UserAddDtoInterface } from './../interfaces/user-add.dto';
 
 export class UserAddDto implements UserAddDtoInterface {
   public username: string;

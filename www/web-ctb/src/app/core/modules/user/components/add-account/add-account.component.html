@@ -1,1 +1,72 @@
-<p>add-account works!</p>
+<ng-container *ngIf="form; else loader">
+  <form [formGroup]="form" (ngSubmit)="addAccount()">
+    <div class="row">
+        <mat-form-field class="col xs12">
+          <input matInput type="text" placeholder="Nom d'utilisateur" formControlName="username">
+          <mat-error>
+            <ng-container *ngFor="let validation of validationMessages.username">
+              <div *ngIf="c.username.hasError(validation.type) && (c.username.dirty || c.username.touched)">
+                {{ validation.message }}
+              </div>
+            </ng-container>
+          </mat-error>
+        </mat-form-field>
+    </div>
+
+    <div class="row">
+        <mat-form-field class="col xs12 md6">
+          <input matInput type="email" placeholder="E-Mail" formControlName="email">
+          <mat-error>
+            <ng-container *ngFor="let validation of validationMessages.email">
+              <div *ngIf="c.email.hasError(validation.type) && (c.email.dirty || c.email.touched)">
+                {{ validation.message }}
+              </div>
+            </ng-container>
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col xs12 md6">
+          <input matInput type="email" placeholder="Confirmation" formControlName="confirmEmail">
+          <mat-error>
+            <ng-container *ngFor="let validation of validationMessages.confirmEmail">
+              <div *ngIf="c.confirmEmail.hasError(validation.type) && (c.confirmEmail.dirty || c.confirmEmail.touched)">
+                {{ validation.message }}
+              </div>
+            </ng-container>
+          </mat-error>
+        </mat-form-field>
+    </div>
+
+    <div class="row">
+        <mat-form-field class="col xs12 md6">
+          <input matInput type="password" placeholder="Mot de passe" formControlName="password">
+          <mat-error>
+            <ng-container *ngFor="let validation of validationMessages.password">
+              <div *ngIf="c.password.hasError(validation.type) && (c.password.dirty || c.password.touched)">
+                {{ validation.message }}
+              </div>
+            </ng-container>
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col xs12 md6">
+          <input matInput type="password" placeholder="Confirmation" formControlName="confirmPassword">
+          <mat-error>
+            <ng-container *ngFor="let validation of validationMessages.confirmPassword">
+              <div *ngIf="c.confirmPassword.hasError(validation.type) && (c.confirmPassword.dirty || c.confirmPassword.touched)">
+                {{ validation.message }}
+              </div>
+            </ng-container>
+          </mat-error>
+        </mat-form-field>
+    </div>
+
+    <div class="row">
+      <button class="col xs12 md2" [disabled]="form.invalid" mat-raised-button color="primary">Associer</button>
+    </div>
+  </form>
+</ng-container>
+
+<ng-template #loader>
+  <mat-spinner></mat-spinner>
+</ng-template>
