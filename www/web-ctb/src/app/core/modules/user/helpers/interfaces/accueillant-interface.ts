@@ -8,5 +8,6 @@ export interface AccueillantInterface {
   prenom: string;
   telephone: string;
   email: string;
+  code: string;
   user: UserModel;
 }

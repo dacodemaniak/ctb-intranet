@@ -65,6 +65,7 @@ export class AccueillantListComponent implements OnInit {
           prenom: accueillant.getPrenom(),
           email: accueillant.getEmail(),
           telephone: this.getPhones(accueillant),
+          code: accueillant.getCode(),
           user: accueillant.getUser()
         };
         return tableData;
@@ -162,7 +163,8 @@ export class AccueillantListComponent implements OnInit {
           id: accueillant.id,
           email: accueillant.email,
           nom: accueillant.nom,
-          prenom: accueillant.prenom
+          prenom: accueillant.prenom,
+          code: accueillant.code
         },
         skipLocationChange: false,
         fragment: 'top'
