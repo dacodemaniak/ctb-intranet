@@ -11,15 +11,7 @@ import { MatSort } from '@angular/material/sort';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 
-interface AccueillantInterface {
-  id: number;
-  entree: moment.Moment;
-  nom: string;
-  prenom: string;
-  telephone: string;
-  email: string;
-  user: UserModel;
-}
+import { AccueillantInterface } from './../../helpers/interfaces/accueillant-interface';
 
 @Component({
   selector: 'app-accueillant-list',
@@ -162,17 +154,24 @@ export class AccueillantListComponent implements OnInit {
     }
 
     public addAccount(id: number): void {
-      const accueillant: AccueillantModel = this.accueillants
-        .find((obj: AccueillantModel) => obj.getId() === id);
+      const accueillant: AccueillantInterface = this.dataSource.data
+        .find((obj: AccueillantInterface) => obj.id === id);
 
       const extra: NavigationExtras = {
-        queryParams: accueillant
+        queryParams: {
+          id: accueillant.id,
+          email: accueillant.email,
+          nom: accueillant.nom,
+          prenom: accueillant.prenom
+        },
+        skipLocationChange: false,
+        fragment: 'top'
       };
 
       this.router.navigate(
         ['/', 'user', 'add-account'],
         {
-          state: {accueillant: extra}
+          state: { accueillant: extra },
         }
       );
     }
