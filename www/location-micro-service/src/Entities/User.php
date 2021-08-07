@@ -28,6 +28,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_account_register",
      *      "user_signin",
      *      "authorization",
      *      "user_list",
@@ -45,6 +46,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_account_register",
      *      "user_signin",
      *      "authorization",
      *      "user_list",
@@ -62,6 +64,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_account_register",
      *      "user_signin",
      *      "authorization",
      *      "user_list",
@@ -79,6 +82,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_account_register",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -186,7 +190,7 @@ class User {
         return $this->association;
     }
     
-    public function setAssociation(Association $association): self {
+    public function setAssociation(?Association $association): self {
         $this->association = $association;
         return $this;
     }
