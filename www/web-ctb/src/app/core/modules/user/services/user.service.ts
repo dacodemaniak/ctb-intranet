@@ -1,3 +1,4 @@
+import { AccountAddDtoInterface } from './../helpers/interfaces/account-add.dto';
 import { UserAddDtoInterface } from './../helpers/interfaces/user-add.dto';
 import { UserModel } from './../../../../shared/models/user-model';
 import { Observable, of } from 'rxjs';
@@ -85,6 +86,12 @@ export class UserService {
     );
   }
 
+  public accountRegister(dto: {user: AccountAddDtoInterface}): any {
+    return this.httpClient.post<{user: AccountAddDtoInterface}>(
+      `${environment.api}user/account`,
+      dto
+    );
+  }
   public setAuthentication(user: UserModel): void {
     sessionStorage.setItem('auth-token', user.getToken());
     this.user = user;

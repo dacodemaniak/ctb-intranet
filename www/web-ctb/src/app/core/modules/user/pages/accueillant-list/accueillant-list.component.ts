@@ -5,20 +5,13 @@ import { UserModel } from './../../../../../shared/models/user-model';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { RemoveDialogComponent } from './../../components/remove-dialog/remove-dialog.component';
-import { Router } from '@angular/router';
+import { NavigationExtras, Router } from '@angular/router';
 import { ToolbarTitleService } from './../../../../../shared/services/toolbar-title.service';
 import { MatSort } from '@angular/material/sort';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 
-interface AccueillantInterface {
-  id: number;
-  entree: moment.Moment;
-  nom: string;
-  prenom: string;
-  telephone: string;
-  email: string;
-}
+import { AccueillantInterface } from './../../helpers/interfaces/accueillant-interface';
 
 @Component({
   selector: 'app-accueillant-list',
@@ -39,10 +32,14 @@ export class AccueillantListComponent implements OnInit {
     'action'
   ];
 
-  public loading: boolean = true;
+  public loading = true;
 
   private navigationLinks: Map<string, Array<string>> = new Map();
   public contextualMenu: Map<string, any> = new Map();
+
+  public isAdmin = false;
+
+  private accueillants: AccueillantModel[];
 
   constructor(
     private accueillantService: AccueillantService,
@@ -55,14 +52,21 @@ export class AccueillantListComponent implements OnInit {
   ngOnInit(): void {
     this.accueillantService.all()
     .subscribe((results: AccueillantModel[]) => {
+      this.accueillants = [...results];
+
       this.dataSource.data = results.map((accueillant: AccueillantModel) => {
+
+        this.toolbarTitleService.setTitle('Liste des Accueillants');
+
         const tableData: AccueillantInterface = {
           id: accueillant.getId(),
           entree: accueillant.getEntree(),
           nom: accueillant.getNom(),
           prenom: accueillant.getPrenom(),
           email: accueillant.getEmail(),
-          telephone: this.getPhones(accueillant)
+          telephone: this.getPhones(accueillant),
+          code: accueillant.getCode(),
+          user: accueillant.getUser()
         };
         return tableData;
       });
@@ -70,7 +74,7 @@ export class AccueillantListComponent implements OnInit {
 
       // Get connected user
       this.userService.getUser().then((user: UserModel) => {
-
+        this.isAdmin = user.getIsAdmin();
         if (user.getIsAdmin() || user.getAssociation() === null) {
           this.navigationLinks
             .set('add', ['user', 'accueillant', 'add']);
@@ -149,4 +153,30 @@ export class AccueillantListComponent implements OnInit {
         });
       }
     }
+
+    public addAccount(id: number): void {
+      const accueillant: AccueillantInterface = this.dataSource.data
+        .find((obj: AccueillantInterface) => obj.id === id);
+
+      const extra: NavigationExtras = {
+        queryParams: {
+          id: accueillant.id,
+          email: accueillant.email,
+          nom: accueillant.nom,
+          prenom: accueillant.prenom,
+          code: accueillant.code
+        },
+        skipLocationChange: false,
+        fragment: 'top'
+      };
+
+      this.router.navigate(
+        ['/', 'user', 'add-account'],
+        {
+          state: { accueillant: extra },
+        }
+      );
+    }
+
+    public updateAccount(id: number): void {}
 }

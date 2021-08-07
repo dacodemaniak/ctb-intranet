@@ -1,3 +1,5 @@
+import { ToolbarTitleService } from './../../../../../shared/services/toolbar-title.service';
+import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { UserModel } from './../../../../../shared/models/user-model';
 import { UserService } from './../../services/user.service';
@@ -16,12 +18,15 @@ export class UserListComponent implements OnInit {
 
   constructor(
     private userService: UserService,
-    private router: Router
+    private router: Router,
+    private title: Title,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
   ngOnInit(): void {
     this.userService.all()
       .subscribe((users: UserModel[]) => {
+        this.toolbarTitleService.setTitle('Liste des Utilisateurs');
         this.dataSource = users;
 
         this.navigationLinks

@@ -66,6 +66,17 @@ class UserService {
         
     }
     
+    public function registerAccount(User $user): ?array {
+        $result = $this->repository->save($user);
+        
+        
+        if ($result instanceof User) {
+            return $this->dto->transform($this->repository->save($user));
+        }
+        
+        return null;
+    }
+    
     public function findUser(string $username): ?User {
         return $this->repository->byName($username);
     }

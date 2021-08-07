@@ -285,6 +285,23 @@ class Accueillant
      */
     private $sortie;
 
+    /**
+     * @ORM\OneToOne(targetEntity="Accueillant", inversedBy="accueillant")
+     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "accueillant_all",
+     *      "accueillant_by_user_id",
+     *      "accueillant_add",
+     *      "accueillant_one",
+     *      "accueillant_update"
+     *  },
+     *  methods={"GET", "POST", "PUT"}
+     * )
+     * @var User
+     */
+    private $user;
 
     public function getId(): ?int
     {
@@ -466,6 +483,15 @@ class Accueillant
         $this->occupation = $occupation;
         
         return $this;
+    }
+    
+    public function setUser(User $user): self {
+        $this->user = $user;
+        return $this;
+    }
+    
+    public function getUser(): ?User {
+        return $this->user;
     }
     
 }
