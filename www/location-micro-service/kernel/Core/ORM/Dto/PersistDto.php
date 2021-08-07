@@ -3,13 +3,14 @@ namespace IDea\Core\ORM\Dto;
 
 use IDea\Core\Serializer\Transform\TransformInterface;
 use IDea\Kernel;
+use IDea\Core\Reflection\ReflexionMethod;
 
 abstract class PersistDto implements TransformInterface {
     /**
      * Doctrine entity Manager
      * @var \Doctrine\ORM\EntityManager
      */
-    private $entityManager;
+    protected $entityManager;
     
     
     protected $dto;
@@ -43,35 +44,39 @@ abstract class PersistDto implements TransformInterface {
                         $setter = 'set' . ucfirst($property);
                         
                         // Reflect the method
-                        $method = new \ReflectionMethod($persistentEntity, $setter);
-                        $parameters = $method->getParameters();
-                        if ($parameters[0]->getClass() !== null) {
-                            
-                            if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
-                                if ($value === '') {
-                                    $value = new \DateTime();
-                                } else {
-                                    $value = $this->toDateTime($value);
-                                }
+                        //$method = new \ReflectionMethod($persistentEntity, $setter);
+                        if (($method = ReflexionMethod::getReflectedMethod($persistentEntity, $setter)) !== false) {
+                            // Begin of setter configuration
+                            $parameters = $method->getParameters();
+                            if ($parameters[0]->getClass() !== null) {
                                 
-                            } else {
-                                if ($this->isAnEntity(strtolower($parameters[0]->getClass()->getName()))) {
-                                    $class = Kernel::create()::$appNameSpace . 'Entities\\' . $this->entities[$property];
-                                    
-                                    $entityContent = $dataset[$property];
-                                    if (array_key_exists('id', $entityContent)) {
-                                        if ($entityContent['id'] === 0 || $entityContent['id'] === null) {
-                                            $value = null;
-                                            $doSet = false;
-                                        } else {
-                                            // Load entity from it's id
-                                            $repo = $this->entityManager->getRepository($class);
-                                            $value = $repo->find($entityContent['id']);
-                                        }
+                                if ($parameters[0]->getClass()->getName() === 'DateTimeInterface') {
+                                    if ($value === '') {
+                                        $value = new \DateTime();
+                                    } else {
+                                        $value = $this->toDateTime($value);
                                     }
-                                    //self::transform($dataset[$property], $class);
+                                    
+                                } else {
+                                    if ($this->isAnEntity(strtolower($parameters[0]->getClass()->getName()))) {
+                                        $class = Kernel::create()::$appNameSpace . 'Entities\\' . $this->entities[$property];
+                                        $entityContent = $dataset[$property];
+                                        if ($entityContent !== null && array_key_exists('id', $entityContent)) {
+                                            if ($entityContent['id'] === 0 || $entityContent['id'] === null) {
+                                                $value = null;
+                                                $doSet = false;
+                                            } else {
+                                                // Load entity from it's id
+                                                $repo = $this->entityManager->getRepository($class);
+                                                $value = $repo->find($entityContent['id']);
+                                            }
+                                        }
+                                        //self::transform($dataset[$property], $class);
+                                    }
                                 }
-                            }
+                            } // End of parameters check
+                        } else {
+                            $doSet = false;
                         }
                         if ($doSet) {
                             $persistentEntity->$setter($value);
