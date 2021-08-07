@@ -66,6 +66,10 @@ class UserService {
         
     }
     
+    public function registerAccount(User $user): ?array {
+        
+    }
+    
     public function findUser(string $username): ?User {
         return $this->repository->byName($username);
     }
