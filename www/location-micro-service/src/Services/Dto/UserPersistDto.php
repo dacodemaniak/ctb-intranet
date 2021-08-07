@@ -3,7 +3,7 @@ namespace Ctb\Services\Dto;
 
 use \IDea\Core\ORM\Dto\PersistDto;
 
-final class UserPersistDto extends PersistDto {
+class UserPersistDto extends PersistDto {
 
     public function __construct()  {
         parent::__construct();

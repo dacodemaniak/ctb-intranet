@@ -14,7 +14,8 @@ use IDea\Core\Helpers\HashHelper\SecurePasswordHelper;
 
 use Ctb\Services\Dto\UserDto;
 use Ctb\Services\Reducers\UserReducer;
-
+use Ctb\Services\Dto\AccountPersistDto;
+use Ctb\Entities\User as Entity;
 
 class User extends Controller {
     /**
@@ -54,6 +55,37 @@ class User extends Controller {
         return new JsonResponse(
             ['error' => 'Something went wrong while User entity persisting'],
             501
+        );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  path="/user/account",
+     *  method="POST",
+     *  name="user_account_register"
+     * )
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\AccountPersistDto::class
+     * )
+     * Register a new User for an Accueillant entity
+     * @return Response
+     */
+    public function addAccount(AccountPersistDto $dto): Response {
+        $entity = $dto->dto()[0];
+        
+        $result = $this->service->registerAccount($entity);
+        
+        if ($result !== null){
+            
+            return new JsonResponse(
+                $result
+            );
+        }
+        
+        return new JsonResponse(
+            ['error' => 'Something went wrong while User entity persisting'],
+            400
         );
     }
     

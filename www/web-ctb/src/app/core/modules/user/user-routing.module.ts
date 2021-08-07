@@ -1,3 +1,4 @@
+import { AddAccountComponent } from './components/add-account/add-account.component';
 import { AccueillantListComponent } from './pages/accueillant-list/accueillant-list.component';
 import { SigninComponent } from './pages/signin/signin.component';
 import { UserUpdateComponent } from './pages/user-update/user-update.component';
@@ -25,6 +26,11 @@ const routes: Routes = [
   {
     path: 'add',
     component: UserAddComponent,
+    canActivate: [HasUserGuard]
+  },
+  {
+    path: 'add-account',
+    component: AddAccountComponent,
     canActivate: [HasUserGuard]
   },
   {

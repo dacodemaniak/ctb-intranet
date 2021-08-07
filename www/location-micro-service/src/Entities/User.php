@@ -28,10 +28,12 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_account_register",
      *      "user_signin",
      *      "authorization",
      *      "user_list",
-     *      "user_single"
+     *      "user_single",
+     *      "accueillant_all",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -44,10 +46,12 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_account_register",
      *      "user_signin",
      *      "authorization",
      *      "user_list",
-     *      "user_single"
+     *      "user_single",
+     *      "accueillant_all",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -60,10 +64,12 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_account_register",
      *      "user_signin",
      *      "authorization",
      *      "user_list",
-     *      "user_single"
+     *      "user_single",
+     *      "accueillant_all",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -76,6 +82,7 @@ class User {
      * @Api(
      *  routes={
      *      "user_register",
+     *      "user_account_register",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -121,7 +128,7 @@ class User {
     private $association;
     
     /**
-     * @ORM\OneToOne(targetEntity=Accueillant::class)
+     * @ORM\OneToOne(targetEntity=Accueillant::class, mappedBy="user")
      * @ORM\JoinColumn(name="accueillant_id", nullable=true)
      * @var Accueillant
      */
@@ -183,7 +190,7 @@ class User {
         return $this->association;
     }
     
-    public function setAssociation(Association $association): self {
+    public function setAssociation(?Association $association): self {
         $this->association = $association;
         return $this;
     }

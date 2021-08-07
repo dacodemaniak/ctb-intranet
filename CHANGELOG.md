@@ -1,3 +1,23 @@
+### Version 1.3.0
+- Merge tag 'v-1.2.3' into devel
+- Add toolbarTitle
+- Remove unused console
+- Update one to one relations between user and accueillant
+- Add user entity while accueillant fetching
+- Add user deserialization
+- Add update and add account unimplemented methods
+- Added account add component for accueillant
+- Transmit accueillant model throw extra
+- Pass Accueillant datas to account component
+- Pass code to accueillant interface
+- Add AccountDto implementation
+- Add ReflexionMethod helper to Persistence DTO
+- Make association optional
+- Add Account registration stack
+- Add accountRegister service and call
+- Fix registerAccount method
+- Add routing to list after account add
+
 ### Version 1.2.3
 - Merge tag 'v-1.2.2' into devel
 - Add PrevYearsCotisation component
