@@ -1,3 +1,5 @@
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { UserService } from './../../services/user.service';
 import { AccountAddDto } from './../../helpers/dto/account-add.dto';
 import { AccountAddDtoInterface } from './../../helpers/interfaces/account-add.dto';
 import { UsernameValidatorService } from './../../validators/username-validator.service';
@@ -25,6 +27,8 @@ export class AddAccountComponent implements OnInit {
     private formBuilder: FormBuilder,
     private usernameValidator: UsernameValidatorService,
     private cryptoService: EnigmaService,
+    private userService: UserService,
+    private snackBar: MatSnackBar
   ) {
     this.accueillant = this.router
           .getCurrentNavigation().extras.state.accueillant.queryParams;
@@ -84,8 +88,32 @@ export class AddAccountComponent implements OnInit {
     const dto: AccountAddDto = new AccountAddDto();
     dto.deserialize(this.form.value)
       .encrypt(this.c.password.value, this.cryptoService);
+
     dto.setAccueillantId(this.accueillant.id);
     console.log(`DTO : ${JSON.stringify(dto)}`);
+    this.userService.accountRegister({user: dto})
+    .subscribe((response: any) => {
+      this.snackBar.open(
+        `L'utilisateur ${response.email} a bien été ajouté`,
+        'Merci',
+        {
+          duration: 2000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top'
+        }
+      );
+      this.form.reset();
+    }, (error) => {
+      this.snackBar.open(
+        `Une erreur est survenue lors de l'enregistrement`,
+        'Recommencer ?',
+        {
+          duration: 2000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top'
+        }
+      );
+    });
   }
 
   private setValidationMessages(): void {
