@@ -103,6 +103,7 @@ export class AddAccountComponent implements OnInit {
         }
       );
       this.form.reset();
+      this.router.navigate(['/', 'user', 'accueillant', 'list']);
     }, (error) => {
       this.snackBar.open(
         `Une erreur est survenue lors de l'enregistrement`,
