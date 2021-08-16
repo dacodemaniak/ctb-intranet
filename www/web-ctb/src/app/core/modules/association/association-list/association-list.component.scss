@@ -32,6 +32,7 @@
     nom: (width: 10rem, color: gray),
     sigle: (width: 3rem),
     domaine: (width: 10rem),
+    postes: (width: 10rem),
     dateCreation: (width: 3rem),
     action: (width: 8rem)
 
@@ -41,5 +42,15 @@
   &.container {
     display: flex;
     justify-content: center;
+  }
+}
+
+.poste-link {
+  list-style-type: none;
+  padding: 0;
+  li {
+    a {
+      color: inherit;
+    }
   }
 }
