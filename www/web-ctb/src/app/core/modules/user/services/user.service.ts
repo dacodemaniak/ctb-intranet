@@ -1,3 +1,4 @@
+import { UserPasswordUpdateDto } from './../helpers/dto/user-password-update-dto';
 import { AccountAddDtoInterface } from './../helpers/interfaces/account-add.dto';
 import { UserAddDtoInterface } from './../helpers/interfaces/user-add.dto';
 import { UserModel } from './../../../../shared/models/user-model';
@@ -81,6 +82,13 @@ export class UserService {
 
   public register(dto: UserAddDtoInterface): any {
     return this.httpClient.post<UserAddDtoInterface>(
+      `${environment.api}user`,
+      dto
+    );
+  }
+
+  public updatePassword(dto: UserPasswordUpdateDto): any {
+    return this.httpClient.patch(
       `${environment.api}user`,
       dto
     );

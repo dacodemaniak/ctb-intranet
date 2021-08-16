@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../../shared/services/toolbar-title.service';
 import { UserService } from './../../services/user.service';
 import { Observable } from 'rxjs';
 import { AssociationService } from './../../../../../shared/services/association.service';
@@ -31,7 +32,8 @@ export class UserAddComponent implements OnInit {
     private cryptoService: EnigmaService,
     private associationService: AssociationService,
     private userService: UserService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private toolbarTitleService: ToolbarTitleService
   ) {
     this.setValidationMessages();
   }
@@ -45,6 +47,7 @@ export class UserAddComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.toolbarTitleService.setTitle('Ajouter un utilisateur');
     // Get associations
     this.associationService.all()
     .subscribe((associationList: AssociationModel[]) => {

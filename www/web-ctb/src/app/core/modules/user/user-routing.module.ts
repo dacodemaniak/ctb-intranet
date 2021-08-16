@@ -1,3 +1,4 @@
+import { UpdatePasswordComponent } from './components/update-password/update-password.component';
 import { AddAccountComponent } from './components/add-account/add-account.component';
 import { AccueillantListComponent } from './pages/accueillant-list/accueillant-list.component';
 import { SigninComponent } from './pages/signin/signin.component';
@@ -44,6 +45,13 @@ const routes: Routes = [
   {
     path: 'signin',
     component: SigninComponent
+  },
+  {
+    path: 'password/:id',
+    component: UpdatePasswordComponent,
+    resolve: {
+      user: UserResolver
+    },
   },
   {
     path: 'accueillant/list',
