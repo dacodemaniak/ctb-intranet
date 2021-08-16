@@ -1,3 +1,4 @@
+import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpResponse } from '@angular/common/http';
 import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
@@ -24,6 +25,7 @@ interface AssociationInterface {
   nom: string;
   sigle: string;
   domaine: string;
+  postes: any[];
   dateCreation: Date;
 }
 @Component({
@@ -45,6 +47,7 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
     'nom',
     'sigle',
     'domaine',
+    'postes',
     'dateCreation',
     'action'
   ];
@@ -103,6 +106,7 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
                   nom: associationData.getNom(),
                   sigle: associationData.getSigle(),
                   domaine: associationData.getDomaine().getLibelle(),
+                  postes: this.postes(associationData),
                   dateCreation: associationData.getDateCreation()
                 };
                 return association;
@@ -118,6 +122,7 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
                   nom: associationData.getNom(),
                   sigle: associationData.getSigle(),
                   domaine: associationData.getDomaine().getLibelle(),
+                  postes: this.postes(associationData),
                   dateCreation: associationData.getDateCreation()
                 };
                 return association;
@@ -238,5 +243,16 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
     });
   }
 }
+  private postes(association: AssociationModel): any[] {
+    const postes: any[] = [];
 
+    association.getTypesPoste().forEach((typePoste: TypePosteModel, index: number) => {
+      postes.push({
+        code: typePoste.getCode(),
+        libelle: typePoste.getLibelle(),
+        posteId: association.getPosteIds()[index]
+      });
+    });
+    return postes;
+  }
 }

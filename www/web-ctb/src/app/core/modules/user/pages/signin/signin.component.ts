@@ -41,8 +41,6 @@ export class SigninComponent implements OnInit {
   }
 
   public signin(): void {
-    console.log(`Form submission process`);
-
     this.userService.signin(this.signinForm.value)
       .pipe(
         take(1)
@@ -51,7 +49,7 @@ export class SigninComponent implements OnInit {
         if (response.status === 200) {
           this.userService.setAuthentication(new UserModel().deserialize(response.body));
           this.userService.getUser().then((user: UserModel) => {
-            if (user.getIsAdmin() || user.getAssociation() === null) {
+            if (user.getIsAdmin() || (user.getAssociation() === null || user.getAssociation().getId() === 0)) {
               this.router.navigate(['/']);
             } else {
               // Navigate only to association authorized

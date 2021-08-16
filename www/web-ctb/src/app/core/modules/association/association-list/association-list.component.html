@@ -27,6 +27,21 @@
       </mat-cell>
     </ng-container>
 
+    <ng-container matColumnDef="postes">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Postes</mat-header-cell>
+      <mat-cell *matCellDef="let association">
+        <ng-container *ngIf="association.postes.length">
+          <ul class="poste-link">
+            <li *ngFor="let poste of association.postes">
+              <a [routerLink]="['/', 'poste', 'update', poste.posteId]">
+                {{ poste.code }} {{ poste.libelle }}
+              </a>
+            </li>
+          </ul>
+        </ng-container>
+      </mat-cell>
+    </ng-container>
+
     <ng-container matColumnDef="dateCreation">
       <mat-header-cell *matHeaderCellDef mat-sort-header>Date de création</mat-header-cell>
       <mat-cell *matCellDef="let association">

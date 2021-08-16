@@ -216,5 +216,27 @@ class User extends Controller {
             $result['status']
         );
     }
+    
+    /**
+     * @AltoRoute(
+     *  method="PATCH",
+     *  path="/user",
+     *  name="user_password_update"
+     * )
+     *
+     *
+     * @Body(
+     *  dto=\Ctb\Services\Dto\UserPasswordDto::class
+     * )
+     *
+     * @return Response
+     */
+    public function password(\Ctb\Services\Dto\UserPasswordDto $dto): Response {
+        $result = $this->service->update($dto->getUser());
+        return new JsonResponse(
+            ['message' => $result['message']],
+            $result['status']
+        );
+    }
 }
 

@@ -5,6 +5,7 @@ use Doctrine\ORM\Mapping as ORM;
 use IDea\Core\Annotations\Api as Api;
 
 use Ctb\Repositories\OrientationRepository;
+use Ctb\Controllers\ModeBenevolat;
 
 /**
  * @ORM\Entity(repositoryClass=OrientationRepository::class)
@@ -236,6 +237,14 @@ class Orientation {
     }
     
     public function getModeBenevolat(): ?ModeBenevolat {
+        return $this->mode;
+    }
+    
+    public function mode(ModeBenevolat $mode = null): ?ModeBenevolat {
+        if ($mode !== null) {
+            $this->mode = $mode;
+            return $this;
+        }
         return $this->mode;
     }
     

@@ -132,6 +132,8 @@ export class AssociationModel implements Model<AssociationModel> {
 
   private typesPostes: TypePosteModel[];
 
+  private posteIds: number[] = [];
+
   public constructor() {
     this.id = 0;
     this.dateCreation = new Date();
@@ -211,6 +213,10 @@ export class AssociationModel implements Model<AssociationModel> {
     return this.typesPostes;
   }
 
+  public getPosteIds(): number[] {
+    return this.posteIds;
+  }
+
   public getIsActive(): boolean {
     return this.isActive;
   }
@@ -271,6 +277,7 @@ export class AssociationModel implements Model<AssociationModel> {
         // Special handling for postes
         if (property === 'postes') {
           data.postes.forEach((poste) => {
+            this.posteIds.push(poste.id);
             this.typesPostes.push(new TypePosteModel().deserialize(poste.type));
           });
         }
