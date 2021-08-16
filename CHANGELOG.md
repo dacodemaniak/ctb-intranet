@@ -1,3 +1,16 @@
+### Version 1.3.1
+- Merge tag 'v-1.3.0' into devel
+- Add type poste on list and link to poste
+- Update toolbar title
+- Fix mode method bug
+- Add user panel to interface
+- Update main toolbar title
+- Add update password path
+- Update password interface
+- Pass dto to update password method
+- Add update password api methods
+- Fix routing to home with a non admin CTB user
+
 ### Version 1.3.0
 - Merge tag 'v-1.2.3' into devel
 - Add toolbarTitle
