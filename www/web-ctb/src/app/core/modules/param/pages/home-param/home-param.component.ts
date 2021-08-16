@@ -1,3 +1,4 @@
+import { ToolbarTitleService } from './../../../../../shared/services/toolbar-title.service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
@@ -55,9 +56,13 @@ export class HomeParamComponent implements OnInit {
 
   constructor(
     private router: Router,
+    private toolbarTitleService: ToolbarTitleService
   ) { }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.toolbarTitleService.setTitle('Gestion des paramètres');
+  }
+
 
   public navigateTo(param: any): void {
     this.router.navigate(['/', 'param', 'list', param.id]);
