@@ -1,4 +1,4 @@
-<a [routerLink]="['/', 'user', 'add']">Créer un utilisateur</a>
+<app-user-panel></app-user-panel>
 
 <ng-container *ngIf="dataSource else loading">
   <table mat-table [dataSource]="dataSource">
