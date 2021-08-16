@@ -22,6 +22,7 @@ import { AccueillantPanelComponent } from './components/accueillant-panel/accuei
 import { MomentModule } from 'ngx-moment';
 import { AddAccountComponent } from './components/add-account/add-account.component';
 import { UserPanelComponent } from './components/user-panel/user-panel.component';
+import { UpdatePasswordComponent } from './components/update-password/update-password.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +36,8 @@ import { UserPanelComponent } from './components/user-panel/user-panel.component
     AccueillantPanelComponent,
     RemoveDialogComponent,
     AddAccountComponent,
-    UserPanelComponent
+    UserPanelComponent,
+    UpdatePasswordComponent
   ],
   imports: [
     CommonModule,
