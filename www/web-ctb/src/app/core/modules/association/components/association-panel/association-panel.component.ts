@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { UserService } from '../../../user/services/user.service';
 import { Observable, of } from 'rxjs';
 import { catchError, debounceTime, distinctUntilChanged, map, switchMap, take, tap } from 'rxjs/operators';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-association-panel',
@@ -20,7 +21,7 @@ import { catchError, debounceTime, distinctUntilChanged, map, switchMap, take, t
 })
 export class AssociationPanelComponent implements OnInit {
   public user: Observable<UserModel>;
-  @Input() public associations: DataSource<any>;
+  @Input() public associations: MatTableDataSource<any>;
 
   public cities: any[];
   public citiesControl: FormControl = new FormControl();
@@ -175,6 +176,17 @@ export class AssociationPanelComponent implements OnInit {
           (result: any) => this.fetch(result)
         )
       ).subscribe();
+  }
+
+  public download(): void {
+    const ids: number[] = this.associations.data.map((association: any) => association.id);
+    this.associationService.download(ids)
+      .pipe(
+        take(1)
+      )
+      .subscribe((file: any) => {
+        console.log(`File was generated`);
+      });
   }
 
   private fetch(term: string): void {
