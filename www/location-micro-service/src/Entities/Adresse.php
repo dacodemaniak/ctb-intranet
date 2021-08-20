@@ -38,6 +38,7 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "association_short_list",
+     *      "association_download",
      *      "adresse_by_association_id",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
@@ -56,6 +57,7 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "association_short_list",
+     *      "association_download",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
@@ -74,6 +76,7 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "association_short_list",
+     *      "association_download",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
@@ -92,6 +95,7 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "association_short_list",
+     *      "association_download",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
@@ -111,6 +115,7 @@ class Adresse {
      *  routes={
      *      "association_find_byid",
      *      "association_short_list",
+     *      "association_download",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
@@ -130,6 +135,7 @@ class Adresse {
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
@@ -145,6 +151,7 @@ class Adresse {
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "adresse_by_association_id",
      *      "adresse_association_add",
      *      "adresse_association_update",
