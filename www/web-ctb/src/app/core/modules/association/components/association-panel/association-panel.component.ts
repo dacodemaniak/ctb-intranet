@@ -184,8 +184,18 @@ export class AssociationPanelComponent implements OnInit {
       .pipe(
         take(1)
       )
-      .subscribe((file: any) => {
-        console.log(`File was generated`);
+      .subscribe((response: any) => {
+        const dataType = response.type;
+        const binaryData = [response];
+        const downloadLink = document.createElement('a');
+        downloadLink.href = window.URL.createObjectURL(
+          new Blob(binaryData, {type: dataType})
+        );
+        downloadLink.setAttribute('download', 'associations');
+
+        document.body.appendChild(downloadLink);
+
+        downloadLink.click();
       });
   }
 
