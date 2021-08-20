@@ -50,7 +50,8 @@ class Poste
      *      "all_poste",
      *      "one_poste",
      *      "one_benevole",
-     *      "all_orientation"
+     *      "all_orientation",
+     *      "association_download",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -64,9 +65,10 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $contactPublic;
@@ -78,9 +80,10 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $sexe;
@@ -92,9 +95,10 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $competenceProSouhaitee;
@@ -106,9 +110,10 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $permisConduire;
@@ -120,9 +125,10 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $typePermis;
@@ -137,7 +143,8 @@ class Poste
      *      "poste_update",
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -151,9 +158,10 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $formationAssuree;
@@ -165,9 +173,10 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $vehiculePersonnel;
@@ -179,9 +188,10 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $fraisRembourses;
@@ -196,7 +206,8 @@ class Poste
      *      "poste_update",
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -213,7 +224,8 @@ class Poste
      *      "poste_update",
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -229,7 +241,8 @@ class Poste
      *      "poste_add",
      *      "poste_update",
      *      "poste_association_list",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *      },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -247,7 +260,8 @@ class Poste
      *      "poste_association_list",
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -284,6 +298,7 @@ class Poste
      *      "all_poste",
      *      "one_poste",
      *      "one_benevole",
+     *      "association_download",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -303,7 +318,8 @@ class Poste
      *      "all_poste",
      *      "one_poste",
      *      "one_benevole",
-     *      "association_short_list"
+     *      "association_short_list",
+     *      "association_download",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -318,8 +334,9 @@ class Poste
      *      "all_poste",
      *      "one_poste",
      *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $tranches;
@@ -331,9 +348,10 @@ class Poste
      *  routes={
      *      "all_poste",
      *      "one_poste",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $publics;

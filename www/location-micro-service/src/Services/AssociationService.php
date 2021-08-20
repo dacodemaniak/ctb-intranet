@@ -18,6 +18,7 @@ use IDea\Kernel;
 use Ctb\Entities\MotsCles;
 use Ctb\Services\Dto\AssociationUpdDto;
 use Ctb\Entities\Domaine;
+use Ctb\Services\Facade\AssociationExtractFacade;
 
 class AssociationService {
     /**
@@ -192,6 +193,28 @@ class AssociationService {
         
         $this->entityManager->flush();
         
+    }
+    
+    public function createFile(array $associations): string {
+        $datas = [];
+        
+        foreach ($associations as $id) {
+            $datas[] = $this->dto->transform($this->entityManager->find(Association::class, $id));
+        }
+        
+        $facade = new AssociationExtractFacade($datas);
+        
+        $result = $facade->process();
+        
+        $fileContent = '';
+        $fieldSep = ";";
+        $rowSep = "\r\n";
+        
+        
+        foreach ($result as $row) {
+            $fileContent .= implode($fieldSep, $row) . $rowSep;
+        }
+        return $fileContent;
     }
 }
 

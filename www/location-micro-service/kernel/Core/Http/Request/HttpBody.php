@@ -40,7 +40,7 @@ class HttpBody implements HttpData
      * @param string $value
      * @return string
      */
-    public function get(string $data, string $value = null): string {
+    public function get(string $data, string $value = null) {
         if (array_key_exists($data, $this->datas)) {
             return $this->datas[$data];
         }

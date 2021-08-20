@@ -27,6 +27,7 @@ class Association
      *      "association_add",
      *      "association_update",
      *      "association_by_keyword",
+     *      "association_download",
      *      "keyword_associations",
      *      "all_poste",
      *      "one_poste",
@@ -53,6 +54,7 @@ class Association
      *      "association_add",
      *      "association_update",
      *      "association_by_keyword",
+     *      "association_download",
      *      "keyword_associations",
      *      "all_poste",
      *      "one_poste",
@@ -79,6 +81,7 @@ class Association
      *      "association_add",
      *      "association_update",
      *      "association_by_keyword",
+     *      "association_download",
      *      "keyword_associations",
      *      "all_poste",
      *      "one_poste",
@@ -98,8 +101,11 @@ class Association
      * @ORM\Column(type="integer")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
-     *  methods={"GET"}
+     *  routes={
+     *      "association_find_byid",
+     *      "association_download",
+     *  },
+     *  methods={"GET", "POST"}
      * )
      */
     private $nbSalarie;
@@ -110,9 +116,10 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $nbBenevoles;
@@ -123,9 +130,10 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $cotisationBenevoleDemandee;
@@ -136,9 +144,10 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "all_poste"
      * },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $montantCotisationBenevole;
@@ -147,8 +156,11 @@ class Association
      * @ORM\Column(type="smallint")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
-     *  methods={"GET"}
+     *  routes={
+     *      "association_find_byid",
+     *      "association_download",
+     *  },
+     *  methods={"GET", "POST"}
      * )
      */
     private $cotisationCTB;
@@ -159,9 +171,10 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $objet;
@@ -172,9 +185,10 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $accepteStagiaire;
@@ -183,8 +197,11 @@ class Association
      * @ORM\Column(type="boolean")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
-     *  methods={"GET"}
+     *  routes={
+     *      "association_find_byid",
+     *      "association_download",
+     *  },
+     *  methods={"GET", "POST"}
      * )
      */
     private $participationForumAssociation;
@@ -193,8 +210,11 @@ class Association
      * @ORM\Column(type="boolean")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
-     *  methods={"GET"}
+     *  routes={
+     *      "association_find_byid",
+     *      "association_download",
+     *  },
+     *  methods={"GET", "POST"}
      * )
      */
     private $associationPartenaire;
@@ -208,7 +228,8 @@ class Association
      *      "association_list",
      *      "association_add",
      *      "association_update",
-     *      "association_by_keyword"
+     *      "association_by_keyword",
+     *      "association_download",
      *  },
      *  methods={"GET", "POST", "PUT"}
      * )
@@ -224,15 +245,23 @@ class Association
      *      "association_list",
      *      "association_find_byid",
      *      "association_by_keyword",
+     *      "association_download",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $isActive;
 
     /**
      * @ORM\Column(type="date", nullable=true)
+     * 
+     * @Api(
+     *  routes={
+     *      "association_download",
+     *  },
+     *  methods={"POST"}
+     * )
      */
     private $dateArchivage;
 
@@ -248,6 +277,7 @@ class Association
      *      "association_add",
      *      "association_update",
      *      "association_by_keyword",
+     *      "association_download",
      *      "all_poste",
      *      "user_register",
      *      "user_list",
@@ -270,6 +300,7 @@ class Association
      *      "association_add",
      *      "association_update",
      *      "association_by_keyword",
+     *      "association_download",
      *      "all_poste",
      *      "user_register",
      *      "user_list",
@@ -292,6 +323,7 @@ class Association
      *      "association_add",
      *      "association_update",
      *      "association_by_keyword",
+     *      "association_download",
      *      "all_poste",
      *      "user_register",
      *      "user_list",
@@ -309,9 +341,10 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $contacts;
@@ -323,9 +356,10 @@ class Association
      *  routes={
      *      "association_find_byid",
      *      "association_short_list",
+     *      "association_download",
      *      "all_poste"
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $adresses;
@@ -336,9 +370,10 @@ class Association
      * @Api(
      *  routes={
      *      "association_find_byid",
-     *      "association_short_list"
+     *      "association_short_list",
+     *      "association_download",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $postes;
@@ -350,10 +385,10 @@ class Association
      *  routes={
      *      "association_find_byid",
      *      "all_poste",
-     *      "/association/list",
+     *      "association/list",
      *      "association_short_list",
      *  },
-     *  methods={"GET"}
+     *  methods={"GET", "POST"}
      * )
      */
     private $motsCles;
@@ -369,6 +404,7 @@ class Association
      *      "association_find_byid",
      *      "association_add",
      *      "association_by_keyword",
+     *      "association_download",
      *      "all_poste"
      *  },
      *  methods={"GET", "POST"}
@@ -380,8 +416,11 @@ class Association
      * @ORM\OneToMany(targetEntity=CotisationAssociation::class, mappedBy="association")
      * 
      * @Api(
-     *  routes={"association_find_byid"},
-     *  methods={"GET"}
+     *  routes={
+     *      "association_find_byid",
+     *      "association_download",
+     *  },
+     *  methods={"GET", "POST"}
      * )
      */
     private $cotisations;
