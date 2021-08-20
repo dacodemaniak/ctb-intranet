@@ -1,3 +1,10 @@
+### Version 1.3.2
+- Merge tag 'v-1.3.1' into devel
+- Add download button and api call
+- Implements download link
+- Backend extract implementation
+- Add headers and occurrences
+
 ### Version 1.3.1
 - Merge tag 'v-1.3.0' into devel
 - Add type poste on list and link to poste
