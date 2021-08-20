@@ -216,4 +216,16 @@ export class AssociationService {
   public resetFilters(): void {
     this._filters.next(new Map());
   }
+
+  public download(ids: number[]): Observable<any> {
+    return this.httpClient.post<any>(
+      `${environment.api}association/download`,
+      {
+        associations: ids
+      },
+      {
+        responseType: 'blob' as 'json'
+      }
+    );
+  }
 }

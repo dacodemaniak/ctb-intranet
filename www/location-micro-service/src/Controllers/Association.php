@@ -10,6 +10,7 @@ use IDea\Core\Annotations\AltoRoute;
 use IDea\Core\Annotations\Body;
 use Ctb\Services\Dto\AssociationCotisationsDto;
 use Doctrine\ORM\Mapping\Id;
+use IDea\Core\Http\Response\CsvResponse;
 
 final class Association  extends Controller {
     /**
@@ -214,6 +215,21 @@ final class Association  extends Controller {
         return new JsonResponse(
             "Cotisations were removed",
             200
+        );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  method="POST",
+     *  path="/association/download",
+     *  name="association_download"
+     * )
+     * 
+     */
+    public function download(Request $request): Response {
+        $file = $this->service->createFile($request->body->get('associations'));
+        return new CsvResponse(
+            $file
         );
     }
 }

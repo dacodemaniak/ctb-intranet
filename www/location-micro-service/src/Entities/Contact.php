@@ -36,6 +36,7 @@ class Contact
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "contact_by_association_id",
      *      "contact_association_update",
      *      "contact_association_add",
@@ -52,6 +53,7 @@ class Contact
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "contact_by_association_id",
      *      "contact_association_update",
      *      "contact_association_add",
@@ -68,6 +70,7 @@ class Contact
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "contact_by_association_id",
      *      "contact_association_update",
      *      "contact_association_add",
@@ -84,6 +87,7 @@ class Contact
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "contact_by_association_id",
      *      "contact_association_update",
      *      "contact_association_add",
@@ -100,6 +104,7 @@ class Contact
      * @Api(
      *  routes={
      *      "association_find_byid",
+     *      "association_download",
      *      "contact_by_association_id",
      *      "contact_association_update",
      *      "contact_association_add",

@@ -10,6 +10,6 @@ namespace IDea\Core\Http;
  *
  */
 interface HttpData {
-    public function get(string $data, string $value = null): ?string;
+    public function get(string $data, string $value = null);
 }
 

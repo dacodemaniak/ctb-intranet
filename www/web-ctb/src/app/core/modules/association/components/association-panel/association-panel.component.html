@@ -9,6 +9,15 @@
           <mat-icon >add_circle</mat-icon>
         </button>
 
+        <button
+          *ngIf="admin.getIsAdmin()"
+          mat-icon-button
+          class="add-icon ctb-icon"
+          (click)="download()"
+        >
+          <mat-icon >download</mat-icon>
+        </button>
+
         <button  *ngIf="admin.getAssociation().getId() !== 0" mat-icon-button class="add-icon ctb-icon" (click)="goToUpd(admin.getAssociation().getId())">
           <mat-icon>mode_edit</mat-icon>
         </button>
