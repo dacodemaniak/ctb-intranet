@@ -34,6 +34,8 @@ final class AssociationExtractFacade {
     }
     
     public function process(): array {
+        $this->output[] = $this->getHeaders($this->associationCollection, []);
+        
         foreach ($this->datas as $association) {
             $row = [];
             
@@ -44,6 +46,23 @@ final class AssociationExtractFacade {
             $this->output[] = $row;
         }
         return $this->output;
+    }
+    
+    private function getHeaders(array $collection, array $headers): array {
+        foreach($collection as $attribute) {
+            if ($attribute instanceof Attribute) {
+                array_push($headers, $attribute->getLabel());
+            } else {
+                if ($attribute->getOccurrences() != 0) {
+                    for ($i = 0; $i < $attribute->getOccurrences(); $i++) {
+                        $headers = $this->getHeaders($attribute->get(), $headers);
+                    }
+                } else {
+                    $headers = $this->getHeaders($attribute->get(), $headers);
+                }
+            }
+        }
+        return $headers;
     }
     
     private function setup() {
@@ -71,12 +90,12 @@ final class AssociationExtractFacade {
         
         $paramAttribute = new Attribute();
         $paramAttribute->setName('code');
-        $paramAttribute->setLabel('Code Mode');
+        $paramAttribute->setLabel('Code Domaine');
         $attribute->add($paramAttribute);
         
         $paramAttribute = new Attribute();
         $paramAttribute->setName('libelle');
-        $paramAttribute->setLabel('Libellé Mode');
+        $paramAttribute->setLabel('Domaine');
         $attribute->add($paramAttribute);
         
         $this->associationCollection[] = $attribute;
@@ -169,6 +188,7 @@ final class AssociationExtractFacade {
         // Contacts...
         $attribute = new AttributeCollection();
         $attribute->setName('contacts');
+        $attribute->setOccurrences(2);
         
         $subAttribute = new Attribute();
         $subAttribute->setName('nom');
@@ -205,6 +225,7 @@ final class AssociationExtractFacade {
         // Adresses...
         $attribute = new AttributeCollection();
         $attribute->setName('adresses');
+        $attribute->setOccurrences(2);
         
         $subAttribute = new Attribute();
         $subAttribute->setName('isSiege');
