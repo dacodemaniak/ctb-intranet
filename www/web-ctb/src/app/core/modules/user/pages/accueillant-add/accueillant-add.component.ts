@@ -71,6 +71,7 @@ export class AccueillantAddComponent implements OnInit {
     ]);
 
     // Sets async unique validator on code
+    this.form.controls.code.enable();
     this.form.controls.code.setAsyncValidators(this.accueillantService.alreadyExists);
   }
 
