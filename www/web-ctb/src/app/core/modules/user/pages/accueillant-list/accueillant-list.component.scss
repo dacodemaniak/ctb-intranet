@@ -5,3 +5,9 @@ table {
     width: 20%;
   }
 }
+
+span {
+  &.not-active {
+    text-decoration: line-through;
+  }
+}

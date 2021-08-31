@@ -5,6 +5,7 @@ import { map, take } from 'rxjs/operators';
 import { environment } from './../../../../../environments/environment';
 import { HttpClient, HttpEvent, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { FormControl } from '@angular/forms';
+import { AccueillantInterface } from '../helpers/interfaces/accueillant-interface';
 
 @Injectable({
   providedIn: 'root'
@@ -70,8 +71,10 @@ export class AccueillantService {
     );
   }
 
-  public remove(id: number): Observable<HttpResponse<any>> {
-    return of(null);
+  public remove(id: number): Observable<AccueillantInterface> {
+    return this.httpClient.delete<AccueillantInterface>(
+      `${environment.api}accueillant/${id}`,
+    );
   }
 
   public alreadyExists(control: FormControl): Promise<any> {
