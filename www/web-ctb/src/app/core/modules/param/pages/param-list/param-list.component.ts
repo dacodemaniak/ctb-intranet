@@ -77,6 +77,7 @@ export class ParamListComponent implements OnInit {
     }
 
     // Add async validator : alreadyExists
+    this.paramForm.controls.code.enable();
     this.paramForm.controls.code.setAsyncValidators(this.service.alreadyExists);
     this.editMode = true;
   }

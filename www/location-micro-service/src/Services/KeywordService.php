@@ -42,6 +42,15 @@ class KeywordService {
         return $this->repository->find($id);
     }
     
+    public function toggleStatus(int $id): MotsCles {
+        $entity = $this->repository->find($id);
+        $entity->setIsActive(!$entity->getIsActive());
+        $this->save($entity);
+        $this->commit();
+        
+        return $entity;
+    }
+    
     /**
      * Return the first 20 keywords matching partial content
      * @return array
