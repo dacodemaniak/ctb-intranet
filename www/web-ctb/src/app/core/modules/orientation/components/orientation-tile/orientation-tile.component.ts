@@ -47,7 +47,7 @@ export class OrientationTileComponent implements OnInit {
             take(1)
           )
           .subscribe((res: HttpResponse<any>) => {
-            const message: string = res.status === 200 ? 'La réponse a bien été mise à jour' : 'Une erreur est survenue lors de la mise à jour';
+            const message: string = res.status === 201 ? 'La réponse a bien été mise à jour' : 'Une erreur est survenue lors de la mise à jour';
             this.snackBar.open(
               message,
               'Ok',
@@ -64,7 +64,8 @@ export class OrientationTileComponent implements OnInit {
         take(1)
       )
       .subscribe((res: HttpResponse<any>) => {
-        const message: string = res.status === 200 ? 'La réponse a bien été mise à jour' : 'Une erreur est survenue lors de la mise à jour';
+        console.log(`Benevole acceptance : ${res.status}`);
+        const message: string = res.status === 201 ? res.body.message : 'Une erreur est survenue lors de la mise à jour';
         this.snackBar.open(
           message,
           'Ok',
