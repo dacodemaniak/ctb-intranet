@@ -485,7 +485,7 @@ class Accueillant
         return $this;
     }
     
-    public function setUser(User $user): self {
+    public function setUser(?User $user): self {
         $this->user = $user;
         return $this;
     }
