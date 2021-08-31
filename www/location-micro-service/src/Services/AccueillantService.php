@@ -118,5 +118,12 @@ class AccueillantService {
             ];
         }
     }
+    
+    public function delete(int $id): array {
+        $entity = $this->repository->one($id);
+        $entity->setIsActive(false);
+        
+        return $this->save($entity);
+    }
 }
 

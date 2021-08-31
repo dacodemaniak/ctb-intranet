@@ -10,4 +10,5 @@ export interface AccueillantInterface {
   email: string;
   code: string;
   user: UserModel;
+  isActive: boolean;
 }

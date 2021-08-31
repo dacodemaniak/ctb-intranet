@@ -26,9 +26,10 @@ class Accueillant
      *      "accueillant_update",
      *      "accueillant_active",
      *      "accueillant_shortlist",
+     *      "accueillant_remove",
      *      "one_benevole"
      *  },
-     *  methods={"GET", "POST", "PUT"}
+     *  methods={"GET", "POST", "PUT", "DELETE"}
      * )
      */
     private $id;
@@ -45,9 +46,10 @@ class Accueillant
      *      "accueillant_update",
      *      "accueillant_active",
      *      "accueillant_shortlist",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "accueillant_remove",
      *  },
-     *  methods={"GET", "POST", "PUT"}
+     *  methods={"GET", "POST", "PUT", "DELETE"}
      * )
      */
     private $code;
@@ -64,9 +66,10 @@ class Accueillant
      *      "accueillant_update",
      *      "accueillant_active",
      *      "accueillant_shortlist",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "accueillant_remove",
      *  },
-     *  methods={"GET", "POST", "PUT"}
+     *  methods={"GET", "POST", "PUT", "DELETE"}
      * )
      */
     private $nom;
@@ -83,9 +86,10 @@ class Accueillant
      *      "accueillant_update",
      *      "accueillant_active",
      *      "accueillant_shortlist",
-     *      "one_benevole"
+     *      "one_benevole",
+     *      "accueillant_remove",
      *  },
-     *  methods={"GET", "POST", "PUT"}
+     *  methods={"GET", "POST", "PUT", "DELETE"}
      * )
      */
     private $prenom;
@@ -99,9 +103,10 @@ class Accueillant
      *      "accueillant_by_user_id",
      *      "accueillant_add",
      *      "accueillant_one",
-     *      "accueillant_update"
+     *      "accueillant_update",
+     *      "accueillant_remove",
      *  },
-     *  methods={"GET", "POST", "PUT"}
+     *  methods={"GET", "POST", "PUT", "DELETE"}
      * )
      */
     private $email;
@@ -115,9 +120,10 @@ class Accueillant
      *      "accueillant_by_user_id",
      *      "accueillant_add",
      *      "accueillant_one",
-     *      "accueillant_update"
+     *      "accueillant_update",
+     *      "accueillant_remove",
      *  },
-     *  methods={"GET", "POST", "PUT"}
+     *  methods={"GET", "POST", "PUT", "DELETE"}
      * )
      */
     private $telephoneFixe;
@@ -131,9 +137,10 @@ class Accueillant
      *      "accueillant_by_user_id",
      *      "accueillant_add",
      *      "accueillant_one",
-     *      "accueillant_update"
+     *      "accueillant_update",
+     *      "accueillant_remove",
      *  },
-     *  methods={"GET", "POST", "PUT"}
+     *  methods={"GET", "POST", "PUT", "DELETE"}
      * )
      */
     private $telephoneMobile;
@@ -246,9 +253,10 @@ class Accueillant
      *      "accueillant_one",
      *      "accueillant_update",
      *      "accueillant_active",
-     *      "accueillant_shortlist"
+     *      "accueillant_shortlist",
+     *      "accueillant_remove",
      *  },
-     *  methods={"GET", "POST", "PUT"}
+     *  methods={"GET", "POST", "PUT", "DELETE"}
      * )
      */
     private $isActive;
@@ -263,8 +271,9 @@ class Accueillant
      *      "accueillant_add",
      *      "accueillant_one",
      *      "accueillant_update",
+     *      "accueillant_remove",
      *  },
-     *  methods={"GET", "POST", "PUT"}
+     *  methods={"GET", "POST", "PUT", "DELETE"}
      * )
      */
     private $entree;

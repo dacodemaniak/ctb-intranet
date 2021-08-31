@@ -66,7 +66,8 @@ export class AccueillantListComponent implements OnInit {
           email: accueillant.getEmail(),
           telephone: this.getPhones(accueillant),
           code: accueillant.getCode(),
-          user: accueillant.getUser()
+          user: accueillant.getUser(),
+          isActive: accueillant.getIsActive()
         };
         return tableData;
       });
@@ -143,12 +144,15 @@ export class AccueillantListComponent implements OnInit {
         );
         dialogRef.afterClosed().subscribe((result) => {
           if (result !== undefined) {
-            this.accueillantService.remove(result.item.id).subscribe();
-            datas.splice(
-              index,
-              1
-            );
-            this.dataSource.data = datas;
+            this.accueillantService.remove(result.item.id).subscribe((accueillant: AccueillantInterface) => {
+              datas.splice(
+                index,
+                1,
+                accueillant
+              );
+              this.dataSource.data = datas;
+            });
+
           }
         });
       }
