@@ -38,6 +38,10 @@ class KeywordService {
         return $this->repository->byCode($code);
     }
     
+    public function one(int $id): MotsCles {
+        return $this->repository->find($id);
+    }
+    
     /**
      * Return the first 20 keywords matching partial content
      * @return array
