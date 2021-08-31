@@ -286,7 +286,7 @@ class Accueillant
     private $sortie;
 
     /**
-     * @ORM\OneToOne(targetEntity="Accueillant", inversedBy="accueillant")
+     * @ORM\OneToOne(targetEntity="User", inversedBy="accueillant")
      * @ORM\JoinColumn(name="user_id", referencedColumnName="id", nullable=true)
      * 
      * @Api(
