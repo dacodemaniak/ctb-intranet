@@ -30,7 +30,6 @@ export class MotivationRefusComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(`Hi, i'm the dialog init method`);
     this.form = this.formBuilder.group({
       motif: [
         '',
