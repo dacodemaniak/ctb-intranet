@@ -3,7 +3,7 @@ namespace Ctb\Traits;
 
 use Ctb\Services\SendMail;
 use Ctb\Entities\Orientation;
-use \Setono\PhpTemplates\Engine\Engine;
+use IDea\Core\Templater\Engine;
 
 trait MailTrait {
     public function test(): array {
@@ -30,7 +30,6 @@ trait MailTrait {
     
     public function sendOrientation(Orientation $orientation): array {
         $engine = new Engine();
-        $engine->addPath('var/templates');
         
         $benevoleFullName = $orientation->getBenevole()->getGenre() === 0 ? 'Mr ' : 'Mme ';
         $benevoleFullName .= strtoupper($orientation->getBenevole()->getNom()) . ' ';
@@ -44,7 +43,7 @@ trait MailTrait {
         ];
         
         $associationMailContent = $engine->render(
-            '@App/association',
+            'association.php',
             $assoVars
         );
         $associationTo = [
@@ -59,7 +58,7 @@ trait MailTrait {
             'associationEmail' => $orientation->getPoste()->getAssociation()->getEmail(),
         ];
         $benevoleMailContent = $engine->render(
-            '@App/benevole',
+            'benevole.php',
             $benevoleVars
         );
         $benevoleTo = [
