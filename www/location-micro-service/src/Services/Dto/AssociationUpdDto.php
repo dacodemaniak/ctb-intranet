@@ -178,7 +178,8 @@ final class AssociationUpdDto implements TransformInterface {
             'cotisations',
             'adresses',
             'contacts',
-            'typesPostes'
+            'typesPostes',
+            'posteIds'
         ];
         foreach ($association as $key => $value) {
             if (!in_array($key, $filterKeys)) {
