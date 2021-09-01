@@ -2,12 +2,12 @@
 <p>Bonjour,</p>
 
 <p>
-    Nous vous communiquons les coordonnées de <?= $benevoleFullName ?>,  qui se propose de rejoindre votre association pour le poste de <?= $posteDescription ?>.
+    Nous vous communiquons les coordonnées de <?php echo $benevoleFullName ?>,  qui se propose de rejoindre votre association pour le poste de <?= $posteDescription ?>.
 </p>
 
 <?php if ($viewBenevole) { ?>
     <p>
-        Son Téléphone : <?= $benevolePhone ?> et son adresse e-mail <?= $benevoleMail ?>.
+        Son Téléphone : <?php echo $benevolePhone ?> et son adresse e-mail <?php echo $benevoleMail ?>.
     </p>
 <?php } ?>
 
