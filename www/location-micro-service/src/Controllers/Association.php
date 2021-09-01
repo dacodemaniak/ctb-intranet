@@ -143,9 +143,15 @@ final class Association  extends Controller {
      * @return Response
      */
     public function byId(int $id): Response {
+        if ($id != 0) {
+            return new JsonResponse(
+                $this->service->byId($id),
+                200
+            );
+        }
         return new JsonResponse(
-            $this->service->byId($id),
-            200
+            ['message' => 'Aucune association'],
+            404
         );
     }
     
