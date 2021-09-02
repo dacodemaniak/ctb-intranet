@@ -33,7 +33,7 @@
         <ng-container *ngIf="association.postes.length">
           <ul class="poste-link">
             <li *ngFor="let poste of association.postes">
-              <a [routerLink]="['/', 'poste', 'update', poste.posteId]">
+              <a [routerLink]="isAdmin ? ['/', 'poste', 'update', poste.posteId] : ['#']">
                 {{ poste.code }} {{ poste.libelle }}
               </a>
             </li>

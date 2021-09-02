@@ -10,6 +10,7 @@ import { AssociationContactListComponent } from './association-contact-list/asso
 import { AssociationAdresseListComponent } from './components/association-adresse-list/association-adresse-list.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { AssociationViewComponent } from './association-view/association-view.component';
 
 
 const routes: Routes = [
@@ -22,6 +23,10 @@ const routes: Routes = [
     path: 'list',
     component: AssociationListComponent,
     canActivate: [HasUserGuard]
+  },
+  {
+    path: 'view/:id',
+    component: AssociationViewComponent
   },
   {
     path: 'add',

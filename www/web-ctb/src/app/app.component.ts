@@ -8,6 +8,7 @@ import { environment } from './../environments/environment';
 import { AfterViewInit, Component, AfterViewChecked, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { delay, take, tap } from 'rxjs/operators';
+import { UserModel } from './shared/models/user-model';
 
 @Component({
   selector: 'app-root',
@@ -20,6 +21,8 @@ export class AppComponent implements OnInit, AfterViewInit{
   public isSidenavOpened = false;
 
   public version: string;
+
+  public isAdmin: boolean = false;
 
   public constructor(
     private titleService: Title,
@@ -34,6 +37,9 @@ export class AppComponent implements OnInit, AfterViewInit{
 
   ngOnInit(): void {
     this.title = of('CTB');
+    this.userService.getUser().then((user: UserModel) => {
+      this.isAdmin = user.getIsAdmin();
+    });
   }
 
   ngAfterViewInit(): void {
