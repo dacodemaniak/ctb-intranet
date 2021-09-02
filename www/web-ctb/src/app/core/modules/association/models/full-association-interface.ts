@@ -19,7 +19,7 @@ export interface FullAssociationInterface {
     telephone: string;
     email: string;
     web: string;
-    contacts: {id: number, nom: string, prenom: string, telephoneFixe: string, telephoneMobile: string}[];
+    contacts: {id: number, nom: string, prenom: string, telephoneFixe: string, telephoneMobile: string, email: string}[];
     adresses: {
         id: number,
         isSiege: boolean,
@@ -76,28 +76,28 @@ export interface FullAssociationInterface {
             description: string,
             isActive: boolean
         }[],
-        motsCles: {
+    }[],
+    motsCles: {
+        id: number,
+        code: string,
+        libelle: string,
+        description: string,
+        isActive: boolean
+    }[],
+    domaine: {
+        id: number,
+        code: string,
+        libelle: string,
+        description: string,
+        isActive: boolean            
+    },
+    cotisations: {
+        id: number,
+        montant: number,
+        anneeCotisation: {
             id: number,
-            code: string,
-            libelle: string,
-            description: string,
-            isActive: boolean
-        }[],
-        domaine: {
-            id: number,
-            code: string,
-            libelle: string,
-            description: string,
-            isActive: boolean            
-        },
-        cotisations: {
-            id: number,
-            montant: number,
-            anneeCotisation: {
-                id: number,
-                annee: number
-            }
-        }[]     
-    }
+            annee: number
+        }
+    }[]     
 
 }
