@@ -5,7 +5,7 @@ import { BehaviorSubject, Observable, of } from 'rxjs';
 import { take, map } from 'rxjs/operators';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { AssociationDto } from './../../core/modules/association/helpers/association-dto';
-
+import { FullAssociationInterface } from './../../core/modules/association/models/full-association-interface';
 @Injectable({
   providedIn: 'root'
 })
@@ -109,6 +109,12 @@ export class AssociationService {
             return this.association;
       })
     );
+  }
+
+  public view(id: number): Observable<FullAssociationInterface> {
+    return this.httpClient.get<any>(
+      `${environment.api}association/view/${id}`
+    );    
   }
 
   public save(dto: AssociationDto): Observable<any> {

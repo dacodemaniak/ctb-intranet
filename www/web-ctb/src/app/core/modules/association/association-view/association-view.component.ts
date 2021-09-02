@@ -1,4 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { take } from 'rxjs/operators';
+import { AssociationModel } from 'src/app/shared/models/association-model';
+import { UserModel } from 'src/app/shared/models/user-model';
+import { AssociationService } from 'src/app/shared/services/association.service';
+import { UserService } from '../../user/services/user.service';
+import { FullAssociationInterface } from '../models/full-association-interface';
 
 @Component({
   selector: 'app-association-view',
@@ -6,10 +13,32 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./association-view.component.scss']
 })
 export class AssociationViewComponent implements OnInit {
+  public user: UserModel;
+  public association: FullAssociationInterface;
 
-  constructor() { }
+  constructor(
+    private userService: UserService,
+    private associationService: AssociationService,
+    private route: ActivatedRoute
+  ) { }
 
   ngOnInit(): void {
+    this.userService.getUser().then((user: UserModel) => {
+      this.user = user;
+    });
+
+    // Get route param
+    this.route.paramMap.subscribe((params: ParamMap) => {
+      this.associationService.view(+params.get('id'))
+        .pipe(
+          take(1)
+        )
+        .subscribe((association: FullAssociationInterface) => {
+          this.association = association;
+          console.log(`${JSON.stringify(this.association)}`);
+        })
+    });
+    
   }
 
 }

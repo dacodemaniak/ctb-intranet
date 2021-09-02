@@ -1,1 +1,19 @@
-<p>association-view works!</p>
+<ng-container *ngIf="association; else loader">
+    <mat-tab-group mat-align-tabs="start">
+        <mat-tab label="Identité">
+        </mat-tab>
+
+        <mat-tab label="Adresses et Contacts">
+        </mat-tab>
+
+        <mat-tab label="Cotisations" *ngIf="user && user.getIsAdmin()">
+        </mat-tab>
+
+        <mat-tab label="Postes proposés">
+        </mat-tab>
+    </mat-tab-group>
+</ng-container>
+
+<ng-template #loader>
+    <mat-spinner></mat-spinner>
+</ng-template>

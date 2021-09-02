@@ -155,7 +155,7 @@ abstract class Dto implements TransformInterface {
                 }
                 );
             $className = implode("\\", $parsedClass);
-            $dto[] = $this->classProcess($className, $dataset);
+            $dto = $this->classProcess($className, $dataset);
         }
         
         return $dto;
