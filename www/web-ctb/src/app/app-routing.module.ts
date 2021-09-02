@@ -23,7 +23,7 @@ const routes: Routes = [
   {
     path: 'orientation',
     loadChildren: './core/modules/orientation/orientation.module#OrientationModule',
-    canActivate: [HasUserGuard, IsAdminGuard]
+    canActivate: [HasUserGuard]
   },
   {
     path: 'benevole',
