@@ -174,7 +174,7 @@ final class Association  extends Controller {
             $dto = new AssociationDto();
             $dto->addExceptClass(Entity::class);
             
-            $results = $dto->rawTransform($association);
+            $results = $dto->process($association);
             
             return new JsonResponse(
                 $results,
