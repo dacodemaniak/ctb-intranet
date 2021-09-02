@@ -16,6 +16,7 @@ use Ctb\Services\Dto\PosteDto;
 use IDea\Kernel;
 use IDea\Core\ORM\EntityManager;
 use Ctb\Entities\Orientation;
+use Ctb\Entities\Poste as Entity;
 
 final class Poste extends Controller
 {
@@ -86,6 +87,25 @@ final class Poste extends Controller
         return new JsonResponse(
             $this->service->one($id)
         );
+    }
+    
+    /**
+     *
+     * @AltoRoute(
+     *  path="/poste/view/[i:id]",
+     *  name="view_poste"
+     * )
+     *
+     **/
+    public function view(int $id): Response {
+        $poste = $this->service->asEntity($id);
+        
+        $dto = new PosteDto();
+        $dto->addExceptClass(Entity::class);
+        
+        return new JsonResponse(
+            $dto->process($poste)
+         );
     }
     
     /**
