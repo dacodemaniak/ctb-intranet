@@ -41,4 +41,23 @@ export class AssociationViewComponent implements OnInit {
     
   }
 
+  public getSexe(sexe: number): string {
+    if (sexe === 0) {
+      return 'Sans distinction de sexe';
+    } else if (sexe === 1) {
+      return 'Sexe masculin de préférence';
+    }
+
+    return 'Sexe féminin de préférence';
+  }
+
+  public getTypePermis(type: number): string {
+    if (type === 0) {
+      return 'Permis B';
+    } else if (type === 1) {
+      return 'Permis C';
+    }
+    return 'Permis E';
+  }
+
 }

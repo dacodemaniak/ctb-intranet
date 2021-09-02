@@ -1,15 +1,164 @@
 <ng-container *ngIf="association; else loader">
     <mat-tab-group mat-align-tabs="start">
         <mat-tab label="Identité">
+            <div class="row">
+                <h1 class="col xs12">
+                    {{ association.nom }}
+                </h1>
+            </div>
+            <div class="row">
+                <h2 class="col xs12">
+                    {{ association.sigle }}
+                </h2>
+            </div>
+            <div class="row">
+                <h3 class="col xs12">
+                    Domaine : {{ association.domaine.libelle}}
+                </h3>
+            </div>
+            <div class="row">
+                <p class="col xs12">
+                    {{ association.objet }}
+                </p>
+            </div>
+            <div class="row">
+                <div class="col xs12 md3">
+                    Salariés : {{ association.nbSalarie }}
+                </div>
+                <div class="col xs12 md3">
+                    Bénévoles : {{ association.nbBenevoles }}
+                </div>
+                <div class="col xs12 md3">
+                    Cotisation pour le bénévole : {{ association.cotisationBenevoleDemandee ?  'Oui' : 'Non'}}
+                </div>
+
+                <div class="col xs12 md3">
+                    Montant de la cotisation : {{ association.montantCotisationBenevole }} €
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col xs12 md4">
+                    Accepte des stagiaires : {{ association.accepteStagiaire ? 'Oui' : 'Non' }}
+                </div>
+                <div class="col xs12 md4">
+                    Association Partenaire : {{ association.associationPartenaire ? 'Oui' : 'Non' }}
+                </div>
+                <div class="col xs12 md4">
+                    Participe au forum des Associations : {{ association.participationForumAssociation ?  'Oui' : 'Non'}}
+                </div>                
+            </div>
+
+            <div class="row">
+                <div class="col xs12 md4">
+                    Téléphone : {{ association.telephone }}
+                </div>
+                <div class="col xs12 md4">
+                    E-Mail : {{ association.email }}
+                </div>
+                <div class="col xs12 md4">
+                    Site web : {{ association.web }}
+                </div>                
+            </div>
+
+            <ng-container *ngIf="association.motsCles.length">
+                <div class="row">
+                    <ul class="col xs12">
+                        <li *ngFor="let keyword of association.motsCles">
+                            {{ keyword.libelle }}
+                        </li>
+                    </ul>
+                </div>
+            </ng-container>
         </mat-tab>
 
         <mat-tab label="Adresses et Contacts">
+            <div class="row">
+                <div class="col xs12 md6">
+                    <h3>Contacts</h3>
+                    <div class="row" *ngFor="let contact of association.contacts">
+                        <div class="col xs12">
+                            <p>{{ contact.prenom }} {{ contact.nom }}</p>
+                            <p>{{ contact.telephoneFixe }} {{ contact.telephoneMobile }}</p>
+                            <p>{{ contact.email }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col xs12 md6">
+                    <h3>Adresses</h3>
+                    <div class="row" *ngFor="let adresse of association.adresses">
+                        <div class="col xs12">
+                            <p>{{ adresse.adresse1 }}</p>
+                            <p>{{ adresse.adresse2 }}</p>
+                            <p>{{ adresse.codePostal }} {{ adresse.ville }}</p>
+                            <p>{{ adresse.siteWeb }}</p>
+                            <p>{{ adresse.email }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </mat-tab>
 
         <mat-tab label="Cotisations" *ngIf="user && user.getIsAdmin()">
+                <div class="row">
+                    <h2 class="col xs12">Cotisations</h2>
+                </div>
+
+                <ng-container *ngIf="association.cotisations.length">
+                    <ul>
+                        <li *ngFor="let cotisation of association.cotisations">
+                            {{ cotisation.anneeCotisation.annee}} : {{ cotisation.montant }}
+                        </li>
+                    </ul>
+                </ng-container>
         </mat-tab>
 
-        <mat-tab label="Postes proposés">
+        <mat-tab label="Postes proposés" [disabled]="association.postes.length === 0">
+            <ng-container *ngFor="let poste of association.postes">
+                <div class="row">
+                    <h3 class="col xs12">
+                        {{ poste.description }} [{{ poste.nbPoste }} postes]
+                    </h3>
+                </div>
+                <div class="row">
+                    <blockquote class="col xs12 md4">
+                        <ul>
+                            <li>Mode : {{ poste.mode.libelle }}</li>
+                            <li>Type de poste : {{ poste.type.libelle }}</li>
+                        </ul>
+                    </blockquote>
+                    <blockquote class="col xs12 md4">
+                        <p>Tranches d'âge</p>
+                        <ul>
+                            <li *ngFor="let tranche of poste.tranches">
+                                {{ tranche.libelle }}
+                            </li>
+                        </ul>
+                    </blockquote>
+                    <blockquote class="col xs12 md4">
+                        <p>Publics concernés</p>
+                        <ul>
+                            <li *ngFor="let public of poste.publics">
+                                {{ public.libelle }}
+                            </li>
+                        </ul>
+                        {{ poste.contactPublic ? ' Contact avec le public' : 'Pas de contact avec le public' }}
+                    </blockquote>
+                </div>
+
+                <div class="row">
+                    <blockquote class="col xs12 md6">
+                        {{ getSexe(poste.sexe) }}
+                    </blockquote>
+
+                    <blockquote class="col xs12 md6">
+                        <p>{{ poste.permisConduire ? ' Nécessite un permis de conduire' : 'Permis de conduire facultatif' }}</p>
+                        <p>{{ getTypePermis(poste.typePermis) }}</p>
+                        <p>{{ poste.fraisRembourses ? ' Frais remboursés' : 'Frais non remboursés' }}</p>
+                    </blockquote>
+                </div>
+            </ng-container>
         </mat-tab>
     </mat-tab-group>
 </ng-container>
