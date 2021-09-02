@@ -20,7 +20,7 @@ export class HasAccessGuard implements CanActivate {
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
     return new Promise((resolve) => {
       this.userService.getUser().then((user: UserModel) => {
-        if (user.getIsAdmin() || user.getAssociation() === null) {
+        if (user.getIsAdmin() || user.getAssociation().getId() === 0) {
           resolve(true);
         } else {
           if (next.paramMap.get('id') && +next.paramMap.get('id') === user.getAssociation().getId() ) {
