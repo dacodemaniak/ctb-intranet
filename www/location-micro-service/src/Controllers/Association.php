@@ -11,6 +11,8 @@ use IDea\Core\Annotations\Body;
 use Ctb\Services\Dto\AssociationCotisationsDto;
 use Doctrine\ORM\Mapping\Id;
 use IDea\Core\Http\Response\CsvResponse;
+use Ctb\Services\Dto\AssociationDto;
+use Ctb\Entities\Association as Entity;
 
 final class Association  extends Controller {
     /**
@@ -143,10 +145,46 @@ final class Association  extends Controller {
      * @return Response
      */
     public function byId(int $id): Response {
+        if ($id != 0) {
+            return new JsonResponse(
+                $this->service->byId($id),
+                200
+            );
+        }
         return new JsonResponse(
-            $this->service->byId($id),
-            200
+            ['message' => 'Aucune association'],
+            404
         );
+    }
+    
+    /**
+     * @AltoRoute(
+     *  method="GET",
+     *  path="/association/view/[i:id]",
+     *  name="association_view_byid"
+     * )
+     *
+     * @param int $id
+     * @return Response
+     */
+    public function view(int $id): Response {
+        if ($id != 0) {
+            $association = $this->service->entityById($id);
+            
+            $dto = new AssociationDto();
+            $dto->addExceptClass(Entity::class);
+            
+            $results = $dto->process($association);
+            
+            return new JsonResponse(
+                $results,
+                200
+                );
+        }
+        return new JsonResponse(
+            ['message' => 'Aucune association'],
+            404
+            );
     }
     
     /**

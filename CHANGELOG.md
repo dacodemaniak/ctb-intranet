@@ -1,3 +1,35 @@
+### Version 1.3.3
+- Merge tag 'v-1.3.2' into devel
+- Add symfony/cache
+- Update Accueillant relation to User
+- Added one method in keyword service
+- Fix param form for update and toggleStatus for keywords
+- Fix setUser as null
+- Fix readonly code
+- Update accueillant interface and api
+- Manage inactive accueillant interface
+- Fix response and interface
+- Create own template engine
+- Fix posteIds bad property
+- Remove console from orientation
+- Remove log in interceptor
+- Return 404 if no association
+- Refactor contextual menu and links
+- Add Association View component and routing
+- Add rawTransform for a whole entity
+- Recursive loop over an entity
+- Add FullAssociation interface
+- Fix interface structure
+- Association view interface
+- Update access guard for standard user
+- Remove AdminGuard for Orientations
+- Add route and service for a single poste view
+- Add component and poste interface
+- Update poste router to route to view
+- Update contextual menu
+- Fix console and add title service
+- Display poste information
+
 ### Version 1.3.2
 - Merge tag 'v-1.3.1' into devel
 - Add download button and api call

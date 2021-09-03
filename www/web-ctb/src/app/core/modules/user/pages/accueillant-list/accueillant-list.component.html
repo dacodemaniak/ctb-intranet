@@ -9,31 +9,40 @@
     <!-- Name -->
     <ng-container matColumnDef="entree">
       <th mat-header-cell *matHeaderCellDef mat-sort-header> Date d'entrée </th>
-      <td mat-cell *matCellDef="let row"> {{ row.entree | amLocale:'fr' | amDateFormat:'LL' }} </td>
+      <td mat-cell *matCellDef="let row">
+        <span [ngClass]="{'not-active': !row.isActive}">{{ row.entree | amLocale:'fr' | amDateFormat:'LL' }}</span></td>
     </ng-container>
 
     <!-- Name -->
     <ng-container matColumnDef="nom">
       <th mat-header-cell *matHeaderCellDef mat-sort-header> Nom </th>
-      <td mat-cell *matCellDef="let row">{{ row.nom }} </td>
+      <td mat-cell *matCellDef="let row">
+        <span [ngClass]="{'not-active': !row.isActive}">{{ row.nom }}</span>
+      </td>
     </ng-container>
 
     <!-- Prénom -->
     <ng-container matColumnDef="prenom">
       <th mat-header-cell *matHeaderCellDef> Prénom </th>
-      <td mat-cell *matCellDef="let row"> {{ row.prenom }} </td>
+      <td mat-cell *matCellDef="let row">
+        <span [ngClass]="{'not-active': !row.isActive}">{{ row.prenom }}</span>
+      </td>
     </ng-container>
 
     <!-- Email  -->
     <ng-container matColumnDef="email">
       <th mat-header-cell *matHeaderCellDef> E-Mail </th>
-      <td mat-cell *matCellDef="let row"> {{ row.email }} </td>
+      <td mat-cell *matCellDef="let row">
+        <span [ngClass]="{'not-active': !row.isActive}">{{ row.email }}</span>
+      </td>
     </ng-container>
 
     <!-- Téléphone -->
     <ng-container matColumnDef="telephone">
       <th mat-header-cell *matHeaderCellDef> Téléphone </th>
-      <td mat-cell *matCellDef="let row"> {{ row.telephone }} </td>
+      <td mat-cell *matCellDef="let row">
+        <span [ngClass]="{'not-active': !row.isActive}">{{ row.telephone }}</span>
+      </td>
     </ng-container>
 
     <ng-container matColumnDef="action">
@@ -44,7 +53,11 @@
         </button>
         <mat-menu #menu="matMenu">
           <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
-            <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)">
+            <button
+              mat-menu-item 
+              (click)="navigateTo(menuOption.key, row.id)"
+              [disabled]="menuOption.key === 'delete' && !row.isActive"
+            >
               <span>{{ menuOption.value.label }}</span>
             </button>
           </ng-container>

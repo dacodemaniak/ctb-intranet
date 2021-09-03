@@ -151,5 +151,49 @@ final class Accueillant extends Controller{
         );
     }
     
+    /**
+     * @AltoRoute(
+     *  method="DELETE",
+     *  path="/accueillant/[i:id]",
+     *  name="accueillant_remove"
+     * )
+     *
+     *
+     * @return Response
+     */
+    public function delete(int $id): Response {
+        $results = $this->service->delete($id);
+        
+        $result = $results['message'];
+        
+        $accueillantInterface = [];
+        
+        $accueillantInterface = [
+            'id' => $result['id'],
+            'entree' => $result['entree'],
+            'nom' => $result['nom'],
+            'prenom' => $result['prenom'],
+            'email' => $result['email'],
+            'code' => $result['code'],
+            'user' => array_key_exists('user', $result) ? $result['user'] : null,
+            'isActive' => $result['isActive'],
+            'telephone' => $this->mergePhone($result['telephoneFixe'], $result['telephoneMobile'])
+        ];
+        return new JsonResponse(
+            $accueillantInterface,
+            $results['status']
+        );
+    }
+    
+    private function mergePhone(string $fixed, string $mobile): string {
+        if (strlen($fixed) && strlen($mobile)) {
+            return $fixed . ' - ' . $mobile;
+        } else {
+            if (strlen($fixed)) {
+                return $fixed;
+            }
+        }
+        return $mobile;
+    }
  }
 

@@ -79,9 +79,11 @@ export class PosteListComponent implements OnInit, AfterViewInit {
         if (user.getIsAdmin() || user.getAssociation() === null) {
           this.contextualMenu
             .set('delete', { label: 'Supprimer', path: ['poste', 'delete'], isAction: true });
+          this.contextualMenu
+            .set('update', { label: 'Mettre à jour', path: ['poste', 'update'] });
         }
         this.contextualMenu
-          .set('update', { label: 'Mettre à jour', path: ['poste', 'update'] });
+          .set('view', { label: 'Voir', path: ['poste', 'view'] });
       });
     });
   }

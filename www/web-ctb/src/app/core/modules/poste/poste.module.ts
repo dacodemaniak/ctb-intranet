@@ -15,6 +15,7 @@ import { AssociationPanelComponent } from './components/association-panel/associ
 import { UpdatePosteComponent } from './update-poste/update-poste.component';
 import { PosteListComponent } from './poste-list/poste-list.component';
 import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.component';
+import { PosteViewComponent } from './poste-view/poste-view.component';
 
 
 @NgModule({
@@ -24,7 +25,8 @@ import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.
     AssociationPanelComponent,
     UpdatePosteComponent,
     PosteListComponent,
-    RemoveDialogComponent
+    RemoveDialogComponent,
+    PosteViewComponent
   ],
   imports: [
     CommonModule,

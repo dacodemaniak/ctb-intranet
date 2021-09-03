@@ -60,6 +60,8 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
 
   private activeAssociations = true;
 
+  public isAdmin: boolean = false;
+
   constructor(
     private titleService: Title,
     private associationService: AssociationService,
@@ -138,18 +140,22 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
     // Get connected user
     this.userService.getUser().then((user: UserModel) => {
       this.user = user;
-
+      this.isAdmin = user.getIsAdmin();
       if (user.getIsAdmin() || user.getAssociation() === null) {
         this.navigationLinks
           .set('add', ['association', 'add']);
         this.contextualMenu
           .set('delete', { label: 'Désactiver', path: ['association', 'delete'], isAction: true });
+        this.contextualMenu
+          .set('update', { label: 'Mettre à jour', path: ['association', 'update'] })
+          .set('contact', { label: 'Gérer les contacts', path: ['association', 'contact'] })
+          .set('adresse', { label: 'Gérer les adresses', path: ['association', 'adresse'] })
+          .set('update', { label: 'Voir', path: ['association', 'view'] })
+          .set('listPoste', { label: 'Voir les postes', path: ['poste', 'list'] });
+      } else {
+        this.contextualMenu
+        .set('update', { label: 'Voir', path: ['association', 'view'] });
       }
-      this.contextualMenu
-        .set('update', { label: 'Mettre à jour', path: ['association', 'update'] })
-        .set('contact', { label: 'Gérer les contacts', path: ['association', 'contact'] })
-        .set('adresse', { label: 'Gérer les adresses', path: ['association', 'adresse'] })
-        .set('listPoste', { label: 'Voir les postes', path: ['poste', 'list'] });
     });
   }
 

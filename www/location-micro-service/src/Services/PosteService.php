@@ -49,6 +49,10 @@ final class PosteService
         return $this->dto->transform($this->repository->one($id));
     }
     
+    public function asEntity(int $id): Poste {
+        return $this->repository->find($id);
+    }
+    
     public function save(PosteAddDto $dto) {
         return $this->dto->transform($this->repository->add($dto->dto()));
     }
