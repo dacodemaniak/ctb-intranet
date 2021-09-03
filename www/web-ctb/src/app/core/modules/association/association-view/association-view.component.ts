@@ -4,6 +4,7 @@ import { take } from 'rxjs/operators';
 import { AssociationModel } from 'src/app/shared/models/association-model';
 import { UserModel } from 'src/app/shared/models/user-model';
 import { AssociationService } from 'src/app/shared/services/association.service';
+import { ToolbarTitleService } from 'src/app/shared/services/toolbar-title.service';
 import { UserService } from '../../user/services/user.service';
 import { FullAssociationInterface } from '../models/full-association-interface';
 
@@ -19,10 +20,14 @@ export class AssociationViewComponent implements OnInit {
   constructor(
     private userService: UserService,
     private associationService: AssociationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private titleService: ToolbarTitleService
   ) { }
 
   ngOnInit(): void {
+
+    this.titleService.setTitle('Fiche Association');
+    
     this.userService.getUser().then((user: UserModel) => {
       this.user = user;
     });
@@ -35,7 +40,6 @@ export class AssociationViewComponent implements OnInit {
         )
         .subscribe((association: FullAssociationInterface) => {
           this.association = association;
-          console.log(`${JSON.stringify(this.association)}`);
         })
     });
     
