@@ -8,6 +8,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { ListComponent } from './list/list.component';
 import { AddPosteComponent } from './add-poste/add-poste.component';
 import { AssociationResolver } from './../../../shared/resolvers/association-resolver';
+import { PosteViewComponent } from './poste-view/poste-view.component';
 
 const routes: Routes = [
   {
@@ -27,6 +28,10 @@ const routes: Routes = [
       association: AssociationResolver
     },
     canActivate: [HasAccessGuard]
+  },
+  {
+    path: 'view/:id',
+    component: PosteViewComponent
   },
   {
     path: 'add/:id',

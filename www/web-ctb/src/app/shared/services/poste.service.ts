@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 import { PosteModel } from '../models/poste-model';
 import { map, take } from 'rxjs/operators';
 import { AssociationModel } from '../models/association-model';
-
+import { FullPosteInterface } from './../../core/modules/poste/models/full-poste-interface';
 @Injectable({
   providedIn: 'root'
 })
@@ -71,5 +71,11 @@ export class PosteService {
         return new PosteModel().deserialize(poste);
       })
     );
+  }
+
+  public view(id: number): Observable<FullPosteInterface> {
+    return this.httpClient.get<FullPosteInterface>(
+      `${environment.api}poste/view/${id}`
+    )
   }
 }
