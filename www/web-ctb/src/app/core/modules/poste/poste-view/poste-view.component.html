@@ -1,1 +1,60 @@
-<p>poste-view works!</p>
+<ng-container *ngIf="poste; else loader">
+    <div class="row">
+        <h3 class="col xs12">
+            {{ poste.description }} [{{ poste.nbPoste }} postes]
+        </h3>
+    </div>
+    <div class="row">
+        <h4 class="col xs12">
+            {{ poste.association.nom }} [{{ poste.association.sigle }}]
+        </h4>
+    </div>
+
+    <div class="row">
+        <h4 class="col xs12">
+            Domaine d'activité : {{ poste.association.domaine.libelle }}
+        </h4>
+    </div>
+    <div class="row">
+        <blockquote class="col xs12 md4">
+            <ul>
+                <li>Mode : {{ poste.mode.libelle }}</li>
+                <li>Type de poste : {{ poste.type.libelle }}</li>
+            </ul>
+        </blockquote>
+        <blockquote class="col xs12 md4">
+            <p>Tranches d'âge</p>
+            <ul>
+                <li *ngFor="let tranche of poste.tranches">
+                    {{ tranche.libelle }}
+                </li>
+            </ul>
+        </blockquote>
+        <blockquote class="col xs12 md4">
+            <p>Publics concernés</p>
+            <ul>
+                <li *ngFor="let public of poste.publics">
+                    {{ public.libelle }}
+                </li>
+            </ul>
+            {{ poste.contactPublic ? ' Contact avec le public' : 'Pas de contact avec le public' }}
+        </blockquote>
+    </div>
+
+    <div class="row">
+        <blockquote class="col xs12 md6">
+            {{ getSexe(poste.sexe) }}
+        </blockquote>
+
+        <blockquote class="col xs12 md6">
+            <p>{{ poste.permisConduire ? ' Nécessite un permis de conduire' : 'Permis de conduire facultatif' }}</p>
+            <p>{{ getTypePermis(poste.typePermis) }}</p>
+            <p>{{ poste.fraisRembourses ? ' Frais remboursés' : 'Frais non remboursés' }}</p>
+        </blockquote>
+    </div>
+
+</ng-container>
+
+<ng-template #loader>
+    <mat-spinner></mat-spinner>
+</ng-template>
