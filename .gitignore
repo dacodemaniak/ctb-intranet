@@ -8,9 +8,5 @@ logs
 node_modules
 dist
 
-# Docker local database
-datas
-/www/location-micro-service/nbproject/private/
-
 # Specifics MacOS
 .DS_Store
