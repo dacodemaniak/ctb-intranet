@@ -22,3 +22,6 @@ www/web-ctb/dist
 # Docker local database
 datas
 /www/location-micro-service/nbproject/private/
+
+# Specifics MacOS
+.DS_Store
