@@ -41,6 +41,9 @@ do
         echo "(°_°) $WORKING_TREE was moved to $SITE_PATH -->"
         rm -R $WORKING_TREE/*
 
+        # Rebuild cache directories
+        mkdir -p $SITE_PATH/lib/Api/Proxies
+        
         # Need to update depencies using "composer install" to force packages version
         cd $SITE_PATH
         composer install
