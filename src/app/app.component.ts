@@ -39,6 +39,7 @@ export class AppComponent implements OnInit, AfterViewInit{
     this.title = of('CTB');
     this.userService.getUser().then((user: UserModel) => {
       this.isAdmin = user.getIsAdmin();
+      console.log(`Current user : ${this.isAdmin ? 'is Admin' : 'is not Admin'}`);
     });
   }
 
