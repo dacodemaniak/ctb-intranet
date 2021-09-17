@@ -133,6 +133,9 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
             }
           });
         this.loading = false;
+      }, (error: any) => {
+        console.log(`Something went wrong while fetching associations`);
+        this.loading = false;
       });
 
 
