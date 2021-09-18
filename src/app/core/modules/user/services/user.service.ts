@@ -2,7 +2,7 @@ import { UserPasswordUpdateDto } from './../helpers/dto/user-password-update-dto
 import { AccountAddDtoInterface } from './../helpers/interfaces/account-add.dto';
 import { UserAddDtoInterface } from './../helpers/interfaces/user-add.dto';
 import { UserModel } from './../../../../shared/models/user-model';
-import { Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { environment } from './../../../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpEvent, HttpHeaders, HttpResponse } from '@angular/common/http';
@@ -14,7 +14,8 @@ import { map, take } from 'rxjs/operators';
 export class UserService {
 
   private user: UserModel;
-
+  private user$: BehaviorSubject<UserModel | null> = new BehaviorSubject<UserModel | null>(null);
+  
   constructor(
     private httpClient: HttpClient,
   ) {
@@ -76,8 +77,12 @@ export class UserService {
     });
   }
 
-  public setUser(userData: UserModel): void {
+  public getUser$(): BehaviorSubject<UserModel | null> {
+    return this.user$;
+  }
 
+  public setUser(): void {
+    this.user$.next(this.user);
   }
 
   public register(dto: UserAddDtoInterface): any {
@@ -103,11 +108,13 @@ export class UserService {
   public setAuthentication(user: UserModel): void {
     sessionStorage.setItem('auth-token', user.getToken());
     this.user = user;
+    this.setUser();
   }
 
   public removeAuthentication(): void {
     sessionStorage.removeItem('auth-token');
     this.user = null;
+    this.setUser();
   }
 
   public isAuthenticated(): boolean {

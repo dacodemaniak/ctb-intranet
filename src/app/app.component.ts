@@ -37,10 +37,11 @@ export class AppComponent implements OnInit, AfterViewInit{
 
   ngOnInit(): void {
     this.title = of('CTB');
-    this.userService.getUser().then((user: UserModel) => {
-      this.isAdmin = user.getIsAdmin();
-      console.log(`Current user : ${this.isAdmin ? 'is Admin' : 'is not Admin'}`);
-    });
+    this.userService.getUser$().subscribe((result: UserModel | null) => {
+      if (result) {
+        this.isAdmin = result.getIsAdmin();
+      }
+    })
   }
 
   ngAfterViewInit(): void {

@@ -1,10 +1,13 @@
+### Version 1.3.31
+- Update .gitignore
+- Update api target url
+- Handle 404 for association list
+- Handle no association
+- Move user to Subject
+
 # CHANGELOG
 
-
-
-
 ## [current]
-
 
 Update gitignore
 
@@ -472,7 +475,6 @@ Add remove dialog component
 
 ## [v1.1.42]
 
-
 Bumped version to 1.1.42
 
 Upgrade to 1.1.42
@@ -500,7 +502,6 @@ Fix and beautify code
 One Benevole implementation
 
 ## [v1.1.41]
-
 
 Bumped version to 1.1.41
 
@@ -1352,7 +1353,6 @@ Initial Commit
 
 ## [v-1.3.3]
 
-
 Bumped version to 1.3.3
 
 Display poste information
@@ -1415,7 +1415,6 @@ Add symfony/cache
 
 ## [v-1.3.2]
 
-
 Bumped version to 1.3.2
 
 Add headers and occurrences
@@ -1427,7 +1426,6 @@ Implements download link
 Add download button and api call
 
 ## [v-1.3.1]
-
 
 Bumped version to 1.3.1
 
@@ -1452,7 +1450,6 @@ Update toolbar title
 Add type poste on list and link to poste
 
 ## [v-1.3.0]
-
 
 Bumped version to 1.3.0
 
@@ -1492,7 +1489,6 @@ Add toolbarTitle
 
 ## [v-1.2.3]
 
-
 Bumped version to 1.2.3
 
 Add previous cotisation method
@@ -1508,7 +1504,6 @@ Manage form array
 Add PrevYearsCotisation component
 
 ## [v-1.2.2]
-
 
 Bumped version to 1.2.2
 
@@ -1538,7 +1533,6 @@ Switch to soft association delete
 
 ## [v-1.2.11]
 
-
 Bumped version to 1.2.11
 
 Correct implementation for keywords filtering strategy
@@ -1551,7 +1545,6 @@ Update affected keyword fetching
 
 ## [v-1.2.1]
 
-
 Bumped version to 1.2.1
 
 Fix TypesPostes deserialization
@@ -1559,7 +1552,6 @@ Fix TypesPostes deserialization
 Poste deserialization fix
 
 ## [v-1.2.0]
-
 
 Bumped version to 1.2.0
 
@@ -1605,7 +1597,6 @@ Added php-template dependency
 
 ## [v-1.1.9]
 
-
 Bumped version to 1.1.9
 
 Upgrade package to 1.1.9
@@ -1618,7 +1609,6 @@ Update Api annotations for Benevole filtering
 
 ## [v-1.1.822]
 
-
 Bumped version to 1.1.822
 
 Upgrade package to 1.1.822
@@ -1627,7 +1617,6 @@ Fix circular dependencies for postes listing
 
 ## [v-1.1.821]
 
-
 Bumped version to 1.1.821
 
 Updgrade package to 1.1.821
@@ -1635,7 +1624,6 @@ Updgrade package to 1.1.821
 Change Poste call api for association list
 
 ## [v-1.1.82]
-
 
 Bumped version to 1.1.82
 
@@ -1653,7 +1641,6 @@ Add route for affected types poste
 
 ## [v-1.1.81]
 
-
 Bumped version to 1.1.81
 
 Add by Sigle keyword search
@@ -1665,7 +1652,6 @@ Update Proxies path
 Add route for getting associations by keyword
 
 ## [v-1.1.8]
-
 
 Bumped version to 1.1.8
 
@@ -1704,7 +1690,6 @@ Update docker compose network link
 Add Orientation Module
 
 ## [v-1.1.7]
-
 
 Bumped version to 1.1.7
 
@@ -1756,7 +1741,6 @@ API DTO refactoring
 
 ## [v-1.1.61]
 
-
 Bumped version to 1.1.61
 
 Updgrade do 1.1.61
@@ -1770,7 +1754,6 @@ Fix Port and parent send invocation
 Add PHPMailer to Kernel, Service and Trait for mailing
 
 ## [v-1.1.6]
-
 
 Bumped version to 1.1.6
 
@@ -1786,7 +1769,6 @@ Add Orientation management for One Benevole
 
 ## [v-1.1.51]
 
-
 Bumped version to 1.1.51
 
 Patch to 1.1.51
@@ -1800,7 +1782,6 @@ Refactor Association Postes to enable removing
 Update Mode Benevolat controller
 
 ## [v-1.1.5]
-
 
 Bumped version to 1.1.5
 
@@ -1852,7 +1833,6 @@ Add api annotations
 
 ## [v-1.1.43]
 
-
 Bumped version to 1.1.43
 
 Upgrade to 1.1.43
@@ -1864,7 +1844,6 @@ Fix Benevole removing with cascade
 Add remove dialog component
 
 ## [v-1.1.42]
-
 
 Bumped version to 1.1.42
 
@@ -1906,7 +1885,6 @@ Remove specific fields from param form
 
 ## [v-1.1.4]
 
-
 Bumped version to 1.1.4
 
 Update to version 1.1.4
@@ -1926,7 +1904,6 @@ Manage cotisations and persistence
 Remove cotisation array as creation
 
 ## [v-1.1.31]
-
 
 Bumped version to 1.1.31
 
@@ -1960,7 +1937,6 @@ Fix AssociationUpd and add missing fields
 
 ## [v-1.1.3]
 
-
 Bumped version to 1.1.3
 
 Bump to 1.1.3
@@ -1984,7 +1960,6 @@ Add tranche age call to action
 Update tranche age model
 
 ## [v-1.1.2]
-
 
 Bumped version to 1.1.2
 
@@ -2021,7 +1996,6 @@ Restore angular-gauge
 Add stack for Association Cities listing
 
 ## [v-1.1.1]
-
 
 Bumped version to 1.1.1
 
@@ -2066,7 +2040,6 @@ Fix affectations if not passed
 Refactor city and zipcode for Benevole
 
 ## [v-1.1.0]
-
 
 Bumped version to 1.1.0
 
@@ -2126,9 +2099,7 @@ Exclude dist from frontend
 
 ## [v-1.0.3]
 
-
 ## [v-1.0.231]
-
 
 Bumped version to 1.0.231
 
@@ -2322,7 +2293,6 @@ User module, routing and model structure
 
 ## [v-1.0.23]
 
-
 Bumped version to 1.0.23
 
 Refactor all params services
@@ -2365,7 +2335,6 @@ Refactoring param repositories
 
 ## [v-1.0.22]
 
-
 Bumped version to 1.0.22
 
 Properly add or replace dataSource item
@@ -2398,7 +2367,6 @@ Add router link to params home
 
 ## [v-1.0.21]
 
-
 Bumped version to 1.0.21
 
 Persisting Benevole entity implementation
@@ -2420,7 +2388,6 @@ update some interfaces labels
 Update main menu
 
 ## [v-1.0.2]
-
 
 Bumped version to 1.0.2
 
@@ -2593,7 +2560,6 @@ Add Fixture, Repositories and update Entities param tables
 Add Trait for param tables
 
 ## [v-1.0.1]
-
 
 Bumped version to 1.0.1
 
@@ -2870,4 +2836,3 @@ Doctrine database migration
 Add Association and Poste entities scheme
 
 Initial Commit
-
