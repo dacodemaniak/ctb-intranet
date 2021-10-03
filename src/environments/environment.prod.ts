@@ -4,6 +4,6 @@ export const environment = {
   production: true,
   version,
   appTitle: 'Centre Toulousain du Bénévolat (CTB)',
-  api: 'https://api.ctb31.org/',
+  api: 'https://api.benevolat31.org/',
   addressApi: 'https://api-adresse.data.gouv.fr/search/'
 };
