@@ -24,6 +24,8 @@ export class AppComponent implements OnInit, AfterViewInit{
 
   public isAdmin: boolean = false;
 
+  public hasUser: boolean = false;
+
   public constructor(
     private titleService: Title,
     private toolbarTitleService: ToolbarTitleService,
@@ -40,6 +42,9 @@ export class AppComponent implements OnInit, AfterViewInit{
     this.userService.getUser$().subscribe((result: UserModel | null) => {
       if (result) {
         this.isAdmin = result.getIsAdmin();
+        this.hasUser = true;
+      } else {
+        this.hasUser = false;
       }
     })
   }
@@ -55,10 +60,18 @@ export class AppComponent implements OnInit, AfterViewInit{
   }
 
   public toggleMenuVisibility(): void {
-    this.isSidenavOpened = !this.isSidenavOpened;
+    if (this.hasUser) {
+      this.isSidenavOpened = !this.isSidenavOpened;
+    }
   }
+
+  public closeMenu(): void {
+    this.isSidenavOpened = false;
+  }
+
   public disconnect(): void {
     this.userService.removeAuthentication();
     this.router.navigate(['/', 'user', 'signin']);
+    this.closeMenu();
   }
 }
