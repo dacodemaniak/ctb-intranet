@@ -6,51 +6,51 @@
     [(opened)]="isSidenavOpened"
   >
       <mat-list role="list">
-        <mat-list-item role="listitem">
+        <mat-list-item role="listitem" (click)=closeMenu()>
           <mat-icon>list</mat-icon>
           <span [routerLink]="['association']">Liste des Associations</span>
         </mat-list-item>
 
-        <mat-list-item role="listitem" [disabled]="!isAdmin">
+        <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
           <mat-icon>account_balance</mat-icon>
           <span [routerLink]="['association', 'add']">Créer une fiche Association</span>
         </mat-list-item>
 
         <mat-divider></mat-divider>
 
-        <mat-list-item role="listitem">
+        <mat-list-item role="listitem" (click)=closeMenu()>
           <mat-icon>list</mat-icon>
           <span [routerLink]="['benevole']">Liste des Bénévoles</span>
         </mat-list-item>
 
-        <mat-list-item role="listitem" [disabled]="!isAdmin">
+        <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
           <mat-icon>supervisor_account</mat-icon>
           <span [routerLink]="['benevole', 'add']">Créer une fiche bénévole</span>
         </mat-list-item>
 
         <mat-divider></mat-divider>
 
-        <mat-list-item role="listitem">
+        <mat-list-item role="listitem" (click)=closeMenu()>
           <mat-icon>work</mat-icon>
           <span [routerLink]="['poste', 'list']">Liste des postes</span>
         </mat-list-item>
-        <mat-list-item role="listitem">
+        <mat-list-item role="listitem" (click)=closeMenu()>
           <mat-icon>attribution</mat-icon>
           <span [routerLink]="['orientation', 'list']">Orientations</span>
         </mat-list-item>
 
         <mat-divider></mat-divider>
 
-        <mat-list-item role="listitem" [disabled]="!isAdmin">
+        <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
           <mat-icon>settings</mat-icon>
           <span [routerLink]="['param']">Paramètres</span>
         </mat-list-item>
 
-        <mat-list-item role="listitem" [disabled]="!isAdmin">
+        <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
           <mat-icon>person_add</mat-icon>
           <span [routerLink]="['user']">Gestion des utilisateurs</span>
         </mat-list-item>
-        <mat-list-item role="listitem" [disabled]="!isAdmin">
+        <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
           <mat-icon>manage_accounts</mat-icon>
           <span [routerLink]="['user', 'accueillant', 'list']">Accueillants</span>
         </mat-list-item>
