@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
-import { take, map } from 'rxjs/operators';
+import { take, map, tap } from 'rxjs/operators';
 
 import { TrancheAgeModel } from '../models/tranche-age-model';
 import { ParamModelInterface } from '../interfaces/param-model.interface';
@@ -80,6 +80,16 @@ export class TrancheAgeService {
       {
         observe: 'response'
       }
+    ).pipe(
+      tap(() => {
+        const param: TrancheAgeModel = this.datas.find((obj: TrancheAgeModel) => obj.getId() === id);
+        param.setIsActive(!param.isIsActive());
+        this.datas.splice(
+          this.datas.findIndex((obj: any) => obj.id === id),
+          1,
+          param        
+        )
+      })
     );
   }
 
