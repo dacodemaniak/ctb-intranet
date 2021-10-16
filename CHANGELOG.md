@@ -6,6 +6,40 @@
 ## [current]
 
 
+Bump to 1.3.41
+
+Menu UX implementation
+
+Reload authenticated user after browser refresh
+
+## [v-paramStatus]
+
+
+## [v-adminHandling]
+
+
+Menu UX implementation
+
+Reload authenticated user after browser refresh
+
+Update immutable param list as status is toggled
+
+## [v-adminACL]
+
+
+Clean spaces
+
+Refactor Domain list to get lastvalues
+
+Refactor from immutable Domains to Observable Domains
+
+Fix view option conflict with udpate option
+
+## [v-1.3.4]
+
+
+Update CHANGELOG
+
 Bump to 1.3.4
 
 Update api entry
