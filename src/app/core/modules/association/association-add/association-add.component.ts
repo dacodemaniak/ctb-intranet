@@ -22,6 +22,8 @@ import {
   MatSnackBarRef,
   MatSnackBarVerticalPosition
 } from '@angular/material/snack-bar';
+import { Observable } from 'rxjs';
+import { filter, map, take } from 'rxjs/operators';
 
 
 @Component({
@@ -112,6 +114,19 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
     return this.domaineService.getDomains().filter((domain: Domain) => domain.isIsActive());
   }
 
+  private getDomaines(): Observable<Domain[]> {
+    return this.domaineService.fetch()
+      .pipe(
+        take(1),
+        filter((domaine: any) => {
+          console.log(JSON.stringify(domaine));
+          return domaine.isActive;
+        }),
+        map((domaines: any[]) => {
+          return domaines.map((domain: any) => new Domain().deserialize(domain))
+        })
+      );
+  }
 
   ngOnInit(): void {
     this.userService.getUser()
@@ -164,6 +179,12 @@ export class AssociationAddComponent implements OnInit, AfterViewInit {
 
           // Init form array for cotisations
           this._initFormArray();
+
+          // Load domains
+          this.domaineService.fetch()
+          .pipe(
+            take(1)
+          ).subscribe();
         });
   }
 
