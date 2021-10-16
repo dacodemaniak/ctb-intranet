@@ -122,7 +122,6 @@ export class AssociationUpdComponent implements OnInit {
         this.domaines = this.domaineService.getDomains()
         .filter((domain: Domain) => domain.isIsActive());
       });
-
   }
 
   public getKeywords(keywords: KeywordModel[]): void {
