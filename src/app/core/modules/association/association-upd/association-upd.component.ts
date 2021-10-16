@@ -114,8 +114,15 @@ export class AssociationUpdComponent implements OnInit {
   }
 
   private getDomaines(): void {
-    this.domaines = this.domaineService.getDomains()
-      .filter((domain: Domain) => domain.isIsActive());
+    this.domaineService.fetch()
+      .pipe(
+        take(1)
+      )
+      .subscribe(() => {
+        this.domaines = this.domaineService.getDomains()
+        .filter((domain: Domain) => domain.isIsActive());
+      });
+
   }
 
   public getKeywords(keywords: KeywordModel[]): void {
