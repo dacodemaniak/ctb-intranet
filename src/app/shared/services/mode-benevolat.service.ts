@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
-import { take, map } from 'rxjs/operators';
+import { take, map, tap } from 'rxjs/operators';
 
 import { ModeBenevolatModel } from '../models/mode-benevolat-model';
 
@@ -82,6 +82,16 @@ export class ModeBenevolatService {
       {
         observe: 'response'
       }
+    ).pipe(
+      tap(() => {
+        const param: ModeBenevolatModel = this.modes.find((obj: ModeBenevolatModel) => obj.getId() === id);
+        param.setIsActive(!param.isIsActive());
+        this.modes.splice(
+          this.modes.findIndex((obj: any) => obj.id === id),
+          1,
+          param        
+        )
+      })
     );
   }
   public alreadyExists(control: FormControl): Promise<any> {

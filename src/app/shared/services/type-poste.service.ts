@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
-import { take, map } from 'rxjs/operators';
+import { take, map, tap } from 'rxjs/operators';
 
 import { TypePosteModel } from './../models/type-poste-model';
 
@@ -82,6 +82,16 @@ export class TypePosteService {
       {
         observe: 'response'
       }
+    ).pipe(
+      tap(() => {
+        const param: TypePosteModel = this.datas.find((obj: TypePosteModel) => obj.getId() === id);
+        param.setIsActive(!param.isIsActive());
+        this.datas.splice(
+          this.datas.findIndex((obj: any) => obj.id === id),
+          1,
+          param        
+        )
+      })
     );
   }
 

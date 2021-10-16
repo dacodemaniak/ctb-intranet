@@ -2,7 +2,7 @@ import { environment } from './../../../environments/environment';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Domain } from '../models/domain';
-import { map, take } from 'rxjs/operators';
+import { map, take, tap } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { ParamModelInterface } from '../interfaces/param-model.interface';
 import { FormControl } from '@angular/forms';
@@ -69,6 +69,16 @@ export class DomainService {
       {
         observe: 'response'
       }
+    ).pipe(
+      tap(() => {
+        const domain: Domain = this.domains.find((obj: Domain) => obj.getId() === id);
+        domain.setIsActive(!domain.isIsActive());
+        this.domains.splice(
+          this.domains.findIndex((obj: any) => obj.id === id),
+          1,
+          domain
+        )
+      })
     );
   }
 

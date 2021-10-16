@@ -3,7 +3,7 @@ import { KeywordModel } from './../models/keyword-model';
 import { Observable, of } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { map, take } from 'rxjs/operators';
+import { map, take, tap } from 'rxjs/operators';
 import { ParamModelInterface } from '../interfaces/param-model.interface';
 import { FormControl } from '@angular/forms';
 
@@ -83,6 +83,16 @@ export class KeywordService {
       {
         observe: 'response'
       }
+    ).pipe(
+      tap(() => {
+        const param: KeywordModel = this.keywords.find((obj: KeywordModel) => obj.getId() === id);
+        param.setIsActive(!param.isIsActive());
+        this.keywords.splice(
+          this.keywords.findIndex((obj: any) => obj.id === id),
+          1,
+          param        
+        )
+      })
     );
   }
 
