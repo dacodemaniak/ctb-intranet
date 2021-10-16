@@ -122,7 +122,9 @@ export class UserService {
   }
 
   private checkUser(): Observable<UserModel> {
+    
     if (sessionStorage.getItem('auth-token') !== null) {
+      
       const headers: HttpHeaders = new HttpHeaders().set('Authorization', `Bearer ${sessionStorage.getItem('auth-token')}`);
       return this.httpClient.get<UserModel>(
         `${environment.api}authorization`,
@@ -133,7 +135,10 @@ export class UserService {
       .pipe(
         take(1),
         map((user: UserModel) => {
-          return new UserModel().deserialize(user);
+          console.log(`Checking for current auth user`);
+          this.user = new UserModel().deserialize(user);
+          this.setUser();
+          return this.user;
         })
       );
     }
