@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
-import { take, map } from 'rxjs/operators';
+import { take, map, tap } from 'rxjs/operators';
 
 import { TypePublicModel } from '../models/type-public-model';
 
@@ -81,6 +81,16 @@ export class TypePublicService {
       {
         observe: 'response'
       }
+    ).pipe(
+      tap(() => {
+        const param: TypePublicModel = this.datas.find((obj: TypePublicModel) => obj.getId() === id);
+        param.setIsActive(!param.isIsActive());
+        this.datas.splice(
+          this.datas.findIndex((obj: any) => obj.id === id),
+          1,
+          param        
+        )
+      })
     );
   }
 
