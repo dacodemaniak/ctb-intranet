@@ -9,10 +9,11 @@ import { ParamRoutingModule } from './param-routing.module';
 import { HomeParamComponent } from './pages/home-param/home-param.component';
 import { ParamListComponent } from './pages/param-list/param-list.component';
 import { ParamFormComponent } from './param-form/param-form.component';
+import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.component';
 
 
 @NgModule({
-  declarations: [HomeParamComponent, ParamListComponent, ParamFormComponent],
+  declarations: [HomeParamComponent, ParamListComponent, ParamFormComponent, RemoveDialogComponent],
   imports: [
     CommonModule,
     RouterModule,
