@@ -4,7 +4,7 @@ import { environment } from './../../../../../environments/environment';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
-import { map, take } from 'rxjs/operators';
+import { map, take, tap } from 'rxjs/operators';
 
 import { PrescripteurModel } from './../../../../shared/models/prescripteur-model';
 import { ParamModelInterface } from 'src/app/shared/interfaces/param-model.interface';
@@ -49,9 +49,35 @@ export class PrescripteurService {
       {
         observe: 'response'
       }
+    ).pipe(
+      tap(() => {
+        const param: PrescripteurModel = this.prescripteurs.find((obj: PrescripteurModel) => obj.getId() === id);
+        param.setIsActive(!param.isIsActive());
+        this.prescripteurs.splice(
+          this.prescripteurs.findIndex((obj: any) => obj.id === id),
+          1,
+          param        
+        )
+      })
     );
   }
 
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}prescripteur/${id}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      tap(() => {
+        this.prescripteurs.splice(
+          this.prescripteurs.findIndex((obj: any) => obj.id === id),
+          1
+        )
+      })
+    );
+  }
+  
   public save(data: ParamModelInterface): Observable<HttpResponse<any>> {
     if (data.id === 0) {
       return this.httpClient.post<ParamModelInterface>(

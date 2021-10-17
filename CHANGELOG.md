@@ -6,6 +6,16 @@
 ## [current]
 
 
+Param removing interface and implementation
+
+Param remove dialog component
+
+Update param services for disabling and removing
+
+Update CHANGELOG to v-1.3.41
+
+Update CHANGELOG
+
 Bump to 1.3.41
 
 Menu UX implementation
@@ -26,6 +36,19 @@ Update immutable param list as status is toggled
 
 ## [v-adminACL]
 
+
+## [v-1.3.41]
+
+
+Update CHANGELOG
+
+Bump to 1.3.41
+
+Menu UX implementation
+
+Reload authenticated user after browser refresh
+
+Update immutable param list as status is toggled
 
 Clean spaces
 

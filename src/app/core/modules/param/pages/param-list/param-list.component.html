@@ -29,6 +29,9 @@
         <button mat-mini-fab color="primary" *ngIf="data.getIsDeletable() && !data.isIsActive()" [disabled]="editMode" (click)="toggleActiveStatus(data, true)">
           <mat-icon>undo</mat-icon>
         </button>
+        <button mat-mini-fab color="warn" *ngIf="data.getIsDeletable() && !data.isIsActive()" [disabled]="editMode" (click)="remove(data)">
+          <mat-icon>delete_forever</mat-icon>
+        </button>
       </div>
     </div>
   </div>

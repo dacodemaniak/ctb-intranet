@@ -94,6 +94,23 @@ export class TypePublicService {
     );
   }
 
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}typepublic/${id}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      tap(() => {
+        this.datas.splice(
+          this.datas.findIndex((obj: any) => obj.id === id),
+          1
+        )
+      })
+    );
+  }
+
+
   public alreadyExists(control: FormControl): Promise<any> {
     return new Promise((resolve: any) => {
       TypePublicService.httpClient.get<HttpResponse<any>>(

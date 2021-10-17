@@ -94,6 +94,23 @@ export class ModeBenevolatService {
       })
     );
   }
+
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}modebenevolat/${id}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      tap(() => {
+        this.modes.splice(
+          this.modes.findIndex((obj: any) => obj.id === id),
+          1
+        )
+      })
+    );
+  }
+
   public alreadyExists(control: FormControl): Promise<any> {
     return new Promise((resolve: any) => {
       ModeBenevolatService.httpClient.get<HttpResponse<any>>(

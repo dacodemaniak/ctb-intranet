@@ -1,6 +1,10 @@
 {
   "name": "web-ctb",
-  "version": "1.3.41",
+  "version": "1.3.5",
+  "author": {
+    "name": "IDea Factory",
+    "email": "jla.webprojet@gmail.com"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

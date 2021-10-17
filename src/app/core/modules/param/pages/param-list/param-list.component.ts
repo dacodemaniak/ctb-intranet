@@ -6,6 +6,9 @@ import { ActivatedRoute } from '@angular/router';
 import { ParametreModel } from './../../../../../shared/models/parametre-model';
 import { fields } from './../../../../../shared/decorators/model-decorators';
 import { HttpResponse } from '@angular/common/http';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { RemoveDialogComponent } from './../../components/remove-dialog/remove-dialog.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-param-list',
   templateUrl: './param-list.component.html',
@@ -31,7 +34,9 @@ export class ParamListComponent implements OnInit {
     private route: ActivatedRoute,
     private formBuilder: FormBuilder,
     private title: Title,
-    private toolbarTitleService: ToolbarTitleService
+    private toolbarTitleService: ToolbarTitleService,
+    private dialog: MatDialog,
+    private snackBar: MatSnackBar
   ) { }
 
   ngOnInit(): void {
@@ -109,6 +114,50 @@ export class ParamListComponent implements OnInit {
         this.dataSource[index] = data;
       });
     }
+  }
+
+  public remove(data: ParametreModel): void {
+    const item: ParametreModel = this.dataSource.find(
+      (obj: ParametreModel) => obj.getId() === data.getId()
+    );
+    const dialogRef: MatDialogRef<any> = this.dialog.open(
+      RemoveDialogComponent,
+      {
+        width: '250px',
+        data: {item, remove: true}
+      }
+    );
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result !== undefined) {
+        const index: number = this.dataSource.findIndex(
+          (obj: ParametreModel) => obj.getId() === item.getId()
+        );
+        this.service.remove(result.item.getId()).subscribe((response: HttpResponse<any>) => {
+          if (response.status === 200) {
+            this.snackBar.open(
+              response.body.message,
+              'Ok',
+              {
+                duration: 2000
+              }
+            );
+            this.dataSource.splice(
+              index,
+              1
+            );
+          } else {
+            this.snackBar.open(
+              response.body.message,
+              'Erreur',
+              {
+                duration: 2000
+              }
+            );
+          }
+        });
+      }
+
+    });
   }
 
   public persist(data: any): void {
