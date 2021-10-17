@@ -4,7 +4,7 @@ import { environment } from './../../../../../environments/environment';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
-import { map, take } from 'rxjs/operators';
+import { map, take, tap } from 'rxjs/operators';
 
 import { CategorieProfessionnelleModel } from '../../../../shared/models/categorie-professionnelle-model';
 import { FormControl } from '@angular/forms';
@@ -67,8 +67,35 @@ export class CategorieProfessionnelleService {
       {
         observe: 'response'
       }
+    ).pipe(
+      tap(() => {
+        const param: CategorieProfessionnelleModel = this.categories.find((obj: CategorieProfessionnelleModel) => obj.getId() === id);
+        param.setIsActive(!param.isIsActive());
+        this.categories.splice(
+          this.categories.findIndex((obj: any) => obj.id === id),
+          1,
+          param        
+        )
+      })
     );
   }
+
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}categorieprofessionnelle/${id}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      tap(() => {
+        this.categories.splice(
+          this.categories.findIndex((obj: any) => obj.id === id),
+          1
+        )
+      })
+    );
+  }
+
 
   public alreadyExists(control: FormControl): Promise<any> {
     return new Promise((resolve: any) => {

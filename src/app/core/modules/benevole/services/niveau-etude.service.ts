@@ -4,7 +4,7 @@ import { environment } from './../../../../../environments/environment';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
-import { map, take } from 'rxjs/operators';
+import { map, take, tap } from 'rxjs/operators';
 
 import { NiveauEtudeModel } from './../../../../shared/models/niveau-etude-model';
 import { ParamModelInterface } from 'src/app/shared/interfaces/param-model.interface';
@@ -67,6 +67,32 @@ export class NiveauEtudeService {
       {
         observe: 'response'
       }
+    ).pipe(
+      tap(() => {
+        const param: NiveauEtudeModel = this.niveaux.find((obj: NiveauEtudeModel) => obj.getId() === id);
+        param.setIsActive(!param.isIsActive());
+        this.niveaux.splice(
+          this.niveaux.findIndex((obj: any) => obj.id === id),
+          1,
+          param        
+        )
+      })
+    );
+  }
+
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}niveau/${id}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      tap(() => {
+        this.niveaux.splice(
+          this.niveaux.findIndex((obj: any) => obj.id === id),
+          1
+        )
+      })
     );
   }
 
