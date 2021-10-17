@@ -96,6 +96,22 @@ export class KeywordService {
     );
   }
 
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}keyword/${id}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      tap(() => {
+        this.keywords.splice(
+          this.keywords.findIndex((obj: any) => obj.id === id),
+          1
+        )
+      })
+    );
+  }
+
   public alreadyExists(control: FormControl): Promise<any> {
     return new Promise((resolve: any) => {
       KeywordService.httpClient.get<HttpResponse<any>>(

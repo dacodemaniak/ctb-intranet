@@ -3,7 +3,7 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Domain } from '../models/domain';
 import { map, take, tap } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { ParamModelInterface } from '../interfaces/param-model.interface';
 import { FormControl } from '@angular/forms';
 
@@ -59,6 +59,22 @@ export class DomainService {
       {
         observe: 'response'
       }
+    );
+  }
+
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}domaine/${id}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      tap(() => {
+        this.domains.splice(
+          this.domains.findIndex((obj: any) => obj.id === id),
+          1
+        )
+      })
     );
   }
 

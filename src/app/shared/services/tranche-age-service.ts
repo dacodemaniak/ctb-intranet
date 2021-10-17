@@ -93,6 +93,22 @@ export class TrancheAgeService {
     );
   }
 
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}trancheage/${id}`,
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      tap(() => {
+        this.datas.splice(
+          this.datas.findIndex((obj: any) => obj.id === id),
+          1
+        )
+      })
+    );
+  }
+
   public alreadyExists(control: FormControl): Promise<any> {
     return new Promise((resolve: any) => {
       TrancheAgeService.httpClient.get<HttpResponse<any>>(
