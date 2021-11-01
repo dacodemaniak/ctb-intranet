@@ -41,7 +41,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
   private navigationLinks: Map<string, Array<string>> = new Map();
   public contextualMenu: Map<string, any> = new Map();
 
-  private allPostes: PosteInterface[];
+  public allPostes: PosteInterface[];
 
   constructor(
     private toolbarTitleService: ToolbarTitleService,
@@ -156,6 +156,37 @@ export class PosteListComponent implements OnInit, AfterViewInit {
     }
 
     public filterPoste(selection: Map<string, any>): void {
-      
+      if (selection.size === 0) {
+        this.dataSource.data = this.allPostes;
+      } else {
+        let postes: PosteInterface[] = [... this.allPostes];
+
+        selection.forEach((item: any, filter: string) => {
+          if (filter === 'association') {
+            postes = postes.filter((obj: PosteInterface) => {
+                return obj.association.getId() === item.id
+              }
+            );
+          }
+
+          if (filter === 'typePoste') {
+            item.forEach((typePoste: any) => {
+              postes = postes.filter(
+                (obj: any) => obj.typePoste.code === typePoste.code
+              )
+            })
+          }
+
+          if (filter === 'modeBenevolat') {
+            item.forEach((modeBenevolat: any) => {
+              postes = postes.filter(
+                (obj: any) => obj.modeBenevolat.code === modeBenevolat.code
+              )
+            })
+          }
+
+        });
+        this.dataSource.data = postes;
+      }
     }
 }

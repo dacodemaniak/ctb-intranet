@@ -17,18 +17,17 @@ export class PostePanelComponent implements OnInit {
     const associations: Set<AssociationModel> = new Set<AssociationModel>();
     const typesPoste: Set<TypePosteModel> = new Set<TypePosteModel>();
     const modesBenevolat: Set<ModeBenevolatModel> = new Set<ModeBenevolatModel>();
-    console.log(`Got ${postes.length} postes`);
-    postes.forEach((poste: PosteInterface) => {
-      associations.add(poste.association);
-      typesPoste.add(poste.typePoste);
-      modesBenevolat.add(poste.modeBenevolat);
-    });
+    if (postes) {
+      postes.forEach((poste: PosteInterface) => {
+        associations.add(poste.association);
+        typesPoste.add(poste.typePoste);
+        modesBenevolat.add(poste.modeBenevolat);
+      });
 
-    this.associations = [... associations];
-    this.typesPoste = [... typesPoste];
-    this.modesBenevolat = [... modesBenevolat];
-
-    console.log(`${this.associations.length} filtered associations`);
+      this.associations = [... associations];
+      this.typesPoste = [... typesPoste];
+      this.modesBenevolat = [... modesBenevolat];
+    }
   };
 
   private _filterSelection: Map<string, any> = new Map<string, any>();
@@ -47,7 +46,7 @@ export class PostePanelComponent implements OnInit {
 
   public selectedTypePoste() {
     if (this.typesPosteControl.value !== undefined) {
-      this._filterSelection.set('typePoste', [this.typesPosteControl.value]);
+      this._filterSelection.set('typePoste', this.typesPosteControl.value);
     } else {
       this._filterSelection.delete('typePoste');
     }
@@ -57,7 +56,7 @@ export class PostePanelComponent implements OnInit {
   
   public selectedAssociation() {
     if (this.associationsControl.value !== undefined) {
-      this._filterSelection.set('association', [this.associationsControl.value]);
+      this._filterSelection.set('association', this.associationsControl.value);
     } else {
       this._filterSelection.delete('association');
     }
@@ -67,7 +66,7 @@ export class PostePanelComponent implements OnInit {
 
   public selectedModeBenevolat() {
     if (this.modesBenevolatControl.value !== undefined) {
-      this._filterSelection.set('modeBenevolat', [this.modesBenevolatControl.value]);
+      this._filterSelection.set('modeBenevolat', this.modesBenevolatControl.value);
     } else {
       this._filterSelection.delete('modeBenevolat');
     }
