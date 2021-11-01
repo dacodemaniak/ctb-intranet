@@ -14,15 +14,7 @@ import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { UserModel } from './../../../../shared/models/user-model';
 import { MatDialog } from '@angular/material/dialog';
 import { RemoveDialogComponent } from './../components/remove-dialog/remove-dialog.component';
-
-interface PosteInterface {
-  id: number;
-  association: AssociationModel;
-  objet: string;
-  modeBenevolat: ModeBenevolatModel;
-  typePoste: TypePosteModel;
-  isDeletable: boolean;
-}
+import { PosteInterface } from './../models/poste-interface';
 
 @Component({
   selector: 'app-poste-list',
@@ -35,6 +27,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
   public dataSource: MatTableDataSource<PosteInterface> = new MatTableDataSource();
+  
   public displayedColumns: string[] = [
     'association',
     'objet',
@@ -48,6 +41,8 @@ export class PosteListComponent implements OnInit, AfterViewInit {
   private navigationLinks: Map<string, Array<string>> = new Map();
   public contextualMenu: Map<string, any> = new Map();
 
+  public allPostes: PosteInterface[];
+
   constructor(
     private toolbarTitleService: ToolbarTitleService,
     private userService: UserService,
@@ -58,7 +53,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.posteService.postes().subscribe((postes: PosteModel[]) => {
-      this.dataSource.data = postes.map((poste: PosteModel) => {
+      this.allPostes = postes.map((poste: PosteModel) => {
         const tableData: PosteInterface = {
           id: poste.getId(),
           association: poste.getAssociation(),
@@ -69,7 +64,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
         };
         return tableData;
       });
-
+      this.dataSource.data = [... this.allPostes];
       this.loading = false;
 
       // Get connected user
@@ -157,6 +152,41 @@ export class PosteListComponent implements OnInit, AfterViewInit {
             this.dataSource.data = datas;
           }
         });
+      }
+    }
+
+    public filterPoste(selection: Map<string, any>): void {
+      if (selection.size === 0) {
+        this.dataSource.data = this.allPostes;
+      } else {
+        let postes: PosteInterface[] = [... this.allPostes];
+
+        selection.forEach((item: any, filter: string) => {
+          if (filter === 'association') {
+            postes = postes.filter((obj: PosteInterface) => {
+                return obj.association.getId() === item.id
+              }
+            );
+          }
+
+          if (filter === 'typePoste') {
+            item.forEach((typePoste: any) => {
+              postes = postes.filter(
+                (obj: any) => obj.typePoste.code === typePoste.code
+              )
+            })
+          }
+
+          if (filter === 'modeBenevolat') {
+            item.forEach((modeBenevolat: any) => {
+              postes = postes.filter(
+                (obj: any) => obj.modeBenevolat.code === modeBenevolat.code
+              )
+            })
+          }
+
+        });
+        this.dataSource.data = postes;
       }
     }
 }
