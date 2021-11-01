@@ -11,5 +11,4 @@ export class PostePanelComponent implements OnInit {
 
   ngOnInit(): void {
   }
-
 }
