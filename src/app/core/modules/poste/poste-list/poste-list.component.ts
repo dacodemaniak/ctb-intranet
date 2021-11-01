@@ -14,15 +14,7 @@ import { TypePosteModel } from './../../../../shared/models/type-poste-model';
 import { UserModel } from './../../../../shared/models/user-model';
 import { MatDialog } from '@angular/material/dialog';
 import { RemoveDialogComponent } from './../components/remove-dialog/remove-dialog.component';
-
-interface PosteInterface {
-  id: number;
-  association: AssociationModel;
-  objet: string;
-  modeBenevolat: ModeBenevolatModel;
-  typePoste: TypePosteModel;
-  isDeletable: boolean;
-}
+import { PosteInterface } from './../models/poste-interface';
 
 @Component({
   selector: 'app-poste-list',
@@ -35,6 +27,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
   public dataSource: MatTableDataSource<PosteInterface> = new MatTableDataSource();
+  
   public displayedColumns: string[] = [
     'association',
     'objet',
