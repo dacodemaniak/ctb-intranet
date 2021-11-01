@@ -41,6 +41,8 @@ export class PosteListComponent implements OnInit, AfterViewInit {
   private navigationLinks: Map<string, Array<string>> = new Map();
   public contextualMenu: Map<string, any> = new Map();
 
+  private allPostes: PosteInterface[];
+
   constructor(
     private toolbarTitleService: ToolbarTitleService,
     private userService: UserService,
@@ -51,7 +53,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.posteService.postes().subscribe((postes: PosteModel[]) => {
-      this.dataSource.data = postes.map((poste: PosteModel) => {
+      this.allPostes = postes.map((poste: PosteModel) => {
         const tableData: PosteInterface = {
           id: poste.getId(),
           association: poste.getAssociation(),
@@ -62,7 +64,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
         };
         return tableData;
       });
-
+      this.dataSource.data = [... this.allPostes];
       this.loading = false;
 
       // Get connected user
@@ -151,5 +153,9 @@ export class PosteListComponent implements OnInit, AfterViewInit {
           }
         });
       }
+    }
+
+    public filterPoste(selection: Map<string, any>): void {
+      
     }
 }
