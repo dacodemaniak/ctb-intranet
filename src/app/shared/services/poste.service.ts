@@ -78,4 +78,13 @@ export class PosteService {
       `${environment.api}poste/view/${id}`
     )
   }
+
+  public print(id: number): Observable<any> {
+    return this.httpClient.get<any>(
+      `${environment.api}poste/print/${id}`,
+      {
+        responseType: 'blob' as 'json'
+      }
+    );
+  }
 }
