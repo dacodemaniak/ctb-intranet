@@ -43,6 +43,8 @@ export class PosteListComponent implements OnInit, AfterViewInit {
 
   public allPostes: PosteInterface[];
 
+  private showDisabled: boolean = false;
+
   constructor(
     private toolbarTitleService: ToolbarTitleService,
     private userService: UserService,
@@ -60,11 +62,15 @@ export class PosteListComponent implements OnInit, AfterViewInit {
           objet: poste.getDescription(),
           modeBenevolat: poste.getMode(),
           typePoste: poste.getType(),
+          isActive: poste.getIsActive(),
           isDeletable: poste.getIsDeletable()
         };
         return tableData;
       });
-      this.dataSource.data = [... this.allPostes];
+      this.dataSource.data = [... this.allPostes.filter(
+          (obj: PosteInterface) => obj.isActive || this.showDisabled
+        )
+      ];
       this.loading = false;
 
       // Get connected user
@@ -73,7 +79,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
 
         if (user.getIsAdmin() || user.getAssociation() === null) {
           this.contextualMenu
-            .set('delete', { label: 'Supprimer', path: ['poste', 'delete'], isAction: true });
+            .set('delete', { label: 'Désactiver', path: ['poste', 'delete'], isAction: true });
           this.contextualMenu
             .set('update', { label: 'Mettre à jour', path: ['poste', 'update'] });
         }
@@ -100,6 +106,11 @@ export class PosteListComponent implements OnInit, AfterViewInit {
 
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
+  }
+
+  public changeShowDisabledState(state: any): void {
+    this.showDisabled = state.show;
+    this.filterPoste(state.filters);
   }
 
   /**
@@ -132,8 +143,9 @@ export class PosteListComponent implements OnInit, AfterViewInit {
       if (!isAnAction) {
         this.router.navigate(routeParams);
       } else {
-        const datas: PosteInterface[] = [...this.dataSource.data];
+        const datas: PosteInterface[] = [...this.allPostes];
         const index: number = datas.findIndex((item: PosteInterface) => item.id === args[0]);
+        const poste: PosteInterface = datas[index];
         // Place Dialog then go...
         const dialogRef = this.dialog.open(
           RemoveDialogComponent,
@@ -145,9 +157,11 @@ export class PosteListComponent implements OnInit, AfterViewInit {
         dialogRef.afterClosed().subscribe((result) => {
           if (result !== undefined) {
             this.posteService.remove(result.item.id).subscribe();
+            poste.isActive = false;
             datas.splice(
               index,
-              1
+              1,
+              poste
             );
             this.dataSource.data = datas;
           }
@@ -157,9 +171,9 @@ export class PosteListComponent implements OnInit, AfterViewInit {
 
     public filterPoste(selection: Map<string, any>): void {
       if (selection.size === 0) {
-        this.dataSource.data = this.allPostes;
+        this.dataSource.data = [... this.allPostes.filter((obj) => obj.isActive || this.showDisabled )];
       } else {
-        let postes: PosteInterface[] = [... this.allPostes];
+        let postes: PosteInterface[] = [... this.allPostes.filter((obj) => obj.isActive || this.showDisabled )];
 
         selection.forEach((item: any, filter: string) => {
           if (filter === 'association') {
@@ -186,7 +200,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
           }
 
         });
-        this.dataSource.data = postes;
+        this.dataSource.data = [... postes.filter((obj) => obj.isActive || this.showDisabled )];
       }
     }
 }

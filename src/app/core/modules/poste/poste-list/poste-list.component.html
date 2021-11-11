@@ -6,6 +6,7 @@
   <app-poste-panel
     [postes]="allPostes"
     (filterSelection)="filterPoste($event)"
+    (changeShowStatus)="changeShowDisabledState($event)"
   ></app-poste-panel>
 
   <table mat-table [dataSource]="dataSource" matSort>
