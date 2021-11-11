@@ -52,7 +52,9 @@
             <p>{{ poste.fraisRembourses ? ' Frais remboursés' : 'Frais non remboursés' }}</p>
         </blockquote>
     </div>
-
+    <mat-toolbar>
+        <app-pdf [poste]="poste"></app-pdf> 
+     </mat-toolbar>
 </ng-container>
 
 <ng-template #loader>

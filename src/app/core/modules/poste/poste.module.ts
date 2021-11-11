@@ -17,6 +17,7 @@ import { PosteListComponent } from './poste-list/poste-list.component';
 import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.component';
 import { PosteViewComponent } from './poste-view/poste-view.component';
 import { PostePanelComponent } from './components/poste-panel/poste-panel.component';
+import { PdfComponent } from './components/pdf/pdf.component';
 
 
 @NgModule({
@@ -28,7 +29,8 @@ import { PostePanelComponent } from './components/poste-panel/poste-panel.compon
     PosteListComponent,
     RemoveDialogComponent,
     PosteViewComponent,
-    PostePanelComponent
+    PostePanelComponent,
+    PdfComponent
   ],
   imports: [
     CommonModule,
