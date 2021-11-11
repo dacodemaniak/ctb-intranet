@@ -234,4 +234,13 @@ export class AssociationService {
       }
     );
   }
+
+  public print(id: number): Observable<any> {
+    return this.httpClient.get<any>(
+      `${environment.api}association/print/${id}`,
+      {
+        responseType: 'blob' as 'json'
+      }
+    );
+  }
 }

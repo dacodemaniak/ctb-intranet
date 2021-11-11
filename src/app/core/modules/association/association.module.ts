@@ -25,6 +25,7 @@ import { CotisationRemoveDialogComponent } from './components/cotisation-remove-
 import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.component';
 import { PrevYearsCotisationComponent } from './components/prev-years-cotisation/prev-years-cotisation.component';
 import { AssociationViewComponent } from './association-view/association-view.component';
+import { PdfComponent } from './components/pdf/pdf.component';
 
 
 @NgModule({
@@ -48,7 +49,8 @@ import { AssociationViewComponent } from './association-view/association-view.co
     CotisationRemoveDialogComponent,
     RemoveDialogComponent,
     PrevYearsCotisationComponent,
-    AssociationViewComponent
+    AssociationViewComponent,
+    PdfComponent
   ],
   imports: [
     CommonModule,
