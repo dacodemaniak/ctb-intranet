@@ -31,13 +31,24 @@ export class PosteService {
     );
   }
 
-  public remove(id: number): Observable<HttpResponse<any>> {
-    return this.httpClient.delete(
-      `${environment.api}poste/${id}`,
-      {
-        observe: 'response'
-      }
-    );
+  public remove(id: number, isARemove: boolean): Observable<HttpResponse<any>> {
+    if (!isARemove) {
+      return this.httpClient.patch(
+        `${environment.api}poste/${id}`,
+        {},
+        {
+          observe: 'response'
+        }
+      );
+    } else {
+      // Do a real remove from database
+      return this.httpClient.delete(
+        `${environment.api}poste/${id}`,
+        {
+          observe: 'response'
+        }
+      );
+    }
   }
 
   public all(association: AssociationModel): Observable<PosteModel[]> {

@@ -15,6 +15,7 @@ import { UserModel } from './../../../../shared/models/user-model';
 import { MatDialog } from '@angular/material/dialog';
 import { RemoveDialogComponent } from './../components/remove-dialog/remove-dialog.component';
 import { PosteInterface } from './../models/poste-interface';
+import { take } from 'rxjs/operators';
 
 @Component({
   selector: 'app-poste-list',
@@ -119,6 +120,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
      public navigateTo(target: string, ...args): void {
       let routeParams: any[] = [];
       let isAnAction = false;
+      let isARemove = false;
 
       if (this.navigationLinks.has(target)) {
         routeParams = this.navigationLinks.get(target);
@@ -138,6 +140,34 @@ export class PosteListComponent implements OnInit, AfterViewInit {
               routeParams.push(arg);
             });
           }
+        } else {
+          // Some extra contextual options... ['activate', 'remove']
+          // Both are actions...
+          const id: number = args[0];
+          if (target === 'activate') {
+            // Call service to enable back Poste
+            const datas: PosteInterface[] = [...this.allPostes];
+            const poste: PosteInterface = datas.find((obj: PosteInterface) => obj.id === id);
+            const index: number = datas.findIndex((obj: PosteInterface) => obj.id === id);
+            this.posteService.remove(id, isARemove)
+              .pipe(
+                take(1)
+              )
+              .subscribe((response: any) => {
+                poste.isActive = true;
+                datas.splice(
+                  index,
+                  1,
+                  poste
+                );
+                this.dataSource.data = datas;
+              })
+            return;
+          } else if (target === 'remove') {
+            isAnAction = true;
+            console.log('Remove permanently ', id);
+            isARemove = true;
+          }
         }
       }
       if (!isAnAction) {
@@ -151,18 +181,26 @@ export class PosteListComponent implements OnInit, AfterViewInit {
           RemoveDialogComponent,
           {
             width: '250px',
-            data: {item: datas[index], remove: true}
+            data: {item: datas[index], remove: isARemove}
           }
         );
         dialogRef.afterClosed().subscribe((result) => {
           if (result !== undefined) {
-            this.posteService.remove(result.item.id).subscribe();
+            this.posteService.remove(result.item.id, isARemove).subscribe();
             poste.isActive = false;
-            datas.splice(
-              index,
-              1,
-              poste
-            );
+            if (!isARemove) {
+              datas.splice(
+                index,
+                1,
+                poste
+              );
+            } else {
+              datas.splice(
+                index,
+                1
+              );
+            }
+
             this.dataSource.data = datas;
           }
         });
