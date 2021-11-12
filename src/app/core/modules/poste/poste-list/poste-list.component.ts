@@ -160,7 +160,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
                   1,
                   poste
                 );
-                this.dataSource.data = datas;
+                this.dataSource.data = [...datas.filter((obj: PosteInterface) => obj.isActive || this.showDisabled)];
               })
             return;
           } else if (target === 'remove') {
@@ -199,9 +199,17 @@ export class PosteListComponent implements OnInit, AfterViewInit {
                 index,
                 1
               );
+              // Remove from whole list too
+              const realIndex: number = this.allPostes.findIndex(
+                (obj: PosteInterface) => obj.id === result.item.id
+              );
+              this.allPostes.splice(
+                realIndex,
+                1
+              );
             }
 
-            this.dataSource.data = datas;
+            this.dataSource.data = [...datas.filter((obj: PosteInterface) => obj.isActive || this.showDisabled)];
           }
         });
       }

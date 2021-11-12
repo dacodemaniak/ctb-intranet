@@ -1,8 +1,17 @@
-<h2 mat-dialog-title>Suppression</h2>
+<h2 mat-dialog-title *ngIf="data.remove">Suppression</h2>
+<h2 mat-dialog-title *ngIf="!data.remove">Désactivation</h2>
 <div mat-dialog-content>
-  <p>Etes-vous sûr de vouloir désactiver le poste {{ data.item.objet }} ?</p>
-  <blockquote>
+  <p *ngIf="!data.remove">
+    Etes-vous sûr de vouloir désactiver le poste {{ data.item.objet }} ?
+  </p>
+  <p *ngIf="data.remove">
+    Etes-vous sûr de vouloir supprimer le poste {{ data.item.objet }} ?
+  </p>
+  <blockquote *ngIf="!data.remove">
     Vous pourrez le réactiver en affichant les postes désactivés.
+  </blockquote>
+  <blockquote *ngIf="data.remove">
+    Attention, cette opération est irréversible...
   </blockquote>
 </div>
 <div mat-dialog-actions>
