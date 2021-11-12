@@ -1,7 +1,13 @@
 table {
   width: 100%;
 
+  tr {
+    &.disabled {
+      background-color: rgb(128, 128, 128, .5);
+    }
+  }
   td, th {
     width: 20%;
   }
+
 }

@@ -46,7 +46,14 @@
                 {{ modeBenevolat.getCode() }} {{ modeBenevolat.getLibelle() }}
               </mat-option>
             </mat-select>
-          </mat-form-field>  
+          </mat-form-field>
+          
+          <mat-slide-toggle
+            [(ngModel)]="showDisabled"
+            (ngModelChange)="changeStatus()"
+          >
+            Voir les postes désactivés
+          </mat-slide-toggle>
       </div>
     </mat-expansion-panel>
   </mat-accordion>

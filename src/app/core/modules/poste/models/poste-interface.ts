@@ -3,10 +3,11 @@ import { ModeBenevolatModel } from '../../../../shared/models/mode-benevolat-mod
 import { TypePosteModel } from '../../../../shared/models/type-poste-model';
 
 export interface PosteInterface {
-    id: number;
+  id: number;
   association: AssociationModel;
   objet: string;
   modeBenevolat: ModeBenevolatModel;
   typePoste: TypePosteModel;
+  isActive: boolean;
   isDeletable: boolean;
 }

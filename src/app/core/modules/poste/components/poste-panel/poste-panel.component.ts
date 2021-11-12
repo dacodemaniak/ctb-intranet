@@ -33,6 +33,9 @@ export class PostePanelComponent implements OnInit {
   private _filterSelection: Map<string, any> = new Map<string, any>();
   @Output() public filterSelection: EventEmitter<Map<string, any>> = new EventEmitter<Map<string, any>>();
 
+  public showDisabled: boolean = false;
+  @Output() public changeShowStatus: EventEmitter<any> = new EventEmitter<any>();
+
   public associations: AssociationModel[];
   public associationsControl: FormControl = new FormControl();
   public typesPoste: TypePosteModel[];
@@ -43,6 +46,14 @@ export class PostePanelComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {}
+
+  public changeStatus(): void {
+    const state: any = {
+      filters: this._filterSelection,
+      show: this.showDisabled
+    }
+    this.changeShowStatus.emit(state);
+  }
 
   public selectedTypePoste() {
     if (this.typesPosteControl.value !== undefined) {

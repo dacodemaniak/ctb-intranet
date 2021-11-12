@@ -62,7 +62,7 @@ export class ListComponent implements OnInit {
 
     this.contextualMenu
       .set('update', {label: 'Mettre à jour', path: ['poste', 'update']})
-      .set('delete', {label: 'Supprimer', path: ['poste', 'delete'], isAction: true});
+      .set('delete', {label: 'Désactiver', path: ['poste', 'delete'], isAction: true});
 
     this.route.data
       .subscribe((data: { association: AssociationModel}) => {
@@ -130,7 +130,7 @@ export class ListComponent implements OnInit {
       );
       dialogRef.afterClosed().subscribe((result) => {
         if (result !== undefined) {
-          this.posteService.remove(result.item.id).subscribe();
+          this.posteService.remove(result.item.id, false).subscribe();
           datas.splice(
             index,
             1
