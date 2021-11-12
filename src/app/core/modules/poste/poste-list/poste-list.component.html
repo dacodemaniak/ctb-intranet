@@ -41,18 +41,29 @@
           <mat-icon>more_vert</mat-icon>
         </button>
         <mat-menu #menu="matMenu">
-          <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
-            <ng-container *ngIf="menuOption.key !== 'delete'">
-              <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)">
-                <span>{{ menuOption.value.label }}</span>
-              </button>
-            </ng-container>
+          <ng-container *ngIf="row.isActive">
+            <ng-container *ngFor="let menuOption of contextualMenu | keyvalue">
+              <ng-container *ngIf="menuOption.key !== 'delete'">
+                <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)">
+                  <span>{{ menuOption.value.label }}</span>
+                </button>
+              </ng-container>
 
-            <ng-container *ngIf="menuOption.key === 'delete'">
-              <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)" [disabled]="!row.isDeletable">
-                <span>{{ menuOption.value.label }}</span>
-              </button>
+              <ng-container *ngIf="menuOption.key === 'delete'">
+                <button mat-menu-item (click)="navigateTo(menuOption.key, row.id)" [disabled]="!row.isDeletable">
+                  <span>{{ menuOption.value.label }}</span>
+                </button>
+              </ng-container>
             </ng-container>
+          </ng-container>
+
+          <ng-container *ngIf="!row.isActive">
+            <button mat-menu-item (click)="navigateTo('activate', row.id)">
+              <span>Réactiver</span>
+            </button>
+            <button mat-menu-item (click)="navigateTo('remove', row.id)">
+              <span>Supprimer</span>
+            </button>
           </ng-container>
         </mat-menu>
       </td>
