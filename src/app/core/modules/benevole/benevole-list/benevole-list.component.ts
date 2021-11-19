@@ -89,7 +89,7 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
         this.userService.getUser().then((user: UserModel) => {
           this.user = user;
 
-          if (user.getIsAdmin() || user.getAssociation() === null) {
+          if (user.getIsAdmin() || user.getIsAccueillant()) {
             this.navigationLinks
               .set('add', ['benevole', 'add']);
             this.contextualMenu

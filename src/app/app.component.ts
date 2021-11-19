@@ -24,6 +24,8 @@ export class AppComponent implements OnInit, AfterViewInit{
 
   public isAdmin: boolean = false;
 
+  public isAccueillant: boolean = false;
+
   public hasUser: boolean = false;
 
   public constructor(
@@ -42,6 +44,7 @@ export class AppComponent implements OnInit, AfterViewInit{
     this.userService.getUser$().subscribe((result: UserModel | null) => {
       if (result) {
         this.isAdmin = result.getIsAdmin();
+        this.isAccueillant = result.getIsAccueillant();
         this.hasUser = true;
       } else {
         this.hasUser = false;

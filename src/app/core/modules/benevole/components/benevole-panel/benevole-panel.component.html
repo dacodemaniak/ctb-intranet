@@ -5,7 +5,7 @@
 
   <ng-container *ngIf="user | async as admin">
 
-    <button *ngIf="admin.getIsAdmin() || admin.getAssociation() === null"
+    <button *ngIf="admin.getIsAdmin() || admin.getIsAccueillant()"
       mat-icon-button
       class="add-icon ctb-icon" (click)="goToAdd()">
       <mat-icon >add_circle</mat-icon>

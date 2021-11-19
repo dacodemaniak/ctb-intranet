@@ -144,7 +144,7 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
     this.userService.getUser().then((user: UserModel) => {
       this.user = user;
       this.isAdmin = user.getIsAdmin();
-      if (user.getIsAdmin() || user.getAssociation() === null) {
+      if (user.getIsAdmin() || user.getIsAccueillant()) {
         this.navigationLinks
           .set('add', ['association', 'add']);
         this.contextualMenu
