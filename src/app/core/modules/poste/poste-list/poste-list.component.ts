@@ -78,7 +78,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
       this.userService.getUser().then((connectedUser: UserModel) => {
         const user = connectedUser;
 
-        if (user.getIsAdmin() || user.getAssociation() === null) {
+        if (user.getIsAdmin() || user.getIsAccueillant()) {
           this.contextualMenu
             .set('delete', { label: 'Désactiver', path: ['poste', 'delete'], isAction: true });
           this.contextualMenu

@@ -5,7 +5,7 @@
 
       <ng-container *ngIf="user | async as admin">
 
-        <button *ngIf="admin.getIsAdmin() || admin.getAssociation() === null" mat-icon-button class="add-icon ctb-icon" (click)="goToAdd()">
+        <button *ngIf="admin.getIsAdmin() || admin.getIsAccueillant()" mat-icon-button class="add-icon ctb-icon" (click)="goToAdd()">
           <mat-icon >add_circle</mat-icon>
         </button>
 
@@ -27,7 +27,7 @@
 </mat-toolbar>
 
 <ng-container *ngIf="user | async as admin">
-  <ng-container *ngIf="admin.getIsAdmin() || admin.getAssociation() === null">
+  <ng-container *ngIf="admin.getIsAdmin() || admin.getIsAccueillant()">
     <mat-accordion [ngClass]="{'headers-align': true}">
       <mat-expansion-panel>
         <mat-expansion-panel-header color="primary">
