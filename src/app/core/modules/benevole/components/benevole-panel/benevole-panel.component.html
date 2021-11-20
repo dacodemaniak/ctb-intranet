@@ -16,7 +16,7 @@
 </mat-toolbar>
 
 <ng-container *ngIf="user | async as admin">
-  <ng-container *ngIf="admin.getIsAdmin() || admin.getAssociation() === null">
+  <ng-container *ngIf="admin.getIsAdmin() || admin.getIsAccueillant()">
     <mat-accordion [ngClass]="{'headers-align': true}">
       <mat-expansion-panel>
         <mat-expansion-panel-header color="primary">

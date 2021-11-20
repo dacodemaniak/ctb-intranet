@@ -1,14 +1,15 @@
 <app-poste-gauge
-  (selectedPostes)="receivePostes($event)"></app-poste-gauge>
+  (selectedPostes)="receivePostes($event)"
+></app-poste-gauge>
 
-<mat-horizontal-stepper linear #stepper>
-  <mat-step [stepControl]="identityForm" [editable]="true">
-    <form [formGroup]="identityForm">
+<mat-horizontal-stepper linear #stepper (selectionChange)="stepChange($event)">
+  <mat-step [stepControl]="identityForm" [editable]="true" label="identity">
+    <form [formGroup]="identityForm" autocomplete="off">
       <ng-template matStepLabel>Identité</ng-template>
       <div class="row">
         <mat-form-field class="col m6 xs12">
           <mat-label appRequiredField>Nom</mat-label>
-          <input matInput formControlName="nom">
+          <input matInput formControlName="nom" autocomplete="new-password">
           <mat-hint align="start">Nom</mat-hint>
           <mat-error *ngIf="nom.touched && nom.errors">
             <span class="form-error" *ngIf="nom.hasError('required')">
@@ -18,7 +19,7 @@
         </mat-form-field>
         <mat-form-field class="col m6 xs12">
           <mat-label>Prénom</mat-label>
-          <input matInput formControlName="prenom">
+          <input matInput formControlName="prenom" autocomplete="no-thing">
           <mat-hint align="start">Prénom</mat-hint>
         </mat-form-field>
       </div>
@@ -40,7 +41,7 @@
         <div class="col m6 xs12">
           <mat-form-field appearance="fill">
             <mat-label>Date de naissance</mat-label>
-            <input matInput [matDatepicker]="birthDate" formControlName="dateNaissance">
+            <input matInput [matDatepicker]="birthDate" formControlName="dateNaissance" autocomplete="no-thing">
             <mat-datepicker-toggle matSuffix [for]="birthDate"></mat-datepicker-toggle>
             <mat-datepicker #birthDate></mat-datepicker>
           </mat-form-field>
@@ -50,30 +51,30 @@
       <div class="row">
         <mat-form-field class="col m6 xs12">
           <mat-label>Téléphone fixe</mat-label>
-          <input matInput formControlName="telephoneFixe">
+          <input matInput formControlName="telephoneFixe" autocomplete="no-thing">
         </mat-form-field>
         <mat-form-field class="col m6 xs12">
           <mat-label>Téléphone portable</mat-label>
-          <input matInput formControlName="telephoneMobile">
+          <input matInput formControlName="telephoneMobile" autocomplete="no-thing">
         </mat-form-field>
       </div>
 
       <div class="row">
         <mat-form-field class="col xs12">
           <mat-label>E-Mail</mat-label>
-          <input matInput formControlName="email">
+          <input matInput formControlName="email" autocomplete="no-thing">
         </mat-form-field>
       </div>
 
       <div class="row">
         <mat-form-field class="col m6 xs12">
           <mat-label appRequiredField>Adresse 1</mat-label>
-          <input matInput formControlName="adresse1">
+          <input matInput formControlName="adresse1" autocomplete="no-thing">
           <mat-hint align="start">Ligne d'adresse postale</mat-hint>
         </mat-form-field>
         <mat-form-field class="col m6 xs12">
           <mat-label>Adresse 2</mat-label>
-          <input matInput formControlName="adresse2">
+          <input matInput formControlName="adresse2" autocomplete="no-thing">
           <mat-hint align="start">Seconde ligne d'adresse postale</mat-hint>
         </mat-form-field>
       </div>
@@ -84,12 +85,12 @@
       <div class="row">
         <mat-form-field class="col m6 xs3">
           <mat-label appRequiredField>Code Postal</mat-label>
-          <input matInput formControlName="codePostal">
+          <input matInput formControlName="codePostal" autocomplete="no-thing">
           <mat-hint align="start">Code postal</mat-hint>
         </mat-form-field>
         <mat-form-field class="col m6 xs9">
           <mat-label appRequiredField>Ville</mat-label>
-          <input matInput formControlName="ville">
+          <input matInput formControlName="ville" autocomplete="no-thing">
           <mat-hint align="start">Ville</mat-hint>
         </mat-form-field>
       </div>
@@ -123,13 +124,13 @@
       </div>
 
       <div class="row">
-        <button class="xs4" mat-button matStepperNext [disabled]="identityForm.invalid">Etape suivante</button>
+        <button class="xs4" mat-raised-button matStepperNext [disabled]="identityForm.invalid" color="primary">Etape suivante</button>
       </div>
     </form>
 
   </mat-step>
 
-  <mat-step [stepControl]="vehicleForm" [editable]="true">
+  <mat-step [stepControl]="vehicleForm" [editable]="true" label="vehicle">
     <form [formGroup]="vehicleForm">
       <ng-template matStepLabel>Véhicule et permis</ng-template>
       <div class="row">
@@ -143,18 +144,21 @@
           <mat-radio-button
             class="radio-button"
             [value]=0
+            (change)="typePermisChange($event)"
           >
             Permis B
           </mat-radio-button>
           <mat-radio-button
           class="radio-button"
           [value]=1
+          (change)="typePermisChange($event)"
         >
           Permis C
         </mat-radio-button>
         <mat-radio-button
         class="radio-button"
         [value]=2
+        (change)="typePermisChange($event)"
       >
         Permis D
       </mat-radio-button>
@@ -162,19 +166,19 @@
       </div>
 
       <div class="row">
-        <mat-slide-toggle formControlName="vehiculePersonnel" class="col xs12">
+        <mat-slide-toggle formControlName="vehiculePersonnel" class="col xs12" (change)="toggleVehiculePerso($event)">
           Véhicule personnel
         </mat-slide-toggle>
       </div>
 
       <div class="row">
-        <button class="xs4" mat-button matStepperPrevious>Etape précédente</button>
-        <button class="xs4" mat-button matStepperNext>Etape suivante</button>
+        <button class="xs4" mat-raised-button matStepperPrevious color="primary">Etape précédente</button>
+        <button class="xs4" mat-raised-button matStepperNext color="primary">Etape suivante</button>
       </div>
     </form>
   </mat-step>
 
-  <mat-step [stepControl]="situationForm" [editable]="true">
+  <mat-step [stepControl]="situationForm" [editable]="true" label="situation">
     <form [formGroup]="situationForm">
       <ng-template matStepLabel>Situation</ng-template>
 
@@ -191,7 +195,7 @@
 
         <mat-form-field class="col m6 xs12">
           <mat-label>Expérience professionnelle</mat-label>
-          <textarea matInput formControlName="experienceProfessionnelle"></textarea>
+          <textarea matInput formControlName="experienceProfessionnelle" autocomplete="no-thing"></textarea>
           <mat-hint align="start">Expérience</mat-hint>
         </mat-form-field>
       </div>
@@ -219,13 +223,13 @@
       </div>
 
       <div class="row">
-        <button class="xs4" mat-button matStepperPrevious>Etape précédente</button>
-        <button class="xs4" mat-button matStepperNext [disabled]="situationForm.invalid">Etape suivante</button>
+        <button class="xs4" mat-raised-button matStepperPrevious color="primary">Etape précédente</button>
+        <button class="xs4" mat-raised-button matStepperNext [disabled]="situationForm.invalid" color="primary">Etape suivante</button>
       </div>
     </form>
   </mat-step>
 
-  <mat-step [stepControl]="typePosteForm" [editable]="true">
+  <mat-step [stepControl]="typePosteForm" [editable]="true" label="search">
     <form [formGroup]="typePosteForm">
       <ng-template matStepLabel>Recherche</ng-template>
 
@@ -233,7 +237,7 @@
       <div class="row">
         <div class="col m6 xs-12">
           <mat-label appRequiredField>Types de postes souhaités</mat-label>
-          <mat-selection-list formControlName="typesPoste">
+          <mat-selection-list formControlName="typesPoste" (selectionChange)="typesChange($event)">
             <mat-list-option *ngFor="let type of typesPoste" [value]="type">
               [{{ type.getCode() }}] {{ type.getLibelle() }}
             </mat-list-option>
@@ -241,7 +245,7 @@
         </div>
         <div class="col m6 xs-12">
           <mat-label appRequiredField>Modes de bénévolat souhaités</mat-label>
-          <mat-selection-list formControlName="modes">
+          <mat-selection-list formControlName="modes" (selectionChange)="modesChange($event)">
             <mat-list-option *ngFor="let mode of modesBenevolat" [value]="mode">
               [{{ mode.getCode() }}] {{ mode.getLibelle() }}
             </mat-list-option>
@@ -261,9 +265,9 @@
       </div>
 
       <div class="row">
-        <button class="col xs4" mat-button matStepperPrevious>Etape précédente</button>
+        <button class="col xs4" mat-raised-button matStepperPrevious color="primary">Etape précédente</button>
         <button
-          mat-button
+          mat-raised-button
           class="col xs4"
           color="primary"
           [disabled]="typePosteForm.invalid"

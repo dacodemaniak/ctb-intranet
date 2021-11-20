@@ -77,4 +77,8 @@ export class AppComponent implements OnInit, AfterViewInit{
     this.router.navigate(['/', 'user', 'signin']);
     this.closeMenu();
   }
+
+  public backToHome(): void {
+    this.router.navigate(['/', 'association', 'list']);
+  }
 }
