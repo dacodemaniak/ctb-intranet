@@ -4,7 +4,8 @@
 >
     <mat-expansion-panel-header>
       <mat-panel-title>
-        Postes correspondants
+        Correspondances<br>
+        <span *ngIf="postes">[{{ filteredNumber }} / {{ value }}]</span>
       </mat-panel-title>
 
       <mat-panel-description *ngIf="postes">
@@ -13,7 +14,7 @@
           [min]="0"
           [dialStartAngle]="-90"
           [dialEndAngle]="-90.001"
-          [value]="value"
+          [value]="filteredNumber"
           [label]="ratio"
           [animated]="true"
           [animationDuration]="1"
@@ -33,7 +34,7 @@
           <form [formGroup]="affectationForm">
             <mat-label appRequiredField>Liste des postes</mat-label>
             <mat-selection-list formControlName="affectation" (selectionChange)="sendNotification($event)">
-              <mat-list-option *ngFor="let poste of postes" [value]="poste">
+              <mat-list-option *ngFor="let poste of matchingPostes" [value]="poste">
                 {{ poste.getDescription() }} {{ poste.getAssociation().getNom() }}
               </mat-list-option>
             </mat-selection-list>
