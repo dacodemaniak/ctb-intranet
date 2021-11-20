@@ -237,7 +237,7 @@
       <div class="row">
         <div class="col m6 xs-12">
           <mat-label appRequiredField>Types de postes souhaités</mat-label>
-          <mat-selection-list formControlName="typesPoste">
+          <mat-selection-list formControlName="typesPoste" (selectionChange)="typesChange($event)">
             <mat-list-option *ngFor="let type of typesPoste" [value]="type">
               [{{ type.getCode() }}] {{ type.getLibelle() }}
             </mat-list-option>
@@ -245,7 +245,7 @@
         </div>
         <div class="col m6 xs-12">
           <mat-label appRequiredField>Modes de bénévolat souhaités</mat-label>
-          <mat-selection-list formControlName="modes">
+          <mat-selection-list formControlName="modes" (selectionChange)="modesChange($event)">
             <mat-list-option *ngFor="let mode of modesBenevolat" [value]="mode">
               [{{ mode.getCode() }}] {{ mode.getLibelle() }}
             </mat-list-option>

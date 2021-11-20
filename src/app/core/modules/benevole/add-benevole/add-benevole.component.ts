@@ -27,6 +27,7 @@ import { PosteService } from './../../../../shared/services/poste.service';
 import { StepperSelectionEvent } from '@angular/cdk/stepper';
 import { MatRadioChange } from '@angular/material/radio';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
+import { MatSelectionListChange } from '@angular/material/list';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -230,6 +231,24 @@ export class AddBenevoleComponent implements OnInit {
       this.posteService.removeFilter('vehiculePerso');
     }
   }
+
+  public typesChange(event: MatSelectionListChange): void {
+    if (this.typePosteForm.controls.typesPoste.value.length) {
+      this.posteService.addFilter('typesPoste', this.typePosteForm.controls.typesPoste.value)
+    } else {
+      this.posteService.removeFilter('typesPoste');
+    }
+  }
+
+  public modesChange(event: MatSelectionListChange): void {
+    if (this.typePosteForm.controls.modes.value.length) {
+      this.posteService.addFilter('modes', this.typePosteForm.controls.modes.value);
+    } else {
+      console.log('Remove mode filter');
+      this.posteService.removeFilter('modes');
+    }
+  }
+
   public validate(): void {
     const dto: BenevoleDto = new BenevoleDto();
     dto
@@ -254,9 +273,7 @@ export class AddBenevoleComponent implements OnInit {
       });
   }
 
-  public stepChange(event: StepperSelectionEvent): void {
-    console.log(event.selectedStep.label);
-  }
+  public stepChange(event: StepperSelectionEvent): void {}
 
   private compareByCode(m1: any, m2: any): boolean {
     return m1 && m2 && m1.getCode() === m2.getCode();

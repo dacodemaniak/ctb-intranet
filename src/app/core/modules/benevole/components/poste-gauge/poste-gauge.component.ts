@@ -53,30 +53,32 @@ export class PosteGaugeComponent implements OnInit, OnDestroy {
         this.affectationForm = this.formBuilder.group({
           affectation: []
         });
-    });
 
-    this.subscribers.push(
-      this.posteService.filtering$.subscribe((filters: Map<string, any>) => {
-        if (filters.size === 0) {
-          this.matchingPostes = [];
-          this.filteredNumber = 0;
-        } else {
-          const filteredPostes: PosteModel[] = [];
-          this.postes.forEach((poste: PosteModel) => {
-            filters.forEach((filterValue: any, filterType: string) => {
-              const strategy: MatchingFilterStrategyInterface = MatchingFilterStrategyLoader.load(filterType);
-              if (strategy.filter(poste, filterValue)) {
-                if (filteredPostes.findIndex((item: PosteModel) => poste.getId() === poste.getId()) === -1) {
-                  filteredPostes.push(poste);
-                }
-              }
-            })
-          });
-          this.matchingPostes = [... filteredPostes];
-          this.filteredNumber = this.matchingPostes.length;
-        }
-      })
-    )
+        this.subscribers.push(
+          this.posteService.filtering$.subscribe((filters: Map<string, any>) => {
+            console.log(`Filters was updated : ${filters.size}`);
+            if (filters.size === 0) {
+              this.matchingPostes = [... this.postes];
+              this.filteredNumber = this.matchingPostes.length;
+            } else {
+              const filteredPostes: PosteModel[] = [];
+              this.postes.forEach((poste: PosteModel) => {
+                filters.forEach((filterValue: any, filterType: string) => {
+                  const strategy: MatchingFilterStrategyInterface = MatchingFilterStrategyLoader.load(filterType);
+                  if (strategy.filter(poste, filterValue)) {
+                    if (filteredPostes.findIndex((item: PosteModel) => item.getId() === poste.getId()) === -1) {
+                      filteredPostes.push(poste);
+                    }
+                  }
+                })
+              });
+              this.matchingPostes = [... filteredPostes];
+              this.filteredNumber = this.matchingPostes.length;
+            }
+          })
+        )
+    
+    });
   }
 
   public sendNotification(event: any): void {
