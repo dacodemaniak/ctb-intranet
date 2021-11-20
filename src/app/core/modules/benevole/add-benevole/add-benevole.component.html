@@ -1,8 +1,9 @@
 <app-poste-gauge
-  (selectedPostes)="receivePostes($event)"></app-poste-gauge>
+  (selectedPostes)="receivePostes($event)"
+></app-poste-gauge>
 
-<mat-horizontal-stepper linear #stepper>
-  <mat-step [stepControl]="identityForm" [editable]="true">
+<mat-horizontal-stepper linear #stepper (selectionChange)="stepChange($event)">
+  <mat-step [stepControl]="identityForm" [editable]="true" label="identity">
     <form [formGroup]="identityForm" autocomplete="off">
       <ng-template matStepLabel>Identité</ng-template>
       <div class="row">
@@ -123,13 +124,13 @@
       </div>
 
       <div class="row">
-        <button class="xs4" mat-button matStepperNext [disabled]="identityForm.invalid">Etape suivante</button>
+        <button class="xs4" mat-raised-button matStepperNext [disabled]="identityForm.invalid" color="primary">Etape suivante</button>
       </div>
     </form>
 
   </mat-step>
 
-  <mat-step [stepControl]="vehicleForm" [editable]="true">
+  <mat-step [stepControl]="vehicleForm" [editable]="true" label="vehicle">
     <form [formGroup]="vehicleForm">
       <ng-template matStepLabel>Véhicule et permis</ng-template>
       <div class="row">
@@ -143,18 +144,21 @@
           <mat-radio-button
             class="radio-button"
             [value]=0
+            (change)="typePermisChange($event)"
           >
             Permis B
           </mat-radio-button>
           <mat-radio-button
           class="radio-button"
           [value]=1
+          (change)="typePermisChange($event)"
         >
           Permis C
         </mat-radio-button>
         <mat-radio-button
         class="radio-button"
         [value]=2
+        (change)="typePermisChange($event)"
       >
         Permis D
       </mat-radio-button>
@@ -162,19 +166,19 @@
       </div>
 
       <div class="row">
-        <mat-slide-toggle formControlName="vehiculePersonnel" class="col xs12">
+        <mat-slide-toggle formControlName="vehiculePersonnel" class="col xs12" (change)="toggleVehiculePerso($event)">
           Véhicule personnel
         </mat-slide-toggle>
       </div>
 
       <div class="row">
-        <button class="xs4" mat-button matStepperPrevious>Etape précédente</button>
-        <button class="xs4" mat-button matStepperNext>Etape suivante</button>
+        <button class="xs4" mat-raised-button matStepperPrevious color="primary">Etape précédente</button>
+        <button class="xs4" mat-raised-button matStepperNext color="primary">Etape suivante</button>
       </div>
     </form>
   </mat-step>
 
-  <mat-step [stepControl]="situationForm" [editable]="true">
+  <mat-step [stepControl]="situationForm" [editable]="true" label="situation">
     <form [formGroup]="situationForm">
       <ng-template matStepLabel>Situation</ng-template>
 
@@ -219,13 +223,13 @@
       </div>
 
       <div class="row">
-        <button class="xs4" mat-button matStepperPrevious>Etape précédente</button>
-        <button class="xs4" mat-button matStepperNext [disabled]="situationForm.invalid">Etape suivante</button>
+        <button class="xs4" mat-raised-button matStepperPrevious color="primary">Etape précédente</button>
+        <button class="xs4" mat-raised-button matStepperNext [disabled]="situationForm.invalid" color="primary">Etape suivante</button>
       </div>
     </form>
   </mat-step>
 
-  <mat-step [stepControl]="typePosteForm" [editable]="true">
+  <mat-step [stepControl]="typePosteForm" [editable]="true" label="search">
     <form [formGroup]="typePosteForm">
       <ng-template matStepLabel>Recherche</ng-template>
 
@@ -261,9 +265,9 @@
       </div>
 
       <div class="row">
-        <button class="col xs4" mat-button matStepperPrevious>Etape précédente</button>
+        <button class="col xs4" mat-raised-button matStepperPrevious color="primary">Etape précédente</button>
         <button
-          mat-button
+          mat-raised-button
           class="col xs4"
           color="primary"
           [disabled]="typePosteForm.invalid"

@@ -21,8 +21,12 @@ import { ModeBenevolatModel } from './../../../../shared/models/mode-benevolat-m
 import { PrescripteurService } from './../services/prescripteur.service';
 import { BenevoleService } from './../services/benevole.service';
 import { PosteModel } from './../../../../shared/models/poste-model';
-import { take } from 'rxjs/operators';
+import { filter, map, take } from 'rxjs/operators';
 import { AccueillantModel } from './../../../../shared/models/accueillant-model';
+import { PosteService } from './../../../../shared/services/poste.service';
+import { StepperSelectionEvent } from '@angular/cdk/stepper';
+import { MatRadioChange } from '@angular/material/radio';
+import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -40,6 +44,8 @@ export class AddBenevoleComponent implements OnInit {
 
   public typesPoste: TypePosteModel[];
   public modesBenevolat: ModeBenevolatModel[];
+
+  public allPostes: PosteModel[];
 
   public postes: PosteModel[];
 
@@ -65,7 +71,8 @@ export class AddBenevoleComponent implements OnInit {
     private accueillantService: AccueillantService,
     private benevoleService: BenevoleService,
     private router: Router,
-    private toolbarTitleService: ToolbarTitleService
+    private toolbarTitleService: ToolbarTitleService,
+    private posteService: PosteService
   ) { }
 
 
@@ -202,13 +209,27 @@ export class AddBenevoleComponent implements OnInit {
     if (this.v.permisConduire.value) {
       this.v.typePermis.enable();
       this.v.typePermis.setValidators(Validators.required);
+      this.posteService.addFilter('hasPermis', this.vehicleForm.controls.typePermis.value);
+
     } else {
       this.v.typePermis.disable();
       this.v.typePermis.setValue(0);
       this.v.typePermis.clearValidators();
+      this.posteService.removeFilter('hasPermis');
     }
   }
 
+  public typePermisChange(event: MatRadioChange): void {
+    this.posteService.addFilter('hasPermis', event.value);
+  }
+
+  public toggleVehiculePerso(event: MatSlideToggleChange): void {
+    if (event.checked) {
+      this.posteService.addFilter('vehiculePerso', true);
+    } else {
+      this.posteService.removeFilter('vehiculePerso');
+    }
+  }
   public validate(): void {
     const dto: BenevoleDto = new BenevoleDto();
     dto
@@ -231,6 +252,10 @@ export class AddBenevoleComponent implements OnInit {
       .subscribe(() => {
         this.router.navigate(['/', 'benevole', 'list']);
       });
+  }
+
+  public stepChange(event: StepperSelectionEvent): void {
+    console.log(event.selectedStep.label);
   }
 
   private compareByCode(m1: any, m2: any): boolean {

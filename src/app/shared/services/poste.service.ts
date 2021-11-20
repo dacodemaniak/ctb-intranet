@@ -3,15 +3,19 @@ import { AddPosteInterface } from './../../core/modules/poste/helpers/interface/
 import { Injectable } from '@angular/core';
 import { environment } from './../../../environments/environment';
 import { HttpClient, HttpResponse } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { PosteModel } from '../models/poste-model';
 import { map, take } from 'rxjs/operators';
 import { AssociationModel } from '../models/association-model';
 import { FullPosteInterface } from './../../core/modules/poste/models/full-poste-interface';
+import { StringMapWithRename } from '@angular/compiler/src/compiler_facade_interface';
 @Injectable({
   providedIn: 'root'
 })
 export class PosteService {
+
+  private filters: Map<string, any> = new Map<string, any>();
+  public filtering$: BehaviorSubject<Map<string, any>> = new BehaviorSubject<Map<string, any>>(this.filters);
 
   constructor(
     private httpClient: HttpClient
@@ -97,5 +101,15 @@ export class PosteService {
         responseType: 'blob' as 'json'
       }
     );
+  }
+
+  public addFilter(filterType: string, value: any): void {
+    this.filters.set(filterType, value);
+    this.filtering$.next(this.filters);
+  }
+
+  public removeFilter(filterType: string): void {
+    this.filters.delete(filterType);
+    this.filtering$.next(this.filters);
   }
 }
