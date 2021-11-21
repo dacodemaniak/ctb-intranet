@@ -29,8 +29,8 @@ export class ListComponent implements OnInit, AfterViewInit {
       take(1)
     )
     .subscribe((instructions: OrientationModel[]) => {
-      this.orientations = instructions;
-      this.allOrientations = instructions;
+      this.orientations = [... instructions];
+      this.allOrientations = [... instructions];
 
       // Filtering subscription
       this.service.filters.subscribe((filters: Map<string, any[]>) => {
@@ -40,7 +40,7 @@ export class ListComponent implements OnInit, AfterViewInit {
             const strategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
             filteredOrientations = strategy.filter(filteredOrientations, datas);
           });
-          this.orientations = filteredOrientations;
+          this.orientations = [... filteredOrientations];
         } else {
           this.orientations = [...this.allOrientations];
         }
