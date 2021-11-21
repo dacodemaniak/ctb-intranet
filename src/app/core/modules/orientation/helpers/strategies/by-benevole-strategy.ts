@@ -1,19 +1,21 @@
 import { OrientationModel } from '../../models/orientation-model';
+import { BenevoleModel } from './../../../../../shared/models/benevole-model';
 import { FilterStrategyInterface } from './../filter-strategy-interface';
 export class ByBenevoleStrategy implements FilterStrategyInterface{
   filter(orientations: OrientationModel[], comparator: any[]): OrientationModel[] {
-    comparator.forEach((value: any) => {
-      orientations = orientations.filter((orientation: OrientationModel) => {
-        let isFiltered = false;
-        const attributions: any = orientation.getOrientations();
-        attributions.forEach((attribution: any) => {
-          if (attribution.benevole.id === value.getId()) {
-            isFiltered = true;
-          }
-        });
-        return isFiltered;
-      });
+    let benevole: BenevoleModel = comparator[0];
+
+   const filtered: OrientationModel[] = [];
+   orientations.forEach((orientation: OrientationModel) => {
+     const orientationCopy: OrientationModel = new OrientationModel().deserialize(orientation);
+     const attributions: any[] = [...orientationCopy.getOrientations()].filter((attribution: any) => attribution.benevole.id === benevole.getId());
+     attributions.forEach((attribution: any) => {
+      if (attribution.benevole.id === benevole.getId()) {
+        orientationCopy.setOrientations(attributions);
+        filtered.push(orientationCopy);
+      }
     });
-    return orientations;
+   });
+   return filtered;
   }
 }

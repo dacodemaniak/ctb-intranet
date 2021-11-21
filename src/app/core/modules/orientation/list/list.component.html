@@ -1,6 +1,6 @@
 <ng-container *ngIf="orientations; else loading">
   <app-orientation-panel [orientations]="orientations"></app-orientation-panel>
-
+  
   <app-orientation-tile
     *ngFor="let orientation of orientations"
     [orientation]="orientation"
