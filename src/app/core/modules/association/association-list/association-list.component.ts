@@ -61,6 +61,7 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
   private activeAssociations = true;
 
   public isAdmin: boolean = false;
+  public isAccueillant: boolean = false;
 
   constructor(
     private titleService: Title,
@@ -144,7 +145,7 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
     this.userService.getUser().then((user: UserModel) => {
       this.user = user;
       this.isAdmin = user.getIsAdmin();
-      if (user.getIsAdmin() || user.getIsAccueillant()) {
+      if (user.getIsAdmin()) {
         this.navigationLinks
           .set('add', ['association', 'add']);
         this.contextualMenu
@@ -156,8 +157,19 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
           .set('view', { label: 'Voir', path: ['association', 'view'] })
           .set('listPoste', { label: 'Voir les postes', path: ['poste', 'list'] });
       } else {
-        this.contextualMenu
-        .set('view', { label: 'Voir', path: ['association', 'view'] });
+        if (user.getIsAccueillant()) {
+          this.isAccueillant = true;
+          this.contextualMenu
+            .set('update', { label: 'Mettre à jour', path: ['association', 'update'] })
+            .set('contact', { label: 'Gérer les contacts', path: ['association', 'contact'] })
+            .set('adresse', { label: 'Gérer les adresses', path: ['association', 'adresse'] })
+            .set('view', { label: 'Voir', path: ['association', 'view'] })
+            .set('listPoste', { label: 'Voir les postes', path: ['poste', 'list'] });
+        } else {
+          this.contextualMenu
+            .set('view', { label: 'Voir', path: ['association', 'view'] }); 
+        }
+
       }
     });
   }

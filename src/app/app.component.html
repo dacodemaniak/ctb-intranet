@@ -11,7 +11,7 @@
           <span [routerLink]="['association']">Liste des Associations</span>
         </mat-list-item>
 
-        <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)=closeMenu()>
+        <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
           <mat-icon>account_balance</mat-icon>
           <span [routerLink]="['association', 'add']">Créer une fiche Association</span>
         </mat-list-item>
