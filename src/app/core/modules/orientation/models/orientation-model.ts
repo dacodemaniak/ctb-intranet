@@ -33,6 +33,10 @@ export class OrientationModel implements Model<OrientationModel> {
     return this.orientations;
   }
 
+  public setOrientations(attributions: any[]): void {
+    this.orientations = attributions;
+  }
+  
   public deserialize(datas: any): OrientationModel {
     this.id = datas.id;
     this.description = datas.description;
