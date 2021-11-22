@@ -160,9 +160,6 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
         if (user.getIsAccueillant()) {
           this.isAccueillant = true;
           this.contextualMenu
-            .set('update', { label: 'Mettre à jour', path: ['association', 'update'] })
-            .set('contact', { label: 'Gérer les contacts', path: ['association', 'contact'] })
-            .set('adresse', { label: 'Gérer les adresses', path: ['association', 'adresse'] })
             .set('view', { label: 'Voir', path: ['association', 'view'] })
             .set('listPoste', { label: 'Voir les postes', path: ['poste', 'list'] });
         } else {
