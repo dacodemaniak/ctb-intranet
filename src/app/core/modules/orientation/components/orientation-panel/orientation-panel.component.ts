@@ -4,6 +4,7 @@ import { AssociationModel } from './../../../../../shared/models/association-mod
 import { BenevoleModel } from './../../../../../shared/models/benevole-model';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
+import { AccueillantModel } from 'src/app/shared/models/accueillant-model';
 
 @Component({
   selector: 'app-orientation-panel',
@@ -22,6 +23,9 @@ export class OrientationPanelComponent implements OnInit {
 
   public benevoles: BenevoleModel[] = [];
   public benevolesControl: FormControl = new FormControl();
+
+  public accueillants: AccueillantModel[] = [];
+  public accueillantsControl: FormControl = new FormControl();
 
   constructor(
     private orientationService: OrientationService
@@ -45,6 +49,15 @@ export class OrientationPanelComponent implements OnInit {
     }
   }
 
+  public selectedAccueillant(): void {
+    if (this.accueillantsControl.value instanceof AccueillantModel) {
+      this.orientationService.addFilter('accueillant', this.accueillantsControl.value);
+    } else {
+      this.orientationService.removeFilter('accueillant');
+    }
+  }
+
+
   private _populate(): void {
     this.allOrientations.forEach((attribution: any) => {
       const association: AssociationModel = new AssociationModel().deserialize(attribution.association);
@@ -67,6 +80,13 @@ export class OrientationPanelComponent implements OnInit {
     const index: number = this.benevoles.findIndex((obj: BenevoleModel) => obj.getId() === benevole.getId());
     if (index === -1) {
       this.benevoles.push(benevole);
+    }
+
+    const accueillant: AccueillantModel = new AccueillantModel().deserialize(benevole.getAccueillant());
+    const accIndex: number = this.accueillants.findIndex((obj: AccueillantModel) => obj.getId() === accueillant.getId());
+
+    if (accIndex === -1) {
+      this.accueillants.push(accueillant);
     }
   }
 }

@@ -11,13 +11,21 @@ export class ByAccueillantStrategy implements FilterStrategyInterface{
 
    orientations.forEach((orientation: OrientationModel) => {
      const orientationCopy: OrientationModel = new OrientationModel().deserialize(orientation);
-     const attributions: any[] = [...orientationCopy.getOrientations()].filter((attribution: any) => attribution.benevole.getAccueillant.getId() === accueillant.getId());
-     attributions.forEach((attribution: any) => {
-      if (attribution.benevole.getAccueillant.getId() === accueillant.getId()) {
-        orientationCopy.setOrientations(attributions);
-        filtered.push(orientationCopy);
-      }
+     const attributions: InstructionInterface[] = [...orientationCopy.getOrientations()].filter(
+       (attribution: InstructionInterface) => {
+         const benevole: BenevoleModel = new BenevoleModel().deserialize(attribution.benevole);
+         const benevoleAccueillant: AccueillantModel = new AccueillantModel().deserialize(benevole.getAccueillant());
+         return benevoleAccueillant.getId() === accueillant.getId()
+        }
+      );
+    console.log('After filtering', attributions.length, ' items');
+     attributions.forEach((attribution: InstructionInterface) => {
+        const benevoleAccueillant: AccueillantModel = new AccueillantModel().deserialize(attribution.benevole.getAccueillant());
+        if (benevoleAccueillant.getId() === accueillant.getId()) {
+          orientationCopy.setOrientations(attributions);
+        }
     });
+    filtered.push(orientationCopy);
    });
    return filtered;
   }

@@ -31,6 +31,20 @@
           </mat-option>
         </mat-select>
       </mat-form-field>
+
+      <!-- By Accueillant filtering -->
+      <mat-form-field class="col xs12 m3">
+        <mat-label>Par Accueillant</mat-label>
+        <mat-select [formControl]="accueillantsControl" (selectionChange)="selectedAccueillant()">
+          <mat-option>Tous</mat-option>
+          <mat-option *ngFor="let accueillant of accueillants" [value]="accueillant">
+            {{ accueillant.getPrenom() }} {{ accueillant.getNom() }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Between two dates -->
+
     </div>
   </mat-expansion-panel>
 </mat-accordion>
