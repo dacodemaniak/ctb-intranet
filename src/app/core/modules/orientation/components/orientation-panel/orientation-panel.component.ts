@@ -3,10 +3,18 @@ import { OrientationService } from './../../services/orientation.service';
 import { AssociationModel } from './../../../../../shared/models/association-model';
 import { BenevoleModel } from './../../../../../shared/models/benevole-model';
 import { Component, Input, OnInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { AccueillantModel } from 'src/app/shared/models/accueillant-model';
 
 import * as moment from 'moment';
+
+const dateValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+  const start = control.get('beginDate');
+  const end = control.get('endDate');
+  return start.value !== null && end.value !== null && start.value < end.value 
+  ? null :{ dateValid:true };
+}
+
 @Component({
   selector: 'app-orientation-panel',
   templateUrl: './orientation-panel.component.html',
@@ -30,6 +38,10 @@ export class OrientationPanelComponent implements OnInit {
 
   public dateForm!: FormGroup;
 
+  public maxDate: moment.Moment = moment();
+  private currentMonth: number = +moment().month
+  public minDate: moment.Moment = moment().subtract(1, 'month');
+
   constructor(
     private orientationService: OrientationService,
     private formBuilder: FormBuilder
@@ -38,17 +50,20 @@ export class OrientationPanelComponent implements OnInit {
   public get c(): {[key: string]: AbstractControl} {
     return this.dateForm.controls;
   }
-  
+
   ngOnInit(): void {
     this.dateForm = this.formBuilder.group({
       beginDate: [
-        '',
+        this.minDate,
         Validators.required
       ],
       endDate: [
-        '',
+        this.maxDate,
         Validators.required
       ]
+    },
+    {
+      validators: dateValidator
     });
   }
 
@@ -76,6 +91,12 @@ export class OrientationPanelComponent implements OnInit {
     }
   }
 
+
+  public dateFiltering(): void {
+    this.orientationService.addFilter('date', this.dateForm.value);
+    this.c.beginDate.setValue(this.minDate);
+    this.c.endDate.setValue(this.maxDate);
+  }
 
   private _populate(): void {
     this.allOrientations.forEach((attribution: any) => {
