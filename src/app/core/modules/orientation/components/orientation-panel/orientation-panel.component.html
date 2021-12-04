@@ -42,9 +42,30 @@
           </mat-option>
         </mat-select>
       </mat-form-field>
+    </div>
 
-      <!-- Between two dates -->
-
+    <div class="row">
+      <form [formGroup]="dateForm" class="col xs12">
+        <div class="row">
+          <mat-form-field class="col xs12 m4">
+            <mat-label>Entre le</mat-label>
+            <input matInput [matDatepicker]="beginPicker" formControlName="beginDate">
+            <mat-datepicker-toggle mat-suffix [for]="beginPicker"></mat-datepicker-toggle>
+            <mat-datepicker #beginPicker></mat-datepicker>
+          </mat-form-field>
+  
+          <mat-form-field class="col xs12 m4">
+            <mat-label>Et le</mat-label>
+            <input matInput [matDatepicker]="endPicker" formControlName="endDate">
+            <mat-datepicker-toggle mat-suffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+          </mat-form-field>
+          <div class="col xs12 m4">
+            <button mat-raised-button [disabled]="dateForm.invalid">Filtrer</button>
+          </div>
+          
+        </div>
+      </form>
     </div>
   </mat-expansion-panel>
 </mat-accordion>

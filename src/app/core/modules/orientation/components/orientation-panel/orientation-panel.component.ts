@@ -3,9 +3,10 @@ import { OrientationService } from './../../services/orientation.service';
 import { AssociationModel } from './../../../../../shared/models/association-model';
 import { BenevoleModel } from './../../../../../shared/models/benevole-model';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { AccueillantModel } from 'src/app/shared/models/accueillant-model';
 
+import * as moment from 'moment';
 @Component({
   selector: 'app-orientation-panel',
   templateUrl: './orientation-panel.component.html',
@@ -27,11 +28,29 @@ export class OrientationPanelComponent implements OnInit {
   public accueillants: AccueillantModel[] = [];
   public accueillantsControl: FormControl = new FormControl();
 
+  public dateForm!: FormGroup;
+
   constructor(
-    private orientationService: OrientationService
+    private orientationService: OrientationService,
+    private formBuilder: FormBuilder
   ) { }
 
-  ngOnInit(): void {}
+  public get c(): {[key: string]: AbstractControl} {
+    return this.dateForm.controls;
+  }
+  
+  ngOnInit(): void {
+    this.dateForm = this.formBuilder.group({
+      beginDate: [
+        '',
+        Validators.required
+      ],
+      endDate: [
+        '',
+        Validators.required
+      ]
+    });
+  }
 
   public selectedAssociation(): void {
     if (this.associationsControl.value instanceof AssociationModel) {
