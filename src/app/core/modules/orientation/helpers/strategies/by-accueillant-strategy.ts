@@ -18,7 +18,7 @@ export class ByAccueillantStrategy implements FilterStrategyInterface{
          return benevoleAccueillant.getId() === accueillant.getId()
         }
       );
-    console.log('After filtering', attributions.length, ' items');
+    
      attributions.forEach((attribution: InstructionInterface) => {
         const benevoleAccueillant: AccueillantModel = new AccueillantModel().deserialize(attribution.benevole.getAccueillant());
         if (benevoleAccueillant.getId() === accueillant.getId()) {

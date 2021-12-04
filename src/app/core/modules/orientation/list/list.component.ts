@@ -29,8 +29,6 @@ export class ListComponent implements OnInit, AfterViewInit, OnDestroy {
       take(1)
     )
     .subscribe((instructions: OrientationModel[]) => {
-      
-      console.log(`Instructions : \n ${instructions.length}`);
 
       this.orientations = [... instructions];
       this.allOrientations = [... instructions];
