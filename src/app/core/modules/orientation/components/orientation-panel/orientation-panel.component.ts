@@ -3,7 +3,17 @@ import { OrientationService } from './../../services/orientation.service';
 import { AssociationModel } from './../../../../../shared/models/association-model';
 import { BenevoleModel } from './../../../../../shared/models/benevole-model';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { AccueillantModel } from 'src/app/shared/models/accueillant-model';
+
+import * as moment from 'moment';
+
+const dateValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+  const start = control.get('beginDate');
+  const end = control.get('endDate');
+  return start.value !== null && end.value !== null && start.value < end.value 
+  ? null :{ dateValid:true };
+}
 
 @Component({
   selector: 'app-orientation-panel',
@@ -23,11 +33,39 @@ export class OrientationPanelComponent implements OnInit {
   public benevoles: BenevoleModel[] = [];
   public benevolesControl: FormControl = new FormControl();
 
+  public accueillants: AccueillantModel[] = [];
+  public accueillantsControl: FormControl = new FormControl();
+
+  public dateForm!: FormGroup;
+
+  public maxDate: moment.Moment = moment();
+  private currentMonth: number = +moment().month
+  public minDate: moment.Moment = moment().subtract(1, 'month');
+
   constructor(
-    private orientationService: OrientationService
+    private orientationService: OrientationService,
+    private formBuilder: FormBuilder
   ) { }
 
-  ngOnInit(): void {}
+  public get c(): {[key: string]: AbstractControl} {
+    return this.dateForm.controls;
+  }
+
+  ngOnInit(): void {
+    this.dateForm = this.formBuilder.group({
+      beginDate: [
+        this.minDate,
+        Validators.required
+      ],
+      endDate: [
+        this.maxDate,
+        Validators.required
+      ]
+    },
+    {
+      validators: dateValidator
+    });
+  }
 
   public selectedAssociation(): void {
     if (this.associationsControl.value instanceof AssociationModel) {
@@ -43,6 +81,21 @@ export class OrientationPanelComponent implements OnInit {
     } else {
       this.orientationService.removeFilter('benevole');
     }
+  }
+
+  public selectedAccueillant(): void {
+    if (this.accueillantsControl.value instanceof AccueillantModel) {
+      this.orientationService.addFilter('accueillant', this.accueillantsControl.value);
+    } else {
+      this.orientationService.removeFilter('accueillant');
+    }
+  }
+
+
+  public dateFiltering(): void {
+    this.orientationService.addFilter('date', this.dateForm.value);
+    this.c.beginDate.setValue(this.minDate);
+    this.c.endDate.setValue(this.maxDate);
   }
 
   private _populate(): void {
@@ -67,6 +120,13 @@ export class OrientationPanelComponent implements OnInit {
     const index: number = this.benevoles.findIndex((obj: BenevoleModel) => obj.getId() === benevole.getId());
     if (index === -1) {
       this.benevoles.push(benevole);
+    }
+
+    const accueillant: AccueillantModel = new AccueillantModel().deserialize(benevole.getAccueillant());
+    const accIndex: number = this.accueillants.findIndex((obj: AccueillantModel) => obj.getId() === accueillant.getId());
+
+    if (accIndex === -1) {
+      this.accueillants.push(accueillant);
     }
   }
 }
