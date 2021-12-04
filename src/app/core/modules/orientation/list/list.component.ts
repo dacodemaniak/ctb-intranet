@@ -2,7 +2,7 @@ import { StrategyFactory } from './../helpers/strategy-factory';
 import { FilterStrategyInterface } from './../helpers/filter-strategy-interface';
 import { OrientationModel } from './../models/orientation-model';
 import { OrientationService } from './../services/orientation.service';
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy } from '@angular/core';
 import { take } from 'rxjs/operators';
 import { ToolbarTitleService } from './../../../../shared/services/toolbar-title.service';
 
@@ -11,7 +11,7 @@ import { ToolbarTitleService } from './../../../../shared/services/toolbar-title
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss']
 })
-export class ListComponent implements OnInit, AfterViewInit {
+export class ListComponent implements OnInit, AfterViewInit, OnDestroy {
   public orientations: OrientationModel[] = [];
   private allOrientations: OrientationModel[] = [];
 
@@ -29,6 +29,7 @@ export class ListComponent implements OnInit, AfterViewInit {
       take(1)
     )
     .subscribe((instructions: OrientationModel[]) => {
+
       this.orientations = [... instructions];
       this.allOrientations = [... instructions];
 
@@ -48,4 +49,7 @@ export class ListComponent implements OnInit, AfterViewInit {
     });
   }
 
+  ngOnDestroy(): void {
+    this.service.resetFilters();
+  }
 }

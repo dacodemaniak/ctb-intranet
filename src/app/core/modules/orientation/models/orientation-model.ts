@@ -2,7 +2,7 @@ import { BenevoleModel } from './../../../../shared/models/benevole-model';
 import * as moment from 'moment';
 import { AssociationModel } from './../../../../shared/models/association-model';
 import { Model } from './../../../../shared/models/model';
-
+import { InstructionInterface } from './instruction-interface';
 export class OrientationModel implements Model<OrientationModel> {
   /**
    * Id du poste
@@ -56,15 +56,4 @@ export class OrientationModel implements Model<OrientationModel> {
 
     return this;
   }
-}
-
-
-interface InstructionInterface {
-  id: number;
-  date: moment.Moment;
-  reponseAssociation: boolean;
-  motifRefusAssociation: string;
-  reponseBenevole: boolean;
-  motifRefusBenevole: string;
-  benevole: BenevoleModel;
 }

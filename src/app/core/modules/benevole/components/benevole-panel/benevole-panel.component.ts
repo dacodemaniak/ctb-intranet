@@ -9,6 +9,7 @@ import { DataSource } from '@angular/cdk/collections';
 import { FormGroup, FormBuilder, FormControl, AbstractControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, map, take } from 'rxjs/operators';
 import { TypePosteModel } from './../../../../../shared/models/type-poste-model';
+import { ModeBenevolatModel } from 'src/app/shared/models/mode-benevolat-model';
 
 @Component({
   selector: 'app-benevole-panel',
@@ -22,6 +23,8 @@ export class BenevolePanelComponent implements OnInit {
   @Input() public set benevoles(benevoleList: BenevoleModel[])  {
     // Filter Types Postes
     const typesPosteList: TypePosteModel[] = [];
+    const modesBenevolatList: ModeBenevolatModel[] = [];
+
     benevoleList.map((benevole: BenevoleModel) => {
       return benevole.getTypesPoste();
     }).forEach((typesPoste: TypePosteModel[]) => {
@@ -29,6 +32,15 @@ export class BenevolePanelComponent implements OnInit {
         typesPosteList.push(typePoste);
       });
     });
+
+    benevoleList.map((benevole: BenevoleModel) => {
+      return benevole.getModes();
+    }).forEach((modesBenevolat: ModeBenevolatModel[]) => {
+      modesBenevolat.forEach((modeBenevolat: ModeBenevolatModel) => {
+        modesBenevolatList.push(modeBenevolat);
+      });
+    });
+
     // Remove duplicate
     typesPosteList.forEach((typePoste: any) => {
       const model: TypePosteModel = new TypePosteModel().deserialize(typePoste);
@@ -37,12 +49,24 @@ export class BenevolePanelComponent implements OnInit {
         this.typesPoste.push(model);
       }
     });
+
+    modesBenevolatList.forEach((modeBenevolat: any) => {
+      const model: ModeBenevolatModel = new ModeBenevolatModel().deserialize(modeBenevolat);
+      console.log(`${JSON.stringify(model)}`);
+      const index = this.modesBenevolat.findIndex((obj: ModeBenevolatModel) => obj.getId() === model.getId());
+      if (index === -1) {
+        this.modesBenevolat.push(model);
+      }
+    });
   }
 
   public searchForm: FormGroup;
 
   public typesPoste: TypePosteModel[] = [];
   public typesPosteControl: FormControl = new FormControl();
+
+  public modesBenevolat: ModeBenevolatModel[] = [];
+  public modesBenevolatControl: FormControl = new FormControl();
 
   constructor(
     private userService: UserService,
@@ -115,6 +139,14 @@ export class BenevolePanelComponent implements OnInit {
       this.benevoleService.addFilter('typePoste', [this.typesPosteControl.value]);
     } else {
       this.benevoleService.removeFilter('typePoste');
+    }
+  }
+
+  public selectedModeBenevolat(): void {
+    if (this.modesBenevolatControl.value !== undefined) {
+      this.benevoleService.addFilter('modeBenevolat', [this.modesBenevolatControl.value]);
+    } else {
+      this.benevoleService.removeFilter('modeBenevolat');
     }
   }
 }
