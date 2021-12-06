@@ -30,47 +30,28 @@
       [hideToggle]="false"
       *ngFor="let posteInterface of allPostes"
     >
-      <mat-expansion-panel [hideToggle]="false">
+      <mat-expansion-panel [hideToggle]="true">
         <mat-expansion-panel-header>
           <mat-panel-title>
-            {{ posteInterface.poste.getDescription() }} ({{ posteInterface.globalPertinence | number: '1.2-2'}}%)<br>
-            {{ posteInterface.poste.getAssociation().getNom() }}
+
+                {{ posteInterface.poste.getDescription() }} ({{ posteInterface.globalPertinence | number: '1.2-2'}}%)<br>
+                {{ posteInterface.poste.getAssociation().getNom() }}
+
           </mat-panel-title>
           <mat-panel-description>
-            <mat-progress-bar mode="determinate" [value]="posteInterface.globalPertinence"></mat-progress-bar>
+                <!-- Affectation button -->
+                <button mat-raised-button color="primary" (click)="doOrientation(posteInterface)">
+                  Orienter
+                </button>   
           </mat-panel-description>
+             
+
+
+
+
+          
         </mat-expansion-panel-header>
-        <!-- Affectation button -->
-        <button mat-button color="primary" (click)="doOrientation(posteInterface)">
-          Orienter
-        </button>
-        <!-- Details of evaluations -->
-        <ul>
-          <li>
-            <span>Informations personnelles ({{ (posteInterface.identity * 100) | number: '1.2-2' }}%)</span>
-            <mat-progress-bar mode="determinate" [value]="(posteInterface.identity * 100)"></mat-progress-bar>
-          </li>
-          <li>
-            <span>Proximité géographique ({{ (posteInterface.proximite * 100) | number: '1.2-2' }}%) :</span>
-            <mat-progress-bar mode="determinate" [value]="(posteInterface.proximite * 100)"></mat-progress-bar>
-          </li>
-          <li>
-            <span>Permis et mobilité ({{ (posteInterface.mobility * 100) | number: '1.2-2' }}%) :</span>
-            <mat-progress-bar mode="determinate" [value]="(posteInterface.mobility * 100)"></mat-progress-bar>
-          </li>
-          <li>
-            <span>Expérience ({{ (posteInterface.experience * 100) | number: '1.2-2' }}%) :</span>
-            <mat-progress-bar mode="determinate" [value]="(posteInterface.experience * 100)"></mat-progress-bar>
-          </li>
-          <li>
-            <span>Mode de bénévolat ({{ (posteInterface.modeBenevolat * 100) | number: '1.2-2' }}%) :</span>
-            <mat-progress-bar mode="determinate" [value]="(posteInterface.modeBenevolat * 100)"></mat-progress-bar>
-          </li>
-          <li>
-            <span>Type de poste ({{ (posteInterface.typePoste * 100) | number: '1.2-2' }}%) :</span>
-            <mat-progress-bar mode="determinate" [value]="(posteInterface.typePoste * 100)"></mat-progress-bar>
-          </li>
-        </ul>
+
       </mat-expansion-panel>
     </mat-accordion>
   </ng-container>
