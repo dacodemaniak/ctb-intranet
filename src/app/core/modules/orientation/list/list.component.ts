@@ -38,9 +38,15 @@ export class ListComponent implements OnInit, AfterViewInit, OnDestroy {
         if (filters.size) {
           let filteredOrientations: OrientationModel[] = [...this.allOrientations];
           filters.forEach((datas: any[], filterType: string) => {
-            const strategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
-            filteredOrientations = strategy.filter(filteredOrientations, datas);
+            if (filterType !== 'date') {
+              const strategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
+              filteredOrientations = strategy.filter(filteredOrientations, datas);
+            }
           });
+          if (filters.has('date')) {
+            const strategy: FilterStrategyInterface = StrategyFactory.getStrategy('date');
+            filteredOrientations = strategy.filter(filteredOrientations, filters.get('date'));
+          }
           this.orientations = [... filteredOrientations];
         } else {
           this.orientations = [...this.allOrientations];
