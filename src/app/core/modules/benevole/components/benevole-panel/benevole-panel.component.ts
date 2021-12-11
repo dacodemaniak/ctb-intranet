@@ -60,7 +60,7 @@ export class BenevolePanelComponent implements OnInit {
 
     modesBenevolatList.forEach((modeBenevolat: any) => {
       const model: ModeBenevolatModel = new ModeBenevolatModel().deserialize(modeBenevolat);
-      console.log(`${JSON.stringify(model)}`);
+      
       const index = this.modesBenevolat.findIndex((obj: ModeBenevolatModel) => obj.getId() === model.getId());
       if (index === -1) {
         this.modesBenevolat.push(model);

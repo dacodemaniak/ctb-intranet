@@ -66,20 +66,28 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
     this.benevoleService.all()
       .subscribe((results: BenevoleModel[]) => {
         this.benevoleList = results;
-        let filteredBenevoles: BenevoleModel[] = results;
+        let filteredBenevoles: BenevoleModel[] = [...results];
 
         this.benevoleService.filters
         .subscribe((filters: Map<string, any[]>) => {
           this.loading = true;
           if (filters.size) {
             filters.forEach((datas: any[], filterType: string) => {
-                const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
+                if (filterType !== 'date') {
+                  const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
 
-                filteredBenevoles = filterStrategy.filter(this.benevoleList, datas);
+                  filteredBenevoles = filterStrategy.filter(filteredBenevoles, datas);
+                }
             });
+            if (filters.has('date')) {
+              const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy('date');
+              filteredBenevoles = filterStrategy.filter(filteredBenevoles, filters.get('date'));
+            }
             this.setDataSource(filteredBenevoles);
+            filteredBenevoles = [... this.benevoleList];
+            
           } else {
-            this.setDataSource(results);
+            this.setDataSource(this.benevoleList);
           }
         });
 
