@@ -43,6 +43,23 @@
           <app-select-keywords (selectedKeywords)="getKeywords($event)" [keywords]="keywords" class="col m6 xs12"></app-select-keywords>
         </div>
 
+        <!-- Dates : adhesion and declaration -->
+        <div class="row">
+          <mat-form-field appearance="fill" class="col m6 xs12">
+            <mat-label>Date d'adhésion au CTB</mat-label>
+            <input matInput [matDatepicker]="dateAdhesion" formControlName="dateAdhesion" autocomplete="no-thing">
+            <mat-datepicker-toggle matSuffix [for]="dateAdhesion"></mat-datepicker-toggle>
+            <mat-datepicker #dateAdhesion></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="col m6 xs12">
+            <mat-label>Date de déclaration</mat-label>
+            <input matInput [matDatepicker]="dateDeclaration" formControlName="dateDeclaration" autocomplete="no-thing">
+            <mat-datepicker-toggle matSuffix [for]="dateDeclaration"></mat-datepicker-toggle>
+            <mat-datepicker #dateDeclaration></mat-datepicker>
+          </mat-form-field>
+        </div>
+
         <!-- Phone, mail and web -->
         <div class="row">
           <mat-form-field class="col m4 xs12">
