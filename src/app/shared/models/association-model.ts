@@ -92,6 +92,22 @@ export class AssociationModel implements Model<AssociationModel> {
   private dateCreation: Date;
 
   @Field({
+    placeholder: 'AssociationModel',
+    validators: [
+      'required'
+    ]
+  })
+  private dateAdhesion;
+
+  @Field({
+    placeholder: 'AssociationModel',
+    validators: [
+      'required'
+    ]
+  })
+  private dateDeclaration;
+
+  @Field({
     placeholder: 'AssociationModel'
   })
   private isActive = true;
@@ -137,6 +153,8 @@ export class AssociationModel implements Model<AssociationModel> {
   public constructor() {
     this.id = 0;
     this.dateCreation = new Date();
+    this.dateAdhesion = new Date();
+    this.dateDeclaration = new Date();
     this.isActive = true;
     this.nom = '';
     this.sigle = '';
@@ -179,6 +197,14 @@ export class AssociationModel implements Model<AssociationModel> {
   }
   public getDateCreation(): Date {
     return this.dateCreation;
+  }
+
+  public getDateAdhesion(): Date {
+    return this.dateAdhesion;
+  }
+
+  public getDateDeclaration(): Date {
+    return this.dateDeclaration;
   }
 
   public getDomaine(): Domain {

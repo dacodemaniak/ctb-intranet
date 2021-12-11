@@ -6,11 +6,19 @@ import { Observable, of } from 'rxjs';
 import { UserModel } from './../../../../../shared/models/user-model';
 import { UserService } from '../../../user/services/user.service';
 import { DataSource } from '@angular/cdk/collections';
-import { FormGroup, FormBuilder, FormControl, AbstractControl } from '@angular/forms';
+import { FormGroup, FormBuilder, FormControl, AbstractControl, Validators, ValidatorFn, ValidationErrors } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, map, take } from 'rxjs/operators';
 import { TypePosteModel } from './../../../../../shared/models/type-poste-model';
 import { ModeBenevolatModel } from 'src/app/shared/models/mode-benevolat-model';
 
+import * as moment from 'moment';
+
+const dateValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+  const start = control.get('beginDate');
+  const end = control.get('endDate');
+  return start.value !== null && end.value !== null && start.value <= end.value 
+  ? null :{ dateValid:true };
+}
 @Component({
   selector: 'app-benevole-panel',
   templateUrl: './benevole-panel.component.html',
@@ -52,7 +60,7 @@ export class BenevolePanelComponent implements OnInit {
 
     modesBenevolatList.forEach((modeBenevolat: any) => {
       const model: ModeBenevolatModel = new ModeBenevolatModel().deserialize(modeBenevolat);
-      console.log(`${JSON.stringify(model)}`);
+      
       const index = this.modesBenevolat.findIndex((obj: ModeBenevolatModel) => obj.getId() === model.getId());
       if (index === -1) {
         this.modesBenevolat.push(model);
@@ -67,6 +75,12 @@ export class BenevolePanelComponent implements OnInit {
 
   public modesBenevolat: ModeBenevolatModel[] = [];
   public modesBenevolatControl: FormControl = new FormControl();
+
+  public dateForm!: FormGroup;
+
+  public maxDate: moment.Moment = moment();
+  private currentMonth: number = +moment().month
+  public minDate: moment.Moment = moment().subtract(1, 'month');
 
   constructor(
     private userService: UserService,
@@ -89,6 +103,20 @@ export class BenevolePanelComponent implements OnInit {
 
     this.userService.getUser().then((user: UserModel) => {
       this.user = of(user);
+    });
+
+    this.dateForm = this.formBuilder.group({
+      beginDate: [
+        this.minDate,
+        Validators.required
+      ],
+      endDate: [
+        this.maxDate,
+        Validators.required
+      ]
+    },
+    {
+      validators: dateValidator
     });
   }
 
@@ -148,5 +176,9 @@ export class BenevolePanelComponent implements OnInit {
     } else {
       this.benevoleService.removeFilter('modeBenevolat');
     }
+  }
+
+  public dateFiltering(): void {
+    this.benevoleService.addFilter('date', this.dateForm.value);
   }
 }
