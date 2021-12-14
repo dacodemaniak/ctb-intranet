@@ -24,6 +24,7 @@ export class AdresseComponent implements OnInit {
   public receiveCity(cityValue: any): void {
     this.form.controls.codePostal.setValue(cityValue.zipCode);
     this.form.controls.ville.setValue(cityValue.name);
+    this.form.controls.ville.enable();
   }
 
   public validate(): void {
