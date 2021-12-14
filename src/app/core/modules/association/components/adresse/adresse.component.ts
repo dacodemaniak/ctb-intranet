@@ -33,7 +33,6 @@ export class AdresseComponent implements OnInit {
     adresse.setCodePostal(rawValues.codePostal);
     adresse.setVille(rawValues.ville);
 
-    console.log(`About to send : ${JSON.stringify(adresse)}`);
     this.adresseData.emit(adresse);
   }
 }
