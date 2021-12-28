@@ -45,14 +45,28 @@
 
         <!-- Dates : adhesion and declaration -->
         <div class="row">
-          <mat-form-field appearance="fill" class="col m6 xs12">
+          <mat-form-field appearance="fill" class="col m3 xs12">
+            <mat-label>Date de création de la fiche</mat-label>
+            <input matInput [matDatepicker]="dateCreation" formControlName="dateCreation" autocomplete="no-thing">
+            <mat-datepicker-toggle matSuffix [for]="dateCreation"></mat-datepicker-toggle>
+            <mat-datepicker #dateCreation></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="col m3 xs12">
+            <mat-label>Date de mise à jour</mat-label>
+            <input matInput [matDatepicker]="dateModification" formControlName="dateModification" autocomplete="no-thing">
+            <mat-datepicker-toggle matSuffix [for]="dateModification"></mat-datepicker-toggle>
+            <mat-datepicker #dateModification></mat-datepicker>
+          </mat-form-field>
+          
+          <mat-form-field appearance="fill" class="col m3 xs12">
             <mat-label>Date d'adhésion au CTB</mat-label>
             <input matInput [matDatepicker]="dateAdhesion" formControlName="dateAdhesion" autocomplete="no-thing">
             <mat-datepicker-toggle matSuffix [for]="dateAdhesion"></mat-datepicker-toggle>
             <mat-datepicker #dateAdhesion></mat-datepicker>
           </mat-form-field>
 
-          <mat-form-field appearance="fill" class="col m6 xs12">
+          <mat-form-field appearance="fill" class="col m3 xs12">
             <mat-label>Date de déclaration</mat-label>
             <input matInput [matDatepicker]="dateDeclaration" formControlName="dateDeclaration" autocomplete="no-thing">
             <mat-datepicker-toggle matSuffix [for]="dateDeclaration"></mat-datepicker-toggle>
