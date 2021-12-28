@@ -15,7 +15,6 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
   public form: FormGroup;
 
   @Input() public set adresseForm(form: FormGroup) {
-    console.log(`Change form`);
     this.form = form;
   }
   @Input() public associationId: number;
@@ -42,12 +41,12 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
   public receiveCity(cityValue: any): void {
     this.form.controls.codePostal.setValue(cityValue.zipCode);
     this.form.controls.ville.setValue(cityValue.name);
+    this.form.controls.ville.enable();
   }
 
   public onSubmit(): void {
     if (this.form.valid) {
       const values: any = this.form.getRawValue();
-      console.log(`Adress to update : ${JSON.stringify(values)}`);
       values.associationId = this.associationId;
       this.adresseService.save(values)
         .pipe(
@@ -56,7 +55,7 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
         .subscribe((response) => {
           this.updatedAdresse.emit(new AdresseModel().deserialize(response));
           const toast: MatSnackBarRef<any> = this.snackBar.open(
-            `L'adresse' a bien été enregistré`,
+            `L'adresse a bien été enregistrée`,
             null,
             {
               horizontalPosition: 'center',
