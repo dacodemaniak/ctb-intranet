@@ -201,7 +201,7 @@ export class AssociationUpdComponent implements OnInit {
       .addAssociation(this.associationForm)
       .addKeywords(this.keywords)
       .addCotisations(this.associationForm);
-
+      
     this.associationService.update(dto)
       .subscribe((response: any) => {
           this.router.navigate(['..', '/', 'association']);

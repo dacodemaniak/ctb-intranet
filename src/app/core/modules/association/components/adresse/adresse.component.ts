@@ -24,6 +24,7 @@ export class AdresseComponent implements OnInit {
   public receiveCity(cityValue: any): void {
     this.form.controls.codePostal.setValue(cityValue.zipCode);
     this.form.controls.ville.setValue(cityValue.name);
+    this.form.controls.ville.enable();
   }
 
   public validate(): void {
@@ -32,7 +33,6 @@ export class AdresseComponent implements OnInit {
     adresse.setCodePostal(rawValues.codePostal);
     adresse.setVille(rawValues.ville);
 
-    console.log(`About to send : ${JSON.stringify(adresse)}`);
     this.adresseData.emit(adresse);
   }
 }
