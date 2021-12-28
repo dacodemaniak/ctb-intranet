@@ -59,7 +59,10 @@ export class AdresseModel implements Model<AdresseModel>{
 
   @Field({
     placeholder: 'AdresseModel',
-    isDisabled: true
+    isDisabled: true,
+    validators: [
+      'required'
+    ]
   })
   private ville: string;
 
