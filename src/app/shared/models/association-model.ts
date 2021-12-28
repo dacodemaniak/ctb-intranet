@@ -315,6 +315,8 @@ export class AssociationModel implements Model<AssociationModel> {
           data.contacts.forEach((contact: any) => {
             this.contacts.push(new ContactModel().deserialize(contact));
           });
+        } else if (property === 'dateModification') {
+          this.dateModification = new Date();
         } else {
           this[property] = data[property];
         }
