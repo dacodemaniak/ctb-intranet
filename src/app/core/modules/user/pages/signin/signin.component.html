@@ -28,6 +28,12 @@
       </div>
 
       <div class="row">
+        <mat-slide-toggle formControlName="rememberMe" class="col m6 xs12">
+          Rester connecté
+        </mat-slide-toggle>
+      </div>
+
+      <div class="row">
         <button class="col xs12 md2" [disabled]="signinForm.invalid" mat-raised-button color="primary">Connexion</button>
       </div>
     </form>
