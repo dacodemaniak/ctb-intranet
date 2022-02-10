@@ -36,6 +36,9 @@ export class SigninComponent implements OnInit {
       password: [
         '',
         Validators.required
+      ],
+      rememberMe: [
+        0
       ]
     });
   }

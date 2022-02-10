@@ -8,6 +8,7 @@ import { UserListComponent } from './pages/user-list/user-list.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HasUserGuard } from './guards/has-user.guard';
+import { HasToSigninGuard } from './guards/has-to-signin.guard';
 import { AccueillantAddComponent } from './pages/accueillant-add/accueillant-add.component';
 import { AccueillantUpdateComponent } from './pages/accueillant-update/accueillant-update.component';
 import { AccueillantResolver } from './resolvers/accueillant-resolver';
@@ -44,7 +45,10 @@ const routes: Routes = [
   },
   {
     path: 'signin',
-    component: SigninComponent
+    component: SigninComponent,
+    canActivate: [
+      HasToSigninGuard
+    ]
   },
   {
     path: 'password/:id',
