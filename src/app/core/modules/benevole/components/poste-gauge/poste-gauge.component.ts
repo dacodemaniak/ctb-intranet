@@ -46,7 +46,7 @@ export class PosteGaugeComponent implements OnInit, OnDestroy {
         this.matchingPostes = [...this.postes];
 
         this.value = this.postes.length;
-        this.filteredNumber = this.matchingPostes.length;
+        this.filteredNumber = 0;
 
         this.ratio = (value: number): string => ((value / this.value) * 100) + '%';
 
@@ -56,10 +56,9 @@ export class PosteGaugeComponent implements OnInit, OnDestroy {
 
         this.subscribers.push(
           this.posteService.filtering$.subscribe((filters: Map<string, any>) => {
-            console.log(`Filters was updated : ${filters.size}`);
             if (filters.size === 0) {
               this.matchingPostes = [... this.postes];
-              this.filteredNumber = this.matchingPostes.length;
+              this.filteredNumber = 0;
             } else {
               const filteredPostes: PosteModel[] = [];
               this.postes.forEach((poste: PosteModel) => {
