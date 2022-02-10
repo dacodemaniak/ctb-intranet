@@ -158,8 +158,8 @@ export class UserService {
       if (token) {
         this.httpClient.post<any>(
           `${environment.api}silenttoken`,
+          {token},
           {
-            token,
             observe: 'response'
           }
         ).pipe(
