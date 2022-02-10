@@ -4,7 +4,7 @@ import { UserAddDtoInterface } from './../helpers/interfaces/user-add.dto';
 import { UserModel } from './../../../../shared/models/user-model';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { environment } from './../../../../../environments/environment';
-import { Injectable } from '@angular/core';
+import { APP_INITIALIZER, Injectable } from '@angular/core';
 import { HttpClient, HttpEvent, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { map, take } from 'rxjs/operators';
 
@@ -113,7 +113,7 @@ export class UserService {
     if (this.rememberMe) {
       localStorage.setItem('auth-token', user.getToken());
     }
-    
+
     this.user = user;
     this.setUser();
   }
@@ -151,4 +151,44 @@ export class UserService {
     }
     return of(null);
   }
+
+  public init(): Promise<void> {
+    return new Promise((resolve: any) => {
+      const token: string | null = localStorage.getItem('auth-token');
+      if (token) {
+        this.httpClient.post<any>(
+          `${environment.api}silenttoken`,
+          {
+            token,
+            observe: 'response'
+          }
+        ).pipe(
+          take(1)
+        ).subscribe((response: HttpResponse<any>) => {
+          if (response.status === 200) {
+            this.user = new UserModel().deserialize(response.body);
+            this.setUser();
+          }
+          resolve(null);
+        });
+      } else {
+        resolve(null);
+      }
+    })
+  }
+
+  public static initializerFactory(me: UserService): { (): Promise<void> } {
+    return (): Promise<void> => {
+      return me.init();
+    }
+  }
+}
+
+export const rememberMeProvider = {
+  provide: APP_INITIALIZER,
+  useFactory: UserService.initializerFactory,
+  deps: [
+    UserService
+  ],
+  multi: true
 }
