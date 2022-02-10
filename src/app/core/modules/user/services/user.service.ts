@@ -15,7 +15,8 @@ export class UserService {
 
   private user: UserModel;
   private user$: BehaviorSubject<UserModel | null> = new BehaviorSubject<UserModel | null>(null);
-  
+  private rememberMe: boolean = false;
+
   constructor(
     private httpClient: HttpClient,
   ) {
@@ -25,6 +26,8 @@ export class UserService {
   public signin(formData: any): Observable<any> {
 
     const headers: HttpHeaders = new HttpHeaders().set('X-Credential', formData.password);
+
+    this.rememberMe = formData.rememberMe;
 
     return this.httpClient.get<any>(
       `${environment.api}user/${formData.username}`,
@@ -107,6 +110,10 @@ export class UserService {
   }
   public setAuthentication(user: UserModel): void {
     sessionStorage.setItem('auth-token', user.getToken());
+    if (this.rememberMe) {
+      localStorage.setItem('auth-token', user.getToken());
+    }
+    
     this.user = user;
     this.setUser();
   }
