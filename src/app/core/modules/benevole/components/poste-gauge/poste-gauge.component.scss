@@ -2,6 +2,12 @@
 
 }
 
+span {
+  &.matching {
+    display: inline-block;
+    margin-left: .5em;
+  }
+}
 .mat-expansion-panel-header {
   height: 7em;
   height: auto;

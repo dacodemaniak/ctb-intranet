@@ -22,6 +22,7 @@ import { RequiredFieldDirective } from './shared/directives/required-field.direc
 import { MomentModule } from 'ngx-moment';
 import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
 import { BackButtonDirective } from './shared/directives/back-button.directive';
+import { rememberMeProvider } from './core/modules/user/services/user.service';
 
 export function initializeApp(appInitService: AppInitService): any {
   return (): Promise<void> => {
@@ -64,7 +65,8 @@ export function initializeApp(appInitService: AppInitService): any {
       provide: HTTP_INTERCEPTORS,
       useClass: HttpInterceptorService,
       multi: true
-    }
+    },
+    rememberMeProvider
   ],
   bootstrap: [AppComponent]
 })

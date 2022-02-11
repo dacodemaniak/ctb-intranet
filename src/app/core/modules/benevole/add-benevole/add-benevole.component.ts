@@ -210,27 +210,17 @@ export class AddBenevoleComponent implements OnInit {
     if (this.v.permisConduire.value) {
       this.v.typePermis.enable();
       this.v.typePermis.setValidators(Validators.required);
-      this.posteService.addFilter('hasPermis', this.vehicleForm.controls.typePermis.value);
 
     } else {
       this.v.typePermis.disable();
       this.v.typePermis.setValue(0);
       this.v.typePermis.clearValidators();
-      this.posteService.removeFilter('hasPermis');
     }
   }
 
-  public typePermisChange(event: MatRadioChange): void {
-    this.posteService.addFilter('hasPermis', event.value);
-  }
+  public typePermisChange(event: MatRadioChange): void {}
 
-  public toggleVehiculePerso(event: MatSlideToggleChange): void {
-    if (event.checked) {
-      this.posteService.addFilter('vehiculePerso', true);
-    } else {
-      this.posteService.removeFilter('vehiculePerso');
-    }
-  }
+  public toggleVehiculePerso(event: MatSlideToggleChange): void {}
 
   public typesChange(event: MatSelectionListChange): void {
     if (this.typePosteForm.controls.typesPoste.value.length) {
@@ -244,7 +234,6 @@ export class AddBenevoleComponent implements OnInit {
     if (this.typePosteForm.controls.modes.value.length) {
       this.posteService.addFilter('modes', this.typePosteForm.controls.modes.value);
     } else {
-      console.log('Remove mode filter');
       this.posteService.removeFilter('modes');
     }
   }
