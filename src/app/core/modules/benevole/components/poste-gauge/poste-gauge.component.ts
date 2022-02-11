@@ -61,15 +61,24 @@ export class PosteGaugeComponent implements OnInit, OnDestroy {
               this.filteredNumber = 0;
             } else {
               const filteredPostes: PosteModel[] = [];
+
+              const selectedTypes: any = filters.get('typesPoste');
+              const selectedModes: any = filters.get('modes');
+
+              const typesStrategy: MatchingFilterStrategyInterface = MatchingFilterStrategyLoader.load('typesPoste');
+              const modesStrategy: MatchingFilterStrategyInterface = MatchingFilterStrategyLoader.load('modes');
+
               this.postes.forEach((poste: PosteModel) => {
-                filters.forEach((filterValue: any, filterType: string) => {
-                  const strategy: MatchingFilterStrategyInterface = MatchingFilterStrategyLoader.load(filterType);
-                  if (strategy.filter(poste, filterValue)) {
-                    if (filteredPostes.findIndex((item: PosteModel) => item.getId() === poste.getId()) === -1) {
-                      filteredPostes.push(poste);
-                    }
+
+
+                const hasType: boolean = selectedTypes !== undefined ? typesStrategy.filter(poste, selectedTypes) : false;
+                const hasMode: boolean = selectedModes !== undefined ? modesStrategy.filter(poste, selectedModes) : false;
+
+                if (hasType && hasMode) {
+                  if (filteredPostes.findIndex((item: PosteModel) => item.getId() === poste.getId()) === -1) {
+                    filteredPostes.push(poste);
                   }
-                })
+                }
               });
               this.matchingPostes = [... filteredPostes];
               this.filteredNumber = this.matchingPostes.length;
