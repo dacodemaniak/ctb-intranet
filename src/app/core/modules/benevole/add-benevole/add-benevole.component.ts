@@ -113,7 +113,7 @@ export class AddBenevoleComponent implements OnInit {
     this.accueillantService.shortList()
     .pipe(
       take(1)
-    ).subscribe((accueillants: AccueillantModel[]) => this.accueillants = accueillants);
+    ).subscribe((accueillants: AccueillantModel[]) => this.accueillants = accueillants.filter((accueillant: AccueillantModel) => accueillant.getIsActive()));
   }
 
   ngOnInit(): void {
