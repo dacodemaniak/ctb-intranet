@@ -1,7 +1,7 @@
 import { AccueillantModel } from './../../../../shared/models/accueillant-model';
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { map, take } from 'rxjs/operators';
+import { filter, flatMap, map, take } from 'rxjs/operators';
 import { environment } from './../../../../../environments/environment';
 import { HttpClient, HttpEvent, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { FormControl } from '@angular/forms';
@@ -32,7 +32,7 @@ export class AccueillantService {
 
   public shortList(): Observable<AccueillantModel[]> {
     return this.httpClient.get<AccueillantModel[]>(
-      `${environment.api}accueillant/shortlist`
+      `${environment.api}accueillant`
     ).pipe(
       take(1),
       map((accueillants: AccueillantModel[]) => {
