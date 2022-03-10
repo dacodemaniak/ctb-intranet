@@ -4,11 +4,10 @@ import { FilterStrategyInterface } from './filter-strategy.interface';
 
 export class KeywordsFilterStrategy implements FilterStrategyInterface {
   public filter(associations: AssociationModel[], comparator: any[]): AssociationModel[] {
+    let filtered: AssociationModel[] = [];
     comparator.forEach((value: any) => {
-      associations = associations.filter((association: AssociationModel) => {
-        return association.getId() === value;
-      });
+      filtered.push(associations.find((obj: AssociationModel) => obj.getId() === value));
     });
-    return associations;
+    return filtered;
   }
 }
