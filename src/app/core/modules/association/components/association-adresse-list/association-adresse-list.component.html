@@ -3,7 +3,10 @@
     <ng-container *ngIf="adresses">
       <mat-selection-list #adresseList [multiple]="false"  class="col m6 xs12">
         <mat-list-option *ngFor="let adresse of adresses" [value]="adresse" (click)="hydrateForm(adresse)">
-          <mat-icon *ngIf="adresse.getIsSiege()">home_work</mat-icon>{{ adresse.getAdresse1()}} {{ adresse.getAdresse2()}} {{ adresse.getCodePostal()}} {{ adresse.getVille()}}
+          <div class="">
+            {{ adresse.getAdresse1()}} {{ adresse.getAdresse2()}} {{ adresse.getCodePostal()}} {{ adresse.getVille()}}
+          </div>
+          <mat-icon *ngIf="adresse.getIsSiege()">home_work</mat-icon>
         </mat-list-option>
       </mat-selection-list>
     </ng-container>
@@ -20,7 +23,8 @@
     <app-adresse-update
       [adresseForm]="adresseForm"
       [associationId]="associationId"
-      (updatedAdresse)="updateAdresse($event)"
+      (toggleSiege)="toggleSiege($event)"
+      (onFormSubmitted)="onSubmit($event)"
     ></app-adresse-update>
   </ng-container>
 

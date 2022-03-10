@@ -3,7 +3,7 @@
   <input type="hidden" formControlName="id">
 
   <div class="row">
-    <mat-slide-toggle formControlName="isSiege" class="col m6 xs12">
+    <mat-slide-toggle formControlName="isSiege" class="col m6 xs12" (change)="onToggleSiege()">
       Adresse du siège
     </mat-slide-toggle>
   </div>
