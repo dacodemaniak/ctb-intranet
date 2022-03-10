@@ -20,10 +20,12 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
   @Input() public associationId: number;
 
   @Output() public updatedAdresse: EventEmitter<AdresseModel> = new EventEmitter();
+  @Output() public toggleSiege: EventEmitter<boolean> = new EventEmitter();
+  @Output() public onFormSubmitted: EventEmitter<any> = new EventEmitter();
 
   constructor(
     private adresseService: AdresseService,
-    private snackBar: MatSnackBar,
+    
     private formBuilder: FormBuilder,
     private toolbarTitleService: ToolbarTitleService
   ) { }
@@ -44,28 +46,15 @@ export class AdresseUpdateComponent implements OnInit, AfterContentChecked {
     this.form.controls.ville.enable();
   }
 
+  public onToggleSiege(): void {
+    this.toggleSiege.emit(this.c.isSiege.value);
+  }
+
   public onSubmit(): void {
     if (this.form.valid) {
       const values: any = this.form.getRawValue();
       values.associationId = this.associationId;
-      this.adresseService.save(values)
-        .pipe(
-          take(1)
-        )
-        .subscribe((response) => {
-          this.updatedAdresse.emit(new AdresseModel().deserialize(response));
-          const toast: MatSnackBarRef<any> = this.snackBar.open(
-            `L'adresse a bien été enregistrée`,
-            null,
-            {
-              horizontalPosition: 'center',
-              verticalPosition: 'bottom',
-              duration: 3000
-            }
-          );
-        }, (error) => {
-
-        });
+      this.onFormSubmitted.emit(values);
     }
   }
 }
