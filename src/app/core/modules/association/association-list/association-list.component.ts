@@ -95,7 +95,6 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
               );
               filters.forEach((datas: any[], filterType: string) => {
                 if (filterType !== 'active') {
-                  console.log(`Loading strategy based on : ${filterType}`);
                   const filterStrategy: FilterStrategyInterface = StrategyFactory.getStrategy(filterType);
 
                   filteredAssociations = filterStrategy.filter(filteredAssociations, datas);
@@ -104,15 +103,18 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
               this.loading = true;
 
               this.dataSource.data = filteredAssociations.map((associationData: AssociationModel) => {
-                const association: AssociationInterface = {
-                  id: associationData.getId(),
-                  nom: associationData.getNom(),
-                  sigle: associationData.getSigle(),
-                  domaine: associationData.getDomaine().getLibelle(),
-                  postes: this.postes(associationData),
-                  dateCreation: associationData.getDateCreation()
-                };
-                return association;
+                console.log(`Datas was : ${JSON.stringify(associationData)}`);
+                if (associationData !== undefined) {
+                  const association: AssociationInterface = {
+                    id: associationData.getId(),
+                    nom: associationData.getNom(),
+                    sigle: associationData.getSigle(),
+                    domaine: associationData.getDomaine().getLibelle(),
+                    postes: this.postes(associationData),
+                    dateCreation: associationData.getDateCreation()
+                  };
+                  return association;
+                }
               });
               this.loading = false;
             } else {
