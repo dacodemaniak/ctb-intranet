@@ -21,7 +21,7 @@ export class TrancheAgeModel extends ParametreModel implements Model<TrancheAgeM
   })
   private trancheSuperieure: number;
 
-  private postes: PosteModel[];
+  //private postes: PosteModel[];
 
   public getTrancheInferieure(): number {
     return this.trancheInferieure;
