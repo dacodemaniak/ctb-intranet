@@ -10,7 +10,14 @@ import { BenevoleModel } from './../../../../shared/models/benevole-model';
 import { delay, take } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { OrientationService } from '../../orientation/services/orientation.service';
 
+interface IOrientation {
+  id: number;
+  description: string;
+  association: string;
+  poste: PosteModel
+}
 @Component({
   selector: 'app-orientations',
   templateUrl: './orientations.component.html',
@@ -21,7 +28,7 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
   public model: BenevoleModel;
 
   public allPostes: PostePertinence[];
-  public affectedPostes: PosteModel[] = [];
+  public affectedPostes: IOrientation[] = [];
 
   private allPostesSusbcription: Subscription;
 
@@ -33,6 +40,7 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
     private posteService: PosteService,
     private httpClient: HttpClient,
     private benevoleService: BenevoleService,
+    private orientationService: OrientationService,
     private router: Router
   ) { }
 
@@ -55,7 +63,12 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
           this.affectedPostes = this.model.getOrientations().map((orientationData: OrientationModel) => {
             const orientation: OrientationModel = new OrientationModel().deserialize(orientationData);
             const posteData: any = orientation.getPoste();
-            const poste: PosteModel = new PosteModel().deserialize(posteData);
+            const poste: IOrientation = {
+              id: orientation.getId(),
+              description: posteData.description,
+              association: posteData.association.nom,
+              poste: posteData
+            }
             return poste;
           });
 
@@ -91,11 +104,27 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
       1
     );
     // Stack orientation
-    this.affectedPostes.push(posteInterface.poste);
+    const poste: IOrientation = {
+      id: 0,
+      description: posteInterface.poste.getDescription(),
+      association: posteInterface.poste.getAssociation().getNom(),
+      poste: posteInterface.poste
+    }
+    this.affectedPostes.push(poste);
   }
 
-  public removeFromOrientation(poste: PosteModel): void {
-
+  public removeFromOrientation(id: number): void {
+    this.orientationService.remove(id)
+      .pipe(
+        take(1)
+      )
+      .subscribe((response: any) => {
+        const index: number = this.affectedPostes.findIndex((orientation: IOrientation) => orientation.id === id);
+        this.affectedPostes.splice(
+          index,
+          1
+        );
+      })
   }
 
   public doOrientation(poste: PostePertinence): void {
@@ -109,7 +138,13 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
             1
           );
           // Stack orientation
-          this.affectedPostes.push(poste.poste);
+          const orientation: IOrientation = {
+            id: response.body.orientation.id,
+            association: response.body.orientation.poste.association.nom,
+            description: response.body.orientation.poste.description,
+            poste: poste.poste
+          }
+          this.affectedPostes.push(orientation);
         }
       });
   }

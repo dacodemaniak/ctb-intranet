@@ -4,12 +4,20 @@
     <h2>Orientations confiées</h2>
     <ul class="affected-postes">
       <li class="row title">
-        <div class="col xs12 m6">Poste</div>
-        <div class="col xs12 m6">Association</div>
+        <div class="col xs12 m4">Poste</div>
+        <div class="col xs12 m4">Association</div>
+        <div class="col xs12 m4">
+          Supprimer
+        </div>
       </li>
       <li *ngFor="let poste of affectedPostes" class="row">
-        <div class="col xs12 m6">{{ poste.getDescription() }}</div>
-        <div class="col xs12 m6">{{ poste.getAssociation().getNom() }}</div>
+        <div class="col xs12 m6">{{ poste.description }}</div>
+        <div class="col xs12 m6">{{ poste.association }}</div>
+        <div class="col xs12 m4">
+          <button mat-fab color="warn" (click)="removeFromOrientation(poste.id)">
+            <mat-icon>delete</mat-icon>
+          </button>          
+        </div>
       </li>
     </ul>
     <mat-divider></mat-divider>
