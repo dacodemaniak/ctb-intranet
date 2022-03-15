@@ -55,31 +55,11 @@ export class PostePertinence implements PostePertinenceInterface {
   }
 
   public evaluate(): void {
-    this.proximityPertinence().subscribe((result: number) => {
-      this.proximite = result;
-      console.log(`Proximity result : ${this.proximite}`);
-
-      this.identity = this.identityPertinence();
-      console.log(`Identity result : ${this.identity}`);
-
-      this.mobility = this.mobilityPertinence();
-      console.log(`Mobility result : ${this.mobility}`);
-
-      this.experience = this.expericencePertinence();
-      console.log(`Experience result : ${this.experience}`);
-
       this.modeBenevolat = this.modePertinence();
       console.log(`Mode result : ${this.modeBenevolat}`);
 
       this.typePoste = this.typePostePertinence();
       console.log(`Poste type result : ${this.typePoste}`);
-
-      this.globalPertinence = (this.proximite +
-        this.identity + this.mobility + this.experience +
-        this.modeBenevolat + this.typePoste) / 6 * 100;
-
-      console.log(`Global pertinence : ${this.globalPertinence}`);
-    });
   }
 
   private identityPertinence(): number {
