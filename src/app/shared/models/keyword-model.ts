@@ -21,7 +21,11 @@ export class KeywordModel extends ParametreModel implements Model<KeywordModel> 
   }
 
   public deserialize(data: any): KeywordModel {
-    Object.assign(this, data);
+    for (const property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      }
+    }
 
     return this;
   }

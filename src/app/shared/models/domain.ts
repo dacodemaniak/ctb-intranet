@@ -6,7 +6,11 @@ export class Domain extends ParametreModel implements Model<Domain> {
 
   deserialize(data: any): Domain {
 
-    Object.assign(this, data);
+    for (const property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      }
+    }
 
     return this;
   }

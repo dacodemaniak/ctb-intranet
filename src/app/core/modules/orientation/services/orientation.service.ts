@@ -44,6 +44,15 @@ export class OrientationService {
     );
   }
 
+  public remove(id: number): Observable<HttpResponse<any>> {
+    return this.httpClient.delete(
+      `${environment.api}orientation/${id}`,
+      {
+        observe: 'response'
+      }
+    );
+  }
+
   public get filters(): BehaviorSubject<Map<string, any[]>> {
     return this._filters;
   }

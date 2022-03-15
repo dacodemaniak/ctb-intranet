@@ -135,7 +135,11 @@ export class ContactModel implements Model<ContactModel> {
   }
 
   public deserialize(data: any): ContactModel {
-    Object.assign(this, data);
+    for (const property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      }
+    }
 
     return this;
   }

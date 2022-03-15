@@ -7,7 +7,11 @@ export class ModeBenevolatModel extends ParametreModel implements Model<ModeBene
   private postes: PosteModel[];
 
   deserialize(data: any): ModeBenevolatModel {
-    Object.assign(this, data);
+    for (const property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      }
+    }
 
     return this;
   }

@@ -11,6 +11,10 @@ export class OrientationModel implements Model<OrientationModel> {
     this.poste = null;
   }
 
+  public getId(): number {
+    return this.id;
+  }
+  
   public getDate(): Date {
     return this.date;
   }
