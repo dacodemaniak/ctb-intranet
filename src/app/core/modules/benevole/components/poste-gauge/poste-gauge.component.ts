@@ -43,7 +43,7 @@ export class PosteGaugeComponent implements OnInit, OnDestroy {
       map((postes: PosteModel[]) => postes.filter((poste: PosteModel) => poste.getIsActive()))
     ).subscribe((postes: PosteModel[]) => {
         this.postes = postes;
-        this.matchingPostes = [...this.postes];
+        this.matchingPostes = [];
 
         this.value = this.postes.length;
         this.filteredNumber = 0;
@@ -57,7 +57,7 @@ export class PosteGaugeComponent implements OnInit, OnDestroy {
         this.subscribers.push(
           this.posteService.filtering$.subscribe((filters: Map<string, any>) => {
             if (filters.size === 0) {
-              this.matchingPostes = [... this.postes];
+              this.matchingPostes = [];
               this.filteredNumber = 0;
             } else {
               const filteredPostes: PosteModel[] = [];
