@@ -7,7 +7,7 @@ import { ToolbarTitleService } from './../../../../shared/services/toolbar-title
 import { Component, OnInit, AfterViewInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BenevoleModel } from './../../../../shared/models/benevole-model';
-import { delay } from 'rxjs/operators';
+import { delay, take } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 
@@ -43,7 +43,8 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     this.route.data
       .pipe(
-        delay(0)
+        delay(0),
+        take(1)
       )
       .subscribe(
         (data: {benevole: BenevoleModel}) => {
@@ -62,6 +63,9 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
           // Load all postes
           this.allPostesSusbcription = this.posteService
             .postes()
+            .pipe(
+              take(1)
+            )
             .subscribe((postes: PosteModel[]) => {
               this.allPostes = postes.filter((poste: PosteModel) => {
                 return poste.getIsActive() && this.model.getOrientations().findIndex(
