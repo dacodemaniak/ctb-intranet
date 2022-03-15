@@ -82,7 +82,7 @@ export class PosteService {
     );
   }
 
-  public pertinentPostes(modes: IModeBenevolat[], types: ITypePoste[]): Observable<PosteModel[]> {
+  public pertinentPostes(modes: any[], types: any[]): Observable<PosteModel[]> {
     return this.httpClient.get<IPoste[]>(
       `${environment.api}poste`,
     ).pipe(
