@@ -10,28 +10,16 @@
 
       <ng-container *ngIf="postes; else loading">
         <mat-panel-description>
-          <mwl-gauge
-            [max]="100"
-            [min]="0"
-            [dialStartAngle]="-90"
-            [dialEndAngle]="-90.001"
-            [value]="filteredNumber"
-            [label]="ratio"
-            [animated]="true"
-            [animationDuration]="1"
-          >
-          </mwl-gauge>
-
-        
         </mat-panel-description>
-    </ng-container>
-    <ng-template #loading>
-      <mat-panel-description>
-        <mat-progress-spinner color="primary" mode="indeterminate"></mat-progress-spinner>
-      </mat-panel-description>
-    </ng-template>
+      </ng-container>
+      <ng-template #loading>
+        <mat-panel-description>
+          <mat-progress-spinner color="primary" mode="indeterminate"></mat-progress-spinner>
+        </mat-panel-description>
+      </ng-template>
     </mat-expansion-panel-header>
-    <ng-container *ngIf="postes">
+    
+    <ng-container *ngIf="matchingPostes">
       <div class="poste-number row">
         <div class="col xs-12">
           {{ filteredNumber }} postes sur {{ value }}
