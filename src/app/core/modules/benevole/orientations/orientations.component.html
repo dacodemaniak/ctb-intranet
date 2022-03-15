@@ -21,6 +21,10 @@
   <mat-divider></mat-divider>
 
   <!-- Other postes -->
+  <ng-container *ngIf="loader">
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  </ng-container>
+  
   <ng-container *ngIf="allPostes && allPostes.length else noAvailablePostes">
     {{ allPostes.length }} poste(s) disponible(s)
 

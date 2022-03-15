@@ -25,6 +25,8 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private allPostesSusbcription: Subscription;
 
+  public loader: boolean = true;
+
   constructor(
     private route: ActivatedRoute,
     private toolbarTitleService: ToolbarTitleService,
@@ -76,6 +78,7 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
               }).map((poste: PosteModel) => {
                 return new PostePertinence(poste, this.model, this.httpClient);
               });
+              this.loader = false;
             });
         }
       );
