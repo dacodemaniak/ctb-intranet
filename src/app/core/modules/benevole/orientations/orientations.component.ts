@@ -37,7 +37,6 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit(): void {}
 
   ngOnDestroy(): void {
-    this.allPostesSusbcription.unsubscribe();
   }
 
   ngAfterViewInit(): void {
@@ -61,8 +60,8 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
           this.toolbarTitleService.setTitle(`Orientations pour ${this.model.getNom()} ${this.model.getPrenom()}`);
 
           // Load all postes
-          this.allPostesSusbcription = this.posteService
-            .postes()
+          this.posteService
+            .pertinentPostes(this.model.getModes(), this.model.getTypesPoste())
             .pipe(
               take(1)
             )
@@ -70,8 +69,8 @@ export class OrientationsComponent implements OnInit, AfterViewInit, OnDestroy {
               this.allPostes = postes.filter((poste: PosteModel) => {
                 return poste.getIsActive() && this.model.getOrientations().findIndex(
                   (orientationData: any) => {
-                    const orientation: OrientationModel = new OrientationModel().deserialize(orientationData);
-                    return orientation.getPoste().getId() === poste.getId();
+                    //const orientation: OrientationModel = new OrientationModel().deserialize(orientationData);
+                    return orientationData.poste.id === poste.getId();
                   }
                 ) === -1;
               }).map((poste: PosteModel) => {
