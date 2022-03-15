@@ -9,6 +9,11 @@ import { map, take } from 'rxjs/operators';
 import { AssociationModel } from '../models/association-model';
 import { FullPosteInterface } from './../../core/modules/poste/models/full-poste-interface';
 import { StringMapWithRename } from '@angular/compiler/src/compiler_facade_interface';
+import { ModeBenevolatModel } from '../models/mode-benevolat-model';
+import { TypePosteModel } from '../models/type-poste-model';
+import { IPoste } from './../../shared/interfaces/i-poste';
+import { IModeBenevolat } from '../interfaces/i-mode-benevolat';
+import { ITypePoste } from '../interfaces/i-type-poste';
 @Injectable({
   providedIn: 'root'
 })
@@ -67,12 +72,37 @@ export class PosteService {
   }
 
   public postes(): Observable<PosteModel[]> {
-    return this.httpClient.get<any[]>(
+    return this.httpClient.get<IPoste[]>(
       `${environment.api}poste`,
     ).pipe(
       take(1),
-      map((postes: any) => {
+      map((postes: IPoste[]) => {
         return postes.map((poste: any) => new PosteModel().deserialize(poste));
+      })
+    );
+  }
+
+  public pertinentPostes(modes: IModeBenevolat[], types: ITypePoste[]): Observable<PosteModel[]> {
+    return this.httpClient.get<IPoste[]>(
+      `${environment.api}poste`,
+    ).pipe(
+      take(1),
+      map((postes: IPoste[]) => {
+        return postes
+          .filter((poste: IPoste) => {
+            const type: number = types.findIndex(
+              (type: ITypePoste) => {
+                return poste.type.code === type.code;
+              }
+            );
+            const mode: number = modes.findIndex((mode: IModeBenevolat) => poste.mode.code === mode.code);
+
+            return type !== -1 && mode !== -1;
+          })
+          .map(
+            (poste: IPoste) => {
+              return new PosteModel().deserialize(poste)
+          });
       })
     );
   }

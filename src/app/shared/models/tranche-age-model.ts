@@ -21,7 +21,7 @@ export class TrancheAgeModel extends ParametreModel implements Model<TrancheAgeM
   })
   private trancheSuperieure: number;
 
-  private postes: PosteModel[];
+  //private postes: PosteModel[];
 
   public getTrancheInferieure(): number {
     return this.trancheInferieure;
@@ -42,7 +42,11 @@ export class TrancheAgeModel extends ParametreModel implements Model<TrancheAgeM
   }
 
   deserialize(data: any): TrancheAgeModel {
-    Object.assign(this, data);
+    for (const property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      }
+    }
 
     return this;
   }

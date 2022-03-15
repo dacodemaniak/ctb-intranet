@@ -4,7 +4,11 @@ import { ParametreModel } from './parametre-model';
 export class PrescripteurModel extends ParametreModel implements Model<PrescripteurModel> {
 
   deserialize(data: any): PrescripteurModel {
-    Object.assign(this, data);
+    for (const property in data) {
+      if (this.hasOwnProperty(property)) {
+        this[property] = data[property];
+      }
+    }
 
     return this;
   }

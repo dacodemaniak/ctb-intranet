@@ -4,12 +4,20 @@
     <h2>Orientations confiées</h2>
     <ul class="affected-postes">
       <li class="row title">
-        <div class="col xs12 m6">Poste</div>
-        <div class="col xs12 m6">Association</div>
+        <div class="col xs12 m4">Poste</div>
+        <div class="col xs12 m4">Association</div>
+        <div class="col xs12 m4">
+          Supprimer
+        </div>
       </li>
       <li *ngFor="let poste of affectedPostes" class="row">
-        <div class="col xs12 m6">{{ poste.getDescription() }}</div>
-        <div class="col xs12 m6">{{ poste.getAssociation().getNom() }}</div>
+        <div class="col xs12 m6">{{ poste.description }}</div>
+        <div class="col xs12 m6">{{ poste.association }}</div>
+        <div class="col xs12 m4">
+          <button mat-fab color="warn" (click)="removeFromOrientation(poste.id)">
+            <mat-icon>delete</mat-icon>
+          </button>          
+        </div>
       </li>
     </ul>
     <mat-divider></mat-divider>
@@ -21,6 +29,10 @@
   <mat-divider></mat-divider>
 
   <!-- Other postes -->
+  <ng-container *ngIf="loader">
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  </ng-container>
+  
   <ng-container *ngIf="allPostes && allPostes.length else noAvailablePostes">
     {{ allPostes.length }} poste(s) disponible(s)
 
@@ -33,10 +45,8 @@
       <mat-expansion-panel [hideToggle]="true">
         <mat-expansion-panel-header>
           <mat-panel-title>
-
-                {{ posteInterface.poste.getDescription() }} ({{ posteInterface.globalPertinence | number: '1.2-2'}}%)<br>
+                {{ posteInterface.poste.getDescription() | slice:0:250 }}<br>
                 {{ posteInterface.poste.getAssociation().getNom() }}
-
           </mat-panel-title>
           <mat-panel-description>
                 <!-- Affectation button -->
@@ -44,12 +54,6 @@
                   Orienter
                 </button>   
           </mat-panel-description>
-             
-
-
-
-
-          
         </mat-expansion-panel-header>
 
       </mat-expansion-panel>

@@ -288,7 +288,6 @@ export class PosteModel implements Model<PosteModel> {
   }
 
   deserialize(data: any): PosteModel {
-
     for (let property in data) {
       if (this.hasOwnProperty(property)) {
         this[property] = data[property];
