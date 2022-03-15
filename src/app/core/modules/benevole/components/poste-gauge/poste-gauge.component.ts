@@ -27,14 +27,19 @@ export class PosteGaugeComponent implements OnInit, OnDestroy {
   public ratio: (value: number) => string;
   public value: number;
 
-  public affectationForm: FormGroup;
+  public affectationForm: FormGroup = new FormGroup({});
 
   public subscribers: Subscription[] = [];
 
   constructor(
     private posteService: PosteService,
     private formBuilder: FormBuilder,
-  ) { }
+  ) { 
+
+    this.affectationForm = this.formBuilder.group({
+      affectation: []
+    });
+  }
 
   ngOnInit(): void {
     this.posteService.postes()
@@ -50,9 +55,6 @@ export class PosteGaugeComponent implements OnInit, OnDestroy {
 
         this.ratio = (value: number): string => ((value / this.value) * 100) + '%';
 
-        this.affectationForm = this.formBuilder.group({
-          affectation: []
-        });
 
         this.subscribers.push(
           this.posteService.filtering$.subscribe((filters: Map<string, any>) => {
