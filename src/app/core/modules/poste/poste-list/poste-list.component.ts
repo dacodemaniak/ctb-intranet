@@ -68,10 +68,19 @@ export class PosteListComponent implements OnInit, AfterViewInit {
         };
         return tableData;
       });
-      this.dataSource.data = [... this.allPostes.filter(
-          (obj: PosteInterface) => obj.isActive || this.showDisabled
-        )
-      ];
+      if (this.showDisabled) {
+        console.log('Filter only disabled postes');
+        this.dataSource.data = [... this.allPostes.filter(
+            (obj: PosteInterface) => !obj.isActive
+          )
+        ];
+      } else {
+          this.dataSource.data = [... this.allPostes.filter(
+            (obj: PosteInterface) => obj.isActive
+          )
+        ];        
+      }
+
       this.loading = false;
 
       // Get connected user
@@ -215,11 +224,12 @@ export class PosteListComponent implements OnInit, AfterViewInit {
       }
     }
 
-    public filterPoste(selection: Map<string, any>): void {
+    public filterPoste(selection: Map<string, any>): void { 
       if (selection.size === 0) {
-        this.dataSource.data = [... this.allPostes.filter((obj) => obj.isActive || this.showDisabled )];
+        this.dataSource.data = [... this.allPostes.filter((obj) => obj.isActive === !this.showDisabled )];
       } else {
-        let postes: PosteInterface[] = [... this.allPostes.filter((obj) => obj.isActive || this.showDisabled )];
+        console.log('Filter active : ' + this.showDisabled ? ' postes inactifs' : ' postes actifs');
+        let postes: PosteInterface[] = [... this.allPostes.filter((obj) => obj.isActive === !this.showDisabled )];
 
         selection.forEach((item: any, filter: string) => {
           if (filter === 'association') {
@@ -246,7 +256,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
           }
 
         });
-        this.dataSource.data = [... postes.filter((obj) => obj.isActive || this.showDisabled )];
+        this.dataSource.data = [... postes];
       }
     }
 }
