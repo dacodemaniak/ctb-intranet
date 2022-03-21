@@ -28,6 +28,7 @@ import { StepperSelectionEvent } from '@angular/cdk/stepper';
 import { MatRadioChange } from '@angular/material/radio';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { MatSelectionListChange } from '@angular/material/list';
+import { Observable } from 'rxjs';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -53,6 +54,8 @@ export class AddBenevoleComponent implements OnInit {
   public accueillants: AccueillantModel[];
 
   private selectedPostes: PosteModel[];
+
+  public prescripteurs: PrescripteurModel[] = [];
 
   public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
   public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
@@ -105,8 +108,23 @@ export class AddBenevoleComponent implements OnInit {
     return this.categorieService.getAll().filter((obj: CategorieProfessionnelleModel) => obj.isIsActive());
   }
 
-  public get prescripteurs(): PrescripteurModel[] {
-    return this.prescripteurService.getAll().filter((obj: PrescripteurModel) => obj.isIsActive());
+  public get obsoletePrescripteurs(): PrescripteurModel[] {
+    return this.prescripteurService.getAll().filter((obj: PrescripteurModel) => {
+      console.log(`Prescripteur : ${JSON.stringify(obj)}`);
+      return obj.isIsActive();
+    });
+  }
+
+  public getPrescripteurs(): void {
+    this.prescripteurService.findAll()
+      .pipe(
+        take(1)
+      )
+      .subscribe((prescripteurs: PrescripteurModel[]) => {
+        this.prescripteurs = prescripteurs.filter((obj: PrescripteurModel) => {
+          return obj.isIsActive();
+        });
+      })
   }
 
   public getAccueillants(): void {
@@ -136,6 +154,8 @@ export class AddBenevoleComponent implements OnInit {
     });
 
     this.getAccueillants();
+
+    this.getPrescripteurs();
 
     fields.forEach((control: FormControl, name: string) => {
       if (name.startsWith('BenevoleModel')) {
