@@ -42,11 +42,7 @@ export class TrancheAgeModel extends ParametreModel implements Model<TrancheAgeM
   }
 
   deserialize(data: any): TrancheAgeModel {
-    for (const property in data) {
-      if (this.hasOwnProperty(property)) {
-        this[property] = data[property];
-      }
-    }
+    Object.assign(this, data);
 
     return this;
   }
