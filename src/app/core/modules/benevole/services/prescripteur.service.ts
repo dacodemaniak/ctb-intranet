@@ -42,6 +42,19 @@ export class PrescripteurService {
     );
   }
 
+  public findAll(): Observable<PrescripteurModel[]> {
+    return this.httpClient.get<PrescripteurModel[]>(
+      `${environment.api}prescripteur`
+    ).pipe(
+      take(1),
+      map((results) => {
+        return results.map((result: PrescripteurModel) => {
+          return new PrescripteurModel().deserialize(result);
+        });
+      })
+    );
+  }
+
   public toggleStatus(id: number): Observable<HttpResponse<any>> {
     return this.httpClient.patch<any>(
       `${environment.api}prescripteur/${id}`,
