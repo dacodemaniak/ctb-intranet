@@ -10,6 +10,7 @@ export class ContactListComponent implements OnInit {
   @Input() public contacts: ContactModel[];
   @Output() public removeContact: EventEmitter<number> = new EventEmitter();
   @Output() public updateContact: EventEmitter<number> = new EventEmitter();
+  
   constructor() { }
 
   ngOnInit(): void {
