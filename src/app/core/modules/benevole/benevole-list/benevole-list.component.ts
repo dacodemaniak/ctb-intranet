@@ -8,7 +8,7 @@ import { BenevoleModel } from './../../../../shared/models/benevole-model';
 import { BenevoleService } from './../services/benevole.service';
 import { BenevoleDataSource } from './../helpers/benevole-datasource';
 
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DataSource } from '@angular/cdk/collections';
 import { MatSort } from '@angular/material/sort';
 
@@ -33,7 +33,7 @@ interface BenevoleInterface {
   templateUrl: './benevole-list.component.html',
   styleUrls: ['./benevole-list.component.scss']
 })
-export class BenevoleListComponent implements OnInit, AfterViewInit {
+export class BenevoleListComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild(MatSort) sort: MatSort;
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
@@ -108,6 +108,10 @@ export class BenevoleListComponent implements OnInit, AfterViewInit {
             .set('affectation', { label: 'Voir les affectations', path: ['benevole', 'affectation'] });
         });
       });
+  }
+
+  ngOnDestroy(): void {
+    this.benevoleService.resetFilters();
   }
 
   ngAfterViewInit(): void {
