@@ -1,7 +1,7 @@
 import { PosteDataSource } from './../helpers/poste-data-source';
 import { AssociationPosteService } from './../../../../shared/services/association-poste.service';
 import { Title } from '@angular/platform-browser';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AssociationModel } from './../../../../shared/models/association-model';
 import { environment } from './../../../../../environments/environment';
@@ -28,7 +28,7 @@ interface PosteInterface {
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss']
 })
-export class ListComponent implements OnInit {
+export class ListComponent implements OnInit, OnDestroy {
 
   public associationModel: AssociationModel;
   public dataSource: MatTableDataSource<PosteInterface> = new MatTableDataSource();
@@ -88,6 +88,9 @@ export class ListComponent implements OnInit {
     this.loading = false;
   }
 
+  public ngOnDestroy(): void {
+      this.posteService.resetFilters();
+  }
   /**
    * Navigate to some routes with some params
    */
