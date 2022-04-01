@@ -142,4 +142,9 @@ export class PosteService {
     this.filters.delete(filterType);
     this.filtering$.next(this.filters);
   }
+
+  public resetFilters(): void {
+    this.filters = new Map<string, any>();
+    this.filtering$.next(this.filters);
+  }
 }
