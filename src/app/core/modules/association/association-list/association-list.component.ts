@@ -11,7 +11,7 @@ import { AssociationModel } from './../../../../shared/models/association-model'
 import { AssociationService } from './../../../../shared/services/association.service';
 import { environment } from './../../../../../environments/environment';
 import { Title } from '@angular/platform-browser';
-import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { tap } from 'rxjs/operators';
@@ -35,7 +35,7 @@ interface AssociationInterface {
 })
 
 
-export class AssociationListComponent implements OnInit, AfterViewInit {
+export class AssociationListComponent implements OnInit, AfterViewInit, OnDestroy {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
@@ -171,6 +171,11 @@ export class AssociationListComponent implements OnInit, AfterViewInit {
 
       }
     });
+  }
+
+  public ngOnDestroy(): void {
+      // Reset filters as page unload
+    this.associationService.resetFilters();
   }
 
   public ngAfterViewInit(): void {
