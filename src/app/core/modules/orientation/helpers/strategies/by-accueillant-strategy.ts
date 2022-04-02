@@ -23,9 +23,10 @@ export class ByAccueillantStrategy implements FilterStrategyInterface{
         const benevoleAccueillant: AccueillantModel = new AccueillantModel().deserialize(attribution.benevole.getAccueillant());
         if (benevoleAccueillant.getId() === accueillant.getId()) {
           orientationCopy.setOrientations(attributions);
+          filtered.push(orientationCopy);
         }
     });
-    filtered.push(orientationCopy);
+
    });
    return filtered;
   }
