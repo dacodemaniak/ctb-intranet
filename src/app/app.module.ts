@@ -3,6 +3,7 @@ import { UserModule } from './core/modules/user/user.module';
 import { BenevoleModule } from './core/modules/benevole/benevole.module';
 import { AppInitService } from './shared/services/app-init.service';
 import { MaterialModule } from './shared/ui/material/material.module';
+import { SharedModule } from './shared/shared.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule, APP_INITIALIZER } from '@angular/core';
 
@@ -39,7 +40,7 @@ export function initializeApp(appInitService: AppInitService): any {
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
-    MaterialModule,
+    SharedModule,
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production }),
     AssociationModule,
     PosteModule,
