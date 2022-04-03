@@ -1,15 +1,18 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MaterialModule } from './ui/material/material.module';
+import { BenevoleSearchComponent } from './components/benevole-search/benevole-search.component';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [BenevoleSearchComponent],
   imports: [
-    CommonModule
+    CommonModule,
+    MaterialModule
   ],
   exports: [
-    MaterialModule
+    MaterialModule,
+    BenevoleSearchComponent
   ]
 })
 export class SharedModule { }
