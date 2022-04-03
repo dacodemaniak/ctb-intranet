@@ -1,6 +1,7 @@
 import { ReactiveFormsModule } from '@angular/forms';
 import { MomentModule } from 'ngx-moment';
 import { MaterialModule } from './../../../shared/ui/material/material.module';
+import { SharedModule } from './../../../shared/shared.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -16,7 +17,7 @@ import { OrientationPanelComponent } from './components/orientation-panel/orient
   imports: [
     CommonModule,
     OrientationRoutingModule,
-    MaterialModule,
+    SharedModule,
     MomentModule,
     ReactiveFormsModule,
   ]
