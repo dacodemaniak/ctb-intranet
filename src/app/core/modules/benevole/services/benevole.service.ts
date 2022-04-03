@@ -4,7 +4,7 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 import { environment } from './../../../../../environments/environment';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 
 @Injectable({
@@ -97,6 +97,23 @@ export class BenevoleService {
         return [];
       })
     );
+  }
+
+  public findByName(name: string): Observable<BenevoleModel[]> {
+    if (name !== '') {
+      const searchTerm = encodeURIComponent(name);
+
+      return this.httpClient.get<number[]>(
+        `${environment.api}benevole/nom/${searchTerm}`,
+      ).pipe(
+        take(1),
+        map((response: any[]) => {
+          return response.map((data: any) => new BenevoleModel().deserialize(data));
+        })
+      );  
+    }
+    
+    return of([]);
   }
 
   public affectedPostes(): Observable<any> {

@@ -1,0 +1,14 @@
+<mat-form-field>
+    <input type="text" matInput [(ngModel)]="name" name="name" (ngModelChange)="doSearch()" placeholder="Chercher un bénévole...">
+    <button *ngIf="name" matSuffix mat-icon-button (click)="clearSelect()">
+        <mat-icon>close</mat-icon>
+    </button>
+</mat-form-field>
+
+<ng-container *ngIf="(benevoles$ | async) as benevoles">
+    <ul>
+        <li *ngFor="let benevole of benevoles" (click)="onSelect(benevole)">
+            {{ benevole.getPrenom()}} {{ benevole.getNom()}}
+        </li>
+    </ul>
+</ng-container>

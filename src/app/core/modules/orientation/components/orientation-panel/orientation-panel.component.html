@@ -22,15 +22,11 @@
       </mat-form-field>
 
       <!-- By Bénévole filtering -->
-      <mat-form-field class="col xs12 m3">
-        <mat-label>Par Bénévole</mat-label>
-        <mat-select [formControl]="benevolesControl" (selectionChange)="selectedBenevole()">
-          <mat-option>Tous</mat-option>
-          <mat-option *ngFor="let benevole of benevoles" [value]="benevole">
-            {{ benevole.getPrenom() }} {{ benevole.getNom() }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+      <div class="col xs12 m3">
+        <app-benevole-search
+          (onBenevoleSelect)="onSelectedBenevole($event)"
+        ></app-benevole-search>
+      </div>
 
       <!-- By Accueillant filtering -->
       <mat-form-field class="col xs12 m3">

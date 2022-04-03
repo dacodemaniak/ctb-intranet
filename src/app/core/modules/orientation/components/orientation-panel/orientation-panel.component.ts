@@ -83,6 +83,14 @@ export class OrientationPanelComponent implements OnInit {
     }
   }
 
+  public onSelectedBenevole(benevole: BenevoleModel | null): void {
+    if (benevole) {
+      this.orientationService.addFilter('benevole', benevole);
+    } else {
+      this.orientationService.removeFilter('benevole');
+    }
+  }
+
   public selectedAccueillant(): void {
     if (this.accueillantsControl.value instanceof AccueillantModel) {
       this.orientationService.addFilter('accueillant', this.accueillantsControl.value);
