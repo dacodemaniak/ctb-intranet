@@ -13,20 +13,17 @@ import { FormControl } from '@angular/forms';
 })
 export class PostePanelComponent implements OnInit {
   private _postes: PosteInterface[];
+  public associations: AssociationModel[] = [];
+  public typesPoste: TypePosteModel[] = [];
+  public modesBenevolat: ModeBenevolatModel[] = [];
+
   @Input() public set postes(postes: PosteInterface[]) {
-    const associations: Set<AssociationModel> = new Set<AssociationModel>();
-    const typesPoste: Set<TypePosteModel> = new Set<TypePosteModel>();
-    const modesBenevolat: Set<ModeBenevolatModel> = new Set<ModeBenevolatModel>();
     if (postes) {
       postes.forEach((poste: PosteInterface) => {
-        associations.add(poste.association);
-        typesPoste.add(poste.typePoste);
-        modesBenevolat.add(poste.modeBenevolat);
+        this._associationPush(poste.association);
+        this._typePostePush(poste.typePoste);
+        this._modeBenevolatPush(poste.modeBenevolat);
       });
-
-      this.associations = [... associations];
-      this.typesPoste = [... typesPoste];
-      this.modesBenevolat = [... modesBenevolat];
     }
   };
 
@@ -36,11 +33,11 @@ export class PostePanelComponent implements OnInit {
   public showDisabled: boolean = false;
   @Output() public changeShowStatus: EventEmitter<any> = new EventEmitter<any>();
 
-  public associations: AssociationModel[];
+  
   public associationsControl: FormControl = new FormControl();
-  public typesPoste: TypePosteModel[];
+  
   public typesPosteControl: FormControl = new FormControl();
-  public modesBenevolat: ModeBenevolatModel[];
+  
   public modesBenevolatControl: FormControl = new FormControl();
 
   constructor() { }
@@ -83,5 +80,23 @@ export class PostePanelComponent implements OnInit {
     }
 
     this.filterSelection.emit(this._filterSelection);
+  }
+
+  private _associationPush(association: AssociationModel): void {
+    if (this.associations.findIndex((obj: AssociationModel) => obj.getId() === association.getId()) === -1) {
+      this.associations.push(association);
+    }
+  }
+
+  private _typePostePush(typePoste: TypePosteModel): void {
+    if (this.typesPoste.findIndex((obj: TypePosteModel) => obj.getCode() === typePoste.getCode()) === -1) {
+      this.typesPoste.push(typePoste);
+    }
+  }
+
+  private _modeBenevolatPush(modeBenevolat: ModeBenevolatModel): void {
+    if (this.modesBenevolat.findIndex((obj: ModeBenevolatModel) => obj.getCode() === modeBenevolat.getCode()) === -1) {
+      this.modesBenevolat.push(modeBenevolat);
+    }
   }
 }
