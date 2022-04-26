@@ -5,6 +5,7 @@ import { ModeBenevolatModel } from './../../../../../shared/models/mode-benevola
 import { TypePosteModel } from './../../../../../shared/models/type-poste-model';
 import { PosteInterface } from '../../models/poste-interface';
 import { FormControl } from '@angular/forms';
+import { PosteService } from './../../../../../shared/services/poste.service';
 
 @Component({
   selector: 'app-poste-panel',
@@ -40,7 +41,9 @@ export class PostePanelComponent implements OnInit {
   
   public modesBenevolatControl: FormControl = new FormControl();
 
-  constructor() { }
+  constructor(
+    private posteService: PosteService
+  ) { }
 
   ngOnInit(): void {}
 
