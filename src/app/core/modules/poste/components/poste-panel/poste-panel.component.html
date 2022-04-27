@@ -10,7 +10,7 @@
       <div class="row">
         <mat-form-field class="col xs12 m3" *ngIf="associations">
             <mat-label>Par Association</mat-label>
-            <mat-select [formControl]="associationsControl" (selectionChange)="selectedAssociation()">
+            <mat-select [formControl]="associationsControl" (selectionChange)="selectedAssociation()"  [compareWith]="compareAssociation">
               <mat-option>Toutes</mat-option>
               <mat-option *ngFor="let association of associations" [value]="association">
                 {{ association.getSigle() }} {{ association.getNom() }}
@@ -20,7 +20,7 @@
 
         <mat-form-field class="col xs12 m3">
             <mat-label>Par types de poste</mat-label>
-            <mat-select [formControl]="typesPosteControl" multiple (selectionChange)="selectedTypePoste()">
+            <mat-select [formControl]="typesPosteControl" multiple (selectionChange)="selectedTypePoste()" [compareWith]="compareTypePoste">
               <mat-select-trigger>
                 {{ typesPosteControl.value?.length ? typesPosteControl.value[0].libelle : ''}}
                 <span *ngIf="typesPosteControl.value?.length > 1">
@@ -35,7 +35,7 @@
 
           <mat-form-field class="col xs12 m3" *ngIf="modesBenevolat">
             <mat-label>Par modes de bénévolat</mat-label>
-            <mat-select [formControl]="modesBenevolatControl" multiple (selectionChange)="selectedModeBenevolat()">
+            <mat-select [formControl]="modesBenevolatControl" multiple (selectionChange)="selectedModeBenevolat()" [compareWith]="compareMode">
               <mat-select-trigger>
                 {{ modesBenevolatControl.value?.length ? modesBenevolatControl.value[0].libelle : ''}}
                 <span *ngIf="modesBenevolatControl.value?.length > 1">

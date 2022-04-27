@@ -134,6 +134,7 @@ export class PosteService {
   }
 
   public addFilter(filterType: string, value: any): void {
+    console.log(`Add ${filterType} filter`);
     this.filters.set(filterType, value);
     this.filtering$.next(this.filters);
   }

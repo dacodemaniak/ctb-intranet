@@ -18,6 +18,10 @@ export class PostePanelComponent implements OnInit {
   public typesPoste: TypePosteModel[] = [];
   public modesBenevolat: ModeBenevolatModel[] = [];
 
+  public compareAssociation: ((a1: AssociationModel) => boolean) | null = this.compareAssociationById;
+  public compareTypePoste: ((p1: TypePosteModel) => boolean) | null = this.compareTypePosteById;
+  public compareMode: ((m1: ModeBenevolatModel) => boolean) | null = this.compareModeById;
+
   @Input() public set postes(postes: PosteInterface[]) {
     if (postes) {
       postes.forEach((poste: PosteInterface) => {
@@ -29,6 +33,8 @@ export class PostePanelComponent implements OnInit {
   };
 
   private _filterSelection: Map<string, any> = new Map<string, any>();
+  private static _activeFilters: Map<string, any> = new Map<string, any>();
+
   @Output() public filterSelection: EventEmitter<Map<string, any>> = new EventEmitter<Map<string, any>>();
 
   public showDisabled: boolean = false;
@@ -41,11 +47,22 @@ export class PostePanelComponent implements OnInit {
   
   public modesBenevolatControl: FormControl = new FormControl();
 
+  private static service: PosteService;
+
   constructor(
     private posteService: PosteService
-  ) { }
+  ) { 
+    PostePanelComponent.service = posteService;
+  }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.posteService.filtering$
+      .subscribe((filters: Map<string, any>) => {
+        PostePanelComponent._activeFilters = filters;
+        this._filterSelection = filters;
+        this.filterSelection.emit(this._filterSelection);
+      })
+  }
 
   public changeStatus(): void {
     const state: any = {
@@ -66,10 +83,14 @@ export class PostePanelComponent implements OnInit {
   }
   
   public selectedAssociation() {
+    console.log('Manage association filter', this.associationsControl.value);
     if (this.associationsControl.value !== undefined) {
       this._filterSelection.set('association', this.associationsControl.value);
+      this.posteService.addFilter('association', this.associationsControl.value);
     } else {
+      console.log('Association filter removing');
       this._filterSelection.delete('association');
+      this.posteService.removeFilter('association');
     }
 
     this.filterSelection.emit(this._filterSelection);
@@ -101,5 +122,23 @@ export class PostePanelComponent implements OnInit {
     if (this.modesBenevolat.findIndex((obj: ModeBenevolatModel) => obj.getCode() === modeBenevolat.getCode()) === -1) {
       this.modesBenevolat.push(modeBenevolat);
     }
+  }
+
+  private compareAssociationById(a1: AssociationModel): boolean {
+    if (PostePanelComponent._activeFilters.size) {
+      if (PostePanelComponent._activeFilters.has('association')) {
+        const association: AssociationModel = PostePanelComponent._activeFilters.get('association');
+        return a1.getId() === association.getId();
+      }
+    }
+    return false;
+  }
+
+  private compareTypePosteById(p1: TypePosteModel): boolean {
+    return false;
+  }
+
+  private compareModeById(m1: TypePosteModel): boolean {
+    return false;
   }
 }
