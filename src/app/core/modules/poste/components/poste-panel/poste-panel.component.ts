@@ -6,6 +6,7 @@ import { TypePosteModel } from './../../../../../shared/models/type-poste-model'
 import { PosteInterface } from '../../models/poste-interface';
 import { FormControl } from '@angular/forms';
 import { PosteService } from './../../../../../shared/services/poste.service';
+import { PosteModel } from 'src/app/shared/models/poste-model';
 
 @Component({
   selector: 'app-poste-panel',
@@ -75,8 +76,10 @@ export class PostePanelComponent implements OnInit {
   public selectedTypePoste() {
     if (this.typesPosteControl.value !== undefined) {
       this._filterSelection.set('typePoste', this.typesPosteControl.value);
+      this.posteService.addFilter('typePoste', this.typesPosteControl.value);
     } else {
       this._filterSelection.delete('typePoste');
+      this.posteService.removeFilter('typePoste');
     }
 
     this.filterSelection.emit(this._filterSelection);
@@ -99,8 +102,10 @@ export class PostePanelComponent implements OnInit {
   public selectedModeBenevolat() {
     if (this.modesBenevolatControl.value !== undefined) {
       this._filterSelection.set('modeBenevolat', this.modesBenevolatControl.value);
+      this.posteService.addFilter('modeBenevolat', this.modesBenevolatControl.value);
     } else {
       this._filterSelection.delete('modeBenevolat');
+      this.posteService.removeFilter('modeBenevolat');
     }
 
     this.filterSelection.emit(this._filterSelection);
@@ -135,10 +140,22 @@ export class PostePanelComponent implements OnInit {
   }
 
   private compareTypePosteById(p1: TypePosteModel): boolean {
+    if (PostePanelComponent._activeFilters.size) {
+      if (PostePanelComponent._activeFilters.has('typePoste')) {
+        const postes: PosteModel[] = PostePanelComponent._activeFilters.get('typePoste');
+        return postes.filter((poste: PosteModel) => poste.getId() === p1.getId()).length > 0;
+      }
+    }
     return false;
   }
 
   private compareModeById(m1: TypePosteModel): boolean {
+    if (PostePanelComponent._activeFilters.size) {
+      if (PostePanelComponent._activeFilters.has('modeBenevolat')) {
+        const modes: ModeBenevolatModel[] = PostePanelComponent._activeFilters.get('modeBenevolat');
+        return modes.filter((mode: ModeBenevolatModel) => mode.getId() === m1.getId()).length > 0;
+      }
+    }
     return false;
   }
 }
