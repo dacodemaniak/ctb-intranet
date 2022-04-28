@@ -42,7 +42,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
   private navigationLinks: Map<string, Array<string>> = new Map();
   public contextualMenu: Map<string, any> = new Map();
 
-  public allPostes: PosteInterface[];
+  public allPostes: PosteInterface[] = [];
 
   private showDisabled: boolean = false;
 
@@ -80,7 +80,7 @@ export class PosteListComponent implements OnInit, AfterViewInit {
           )
         ];        
       }
-
+      this.filterPoste(this.posteService.filtering$.getValue());
       this.loading = false;
 
       // Get connected user

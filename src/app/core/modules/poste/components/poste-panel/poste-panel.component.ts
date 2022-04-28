@@ -5,6 +5,8 @@ import { ModeBenevolatModel } from './../../../../../shared/models/mode-benevola
 import { TypePosteModel } from './../../../../../shared/models/type-poste-model';
 import { PosteInterface } from '../../models/poste-interface';
 import { FormControl } from '@angular/forms';
+import { PosteService } from './../../../../../shared/services/poste.service';
+import { PosteModel } from 'src/app/shared/models/poste-model';
 
 @Component({
   selector: 'app-poste-panel',
@@ -17,6 +19,10 @@ export class PostePanelComponent implements OnInit {
   public typesPoste: TypePosteModel[] = [];
   public modesBenevolat: ModeBenevolatModel[] = [];
 
+  public compareAssociation: ((a1: AssociationModel) => boolean) | null = this.compareAssociationById;
+  public compareTypePoste: ((p1: TypePosteModel) => boolean) | null = this.compareTypePosteById;
+  public compareMode: ((m1: ModeBenevolatModel) => boolean) | null = this.compareModeById;
+
   @Input() public set postes(postes: PosteInterface[]) {
     if (postes) {
       postes.forEach((poste: PosteInterface) => {
@@ -28,6 +34,8 @@ export class PostePanelComponent implements OnInit {
   };
 
   private _filterSelection: Map<string, any> = new Map<string, any>();
+  private static _activeFilters: Map<string, any> = new Map<string, any>();
+
   @Output() public filterSelection: EventEmitter<Map<string, any>> = new EventEmitter<Map<string, any>>();
 
   public showDisabled: boolean = false;
@@ -40,9 +48,22 @@ export class PostePanelComponent implements OnInit {
   
   public modesBenevolatControl: FormControl = new FormControl();
 
-  constructor() { }
+  private static service: PosteService;
 
-  ngOnInit(): void {}
+  constructor(
+    private posteService: PosteService
+  ) { 
+    PostePanelComponent.service = posteService;
+  }
+
+  ngOnInit(): void {
+    this.posteService.filtering$
+      .subscribe((filters: Map<string, any>) => {
+        PostePanelComponent._activeFilters = filters;
+        this._filterSelection = filters;
+        this.filterSelection.emit(this._filterSelection);
+      })
+  }
 
   public changeStatus(): void {
     const state: any = {
@@ -55,18 +76,24 @@ export class PostePanelComponent implements OnInit {
   public selectedTypePoste() {
     if (this.typesPosteControl.value !== undefined) {
       this._filterSelection.set('typePoste', this.typesPosteControl.value);
+      this.posteService.addFilter('typePoste', this.typesPosteControl.value);
     } else {
       this._filterSelection.delete('typePoste');
+      this.posteService.removeFilter('typePoste');
     }
 
     this.filterSelection.emit(this._filterSelection);
   }
   
   public selectedAssociation() {
+    console.log('Manage association filter', this.associationsControl.value);
     if (this.associationsControl.value !== undefined) {
       this._filterSelection.set('association', this.associationsControl.value);
+      this.posteService.addFilter('association', this.associationsControl.value);
     } else {
+      console.log('Association filter removing');
       this._filterSelection.delete('association');
+      this.posteService.removeFilter('association');
     }
 
     this.filterSelection.emit(this._filterSelection);
@@ -75,8 +102,10 @@ export class PostePanelComponent implements OnInit {
   public selectedModeBenevolat() {
     if (this.modesBenevolatControl.value !== undefined) {
       this._filterSelection.set('modeBenevolat', this.modesBenevolatControl.value);
+      this.posteService.addFilter('modeBenevolat', this.modesBenevolatControl.value);
     } else {
       this._filterSelection.delete('modeBenevolat');
+      this.posteService.removeFilter('modeBenevolat');
     }
 
     this.filterSelection.emit(this._filterSelection);
@@ -98,5 +127,35 @@ export class PostePanelComponent implements OnInit {
     if (this.modesBenevolat.findIndex((obj: ModeBenevolatModel) => obj.getCode() === modeBenevolat.getCode()) === -1) {
       this.modesBenevolat.push(modeBenevolat);
     }
+  }
+
+  private compareAssociationById(a1: AssociationModel): boolean {
+    if (PostePanelComponent._activeFilters.size) {
+      if (PostePanelComponent._activeFilters.has('association')) {
+        const association: AssociationModel = PostePanelComponent._activeFilters.get('association');
+        return a1.getId() === association.getId();
+      }
+    }
+    return false;
+  }
+
+  private compareTypePosteById(p1: TypePosteModel): boolean {
+    if (PostePanelComponent._activeFilters.size) {
+      if (PostePanelComponent._activeFilters.has('typePoste')) {
+        const postes: PosteModel[] = PostePanelComponent._activeFilters.get('typePoste');
+        return postes.filter((poste: PosteModel) => poste.getId() === p1.getId()).length > 0;
+      }
+    }
+    return false;
+  }
+
+  private compareModeById(m1: TypePosteModel): boolean {
+    if (PostePanelComponent._activeFilters.size) {
+      if (PostePanelComponent._activeFilters.has('modeBenevolat')) {
+        const modes: ModeBenevolatModel[] = PostePanelComponent._activeFilters.get('modeBenevolat');
+        return modes.filter((mode: ModeBenevolatModel) => mode.getId() === m1.getId()).length > 0;
+      }
+    }
+    return false;
   }
 }
