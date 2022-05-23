@@ -13,7 +13,7 @@ import { NiveauEtudeModel } from './../../../../shared/models/niveau-etude-model
 import { CategorieProfessionnelleModel } from './../../../../shared/models/categorie-professionnelle-model';
 import { Model } from './../../../../shared/models/model';
 import { BenevoleModel } from './../../../../shared/models/benevole-model';
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { TypePosteService } from './../../../../shared/services/type-poste.service';
@@ -31,6 +31,9 @@ import { MatSelectionListChange } from '@angular/material/list';
 import { Observable } from 'rxjs';
 import { TrancheAgeModel } from './../../../../shared/models/tranche-age-model';
 import { TrancheAgeService } from './../../../../shared/services/tranche-age-service';
+import { MatDatepickerInputEvent } from '@angular/material/datepicker';
+
+import * as moment from 'moment';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -136,6 +139,12 @@ export class AddBenevoleComponent implements OnInit {
     .pipe(
       take(1)
     ).subscribe((accueillants: AccueillantModel[]) => this.accueillants = accueillants.filter((accueillant: AccueillantModel) => accueillant.getIsActive()));
+  }
+
+  public handleBirthDateChange(event: any): void {
+    const birthDate: moment.Moment = event.value;
+
+    console.log(`Received ${JSON.stringify(birthDate)} date`);
   }
 
   ngOnInit(): void {
