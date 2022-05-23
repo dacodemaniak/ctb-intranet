@@ -144,7 +144,11 @@ export class AddBenevoleComponent implements OnInit {
   public handleBirthDateChange(event: any): void {
     const birthDate: moment.Moment = event.value;
 
-    console.log(`Received ${JSON.stringify(birthDate)} date`);
+    const today: moment.Moment = moment();
+
+    const benevoleAge: number = today.diff(birthDate, 'year');
+
+    console.log(`Age was : ${benevoleAge}`);
   }
 
   ngOnInit(): void {
