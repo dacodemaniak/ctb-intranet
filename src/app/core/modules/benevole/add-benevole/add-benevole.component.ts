@@ -29,6 +29,8 @@ import { MatRadioChange } from '@angular/material/radio';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { MatSelectionListChange } from '@angular/material/list';
 import { Observable } from 'rxjs';
+import { TrancheAgeModel } from './../../../../shared/models/tranche-age-model';
+import { TrancheAgeService } from './../../../../shared/services/tranche-age-service';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -46,7 +48,8 @@ export class AddBenevoleComponent implements OnInit {
 
   public typesPoste: TypePosteModel[];
   public modesBenevolat: ModeBenevolatModel[];
-
+  public tranchesAge: TrancheAgeModel[];
+  
   public allPostes: PosteModel[];
 
   public postes: PosteModel[];
@@ -70,6 +73,7 @@ export class AddBenevoleComponent implements OnInit {
     private situationService: SituationSocialeService,
     private niveauService: NiveauEtudeService,
     private typePosteService: TypePosteService,
+    private trancheAgeService: TrancheAgeService,
     private modeBenevolatService: ModeBenevolatService,
     private prescripteurService: PrescripteurService,
     private accueillantService: AccueillantService,
@@ -151,6 +155,10 @@ export class AddBenevoleComponent implements OnInit {
 
     this.modeBenevolatService.all().subscribe((modeBenevolat: ModeBenevolatModel[]) => {
       this.modesBenevolat = modeBenevolat.filter((obj: ModeBenevolatModel) => obj.isIsActive());
+    });
+
+    this.trancheAgeService.all().subscribe((tranchesAge: TrancheAgeModel[]) => {
+      this.tranchesAge = tranchesAge.filter((obj: TrancheAgeModel) => obj.isIsActive())
     });
 
     this.getAccueillants();
