@@ -10,6 +10,7 @@ import { SituationSocialeModel } from './situation-sociale-model';
 
 import * as moment from 'moment';
 import { AccueillantModel } from './accueillant-model';
+import { TrancheAgeModel } from './tranche-age-model';
 export class BenevoleModel implements Model<BenevoleModel> {
 
   private id?: number;
@@ -41,6 +42,11 @@ export class BenevoleModel implements Model<BenevoleModel> {
     ]
   })
   private dateNaissance: Date;
+
+  @Field({
+    placeholder: 'BenevoleModel'
+  })
+  private trancheAge: TrancheAgeModel;
 
   @Field({
     placeholder: 'BenevoleModel'
@@ -209,6 +215,7 @@ export class BenevoleModel implements Model<BenevoleModel> {
     this.categorieProfessionnelle = null;
     this.niveauEtude = null;
     this.prescripteur = null;
+    this.trancheAge = null;
     this.accueillant = null;
     this.modes = [];
     this.typesPoste = [];
@@ -236,6 +243,10 @@ export class BenevoleModel implements Model<BenevoleModel> {
     return this.dateNaissance;
   }
 
+  public getTrancheAge(): TrancheAgeModel {
+    return this.trancheAge;
+  }
+  
   public getTelephoneFixe(): string {
     return this.telephoneFixe;
   }
