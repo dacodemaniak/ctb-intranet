@@ -52,11 +52,11 @@
 
         <div class="col m4 xs12">
           <mat-label appRequiredField>Tranches d'âge</mat-label>
-          <mat-select formControlName="trancheAge" class="col m6 xs12">
-            <mat-option *ngFor="let tranche of tranchesAge" [value]="tranche">
-              [{{ tranche.getCode() }}] {{ tranche.getLibelle() }}
-            </mat-option>
-          </mat-select>
+          <ng-container *ngIf="trancheFromBirthDate">
+            <div>
+              [{{ trancheFromBirthDate.getCode() }}] {{ trancheFromBirthDate.getLibelle() }}
+            </div>
+          </ng-container>
         </div>
       </div>
 
@@ -136,6 +136,7 @@
       </div>
 
       <div class="row">
+        {{ identityForm.value | json }}
         <button class="xs4" mat-raised-button matStepperNext [disabled]="identityForm.invalid" color="primary">Etape suivante</button>
       </div>
     </form>

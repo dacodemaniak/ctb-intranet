@@ -51,8 +51,9 @@ export class AddBenevoleComponent implements OnInit {
 
   public typesPoste: TypePosteModel[];
   public modesBenevolat: ModeBenevolatModel[];
-  public tranchesAge: TrancheAgeModel[];
-  
+  public tranchesAge: TrancheAgeModel[] = [];
+  public trancheFromBirthDate: TrancheAgeModel;
+
   public allPostes: PosteModel[];
 
   public postes: PosteModel[];
@@ -68,7 +69,7 @@ export class AddBenevoleComponent implements OnInit {
   public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
   public comparePrescripteur: ((p1: PrescripteurModel, p2: PrescripteurModel) => boolean) | null = this.compareByCode;
   public compareAccueillant: ((a1: AccueillantModel, a2: AccueillantModel) => boolean) | null = this.compareByCode;
-
+  public compareAge: ((a1: TrancheAgeModel, a2: TrancheAgeModel) => boolean) | null = this.compareByTrancheAge;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -148,7 +149,12 @@ export class AddBenevoleComponent implements OnInit {
 
     const benevoleAge: number = today.diff(birthDate, 'year');
 
-    console.log(`Age was : ${benevoleAge}`);
+    this.trancheFromBirthDate = this.tranchesAge.find((trancheAge: TrancheAgeModel) => {
+      return benevoleAge > trancheAge.getTrancheInferieure() && benevoleAge <= trancheAge.getTrancheSuperieure()
+    });
+
+    console.log(`About to set : ${JSON.stringify(this.trancheFromBirthDate)} to mat-select`);
+    this.i['trancheAge'].setValue(this.trancheFromBirthDate);
   }
 
   ngOnInit(): void {
@@ -307,5 +313,9 @@ export class AddBenevoleComponent implements OnInit {
 
   private compareByCode(m1: any, m2: any): boolean {
     return m1 && m2 && m1.getCode() === m2.getCode();
+  }
+
+  private compareByTrancheAge(a1: TrancheAgeModel) {
+    return a1 && this.trancheFromBirthDate && a1.getCode() === this.trancheFromBirthDate.getCode();
   }
 }
