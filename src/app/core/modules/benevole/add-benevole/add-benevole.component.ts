@@ -13,7 +13,7 @@ import { NiveauEtudeModel } from './../../../../shared/models/niveau-etude-model
 import { CategorieProfessionnelleModel } from './../../../../shared/models/categorie-professionnelle-model';
 import { Model } from './../../../../shared/models/model';
 import { BenevoleModel } from './../../../../shared/models/benevole-model';
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { fields } from './../../../../shared/decorators/model-decorators';
 import { TypePosteService } from './../../../../shared/services/type-poste.service';
@@ -29,6 +29,11 @@ import { MatRadioChange } from '@angular/material/radio';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { MatSelectionListChange } from '@angular/material/list';
 import { Observable } from 'rxjs';
+import { TrancheAgeModel } from './../../../../shared/models/tranche-age-model';
+import { TrancheAgeService } from './../../../../shared/services/tranche-age-service';
+import { MatDatepickerInputEvent } from '@angular/material/datepicker';
+
+import * as moment from 'moment';
 @Component({
   selector: 'app-add-benevole',
   templateUrl: './add-benevole.component.html',
@@ -46,6 +51,8 @@ export class AddBenevoleComponent implements OnInit {
 
   public typesPoste: TypePosteModel[];
   public modesBenevolat: ModeBenevolatModel[];
+  public tranchesAge: TrancheAgeModel[] = [];
+  public trancheFromBirthDate: TrancheAgeModel;
 
   public allPostes: PosteModel[];
 
@@ -62,7 +69,7 @@ export class AddBenevoleComponent implements OnInit {
   public compareSituation: ((s1: SituationSocialeModel, s2: SituationSocialeModel) => boolean) | null = this.compareByCode;
   public comparePrescripteur: ((p1: PrescripteurModel, p2: PrescripteurModel) => boolean) | null = this.compareByCode;
   public compareAccueillant: ((a1: AccueillantModel, a2: AccueillantModel) => boolean) | null = this.compareByCode;
-
+  public compareAge: ((a1: TrancheAgeModel, a2: TrancheAgeModel) => boolean) | null = this.compareByTrancheAge;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -70,6 +77,7 @@ export class AddBenevoleComponent implements OnInit {
     private situationService: SituationSocialeService,
     private niveauService: NiveauEtudeService,
     private typePosteService: TypePosteService,
+    private trancheAgeService: TrancheAgeService,
     private modeBenevolatService: ModeBenevolatService,
     private prescripteurService: PrescripteurService,
     private accueillantService: AccueillantService,
@@ -134,6 +142,21 @@ export class AddBenevoleComponent implements OnInit {
     ).subscribe((accueillants: AccueillantModel[]) => this.accueillants = accueillants.filter((accueillant: AccueillantModel) => accueillant.getIsActive()));
   }
 
+  public handleBirthDateChange(event: any): void {
+    const birthDate: moment.Moment = event.value;
+
+    const today: moment.Moment = moment();
+
+    const benevoleAge: number = today.diff(birthDate, 'year');
+
+    this.trancheFromBirthDate = this.tranchesAge.find((trancheAge: TrancheAgeModel) => {
+      return benevoleAge > trancheAge.getTrancheInferieure() && benevoleAge <= trancheAge.getTrancheSuperieure()
+    });
+
+    console.log(`About to set : ${JSON.stringify(this.trancheFromBirthDate)} to mat-select`);
+    this.i['trancheAge'].setValue(this.trancheFromBirthDate);
+  }
+
   ngOnInit(): void {
 
     this.toolbarTitleService.setTitle('Créer une fiche Bénévole');
@@ -151,6 +174,10 @@ export class AddBenevoleComponent implements OnInit {
 
     this.modeBenevolatService.all().subscribe((modeBenevolat: ModeBenevolatModel[]) => {
       this.modesBenevolat = modeBenevolat.filter((obj: ModeBenevolatModel) => obj.isIsActive());
+    });
+
+    this.trancheAgeService.all().subscribe((tranchesAge: TrancheAgeModel[]) => {
+      this.tranchesAge = tranchesAge.filter((obj: TrancheAgeModel) => obj.isIsActive())
     });
 
     this.getAccueillants();
@@ -267,6 +294,7 @@ export class AddBenevoleComponent implements OnInit {
       .addAccueillant(this.identityForm)
       .addCategorie(this.situationForm)
       .addNiveau(this.situationForm)
+      .addTrancheAge(this.identityForm)
       .addSituation(this.situationForm)
       .addModes(this.typePosteForm)
       .addTypesPoste(this.typePosteForm)
@@ -286,5 +314,9 @@ export class AddBenevoleComponent implements OnInit {
 
   private compareByCode(m1: any, m2: any): boolean {
     return m1 && m2 && m1.getCode() === m2.getCode();
+  }
+
+  private compareByTrancheAge(a1: TrancheAgeModel) {
+    return a1 && this.trancheFromBirthDate && a1.getCode() === this.trancheFromBirthDate.getCode();
   }
 }
