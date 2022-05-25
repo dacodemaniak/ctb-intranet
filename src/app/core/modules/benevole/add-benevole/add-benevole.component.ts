@@ -294,6 +294,7 @@ export class AddBenevoleComponent implements OnInit {
       .addAccueillant(this.identityForm)
       .addCategorie(this.situationForm)
       .addNiveau(this.situationForm)
+      .addTrancheAge(this.identityForm)
       .addSituation(this.situationForm)
       .addModes(this.typePosteForm)
       .addTypesPoste(this.typePosteForm)
