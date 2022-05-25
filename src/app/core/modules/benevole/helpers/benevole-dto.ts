@@ -9,6 +9,7 @@ import { BenevoleDtoInterface } from './interfaces/benevole-dto-interface';
 import { FormGroup } from '@angular/forms';
 import { PosteModel } from './../../../../shared/models/poste-model';
 import { AccueillantModel } from './../../../../shared/models/accueillant-model';
+import { TrancheAgeModel } from 'src/app/shared/models/tranche-age-model';
 export class BenevoleDto {
   private dto: BenevoleDtoInterface;
 
@@ -20,6 +21,7 @@ export class BenevoleDto {
       categorie: new CategorieProfessionnelleModel(),
       situation: new SituationSocialeModel(),
       niveau: new NiveauEtudeModel(),
+      trancheAge: new TrancheAgeModel(),
       typesPoste: [],
       modes: [],
       affectations: []
@@ -57,6 +59,12 @@ export class BenevoleDto {
 
   public addNiveau(form: FormGroup): BenevoleDto {
     this.dto.niveau = this.dto.niveau.deserialize(form.controls.niveauEtude.value);
+    return this;
+  }
+
+  public addTrancheAge(form: FormGroup): BenevoleDto {
+    this.dto.trancheAge = this.dto.trancheAge.deserialize(form.controls.trancheAge.value);
+
     return this;
   }
 

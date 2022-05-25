@@ -21,8 +21,10 @@ import { BenevoleDto } from '../helpers/benevole-dto';
 import { take } from 'rxjs/operators';
 import { AccueillantService } from '../../user/services/accueillant.service';
 import { AccueillantModel } from './../../../../shared/models/accueillant-model';
+import { TrancheAgeModel } from './../../../../shared/models/tranche-age-model';
+import { TrancheAgeService } from './../../../../shared/services/tranche-age-service';
 
-
+import * as moment from 'moment';
 @Component({
   selector: 'app-update-benevole',
   templateUrl: './update-benevole.component.html',
@@ -51,6 +53,8 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
 
   private selectedPostes: PosteModel[];
 
+  public tranchesAge: TrancheAgeModel[] = [];
+  public trancheFromBirthDate: TrancheAgeModel;
 
   public compareCategorie: ((c1: CategorieProfessionnelleModel, c2: CategorieProfessionnelleModel) => boolean) | null = this.compareByCode;
   public compareNiveau: ((cn1: NiveauEtudeModel, n2: NiveauEtudeModel) => boolean) | null = this.compareByCode;
@@ -63,6 +67,7 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
     private benevoleParamsService: BenevoleParamsService,
     private benevoleService: BenevoleService,
     private accueillantService: AccueillantService,
+    private trancheAgeService: TrancheAgeService,
     private router: Router,
     private route: ActivatedRoute,
     private toolbarTitleService: ToolbarTitleService
@@ -77,6 +82,21 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
     .pipe(
       take(1)
     ).subscribe((accueillants: AccueillantModel[]) => this.accueillants = accueillants);
+  }
+
+  public handleBirthDateChange(event: any): void {
+    const birthDate: moment.Moment = event.value;
+
+    const today: moment.Moment = moment();
+
+    const benevoleAge: number = today.diff(birthDate, 'year');
+
+    this.trancheFromBirthDate = this.tranchesAge.find((trancheAge: TrancheAgeModel) => {
+      return benevoleAge > trancheAge.getTrancheInferieure() && benevoleAge <= trancheAge.getTrancheSuperieure()
+    });
+
+    console.log(`About to set : ${JSON.stringify(this.trancheFromBirthDate)} to mat-select`);
+    this.f['trancheAge'].setValue(this.trancheFromBirthDate);
   }
 
   ngOnInit(): void {}
@@ -99,6 +119,19 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
             this.niveaux = responsesList[3].filter((obj: NiveauEtudeModel) => obj.isIsActive());
             this.categories = responsesList[4].filter((obj: CategorieProfessionnelleModel) => obj.isIsActive());
             this.prescripteurs = responsesList[5].filter((obj: PrescripteurModel) => obj.isIsActive());
+
+            const today: moment.Moment = moment();
+
+            const benevoleAge: number = today.diff(moment(this.model.getDateNaissance()), 'year');
+
+            this.trancheAgeService.all().subscribe((tranchesAge: TrancheAgeModel[]) => {
+              this.tranchesAge = tranchesAge.filter((obj: TrancheAgeModel) => obj.isIsActive());
+              this.trancheFromBirthDate = this.tranchesAge.find((trancheAge: TrancheAgeModel) => {
+                
+                return benevoleAge > trancheAge.getTrancheInferieure() && benevoleAge <= trancheAge.getTrancheSuperieure()
+              });
+              this.f['trancheAge'].setValue(this.trancheFromBirthDate);
+            });
 
             this.form = this.formBuilder.group({});
 
@@ -196,6 +229,7 @@ export class UpdateBenevoleComponent implements OnInit, AfterViewInit, OnDestroy
     .addAccueillant(this.form)
     .addCategorie(this.form)
     .addNiveau(this.form)
+    .addTrancheAge(this.form)
     .addSituation(this.form)
     .addModes(this.form)
     .addTypesPoste(this.form)

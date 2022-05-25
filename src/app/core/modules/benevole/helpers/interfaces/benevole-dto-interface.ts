@@ -6,12 +6,14 @@ import { NiveauEtudeModel } from './../../../../../shared/models/niveau-etude-mo
 import { CategorieProfessionnelleModel } from './../../../../../shared/models/categorie-professionnelle-model';
 import { PrescripteurModel } from './../../../../../shared/models/prescripteur-model';
 import { BenevoleModel } from './../../../../../shared/models/benevole-model';
+import { TrancheAgeModel } from 'src/app/shared/models/tranche-age-model';
 export interface BenevoleDtoInterface {
   benevole: BenevoleModel;
   prescripteur: PrescripteurModel;
   accueillant: AccueillantModel;
   categorie: CategorieProfessionnelleModel;
   niveau: NiveauEtudeModel;
+  trancheAge: TrancheAgeModel;
   situation: SituationSocialeModel;
   typesPoste: TypePosteModel[];
   modes: ModeBenevolatModel[];

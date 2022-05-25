@@ -25,7 +25,7 @@
       </div>
 
       <div class="row">
-        <div class="col m6 xs12">
+        <div class="col m4 xs12">
           <label id="example-radio-group-label">Sexe</label>
           <mat-radio-group
             formControlName="genre">
@@ -38,13 +38,25 @@
           </mat-radio-group>
         </div>
 
-        <div class="col m6 xs12">
+        <div class="col m4 xs12">
           <mat-form-field appearance="fill">
             <mat-label>Date de naissance</mat-label>
-            <input matInput [matDatepicker]="birthDate" formControlName="dateNaissance" autocomplete="no-thing">
+            <input matInput [matDatepicker]="birthDate" formControlName="dateNaissance" autocomplete="no-thing" 
+              (dateChange)="handleBirthDateChange($event)"
+              (dateInput)="handleBirthDateChange($event)"
+            >
             <mat-datepicker-toggle matSuffix [for]="birthDate"></mat-datepicker-toggle>
             <mat-datepicker #birthDate></mat-datepicker>
           </mat-form-field>
+        </div>
+
+        <div class="col m4 xs12">
+          <mat-label appRequiredField>Tranches d'âge</mat-label>
+          <ng-container *ngIf="trancheFromBirthDate">
+            <div>
+              [{{ trancheFromBirthDate.getCode() }}] {{ trancheFromBirthDate.getLibelle() }}
+            </div>
+          </ng-container>
         </div>
       </div>
 
@@ -124,6 +136,7 @@
       </div>
 
       <div class="row">
+        {{ identityForm.value | json }}
         <button class="xs4" mat-raised-button matStepperNext [disabled]="identityForm.invalid" color="primary">Etape suivante</button>
       </div>
     </form>
