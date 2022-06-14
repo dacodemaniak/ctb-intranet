@@ -11,3 +11,15 @@ table {
   }
 
 }
+
+.light-theme td.mat-cell{
+  border-bottom-color: #000;
+}
+
+tr {
+  &.mat-row {
+      &:nth-child(odd) {
+          background-color: rgb(163, 197, 75, .5);
+      }
+  }
+}
