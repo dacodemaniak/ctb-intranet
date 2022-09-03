@@ -26,7 +26,6 @@ export class StatsYearPickerComponent implements OnInit {
       )
       .subscribe((result: any) => {
         this.firstYear = result.year;
-
         for (let i: number = this.firstYear; i <= this.lastYear; i++) {
           this.years.push(i);
         }
