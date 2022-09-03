@@ -122,6 +122,12 @@ export class BenevoleService {
     );
   }
 
+  public firstYear(): Observable<any> {
+    return this.httpClient.get<any>(
+      `${environment.api}benevole/first`
+    );
+  }
+
   public addFilter(filterType: string, filterDatas: any[]): void {
     const filters: Map<string, any> = this._filters.getValue();
 
