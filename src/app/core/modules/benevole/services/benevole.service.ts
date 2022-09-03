@@ -128,6 +128,15 @@ export class BenevoleService {
     );
   }
 
+  public download(year: number): Observable<any> {
+    return this.httpClient.get<any>(
+      `${environment.api}report/stats/${year}`,
+      {
+        responseType: 'blob' as 'json'
+      }
+    );
+  }
+
   public addFilter(filterType: string, filterDatas: any[]): void {
     const filters: Map<string, any> = this._filters.getValue();
 
