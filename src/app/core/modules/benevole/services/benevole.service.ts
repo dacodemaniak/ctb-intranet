@@ -124,7 +124,7 @@ export class BenevoleService {
 
   public firstYear(): Observable<any> {
     return this.httpClient.get<any>(
-      `${environment.api}benevole/first`
+      `${environment.api}benevole/year/first`
     );
   }
 
