@@ -9,7 +9,7 @@ import { AfterViewInit, Component, AfterViewChecked, OnInit } from '@angular/cor
 import { Title } from '@angular/platform-browser';
 import { delay, take, tap } from 'rxjs/operators';
 import { UserModel } from './shared/models/user-model';
-
+import { ReportingService } from './core/modules/association/services/reporting.service';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -33,7 +33,8 @@ export class AppComponent implements OnInit, AfterViewInit{
     private toolbarTitleService: ToolbarTitleService,
     private userService: UserService,
     private router: Router,
-    private appUpdateService: AppUpdateService
+    private appUpdateService: AppUpdateService,
+    private reportingService: ReportingService
   ) {
     this.titleService.setTitle(`${environment.appTitle}`);
     this.version = `${environment.version}`;
@@ -80,5 +81,27 @@ export class AppComponent implements OnInit, AfterViewInit{
 
   public backToHome(): void {
     this.router.navigate(['/', 'association', 'list']);
+  }
+
+  public download(endPoint: string, downloadAttr: string): void {
+    this.reportingService.download(endPoint)
+      .pipe(
+        take(1)
+      )
+      .subscribe((response: any) => {
+        const dataType = response.type;
+        const binaryData = [response];
+        const downloadLink = document.createElement('a');
+        downloadLink.href = window.URL.createObjectURL(
+          new Blob(binaryData, {type: dataType})
+        );
+        downloadLink.setAttribute('download', downloadAttr);
+
+        document.body.appendChild(downloadLink);
+
+        downloadLink.click();
+
+        this.closeMenu();
+      });
   }
 }
