@@ -61,10 +61,10 @@
           <span>Listings et états</span>
 
           <mat-list>
-            <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)=closeMenu()>
+            <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)="download('forum', 'forum')">
               <span>Associations participant au Forum</span>
             </mat-list-item>
-            <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)=closeMenu()>
+            <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)="download('cotisation', 'cotisation')">
               <span>Etat des Cotisations (A-3)</span>
             </mat-list-item>
           </mat-list>
