@@ -56,18 +56,14 @@
         </mat-list-item>
 
         <!-- Reporting options as sub-menu -->
-        <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant">
+        <mat-divider></mat-divider>
+        <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)="download('forum', 'forum')">
           <mat-icon>receipt</mat-icon>
-          <span>Listings et états</span>
-
-          <mat-list>
-            <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)="download('forum', 'forum')">
-              <span>Associations participant au Forum</span>
-            </mat-list-item>
-            <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)="download('cotisation', 'cotisation')">
-              <span>Etat des Cotisations (A-3)</span>
-            </mat-list-item>
-          </mat-list>
+          <span>Associations participant au Forum</span>
+        </mat-list-item>
+        <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)="download('cotisation', 'cotisation')">
+          <mat-icon>receipt</mat-icon>
+          <span>Etat des Cotisations (A-3)</span>
         </mat-list-item>
       </mat-list>
   </mat-sidenav>
