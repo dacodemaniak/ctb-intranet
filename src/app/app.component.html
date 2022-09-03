@@ -55,6 +55,20 @@
           <span [routerLink]="['user', 'accueillant', 'list']">Accueillants</span>
         </mat-list-item>
 
+        <!-- Reporting options as sub-menu -->
+        <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant">
+          <mat-icon>receipt</mat-icon>
+          <span>Listings et états</span>
+
+          <mat-list>
+            <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)=closeMenu()>
+              <span>Associations participant au Forum</span>
+            </mat-list-item>
+            <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)=closeMenu()>
+              <span>Etat des Cotisations (A-3)</span>
+            </mat-list-item>
+          </mat-list>
+        </mat-list-item>
       </mat-list>
   </mat-sidenav>
 
