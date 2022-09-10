@@ -6,6 +6,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HasAccessGuard } from '../user/guards/has-access.guard';
 import { UpdateBenevoleComponent } from './update-benevole/update-benevole.component';
+import { StatsYearPickerComponent } from './stats-year-picker/stats-year-picker.component';
 
 const routes: Routes = [
   {
@@ -38,6 +39,11 @@ const routes: Routes = [
       benevole: BenevoleResolver
     },
     canActivate: [ HasAccessGuard ]
+  },
+  {
+    path: 'stats-year-picker',
+    component: StatsYearPickerComponent,
+    canActivate: [HasAccessGuard]
   }
 ];
 

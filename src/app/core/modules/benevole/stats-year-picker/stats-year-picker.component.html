@@ -1,0 +1,10 @@
+<ng-container *ngIf="years.length">
+    <h1>Sélectionnez l'année pour l'édition des statistiques d'accueil des Bénévoles</h1>
+    <div class="row year-picker">
+        <div [ngClass]="{'col': true, 'm3': true, 'xs12': true, 'loading': isLoading}" *ngFor="let year of years">
+            <button class="picker" (click)="onClick(year)" [disabled]="isLoading">
+                {{ year }}
+            </button>
+        </div>
+    </div>
+</ng-container>
