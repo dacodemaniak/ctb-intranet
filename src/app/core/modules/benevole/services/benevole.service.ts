@@ -140,7 +140,7 @@ export class BenevoleService {
 
   public actionReport(modes: ModeWrapper[]): Observable<any> {
     return this.httpClient.post<any>(
-      `${environment.api}report/stats/action`,
+      `${environment.api}report/action`,
       {
         body: modes,
         responseType: 'blob' as 'json'
