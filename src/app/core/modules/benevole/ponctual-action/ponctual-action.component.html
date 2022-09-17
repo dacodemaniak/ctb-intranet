@@ -1,1 +1,18 @@
-<p>ponctual-action works!</p>
+<ng-container *ngIf="modes; else loading">
+    <div 
+        [ngClass]="{'mode': true, 'is-selected': mode.isSelected}"
+        *ngFor="let mode of modes"
+    >
+        <div
+            [ngClass]="{'bullet': true, 'is-active': false}"
+            (click)="toggleState(mode)"
+        >{{ mode.code }}</div>
+        <div class="content">
+            {{ mode.libelle}}
+        </div>
+    </div>
+</ng-container>
+
+<ng-template #loading>
+    <mat-progress-spinner></mat-progress-spinner>
+</ng-template>

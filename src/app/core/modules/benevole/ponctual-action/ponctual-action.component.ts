@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { filter, take } from 'rxjs/operators';
 import { ModeBenevolatModel } from 'src/app/shared/models/mode-benevolat-model';
 import { ModeBenevolatService } from 'src/app/shared/services/mode-benevolat.service';
-
+import { ModeWrapper } from './../types/mode-wrapper.type';
 @Component({
   selector: 'app-ponctual-action',
   templateUrl: './ponctual-action.component.html',
@@ -11,9 +11,9 @@ import { ModeBenevolatService } from 'src/app/shared/services/mode-benevolat.ser
 export class PonctualActionComponent implements OnInit {
 
   public isLoading: boolean = true;
-  public modes: ModeBenevolatModel[] = [];
-  public selectedModes: ModeBenevolatModel[] = [];
-  
+  public modes: ModeWrapper[] = [];
+  public selectedModes: ModeWrapper[] = [];
+
   constructor(
     private service: ModeBenevolatService
   ) { }
@@ -26,9 +26,21 @@ export class PonctualActionComponent implements OnInit {
       .subscribe((modes: ModeBenevolatModel[]) => {
         this.modes = modes.filter((mode: ModeBenevolatModel) => {
           mode.getCode() >= '003'
+        })
+        .map((mode: ModeBenevolatModel) => {
+          const modeWrapper: ModeWrapper = {
+            libelle: mode.getLibelle(),
+            id: mode.getId(),
+            code: mode.getCode(),
+            isSelected: false
+          }
+          return modeWrapper
         });
         this.isLoading = false;
       })
   }
 
+  public toggleState(mode: ModeWrapper): void {
+    mode.isSelected = !mode.isSelected;
+  }
 }
