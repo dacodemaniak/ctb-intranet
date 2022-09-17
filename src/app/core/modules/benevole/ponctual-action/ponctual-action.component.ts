@@ -13,6 +13,8 @@ export class PonctualActionComponent implements OnInit {
   public isLoading: boolean = true;
   public modes: ModeWrapper[] = [];
   public selectedModes: ModeWrapper[] = [];
+  public selectAllState: string = 'Tout sélectionner';
+  public selectionState: boolean = false;
 
   constructor(
     private service: ModeBenevolatService
@@ -50,6 +52,14 @@ export class PonctualActionComponent implements OnInit {
         1
       );
     }
+  }
+
+  public selectionChange(): void {
+    this.selectAllState = this.selectionState ? 'Tout désélectionner' : 'Tout sélectionner';
+    this.modes = this.modes.map((mode: ModeWrapper) => {
+      return {... mode, isSelected: this.selectionState}
+    });
+    this.selectedModes = [... this.modes];
   }
 
   public generateReport(): void {}

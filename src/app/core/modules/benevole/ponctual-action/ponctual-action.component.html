@@ -1,5 +1,14 @@
 <ng-container *ngIf="modes.length; else loading">
     <div class="row">
+        <div class="col xs4">
+            <mat-slide-toggle [(ngModel)]="selectionState"
+                (change)="selectionChange()"
+            >
+                {{ selectAllState }}
+            </mat-slide-toggle>
+        </div>
+    </div>
+    <div class="row">
         <div 
             [ngClass]="{'mode': true, 'is-selected': mode.isSelected, 'col': true, 'm4': true, 'xs12': true}"
             *ngFor="let mode of modes"
@@ -20,7 +29,7 @@
 
     <div class="row">
         <div class="col xs12">
-            <button type="button" (click)="generateReport()" color="primary" [disabled]="selectedModes.length === 0">
+            <button mat-raised-button type="button" (click)="generateReport()" color="primary" [disabled]="selectedModes.length === 0">
                 Générer ({{ selectedModes.length}} mode(s))
             </button>
         </div>
