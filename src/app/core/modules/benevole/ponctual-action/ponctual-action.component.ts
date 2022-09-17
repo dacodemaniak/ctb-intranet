@@ -29,7 +29,7 @@ export class PonctualActionComponent implements OnInit {
       )
       .subscribe((modes: ModeBenevolatModel[]) => {
         this.modes = modes.filter((mode: ModeBenevolatModel) => {
-          return mode.getId() >= 3
+          return mode.getId() > 3
         })
         .map((mode: ModeBenevolatModel) => {
           const modeWrapper: ModeWrapper = {
