@@ -1,14 +1,16 @@
 <ng-container *ngIf="modes.length; else loading">
-    <div 
-        [ngClass]="{'mode': true, 'is-selected': mode.isSelected}"
-        *ngFor="let mode of modes"
-    >
-        <div
-            [ngClass]="{'bullet': true, 'is-active': false}"
-            (click)="toggleState(mode)"
-        >{{ mode.code }}</div>
-        <div class="content">
-            {{ mode.libelle}}
+    <div class="row">
+        <div 
+            [ngClass]="{'mode': true, 'is-selected': mode.isSelected, 'col': true, 'm4': true, 'xs12': true}"
+            *ngFor="let mode of modes"
+        >
+            <div
+                [ngClass]="{'bullet': true, 'is-active': false}"
+                (click)="toggleState(mode)"
+            >{{ mode.code }}</div>
+            <div class="content">
+                {{ mode.libelle}}
+            </div>
         </div>
     </div>
 </ng-container>
