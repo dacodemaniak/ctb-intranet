@@ -69,6 +69,10 @@
           <mat-icon>receipt</mat-icon>
           <span [routerLink]="['benevole', 'stats-year-picker']">Statistiques Bénévoles</span>
         </mat-list-item>
+        <mat-list-item role="listitem" [disabled]="!isAdmin && !isAccueillant" (click)="closeMenu()">
+          <mat-icon>receipt</mat-icon>
+          <span [routerLink]="['benevole', 'ponctual-action']">Bénévoles pour action ponctuelle</span>
+        </mat-list-item>
       </mat-list>
   </mat-sidenav>
 
