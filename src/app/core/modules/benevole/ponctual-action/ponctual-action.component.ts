@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { filter, take } from 'rxjs/operators';
 import { ModeBenevolatModel } from 'src/app/shared/models/mode-benevolat-model';
 import { ModeBenevolatService } from 'src/app/shared/services/mode-benevolat.service';
+import { BenevoleService } from '../services/benevole.service';
 import { ModeWrapper } from './../types/mode-wrapper.type';
 @Component({
   selector: 'app-ponctual-action',
@@ -17,7 +18,8 @@ export class PonctualActionComponent implements OnInit {
   public selectionState: boolean = false;
 
   constructor(
-    private service: ModeBenevolatService
+    private service: ModeBenevolatService,
+    private benevoleService: BenevoleService
   ) { }
 
   ngOnInit(): void {
@@ -62,5 +64,25 @@ export class PonctualActionComponent implements OnInit {
     this.selectedModes = [... this.modes];
   }
 
-  public generateReport(): void {}
+  public generateReport(): void {
+    this.isLoading = true;
+    this.benevoleService.actionReport(this.selectedModes)
+      .pipe(
+        take(1)
+      )
+      .subscribe((response: any) => {
+        const dataType = response.type;
+        const binaryData = [response];
+        const downloadLink = document.createElement('a');
+        downloadLink.href = window.URL.createObjectURL(
+          new Blob(binaryData, {type: dataType})
+        );
+        downloadLink.setAttribute('download', 'action');
+
+        document.body.appendChild(downloadLink);
+
+        downloadLink.click();
+        this.isLoading = false;
+      });
+  }
 }
