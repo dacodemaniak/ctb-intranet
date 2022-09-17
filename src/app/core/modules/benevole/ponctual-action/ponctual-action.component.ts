@@ -25,7 +25,7 @@ export class PonctualActionComponent implements OnInit {
       )
       .subscribe((modes: ModeBenevolatModel[]) => {
         this.modes = modes.filter((mode: ModeBenevolatModel) => {
-          mode.getCode() >= '003'
+          return mode.getId() >= 3
         })
         .map((mode: ModeBenevolatModel) => {
           const modeWrapper: ModeWrapper = {
@@ -34,7 +34,7 @@ export class PonctualActionComponent implements OnInit {
             code: mode.getCode(),
             isSelected: false
           }
-          return modeWrapper
+          return modeWrapper;
         });
         this.isLoading = false;
       })

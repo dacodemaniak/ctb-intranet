@@ -1,4 +1,4 @@
-<ng-container *ngIf="modes; else loading">
+<ng-container *ngIf="modes.length; else loading">
     <div 
         [ngClass]="{'mode': true, 'is-selected': mode.isSelected}"
         *ngFor="let mode of modes"
