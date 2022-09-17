@@ -18,8 +18,9 @@ import { UpdateBenevoleComponent } from './update-benevole/update-benevole.compo
 import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.component';
 import { OrientationsComponent } from './orientations/orientations.component';
 import { StatsYearPickerComponent } from './stats-year-picker/stats-year-picker.component';
+import { PonctualActionComponent } from './ponctual-action/ponctual-action.component';
 @NgModule({
-  declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent, BenevolePanelComponent, UpdateBenevoleComponent, RemoveDialogComponent, OrientationsComponent, StatsYearPickerComponent],
+  declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent, BenevolePanelComponent, UpdateBenevoleComponent, RemoveDialogComponent, OrientationsComponent, StatsYearPickerComponent, PonctualActionComponent],
   imports: [
     CommonModule,
     MaterialModule,
