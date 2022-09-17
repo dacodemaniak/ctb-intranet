@@ -42,5 +42,15 @@ export class PonctualActionComponent implements OnInit {
 
   public toggleState(mode: ModeWrapper): void {
     mode.isSelected = !mode.isSelected;
+    if (mode.isSelected) {
+      this.selectedModes.push(mode);
+    } else {
+      this.selectedModes.splice(
+        this.selectedModes.indexOf(mode),
+        1
+      );
+    }
   }
+
+  public generateReport(): void {}
 }

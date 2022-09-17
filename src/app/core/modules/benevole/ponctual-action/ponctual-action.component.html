@@ -17,6 +17,14 @@
             </div>
         </div>
     </div>
+
+    <div class="row">
+        <div class="col xs12">
+            <button type="button" (click)="generateReport()" color="primary" [disabled]="selectedModes.length === 0">
+                Générer ({{ selectedModes.length}} mode(s))
+            </button>
+        </div>
+    </div>
 </ng-container>
 
 <ng-template #loading>
