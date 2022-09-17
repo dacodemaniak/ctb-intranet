@@ -4,12 +4,16 @@
             [ngClass]="{'mode': true, 'is-selected': mode.isSelected, 'col': true, 'm4': true, 'xs12': true}"
             *ngFor="let mode of modes"
         >
-            <div
-                [ngClass]="{'bullet': true, 'is-active': false}"
-                (click)="toggleState(mode)"
-            >{{ mode.code }}</div>
-            <div class="content">
-                {{ mode.libelle}}
+            <div class="row">
+                <div
+                    [ngClass]="{'bullet': true, 'col': true, 'xs2': true, 'is-active': mode.isSelected}"
+                    (click)="toggleState(mode)"
+                >{{ mode.code }}</div>
+            </div>
+            <div class="row">
+                <div class="content col xs12">
+                    {{ mode.libelle}}
+                </div>
             </div>
         </div>
     </div>
