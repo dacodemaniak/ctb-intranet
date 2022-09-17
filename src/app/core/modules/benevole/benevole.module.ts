@@ -1,6 +1,6 @@
 import { HelperModule } from './../../../shared/modules/helper/helper.module';
 import { HttpClientModule } from '@angular/common/http';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -27,6 +27,7 @@ import { PonctualActionComponent } from './ponctual-action/ponctual-action.compo
     HelperModule,
     BenevoleRoutingModule,
     ReactiveFormsModule,
+    FormsModule,
     HttpClientModule,
     GaugeModule.forRoot(),
     MomentModule,
