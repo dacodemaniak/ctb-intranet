@@ -7,6 +7,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { HasAccessGuard } from '../user/guards/has-access.guard';
 import { UpdateBenevoleComponent } from './update-benevole/update-benevole.component';
 import { StatsYearPickerComponent } from './stats-year-picker/stats-year-picker.component';
+import { PonctualActionComponent } from './ponctual-action/ponctual-action.component';
 
 const routes: Routes = [
   {
@@ -43,6 +44,11 @@ const routes: Routes = [
   {
     path: 'stats-year-picker',
     component: StatsYearPickerComponent,
+    canActivate: [HasAccessGuard]
+  },
+  {
+    path: 'ponctual-action',
+    component: PonctualActionComponent,
     canActivate: [HasAccessGuard]
   }
 ];

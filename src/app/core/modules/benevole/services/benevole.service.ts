@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 import { environment } from './../../../../../environments/environment';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map, take } from 'rxjs/operators';
+import { ModeWrapper } from '../types/mode-wrapper.type';
 
 @Injectable({
   providedIn: 'root'
@@ -131,6 +132,16 @@ export class BenevoleService {
   public download(year: number): Observable<any> {
     return this.httpClient.get<any>(
       `${environment.api}report/stats/${year}`,
+      {
+        responseType: 'blob' as 'json'
+      }
+    );
+  }
+
+  public actionReport(modes: ModeWrapper[]): Observable<any> {
+    return this.httpClient.post<any>(
+      `${environment.api}report/action`,
+      modes,
       {
         responseType: 'blob' as 'json'
       }
