@@ -29,7 +29,7 @@
 
     <div class="row">
         <div class="col xs12">
-            <button mat-raised-button type="button" (click)="generateReport()" color="primary" [disabled]="selectedModes.length === 0">
+            <button mat-raised-button type="button" (click)="generateReport()" color="primary" [disabled]="selectedModes.length === 0 || isLoading">
                 Générer ({{ selectedModes.length}} mode(s))
             </button>
         </div>
