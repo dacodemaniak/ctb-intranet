@@ -1,6 +1,6 @@
 import { HelperModule } from './../../../shared/modules/helper/helper.module';
 import { HttpClientModule } from '@angular/common/http';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -18,14 +18,16 @@ import { UpdateBenevoleComponent } from './update-benevole/update-benevole.compo
 import { RemoveDialogComponent } from './components/remove-dialog/remove-dialog.component';
 import { OrientationsComponent } from './orientations/orientations.component';
 import { StatsYearPickerComponent } from './stats-year-picker/stats-year-picker.component';
+import { PonctualActionComponent } from './ponctual-action/ponctual-action.component';
 @NgModule({
-  declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent, BenevolePanelComponent, UpdateBenevoleComponent, RemoveDialogComponent, OrientationsComponent, StatsYearPickerComponent],
+  declarations: [AddBenevoleComponent, PosteGaugeComponent, BenevoleListComponent, BenevolePanelComponent, UpdateBenevoleComponent, RemoveDialogComponent, OrientationsComponent, StatsYearPickerComponent, PonctualActionComponent],
   imports: [
     CommonModule,
     MaterialModule,
     HelperModule,
     BenevoleRoutingModule,
     ReactiveFormsModule,
+    FormsModule,
     HttpClientModule,
     GaugeModule.forRoot(),
     MomentModule,

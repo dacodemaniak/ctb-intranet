@@ -1,0 +1,20 @@
+.mode {
+    width: 80%;
+    border-radius: .5em;
+    border-style: solid;
+
+    .bullet {
+        border-radius: 50%;
+        height: 3em;
+        padding: .5em;
+        line-height: 2.5em;
+        text-align: center;
+        vertical-align: middle;
+        background-color: var(--primary-lighter-color);
+        font-weight: bold;
+
+        &.is-active {
+            background-color: var(--primary-darker-color);;
+        }
+    }
+}
