@@ -46,6 +46,15 @@
           <span [routerLink]="['param']">Paramètres</span>
         </mat-list-item>
 
+        <mat-divider></mat-divider>
+
+        <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
+          <mat-icon>book_online</mat-icon>
+          <span [routerLink]="['booking']">Gestion des rendez-vous</span>
+        </mat-list-item>
+
+        <mat-divider></mat-divider>
+
         <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
           <mat-icon>person_add</mat-icon>
           <span [routerLink]="['user']">Gestion des utilisateurs</span>
