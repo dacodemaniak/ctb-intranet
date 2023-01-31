@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MaterialModule } from './ui/material/material.module';
 import { BenevoleSearchComponent } from './components/benevole-search/benevole-search.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
   ],
   exports: [
     MaterialModule,
+    ReactiveFormsModule,
     BenevoleSearchComponent
   ]
 })
