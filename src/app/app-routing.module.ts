@@ -42,7 +42,8 @@ const routes: Routes = [
   {
     path: 'booking',
     loadChildren: () => import('./core/modules/booking/booking.module')
-      .then((m) => m.BookingModule)
+      .then((m) => m.BookingModule),
+    canActivate: [HasUserGuard, IsAdminGuard]
   },
   {
     path: '**',

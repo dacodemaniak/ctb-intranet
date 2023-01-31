@@ -16,8 +16,7 @@ export class BookingRoutingModule {
     {
       path: 'home',
       component: HomeComponent,
-      pathMatch: 'full',
-      canActivate: [HasUserGuard]
+      pathMatch: 'full'
     },
     {
       path: '**',
