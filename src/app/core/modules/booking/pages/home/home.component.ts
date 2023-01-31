@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ToolbarTitleService } from 'src/app/shared/services/toolbar-title.service';
 
 @Component({
   selector: 'app-home',
@@ -7,9 +8,12 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HomeComponent implements OnInit {
 
-  constructor() { }
+  constructor(
+    private _toolbarTitleService: ToolbarTitleService
+  ) { }
 
   ngOnInit(): void {
+    this._toolbarTitleService.setTitle('Gestion des rendez-vous');
   }
 
 }
