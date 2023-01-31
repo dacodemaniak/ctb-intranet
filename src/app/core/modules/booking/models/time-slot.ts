@@ -19,7 +19,7 @@ export class TimeSlot {
         name: 'who'
     })
     @Type(() => BookedPerson)
-    private _who: BookedPerson;
+    private _who?: BookedPerson;
     
     get from() {
       return this._from
