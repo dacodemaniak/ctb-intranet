@@ -58,7 +58,7 @@ export class SettingsComponent implements OnInit {
           slots.push(timeSlot);
         });
         booking.timeSlots = slots;
-        bookingDto.bookings.push(booking);
+        bookingDto.addBooking(booking);
       }
     }
     console.log(`Bout to send ${JSON.stringify(bookingDto.bookings)}`);
