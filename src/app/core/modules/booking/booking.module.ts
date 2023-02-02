@@ -7,13 +7,17 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { SettingsComponent } from './pages/settings/settings.component';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_MOMENT_DATE_FORMATS, MomentDateAdapter } from '@angular/material-moment-adapter';
+import { PlaceSlotComponent } from './pages/settings/components/place-slot/place-slot.component';
+import { SlotModalComponent } from './pages/settings/modals/slot-modal/slot-modal.component';
+import { MomentModule } from 'ngx-moment';
 
 
 @NgModule({
-  declarations: [HomeComponent, SettingsComponent],
+  declarations: [HomeComponent, SettingsComponent, PlaceSlotComponent, SlotModalComponent],
   imports: [
     CommonModule,
     SharedModule,
+    MomentModule.forRoot(),
     BookingRoutingModule
   ],
   providers: [
