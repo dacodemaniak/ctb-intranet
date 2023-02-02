@@ -16,6 +16,7 @@ import { HttpClientModule } from '@angular/common/http';
   exports: [
     MaterialModule,
     ReactiveFormsModule,
+    FormsModule,
     HttpClientModule,
     BenevoleSearchComponent
   ]
