@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/forms';
 import * as moment from 'moment';
 import { TimeSlot } from '../../models/time-slot';
 import { BookingFormBuilder } from './../../forms/booking-form-builder';
 import { BookingModel } from './../../models/booking-model';
 import { BookingSettingDto } from './../../dto/booking-setting-dto';
-import { slots } from './../../_helpers/slots';
+import { slots, monthes } from './../../_helpers/slots';
 @Component({
   selector: 'app-settings',
   templateUrl: './settings.component.html',
@@ -15,6 +15,13 @@ export class SettingsComponent implements OnInit {
 
   public form: FormGroup;
   public slots: any[] = slots;
+  
+  public semester1: any[] = monthes.filter((month: any) => month.index <= 5);
+  public semester2: any[] = monthes.filter((month: any) => month.index > 5);
+  public currentYear: string = new Date().getFullYear().toString();
+
+  public isOnEditMode: boolean = false;
+  public currentMonth: any;
 
   constructor() {}
 
@@ -22,12 +29,13 @@ export class SettingsComponent implements OnInit {
     this.form = new BookingFormBuilder().build();
   }
 
-  toggleChipState(slot: any): void {
-    const updatedSlot: any = this.slots[this.slots.indexOf(slot)];
-    updatedSlot.isAvailable = !updatedSlot.isAvailable;
-    
+  toggleEditMode(month: any): void {
+    this.isOnEditMode = true;
+    this.currentMonth = month;
   }
 
+  placeSlots(event: any): void {}
+  
   onSubmit(): void {
     const availableSlots: any[] = this.slots.filter((slot: any) => slot.isAvailable);
     const bookingDto: BookingSettingDto = new BookingSettingDto();

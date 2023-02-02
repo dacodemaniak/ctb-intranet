@@ -1,0 +1,9 @@
+<ul>
+    <li class="days" *ngFor="let day of days">{{ day }}</li>
+    <li *ngFor="let date of dates"
+        [ngClass]="{'date': true, 'disabled': !isSameMonth(date) || isWeekend(date)}"
+        [id]="date | date: 'ddMMyyyy'"
+    >
+        <div class="day-title" (click)="newSlot(date)">{{ date | date: 'd'}}</div>
+    </li>
+</ul>

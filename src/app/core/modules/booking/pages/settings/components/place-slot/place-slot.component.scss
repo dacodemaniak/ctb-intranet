@@ -1,0 +1,35 @@
+$border-color: rgba(10, 200, 10, 1);
+ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+
+    li {
+        display: inline-block;
+        border-width: 1px;
+        border-style: solid;
+        border-color: $border-color;
+        width: calc(100% / 7 - 2px);
+        text-align: center;
+        
+
+        &.date {
+            height: 200px;
+            div {
+                &.day-title {
+                    color: #fff;
+                    background-color: $border-color;
+                    cursor: pointer;
+                }
+            }
+        }
+        &.days {
+            font-weight: bold;
+        }
+
+        &.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+        }
+    }
+}

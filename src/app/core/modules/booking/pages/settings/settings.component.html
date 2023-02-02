@@ -1,41 +1,38 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
-    <div class="row">
-        <div class="col xs12">
-            <mat-form-field appearance="fill">
-                <mat-label>Sélectionnez la plage de dates</mat-label>
-                <mat-date-range-input [rangePicker]="picker">
-                    <input matStartDate formControlName="from" placeholder="Du">
-                    <input matEndDate formControlName="to" placeholder="Au">
-                </mat-date-range-input>
-                <mat-hint>JJ/MM/AAAA - JJ/MM/AAAA</mat-hint>
-            </mat-form-field>
-            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-date-range-picker #picker></mat-date-range-picker>
-        </div>
+<div class="row">
+    <div class="col xs12">
+        {{ currentYear }}
     </div>
+</div>
 
+<ng-container *ngIf="!isOnEditMode">
     <div class="row">
-        <div class="col xs12">
-            <mat-label class="col xs12">Sélectionnez les créneaux</mat-label>
-        </div>
-    </div>
-    <div class="row">
-        <mat-chip-list #slotList>
-            <div  class="col xs12" *ngFor="let slot of slots">
-                <mat-chip (click)="toggleChipState(slot)" [ngClass]="{'not-available': !slot.isAvailable}">
-                    {{ slot.from }} - {{ slot.to }}
-                </mat-chip>
+        <div class="col xs6 m4" *ngFor="let month of semester1">
+            <div [ngClass]="{'month-card': true, 'is-selected': false}">
+                <div [ngClass]="{'month-card--header': true, 'is-current': false}">
+                    {{ month.label }}
+                </div>
+                <div class="month-card--content"></div>
+                <div class="month-card--footer">
+                    <mat-icon title="Définir les créneaux" (click)="toggleEditMode(month)">bookmarks</mat-icon>
+                </div>
             </div>
-
-        </mat-chip-list>
-    </div>
-
-    <div class="row">
-        <div class="col xs12 m6">
-            <button mat-raised-button color="primary">
-                Définir les disponibilités
-            </button>            
         </div>
-
     </div>
-</form>
+    <div class="row">
+        <div class="col xs6 m4" *ngFor="let month of semester2">
+            <div [ngClass]="{'month-card': true, 'is-selected': false}">
+                <div [ngClass]="{'month-card--header': true, 'is-current': false}">
+                    {{ month.label }}
+                </div>
+                <div class="month-card--content"></div>
+                <div class="month-card--footer">
+                    <mat-icon title="Définir les créneaux" (click)="toggleEditMode(month)">bookmarks</mat-icon>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="isOnEditMode">
+    <app-place-slot [month]="currentMonth" (onUpdate)="placeSlots($event)"></app-place-slot>
+</ng-container>
