@@ -2,6 +2,7 @@ import { Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@ang
 import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs/operators';
 import { BookingModel } from '../../../../models/booking-model';
+import { TimeSlot } from '../../../../models/time-slot';
 import { SlotModalComponent } from '../../modals/slot-modal/slot-modal.component';
 
 const DAY_MS = 60 * 60 * 24 * 1000;
@@ -15,7 +16,7 @@ export class PlaceSlotComponent implements OnInit {
 
   @Input() month: any;
   @Output() onUpdate: EventEmitter<any> = new EventEmitter<any>();
-  dates: Array<Date>;
+  dates: Array<BookingModel>;
   days = ['Lu','Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'];
   date: Date;
 
@@ -42,25 +43,42 @@ export class PlaceSlotComponent implements OnInit {
     return date.getDay() === 0 || date.getDay() === 6;
   }
 
-  newSlot(date: Date): void {
-    const booking: BookingModel = new BookingModel();
-    booking.bookingDate = date;
-    const dialogRef = this._dialog.open(
-      SlotModalComponent,
-      {
-        width: '250px',
-        data: {booking},
-        disableClose: true
+  newSlot(booking: BookingModel): void {
+    if (this.isSameMonth(booking.bookingDate) && !this.isWeekend(booking.bookingDate)) {
+      const bookingClone: BookingModel = booking.clone();
+      console.log(`${bookingClone === booking ? 'Ref' : 'Copy'}`);
+      const dialogRef = this._dialog.open(
+        SlotModalComponent,
+        {
+          width: '250px',
+          data: {
+            booking: bookingClone
+          },
+          disableClose: true
+        }
+      );
+      dialogRef.afterClosed()
+        .pipe(
+          take(1)
+        )
+        .subscribe((result: any) => {
+          if (result instanceof BookingModel) {
+            this.dates.splice(
+              this.dates.findIndex((theBooking: BookingModel) => theBooking.bookingDate === booking.bookingDate),
+              1,
+              result
+            );
+          } else {
+            console.log(`Restore : ${JSON.stringify(result)}`);
+            const bookingToRestore: BookingModel = this.dates.find((theBooking: BookingModel) => theBooking.bookingDate === booking.bookingDate);
+
+            bookingToRestore.timeSlots.splice(
+              bookingToRestore.timeSlots.findIndex((theTimeSlot: TimeSlot) => theTimeSlot.from === result.remove._from),
+              1
+            );            
+          }
+        })
       }
-    );
-    dialogRef.afterClosed()
-      .pipe(
-        take(1)
-      )
-      .subscribe((result: BookingModel) => {
-        console.log(`Got ${JSON.stringify(result)}`);
-        this.slots.push(result);
-      })
   }
 
   updateSlot(): void {}
@@ -69,7 +87,12 @@ export class PlaceSlotComponent implements OnInit {
     const calendarStartTime =  this.getCalendarStartDay(date).getTime();
 
     return this.range(0, 41)
-      .map(num => new Date(calendarStartTime + DAY_MS * num));
+      .map((num) => {
+        const theDate: Date = new Date(calendarStartTime + DAY_MS * num);
+        const booking: BookingModel = new BookingModel();
+        booking.bookingDate = theDate;
+        return booking;
+      });
   }
 
   private getCalendarStartDay(date = new Date) {

@@ -40,7 +40,20 @@ export class BookingModel {
     }
     
     set timeSlots(val: TimeSlot[]) {
+      console.log(`Got a new TimeSlot object : ${JSON.stringify(val)}`)
       this._timeSlots = val
+    }
+
+    clone(): BookingModel {
+      const clone: BookingModel = new BookingModel();
+      clone._bookingDate = this._bookingDate;
+      clone._id = this._id;
+      clone._timeSlots = this._timeSlots;
+      
+      return clone;
+    }
+    addTimeSlot(timeSlot: TimeSlot): void {
+      this._timeSlots.push(timeSlot);
     }
 
 }

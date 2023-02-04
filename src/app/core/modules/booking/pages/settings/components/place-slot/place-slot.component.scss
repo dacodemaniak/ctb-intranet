@@ -14,12 +14,29 @@ ul {
         
 
         &.date {
-            height: 200px;
+            min-height: 200px;
+            height: auto;
             div {
                 &.day-title {
                     color: #fff;
                     background-color: $border-color;
                     cursor: pointer;
+                }
+                &.slots {
+                    ul {
+                        li {
+                            color: #fff;
+                            width: 100%;
+                            height: auto;
+                            &.available {
+                                background-color: $border-color;
+                            }
+                            &.occupied {
+                                background-color: rgba(200, 10, 10, 1);
+                                border-color: rgba(210, 10, 10);
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -30,6 +47,12 @@ ul {
         &.disabled {
             color: #ccc;
             cursor: not-allowed;
+            div {
+                &.day-title {
+                    background-color: darken($border-color, 30%);
+                    cursor: not-allowed;
+                }
+            }
         }
     }
 }

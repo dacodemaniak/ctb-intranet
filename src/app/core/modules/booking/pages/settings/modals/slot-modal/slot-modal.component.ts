@@ -33,12 +33,14 @@ export class SlotModalComponent implements OnInit {
   onTimeSelect(event: string): void {
     const to: moment.Moment = moment(this.timeSlot.from).add(1, 'hour');
     this.timeSlot.to = to.toDate();
-    this.booking.timeSlots.push(this.timeSlot);
+    this.booking.addTimeSlot(this.timeSlot);
     this.isTimeSelected = true;
   }
 
   onNoClick(): void {
-    this._dialogRef.close();
+    this._dialogRef.close({
+      remove: this.timeSlot
+    });
   }
 
   private _generateTimes(): void {
