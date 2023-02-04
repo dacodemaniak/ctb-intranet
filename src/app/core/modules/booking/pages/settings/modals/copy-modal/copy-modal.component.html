@@ -1,1 +1,19 @@
-<p>copy-modal works!</p>
+<h1>Sélection du mode de copie</h1>
+<div mat-dialog-content>
+    <div class="row">
+        <mat-form-field appearance="fill">
+            <mat-label>
+                Copier
+            </mat-label>
+            <mat-select [(ngModel)]="selectedCopyMode" name="from" (ngModelChange)="onSelectedCopyMode($event)">
+                <mat-option *ngFor="let mode of copyModes" [value]="mode">
+                    {{ mode.value > 0 ? 'Tous les ' : 'Tout le mois de ' }} {{ mode.label }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+</div>
+<div mat-dialog-actions>
+    <button mat-button (click)="onNoClick()">Annuler</button>
+    <button mat-button cdkFocusInitial (click)="onSaveClick()" [disabled]="!isModeSelected">Enregistrer</button>
+</div>

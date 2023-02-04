@@ -94,16 +94,44 @@ export class PlaceSlotComponent implements OnInit {
   updateSlot(): void {}
 
   copySlots(booking: BookingModel): void {
+    const selectedBooking: BookingModel = booking.clone();
     const dialogRef = this._dialog.open(
       CopyModalComponent,
       {
         data: {
-          date: booking.bookingDate
+          booking
         },
         disableClose: true,
         width: '250px'
       }
-    )
+    );
+
+    dialogRef.afterClosed()
+      .pipe(
+        take(1)
+      )
+      .subscribe((result: any) => {
+        let bookings: BookingModel[];
+
+
+
+        if (result) {
+          if (result.copyMode.value === 0) {
+            // Copy every day of current month
+            bookings = this.dates.filter(
+              (booking: BookingModel) => this.isSameMonth(booking.bookingDate) && !this.isWeekend(booking.bookingDate)
+            );
+          } else {
+            // Copy every identical day
+            bookings = this.dates.filter(
+              (booking: BookingModel) => this.isSameMonth(booking.bookingDate) && !this.isWeekend(booking.bookingDate) && booking.bookingDate.getDay() === result.copyMode.value
+            );
+          }
+          bookings.forEach((booking: BookingModel) => {
+            booking.timeSlots = selectedBooking.timeSlots;
+          })
+        }
+      });
   }
 
   private getCalendarDays(date = new Date) {
