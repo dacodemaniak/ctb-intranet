@@ -10,7 +10,7 @@ import { MAT_MOMENT_DATE_FORMATS, MomentDateAdapter } from '@angular/material-mo
 import { PlaceSlotComponent } from './pages/settings/components/place-slot/place-slot.component';
 import { SlotModalComponent } from './pages/settings/modals/slot-modal/slot-modal.component';
 import { MomentModule } from 'ngx-moment';
-import { CopyModalComponent } from './settings/modals/copy-modal/copy-modal.component';
+import { CopyModalComponent } from './pages/settings/modals/copy-modal/copy-modal.component';
 
 
 @NgModule({

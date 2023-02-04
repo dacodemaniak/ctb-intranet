@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs/operators';
 import { BookingModel } from '../../../../models/booking-model';
 import { TimeSlot } from '../../../../models/time-slot';
+import { CopyModalComponent } from '../../modals/copy-modal/copy-modal.component';
 import { SlotModalComponent } from '../../modals/slot-modal/slot-modal.component';
 
 const DAY_MS = 60 * 60 * 24 * 1000;
@@ -46,7 +47,6 @@ export class PlaceSlotComponent implements OnInit {
   newSlot(booking: BookingModel): void {
     if (this.isSameMonth(booking.bookingDate) && !this.isWeekend(booking.bookingDate)) {
       const bookingClone: BookingModel = booking.clone();
-      console.log(`${bookingClone === booking ? 'Ref' : 'Copy'}`);
       const dialogRef = this._dialog.open(
         SlotModalComponent,
         {
@@ -92,6 +92,19 @@ export class PlaceSlotComponent implements OnInit {
   }
 
   updateSlot(): void {}
+
+  copySlots(booking: BookingModel): void {
+    const dialogRef = this._dialog.open(
+      CopyModalComponent,
+      {
+        data: {
+          date: booking.bookingDate
+        },
+        disableClose: true,
+        width: '250px'
+      }
+    )
+  }
 
   private getCalendarDays(date = new Date) {
     const calendarStartTime =  this.getCalendarStartDay(date).getTime();
