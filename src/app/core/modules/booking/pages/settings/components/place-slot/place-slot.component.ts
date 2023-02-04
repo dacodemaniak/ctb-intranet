@@ -15,7 +15,7 @@ const DAY_MS = 60 * 60 * 24 * 1000;
 export class PlaceSlotComponent implements OnInit {
 
   @Input() month: any;
-  @Output() onUpdate: EventEmitter<any> = new EventEmitter<any>();
+  @Output() onUpdate: EventEmitter<BookingModel[]> = new EventEmitter<BookingModel[]>();
   dates: Array<BookingModel>;
   days = ['Lu','Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'];
   date: Date;
@@ -69,7 +69,6 @@ export class PlaceSlotComponent implements OnInit {
               result
             );
           } else {
-            console.log(`Restore : ${JSON.stringify(result)}`);
             const bookingToRestore: BookingModel = this.dates.find((theBooking: BookingModel) => theBooking.bookingDate === booking.bookingDate);
 
             bookingToRestore.timeSlots.splice(
@@ -77,6 +76,8 @@ export class PlaceSlotComponent implements OnInit {
               1
             );            
           }
+          // In all cases, output the bookings collection
+          this.onUpdate.emit(this.dates);
         })
       }
   }
@@ -87,6 +88,7 @@ export class PlaceSlotComponent implements OnInit {
       slots.indexOf(slot),
       1
     );
+    this.onUpdate.emit(this.dates);
   }
 
   updateSlot(): void {}

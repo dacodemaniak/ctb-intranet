@@ -19,6 +19,9 @@ export class SettingsComponent implements OnInit {
   public semester1: any[] = monthes.filter((month: any) => month.index <= 5);
   public semester2: any[] = monthes.filter((month: any) => month.index > 5);
   public currentYear: string = new Date().getFullYear().toString();
+  public selectedMonth: string = '';
+  public canSave: boolean = false;
+  private _bookings: BookingModel[] = [];
 
   public isOnEditMode: boolean = false;
   public currentMonth: any;
@@ -32,43 +35,26 @@ export class SettingsComponent implements OnInit {
   toggleEditMode(month: any): void {
     this.isOnEditMode = true;
     this.currentMonth = month;
+    this.selectedMonth = month.label;
   }
 
-  placeSlots(event: any): void {}
-  
-  onSubmit(): void {
-    const availableSlots: any[] = this.slots.filter((slot: any) => slot.isAvailable);
-    const bookingDto: BookingSettingDto = new BookingSettingDto();
+  placeSlots(event: BookingModel[]): void {
+    this._bookings = event
+      .filter((booking: BookingModel) => booking.timeSlots.length);
 
-    const fromDate: moment.Moment = moment(this.form.controls['from'].value);
-    const toDate: moment.Moment = moment(this.form.controls['to'].value);
-
-    
-
-    const diff: number = toDate.diff(fromDate, 'd');
-
-    
-    for (let i: number = 0; i < diff; i++) {
-      fromDate.add(i, 'd');
-      // Check if saturday or sunday
-      if (fromDate.day() !== 0 && fromDate.day() !== 6) {
-        const booking: BookingModel = new BookingModel();
-        booking.bookingDate = fromDate.toDate();
-        const slots: TimeSlot[] = [];
-        availableSlots.forEach((avalailableSlot: any) => {
-          const timeSlot: TimeSlot = new TimeSlot();
-          const begin: string = avalailableSlot.from.split(':');
-          const end: string = avalailableSlot.to.split(':');
-          fromDate.hour(+begin[0]).minute(+begin[1]);
-          timeSlot.from = fromDate.toDate();
-          fromDate.hour(+end[0]).minute(+end[1]);
-          timeSlot.to = fromDate.toDate();
-          slots.push(timeSlot);
-        });
-        booking.timeSlots = slots;
-        bookingDto.addBooking(booking);
-      }
+    if (this._bookings.length) {
+      this.canSave = true;
     }
-    console.log(`Bout to send ${JSON.stringify(bookingDto.bookings)}`);
+  }
+
+  onSubmit(): void {
+    this.isOnEditMode = false;
+    const dto: BookingSettingDto = new BookingSettingDto();
+    this._bookings.forEach((booking: BookingModel) => {
+      dto.addBooking(booking);
+    });
+    console.log(`Send ${JSON.stringify(dto.bookings)}`);
+    this.canSave = false;
+    this.selectedMonth = '';
   }
 }
