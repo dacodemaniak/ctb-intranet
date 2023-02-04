@@ -1,8 +1,9 @@
-<ul>
-    <li class="days" *ngFor="let day of days">{{ day }}</li>
-</ul>
-<ul>
-    <li *ngFor="let date of dates"
+<div class="days">
+    <div class="day" *ngFor="let day of days">{{ day }}</div>
+</div>
+
+<div class="calendar">
+    <div *ngFor="let date of dates"
         [ngClass]="{'date': true, 'disabled': !isSameMonth(date.bookingDate) || isWeekend(date.bookingDate)}"
         [id]="date.bookingDate| date: 'ddMMyyyy'"
     >
@@ -17,5 +18,5 @@
                 </ul>
             </div>
         </ng-container>
-    </li>
-</ul>
+    </div>
+</div>
