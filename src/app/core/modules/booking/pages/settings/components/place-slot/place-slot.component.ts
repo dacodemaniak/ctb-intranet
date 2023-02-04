@@ -81,6 +81,14 @@ export class PlaceSlotComponent implements OnInit {
       }
   }
 
+  removeSlotTime(booking: BookingModel, slot: TimeSlot): void {
+    const slots: TimeSlot[] = booking.timeSlots;
+    slots.splice(
+      slots.indexOf(slot),
+      1
+    );
+  }
+
   updateSlot(): void {}
 
   private getCalendarDays(date = new Date) {

@@ -12,8 +12,8 @@
         <ng-container *ngIf="date.timeSlots.length">
             <div class="slots">
                 <ul>
-                    <li *ngFor="let timeSlot of date.timeSlots" [ngClass]="{'available': timeSlot.who === undefined, 'occupied': timeSlot.who}">
-                        {{ timeSlot.from | date: 'hh:mm'}} - {{ timeSlot.to | date: 'hh:mm'}}
+                    <li *ngFor="let timeSlot of date.timeSlots" [ngClass]="{'slot': true, 'available': timeSlot.who === undefined, 'occupied': timeSlot.who}">
+                        <span class="slot-time">{{ timeSlot.from | date: 'hh:mm'}} - {{ timeSlot.to | date: 'hh:mm'}}</span><mat-icon *ngIf="timeSlot.who === undefined" (click)="removeSlotTime(date, timeSlot)">close</mat-icon>
                     </li>
                 </ul>
             </div>

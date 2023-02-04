@@ -64,6 +64,15 @@ div {
                                     background-color: rgba(200, 10, 10, 1);
                                     border-color: rgba(210, 10, 10);
                                 }
+
+                                &.slot {
+                                    span {
+                                        &.slot-time {
+                                            display: inline-block;
+                                            width: 80%;
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
