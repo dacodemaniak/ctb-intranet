@@ -48,7 +48,8 @@ export class BookingModel {
       const clone: BookingModel = new BookingModel();
       clone._bookingDate = this._bookingDate;
       clone._id = this._id;
-      clone._timeSlots = this._timeSlots;
+      clone._timeSlots = this._timeSlots
+        .map((timeSlot: TimeSlot) => timeSlot.clone());
       
       return clone;
     }

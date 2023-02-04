@@ -94,7 +94,7 @@ export class PlaceSlotComponent implements OnInit {
   updateSlot(): void {}
 
   copySlots(booking: BookingModel): void {
-    const selectedBooking: BookingModel = booking.clone();
+    const selectedBooking: BookingModel = booking;
     const dialogRef = this._dialog.open(
       CopyModalComponent,
       {
@@ -128,7 +128,13 @@ export class PlaceSlotComponent implements OnInit {
             );
           }
           bookings.forEach((booking: BookingModel) => {
-            booking.timeSlots = selectedBooking.timeSlots;
+            const timeSlots: TimeSlot[] = selectedBooking.timeSlots.map((timeSlot: TimeSlot) => timeSlot.clone());
+            booking.timeSlots = timeSlots;
+            this.dates.splice(
+              this.dates.findIndex((theBooking: BookingModel) => theBooking.bookingDate === booking.bookingDate),
+              1,
+              booking
+            )
           })
         }
       });

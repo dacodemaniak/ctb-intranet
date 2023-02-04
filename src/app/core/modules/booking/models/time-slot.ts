@@ -3,6 +3,7 @@ import * as moment from "moment";
 import { BookedPerson } from "./booked-person";
 
 export class TimeSlot {
+
     @Expose({
         name: 'from'
     })
@@ -43,6 +44,13 @@ export class TimeSlot {
     
     set who(val: BookedPerson) {
       this._who = val
+    }
+
+    clone(): TimeSlot {
+      const clone: TimeSlot = new TimeSlot();
+      clone._from = this._from;
+      clone._to = this._to;
+      return clone;
     }
 
 }
