@@ -37,5 +37,5 @@
 </ng-container>
 
 <ng-container *ngIf="isOnEditMode">
-    <app-place-slot [month]="currentMonth" (onUpdate)="placeSlots($event)"></app-place-slot>
+    <app-place-slot [month]="currentMonth" [bookingsSet]="bookingsSet" (onUpdate)="placeSlots($event)"></app-place-slot>
 </ng-container>

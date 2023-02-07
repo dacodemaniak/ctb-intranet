@@ -16,6 +16,8 @@ const DAY_MS = 60 * 60 * 24 * 1000;
 export class PlaceSlotComponent implements OnInit {
 
   @Input() month: any;
+  @Input() bookingsSet: BookingModel[] = [];
+
   @Output() onUpdate: EventEmitter<BookingModel[]> = new EventEmitter<BookingModel[]>();
   dates: Array<BookingModel>;
   days = ['Lu','Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'];
@@ -135,19 +137,30 @@ export class PlaceSlotComponent implements OnInit {
               1,
               booking
             )
-          })
+          });
+          this.onUpdate.emit(this.dates);
         }
       });
   }
 
   private getCalendarDays(date = new Date) {
     const calendarStartTime =  this.getCalendarStartDay(date).getTime();
-
+    
     return this.range(0, 41)
       .map((num) => {
         const theDate: Date = new Date(calendarStartTime + DAY_MS * num);
-        const booking: BookingModel = new BookingModel();
-        booking.bookingDate = theDate;
+        let booking: BookingModel;
+        const _booking: BookingModel | undefined = this.bookingsSet.find((_bookingSet: BookingModel) => {
+          const found: boolean =  _bookingSet.bookingDate.getTime() === theDate.getTime();
+          return found;
+        });
+        if (_booking) {
+          booking = _booking.clone();
+        } else {
+          booking = new BookingModel();
+          booking.bookingDate = new Date(Date.UTC(theDate.getFullYear(), theDate.getMonth(), theDate.getDate(), theDate.getHours(), theDate.getMinutes(), theDate.getSeconds()));
+        }
+
         return booking;
       });
   }
