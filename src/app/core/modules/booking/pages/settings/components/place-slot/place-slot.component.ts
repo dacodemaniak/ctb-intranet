@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs/operators';
 import { BookingModel } from '../../../../models/booking-model';
 import { TimeSlot } from '../../../../models/time-slot';
+import { BookingService } from '../../../../services/booking.service';
 import { CopyModalComponent } from '../../modals/copy-modal/copy-modal.component';
 import { SlotModalComponent } from '../../modals/slot-modal/slot-modal.component';
 
@@ -27,7 +28,8 @@ export class PlaceSlotComponent implements OnInit {
 
   constructor(
     private _dialog: MatDialog,
-    private _elementRef: ElementRef
+    private _elementRef: ElementRef,
+    private _bookingService: BookingService
   ) {
     
   }
@@ -90,7 +92,10 @@ export class PlaceSlotComponent implements OnInit {
       slots.indexOf(slot),
       1
     );
+    console.log(`After slot was removed : ${JSON.stringify(booking)}`);
     this.onUpdate.emit(this.dates);
+    // Send to service to remove persistence
+    //this._bookingService
   }
 
   updateSlot(): void {}

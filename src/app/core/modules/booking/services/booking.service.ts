@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 import { BookingSettingDto } from '../dto/booking-setting-dto';
 import { BookingModel } from '../models/booking-model';
@@ -41,5 +41,22 @@ export class BookingService {
         })
       })
     )
+  }
+
+  removeSlot(_booking: BookingModel): void {
+    let httpQuery: Observable<any>;
+    if (_booking.id) {
+      if (_booking.timeSlots.length) {
+        httpQuery = this._httpClient.patch(
+          `${environment.api}booking/slots`,
+          _booking
+        );
+      } else {
+        httpQuery = this._httpClient.delete(
+          `${environment.api}booking/slots/${_booking.id}`,
+        )
+      }
+      httpQuery.subscribe();
+    }
   }
 }
