@@ -31,11 +31,13 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MAT_DATE_LOCALE, MAT_DATE_FORMATS, DateAdapter } from '@angular/material/core';
 import { MomentUtcDateAdapter } from './services/moment-utc-date-adapter';
 import { UpdateDialogComponent } from './update-dialog/update-dialog.component';
+import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
 @NgModule({
   declarations: [UpdateDialogComponent],
   imports: [
     CommonModule,
     MatDialogModule,
+    NgxMaterialTimepickerModule.setLocale('fr-FR')
   ],
   exports: [
     MatToolbarModule,
@@ -62,7 +64,8 @@ import { UpdateDialogComponent } from './update-dialog/update-dialog.component';
     MatChipsModule,
     MatDialogModule,
     MatCardModule,
-    UpdateDialogComponent
+    UpdateDialogComponent,
+    NgxMaterialTimepickerModule
   ],
   providers: [
     {

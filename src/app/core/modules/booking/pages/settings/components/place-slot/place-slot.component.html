@@ -1,0 +1,23 @@
+<div class="days">
+    <div class="day" *ngFor="let day of days">{{ day }}</div>
+</div>
+
+<div class="calendar">
+    <div *ngFor="let date of dates"
+        [ngClass]="{'date': true, 'disabled': !isSameMonth(date.bookingDate) || isWeekend(date.bookingDate)}"
+        [id]="date.bookingDate| date: 'ddMMyyyy'"
+    >
+        <div class="day-title" (click)="newSlot(date)">{{ date.bookingDate | date: 'd'}}</div>
+
+        <ng-container *ngIf="date.timeSlots.length">
+            <div class="slots">
+                <ul>
+                    <li *ngFor="let timeSlot of date.timeSlots" [ngClass]="{'slot': true, 'available': timeSlot.who === undefined, 'occupied': timeSlot.who}">
+                        <span class="slot-time">{{ timeSlot.from | date: 'hh:mm'}} - {{ timeSlot.to | date: 'hh:mm'}}</span><mat-icon *ngIf="timeSlot.who === undefined" (click)="removeSlotTime(date, timeSlot)">close</mat-icon>
+                    </li>
+                </ul>
+                <mat-icon (click)="copySlots(date)">content_copy</mat-icon>
+            </div>
+        </ng-container>
+    </div>
+</div>
