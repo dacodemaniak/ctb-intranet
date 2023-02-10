@@ -92,10 +92,10 @@ export class PlaceSlotComponent implements OnInit {
       slots.indexOf(slot),
       1
     );
-    console.log(`After slot was removed : ${JSON.stringify(booking)}`);
+
     this.onUpdate.emit(this.dates);
     // Send to service to remove persistence
-    //this._bookingService
+    this._bookingService.removeSlot(booking);
   }
 
   updateSlot(): void {}
@@ -119,8 +119,6 @@ export class PlaceSlotComponent implements OnInit {
       )
       .subscribe((result: any) => {
         let bookings: BookingModel[];
-
-
 
         if (result) {
           if (result.copyMode.value === 0) {

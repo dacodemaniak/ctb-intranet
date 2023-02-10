@@ -36,7 +36,6 @@ export class BookingService {
             timeSlots: _booking.timeSlots
           }
           const booking: BookingModel = new BookingDeserializer().deserialize(_bookingData);
-          console.log(`Got ${JSON.stringify(booking)} after deserialization`);
           return booking;
         })
       })
