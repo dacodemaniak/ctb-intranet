@@ -6,6 +6,7 @@ import { TimeSlot } from '../../../../models/time-slot';
 import { BookingService } from '../../../../services/booking.service';
 import { CopyModalComponent } from '../../modals/copy-modal/copy-modal.component';
 import { SlotModalComponent } from '../../modals/slot-modal/slot-modal.component';
+import { MonthCalendar } from './../../../../_helpers/calendar/month-calendar';
 
 const DAY_MS = 60 * 60 * 24 * 1000;
 
@@ -17,14 +18,18 @@ const DAY_MS = 60 * 60 * 24 * 1000;
 export class PlaceSlotComponent implements OnInit {
 
   @Input() month: any;
-  @Input() bookingsSet: BookingModel[] = [];
+  @Input() set bookingsSet(_bookingsSet: BookingModel[]) {
+    this.monthCalendar.bookingsSet = _bookingsSet;
+  };
 
   @Output() onUpdate: EventEmitter<BookingModel[]> = new EventEmitter<BookingModel[]>();
   dates: Array<BookingModel>;
-  days = ['Lu','Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'];
+  
   date: Date;
 
   slots: BookingModel[] = [];
+
+  public monthCalendar: MonthCalendar = new MonthCalendar();
 
   constructor(
     private _dialog: MatDialog,
@@ -36,8 +41,9 @@ export class PlaceSlotComponent implements OnInit {
 
   ngOnInit(): void {
     this.date = new Date(new Date().getFullYear(), this.month.index, new Date().getDate());
-
-    this.dates = this.getCalendarDays(this.date);
+    this.monthCalendar.date = new Date(new Date().getFullYear(), this.month.index, new Date().getDate());
+    this.monthCalendar.run();
+    this.dates = this.monthCalendar.bookings;
   }
 
   isSameMonth(date) {
