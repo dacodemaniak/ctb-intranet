@@ -11,10 +11,11 @@ import { PlaceSlotComponent } from './pages/settings/components/place-slot/place
 import { SlotModalComponent } from './pages/settings/modals/slot-modal/slot-modal.component';
 import { MomentModule } from 'ngx-moment';
 import { CopyModalComponent } from './pages/settings/modals/copy-modal/copy-modal.component';
+import { DirectComponent } from './pages/direct/direct.component';
 
 
 @NgModule({
-  declarations: [HomeComponent, SettingsComponent, PlaceSlotComponent, SlotModalComponent, CopyModalComponent],
+  declarations: [HomeComponent, SettingsComponent, PlaceSlotComponent, SlotModalComponent, CopyModalComponent, DirectComponent],
   imports: [
     CommonModule,
     SharedModule,
