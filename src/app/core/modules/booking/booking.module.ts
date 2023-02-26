@@ -12,10 +12,11 @@ import { SlotModalComponent } from './pages/settings/modals/slot-modal/slot-moda
 import { MomentModule } from 'ngx-moment';
 import { CopyModalComponent } from './pages/settings/modals/copy-modal/copy-modal.component';
 import { DirectComponent } from './pages/direct/direct.component';
+import { BookingFormComponent } from './pages/direct/components/booking-form/booking-form.component';
 
 
 @NgModule({
-  declarations: [HomeComponent, SettingsComponent, PlaceSlotComponent, SlotModalComponent, CopyModalComponent, DirectComponent],
+  declarations: [HomeComponent, SettingsComponent, PlaceSlotComponent, SlotModalComponent, CopyModalComponent, DirectComponent, BookingFormComponent],
   imports: [
     CommonModule,
     SharedModule,

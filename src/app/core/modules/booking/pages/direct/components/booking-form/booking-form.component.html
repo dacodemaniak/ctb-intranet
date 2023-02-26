@@ -1,0 +1,50 @@
+<div mat-dialog-content>
+    <form [formGroup]="form">
+        <div class="row">
+            <mat-form-field class="col xs12 m6">
+                <input matInput formControlName="firstName" placeholder="Prénom">
+                <mat-error *ngIf="c['firstName'].touched && c['firstName'].errors">
+                    Le prénom est obligatoire
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="col xs12 m6">
+                <input matInput formControlName="lastName" placeholder="Nom">
+                <mat-error *ngIf="c['lastName'].touched && c['lastName'].errors">
+                    Le nom est obligatoire
+                </mat-error>
+            </mat-form-field>
+        </div>
+
+        <div class="row">
+            <mat-form-field class="col xs12 m6">
+                <input matInput formControlName="email" placeholder="E-Mail">
+                <mat-error *ngIf="c['email'].touched && c['email'].errors">
+                    L'e-mail est obligatoire
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="col xs12 m6">
+                <input matInput formControlName="phoneNumber" placeholder="Téléphone">
+                <mat-error *ngIf="c['phoneNumber'].touched && c['phoneNumber'].errors">
+                    Le téléphone est obligatoire
+                </mat-error>
+            </mat-form-field>
+        </div>
+
+        <div class="row">
+            <mat-form-field class="col xs12">
+                <input matInput formControlName="comment" placeholder="Commentaires">
+            </mat-form-field>
+        </div>
+
+        <div class="row">
+            <button mat-raised-button color="primary">Enregistrer</button>
+        </div>
+
+    </form>
+</div>
+<div mat-dialog-actions>
+    <button mat-button (click)="onNoClick()">Annuler</button>
+    <button mat-button (click)="onSubmit()" cdkFocusInitial [disabled]="form.invalid">Enregistrer</button>
+</div>
