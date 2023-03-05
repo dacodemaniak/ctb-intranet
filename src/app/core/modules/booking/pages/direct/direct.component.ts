@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs/operators';
 import { BookingModel } from '../../models/booking-model';
+import { TimeSlot } from '../../models/time-slot';
 import { BookingService } from '../../services/booking.service';
 import { MonthCalendar } from '../../_helpers/calendar/month-calendar';
 import { BookingFormComponent } from './components/booking-form/booking-form.component';
@@ -37,18 +38,27 @@ export class DirectComponent implements OnInit {
       });
   }
 
-  public placeBooking(bookingSlot: BookingModel) {
+  public placeBooking(bookingSlot: BookingModel, timeSlot: TimeSlot) {
     const bookingClone: BookingModel = bookingSlot.clone();
-    
+    const timeSlotClone: TimeSlot = timeSlot.clone();
     const dialogRef = this._dialog.open(
       BookingFormComponent,
       {
         width: '250px',
         data: {
-          booking: bookingClone
+          booking: bookingClone,
+          timeSlot: timeSlotClone
         },
         disableClose: true
       }
     );
+
+    dialogRef.afterClosed()
+      .pipe(
+        take(1)
+      )
+      .subscribe((result: any) => {
+        console.log(`After closed : ${JSON.stringify(result)}`);
+      })
   }
 }

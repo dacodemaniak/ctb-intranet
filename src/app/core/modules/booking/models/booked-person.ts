@@ -21,6 +21,9 @@ export class BookedPerson {
     })
     private _phoneNumber: string = '';
 
+    @Expose()
+    private _comments: string = '';
+
     @Expose({
         name: 'isConfirmed'
     })
@@ -56,6 +59,14 @@ export class BookedPerson {
     
     set phoneNumber(val: string) {
       this._phoneNumber = val
+    }
+    
+    set comments(val: string) {
+      this._comments = val;
+    }
+
+    get comments(): string {
+      return this._comments;
     }
     
     get isConfirmed() {

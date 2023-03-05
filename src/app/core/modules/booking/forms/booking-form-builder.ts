@@ -20,7 +20,7 @@ export class BookingFormBuilder {
             control: new FormControl(),
             validators: [Validators.required]
         }],
-        ['comment', {
+        ['comments', {
             control: new FormControl()
         }]        
     ]);

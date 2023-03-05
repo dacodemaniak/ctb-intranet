@@ -27,7 +27,7 @@
             <div class="slots">
                 <ul>
                     <li *ngFor="let timeSlot of booking.timeSlots" [ngClass]="{'slot': true, 'available': timeSlot.who === undefined, 'occupied': timeSlot.who}">
-                        <span class="slot-time">{{ timeSlot.from | date: 'hh:mm'}} - {{ timeSlot.to | date: 'hh:mm'}}</span><mat-icon *ngIf="timeSlot.who === undefined" (click)="placeBooking(booking)">add</mat-icon>
+                        <span class="slot-time">{{ timeSlot.from | date: 'hh:mm'}} - {{ timeSlot.to | date: 'hh:mm'}}</span><mat-icon *ngIf="timeSlot.who === undefined" (click)="placeBooking(booking, timeSlot)">add</mat-icon>
                     </li>
                 </ul>
             </div>
