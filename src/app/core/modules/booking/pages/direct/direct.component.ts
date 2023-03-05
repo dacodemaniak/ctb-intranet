@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs/operators';
 import { BookingModel } from '../../models/booking-model';
 import { BookingService } from '../../services/booking.service';
 import { MonthCalendar } from '../../_helpers/calendar/month-calendar';
+import { BookingFormComponent } from './components/booking-form/booking-form.component';
 
 @Component({
   selector: 'app-direct',
@@ -17,7 +19,8 @@ export class DirectComponent implements OnInit {
   date: Date;
   
   constructor(
-    private bookingService: BookingService
+    private bookingService: BookingService,
+    private _dialog: MatDialog,
   ) { }
 
   ngOnInit(): void {
@@ -35,6 +38,17 @@ export class DirectComponent implements OnInit {
   }
 
   public placeBooking(bookingSlot: BookingModel) {
-    console.log('Place a Booking');
+    const bookingClone: BookingModel = bookingSlot.clone();
+    
+    const dialogRef = this._dialog.open(
+      BookingFormComponent,
+      {
+        width: '250px',
+        data: {
+          booking: bookingClone
+        },
+        disableClose: true
+      }
+    );
   }
 }
