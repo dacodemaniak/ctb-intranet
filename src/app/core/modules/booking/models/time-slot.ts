@@ -46,11 +46,16 @@ export class TimeSlot {
       this._who = val
     }
 
-    clone(): TimeSlot {
+    clone(deep: boolean = true): TimeSlot {
       const clone: TimeSlot = new TimeSlot();
       clone._from = this._from;
       clone._to = this._to;
-      clone._who = this._who;
+      if (deep) {
+        clone._who = this._who;
+      } else {
+        clone._who = undefined
+      }
+      
       return clone;
     }
 

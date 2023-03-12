@@ -139,7 +139,7 @@ export class PlaceSlotComponent implements OnInit {
             );
           }
           bookings.forEach((booking: BookingModel) => {
-            const timeSlots: TimeSlot[] = selectedBooking.timeSlots.map((timeSlot: TimeSlot) => timeSlot.clone());
+            const timeSlots: TimeSlot[] = selectedBooking.timeSlots.map((timeSlot: TimeSlot) => timeSlot.clone(false));
             booking.timeSlots = timeSlots;
             this.dates.splice(
               this.dates.findIndex((theBooking: BookingModel) => theBooking.bookingDate === booking.bookingDate),
