@@ -1,0 +1,105 @@
+$border-color: rgba(164, 196, 75, 1);
+$std-color: #fff;
+
+div {
+    &.month-picker {
+        display: flex;
+        div {
+            flex: 1;
+            display: flex;
+            &.previous-month {
+                justify-content: flex-start;
+            }
+            &.current-month {
+                text-align: center;
+                align-items: center;
+            }
+
+            &.next-month {
+                justify-content: flex-end;
+            }
+        }
+    }
+    &.days {
+        display: flex;
+        div {
+            &.day {
+                width: calc(100% / 7);
+                text-align: center;
+                color: $std-color;
+                background-color: darken($border-color, 20%);
+                border-width: 1px;
+                border-color: $border-color;
+                border-style: solid;
+            }
+        }
+    }
+    &.calendar {
+        display: flex;
+        flex-wrap: wrap;
+        div {
+            &.date {
+                width: calc(100% / 7 - 2px);
+                border-width: 1px;
+                border-color: $border-color;
+                border-style: solid;
+                min-height: 100px;
+                height: auto;
+
+                &.disabled {
+                    color: #ccc;
+                    cursor: not-allowed;
+                    div {
+                        &.day-title {
+                            background-color: darken($border-color, 30%);
+                            cursor: not-allowed;
+                        }
+                    }
+                }
+
+                div {
+                    &.day-title {
+                        background-color: $border-color;
+                        cursor: pointer;
+                        text-align: center;
+                        color: $std-color;
+                    }
+                }
+
+                div {
+                    &.slots {
+                        ul {
+                            list-style-type: none;
+                            margin: 0;
+                            padding: 0;
+
+                            li {
+                                width: 100%;
+                                background-color: lighten($border-color, 20%);
+                                color: $std-color;
+
+                                &.occupied {
+                                    background-color: rgba(200, 10, 10, 1);
+                                    border-color: rgba(210, 10, 10);
+                                }
+
+                                &.slot {
+                                    span {
+                                        &.slot-time {
+                                            display: inline-block;
+                                            width: 80%;
+
+                                            .mat-icon {
+                                                cursor: pointer;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

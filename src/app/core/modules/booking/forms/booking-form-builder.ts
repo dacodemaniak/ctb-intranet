@@ -4,16 +4,25 @@ import * as moment from 'moment';
 export class BookingFormBuilder {
     private _form: FormGroup = new FormGroup({});
     private _controls: Map<string, any> = new Map<string, any>([
-        ['from', {
+        ['lastName', {
             control: new FormControl(),
             validators: [Validators.required],
-            default: moment()
         }],
-        ['to', {
+        ['firstName', {
             control: new FormControl(),
             validators: [Validators.required],
-            default: moment()
-        }]
+        }],
+        ['phoneNumber', {
+            control: new FormControl(),
+            validators: [Validators.required]
+        }],
+        ['email', {
+            control: new FormControl(),
+            validators: [Validators.required]
+        }],
+        ['comments', {
+            control: new FormControl()
+        }]        
     ]);
 
     public build(): FormGroup {

@@ -1,11 +1,12 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
+import { Observable, of, Subscription } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 import { BookingSettingDto } from '../dto/booking-setting-dto';
 import { BookingModel } from '../models/booking-model';
 import { BookingDeserializer } from './../_helpers/booking-deserializer';
 import { environment } from './../../../../../environments/environment';
+import { instanceToPlain } from 'class-transformer';
 @Injectable({
   providedIn: 'root'
 })
@@ -57,5 +58,17 @@ export class BookingService {
       }
       httpQuery.subscribe();
     }
+  }
+
+  public placeBooking(booking: BookingModel): Observable<any> {
+    return this._httpClient.put<BookingModel>(
+      `${environment.api}booking`,
+      instanceToPlain(booking),
+      {
+        observe: 'response'
+      }
+    ).pipe(
+      take(1)
+    )
   }
 }
