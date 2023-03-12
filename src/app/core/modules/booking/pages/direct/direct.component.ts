@@ -1,9 +1,11 @@
+import { HttpResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs/operators';
 import { BookingModel } from '../../models/booking-model';
 import { TimeSlot } from '../../models/time-slot';
 import { BookingService } from '../../services/booking.service';
+import { BookingDeserializer } from '../../_helpers/booking-deserializer';
 import { MonthCalendar } from '../../_helpers/calendar/month-calendar';
 import { BookingFormComponent } from './components/booking-form/booking-form.component';
 
@@ -58,7 +60,21 @@ export class DirectComponent implements OnInit {
         take(1)
       )
       .subscribe((result: any) => {
-        console.log(`After closed : ${JSON.stringify(result)}`);
+        this.bookingService.placeBooking(result.booking)
+          .subscribe({
+            next: (response: HttpResponse<any>) => {
+              console.log(`Got a response with a 200`)
+              const _booking: BookingModel = new BookingDeserializer().deserialize(response.body.payload);
+              this.bookings.splice(
+                this.bookings.findIndex((obj: BookingModel) => obj.id === _booking.id),
+                1,
+                _booking
+              );
+            },
+            error: (error: any) => {
+              console.log(`Something went wrong while updating`)
+            }
+          })
       })
   }
 }
