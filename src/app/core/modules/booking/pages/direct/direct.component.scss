@@ -92,6 +92,10 @@ div {
                                             .mat-icon {
                                                 cursor: pointer;
                                             }
+
+                                            &.occupied {
+                                                width: 50%;
+                                            }
                                         }
                                     }
                                 }

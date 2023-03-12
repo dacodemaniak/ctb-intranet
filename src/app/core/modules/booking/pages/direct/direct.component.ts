@@ -26,18 +26,18 @@ export class DirectComponent implements OnInit {
     private _dialog: MatDialog,
   ) { }
 
+  public nextMonth(): void {
+    this.date = this.monthCalendar.nextMonth();
+    this._makeCalendar();
+  }
+
+  public previousMonth(): void {
+    this.date = this.monthCalendar.previousMonth();
+    this._makeCalendar();
+  }
+
   ngOnInit(): void {
-    this.date = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-    this.monthCalendar.date = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-    this.bookingService.getBookings(this.date.getMonth())
-      .pipe(
-        take(1)
-      )
-      .subscribe((bookings: BookingModel[]) => {
-        this.monthCalendar.bookingsSet = bookings;
-        this.monthCalendar.run();
-        this.bookings = this.monthCalendar.bookings;
-      });
+    this._makeCalendar();
   }
 
   public placeBooking(bookingSlot: BookingModel, timeSlot: TimeSlot) {
@@ -76,5 +76,22 @@ export class DirectComponent implements OnInit {
             }
           })
       })
+  }
+
+  private _makeCalendar(): void {
+    if (this.date === undefined) {
+      this.date = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    }
+    
+    this.monthCalendar.date = new Date(this.date.getFullYear(), this.date.getMonth(), this.date.getDate());
+    this.bookingService.getBookings(this.date.getMonth())
+      .pipe(
+        take(1)
+      )
+      .subscribe((bookings: BookingModel[]) => {
+        this.monthCalendar.bookingsSet = bookings;
+        this.monthCalendar.run();
+        this.bookings = this.monthCalendar.bookings;
+      });
   }
 }

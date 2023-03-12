@@ -1,4 +1,5 @@
 import { BookingModel } from "../../models/booking-model";
+import * as moment from 'moment';
 
 export class MonthCalendar {
     private static readonly _DAY_MS = 60 * 60 * 24 * 1000;
@@ -32,6 +33,18 @@ export class MonthCalendar {
     public isPasted(date: Date): boolean {
         const today: number = new Date().getTime();
         return today - date.getTime() < 0;
+    }
+
+    public nextMonth(): Date {
+      const _currentDate: moment.Moment = moment(this._date);
+      _currentDate.add(1, 'month');
+      return _currentDate.toDate();
+    }
+
+    public previousMonth(): Date {
+      const _currentDate: moment.Moment = moment(this._date);
+      _currentDate.add(-1, 'month');
+      return _currentDate.toDate();
     }
 
     public run(): void {
