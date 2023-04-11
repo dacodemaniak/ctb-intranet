@@ -40,6 +40,12 @@ const routes: Routes = [
     loadChildren: './core/modules/user/user.module#UserModule',
   },
   {
+    path: 'booking',
+    loadChildren: () => import('./core/modules/booking/booking.module')
+      .then((m) => m.BookingModule),
+    canActivate: [HasUserGuard, IsAdminGuard]
+  },
+  {
     path: '**',
     redirectTo: 'association'
   }

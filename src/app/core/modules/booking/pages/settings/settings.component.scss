@@ -1,0 +1,15 @@
+mat-chip {
+    &.not-available {
+        background-color: red!important;
+    }
+}
+
+.light-theme {
+  .mat-chip {
+    &.mat-standard-chip {
+        &.not-available {
+            background-color: red;
+        }
+    }
+  }  
+}

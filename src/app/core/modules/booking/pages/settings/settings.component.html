@@ -1,0 +1,41 @@
+<div class="row">
+    <div class="col xs6 m8">
+        <span *ngIf="selectedMonth.length">{{ selectedMonth }} - </span>{{ currentYear }}
+    </div>
+    <div class="col xs6 m4">
+        <button mat-raised-button type="button" color="primary" [disabled]="!canSave" (click)="onSubmit()">Enregistrer</button>
+    </div>
+</div>
+
+<ng-container *ngIf="!isOnEditMode">
+    <div class="row">
+        <div class="col xs6 m4" *ngFor="let month of semester1">
+            <div [ngClass]="{'month-card': true, 'is-selected': false}">
+                <div [ngClass]="{'month-card--header': true, 'is-current': false}">
+                    {{ month.label }}
+                </div>
+                <div class="month-card--content"></div>
+                <div class="month-card--footer">
+                    <mat-icon title="Définir les créneaux" (click)="toggleEditMode(month)">bookmarks</mat-icon>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col xs6 m4" *ngFor="let month of semester2">
+            <div [ngClass]="{'month-card': true, 'is-selected': false}">
+                <div [ngClass]="{'month-card--header': true, 'is-current': false}">
+                    {{ month.label }}
+                </div>
+                <div class="month-card--content"></div>
+                <div class="month-card--footer">
+                    <mat-icon title="Définir les créneaux" (click)="toggleEditMode(month)">bookmarks</mat-icon>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="isOnEditMode">
+    <app-place-slot [month]="currentMonth" [bookingsSet]="bookingsSet" (onUpdate)="placeSlots($event)"></app-place-slot>
+</ng-container>

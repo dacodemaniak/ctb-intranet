@@ -1,0 +1,38 @@
+<div class="month-picker">
+    <div class="previous-month">
+        <mat-icon (click)="previousMonth()">arrow_back</mat-icon>
+    </div>
+
+    <div class="current-month">
+        {{ date | date: 'MM-yyyy'}}
+    </div>
+
+    <div class="next-month">
+        <mat-icon (click)="nextMonth()">arrow_forward</mat-icon>
+    </div>
+</div>
+
+<div class="days">
+    <div class="day" *ngFor="let day of monthCalendar.days">{{ day }}</div>
+</div>
+
+<div class="calendar">
+    <div *ngFor="let booking of bookings"
+        [ngClass]="{'date': true, 'disabled': !monthCalendar.isSameMonth(booking.bookingDate) || monthCalendar.isWeekend(booking.bookingDate)}"
+        [id]="booking.bookingDate| date: 'ddMMyyyy'"
+    >
+        <div class="day-title">{{ booking.bookingDate | date: 'd'}}</div>
+
+        <ng-container *ngIf="booking.timeSlots.length">
+            <div class="slots">
+                <ul>
+                    <li *ngFor="let timeSlot of booking.timeSlots" [ngClass]="{'slot': true, 'available': timeSlot.who === undefined, 'occupied': timeSlot.who}">
+                        <span [ngClass]="{'slot-time': true, 'occupied': timeSlot.who !== undefined}">{{ timeSlot.from | date: 'HH:mm'}} - {{ timeSlot.to | date: 'hh:mm'}}</span>
+                        <span *ngIf="timeSlot.who !== undefined"> {{ timeSlot.who.firstName}} {{ timeSlot.who.lastName }}</span>
+                        <mat-icon *ngIf="timeSlot.who === undefined" (click)="placeBooking(booking, timeSlot)">add</mat-icon>
+                    </li>
+                </ul>
+            </div>
+        </ng-container>
+    </div>
+</div>

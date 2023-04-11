@@ -1,0 +1,19 @@
+<h1>Définir les créneaux pour le {{ slotDate | amDateFormat: 'DD-MM-YYYY' }}</h1>
+<div mat-dialog-content>
+    <div class="row">
+        <mat-form-field appearance="fill">
+            <mat-label>
+                Heure de début
+            </mat-label>
+            <mat-select [(ngModel)]="timeSlot.from" name="from" (ngModelChange)="onTimeSelect($event)">
+                <mat-option *ngFor="let time of times" [value]="time">
+                    {{ time | amLocale: 'fr' | amDateFormat: 'HH:mm' }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+</div>
+<div mat-dialog-actions>
+    <button mat-button (click)="onNoClick()">Annuler</button>
+    <button mat-button [mat-dialog-close]="booking" cdkFocusInitial [disabled]="!isTimeSelected">Enregistrer</button>
+</div>
