@@ -6,6 +6,644 @@
 ## [current]
 
 
+Fix time display
+
+Bump to 1.5.0
+
+Fix hours display
+
+Fix TimeSlot clone method Avoid who was copied if deep is false (default is true)
+
+Update MonthCalendar Add previous and next month view Fix timeSlot clone
+
+Finalize direct booking persistence
+
+Gather Person Give booking full back
+
+Open Booking form Remove submit button (unused in Dialog)
+
+Form builder and rendering
+
+Add calendar with bookings available for a month
+
+Update package.lock after pulling
+
+Refactor calendar Move logic to specific class
+
+Add Direct component Routing to component Card to access from HomePage
+
+Implements remove and patch methods
+
+Implements PATCH and DELETE BookingModel
+
+Update calendar color profile
+
+Fix day - 1 bug Use UTC date to get back correct date
+
+Use clones instead of instances
+
+Implements copy booking date
+
+Move modal to correct folder
+
+Add copy modal component
+
+Add copy icon
+
+Add Button to save slots
+
+Add removeSlot method
+
+Move lists to divs
+
+Place slot from modal
+
+Implements calendar
+
+Add ngxMaterialTimepickerModule
+
+Exports FormsModule To be abble to use ngModel
+
+Add Monthes array
+
+IMPORT momentModule
+
+Add ngx-angular-timepicker package
+
+Implements booking service and dto
+
+Add HttpClientModule as shared
+
+Implements form and dto
+
+Use Moment Adapter
+
+Export ReactiveFormsModule
+
+Move cards to row-col grid Add settings page Routing to settings page
+
+Add title management
+
+Add link to home booking
+
+Fix guards to Booking
+
+Add Home component for Booking
+
+Add lazy loaded route to Booking
+
+Add Booking deserializer
+
+Add Booking models
+
+Add class-transformer dependencies
+
+Add Booking module and router
+
+Bump to 1.4.9
+
+UPDATE : Disable button while report generation
+
+FIX : body sending to api report/action endpoint
+
+FIX : exclude id 3 for modes
+
+FIX : move endpoint to report/action
+
+UPDATE : Call service to load report
+
+UPDATE : implements slide toggle
+
+UPDATE : import FormsModule to access to ngModel
+
+UPDATE : Button to load report
+
+UPDATE : Design mode blocks and selection
+
+UPDATE : row and col arrangement
+
+FIX : Filter and Map Mode
+
+UPDATE : add path to PonctualAction
+
+UPDATE : Move from Model to Type
+
+ADD : Add ModeWrapper type to handle state
+
+ADD : filter all modes from 003
+
+ADD : Stack for Benevole Ponctual report
+
+UPDATE : Add menu entry  Benevole Ponctual report
+
+Bump to 1.4.81
+
+UPDATE : Stats year picker stack
+
+ADD : download method
+
+FIX : correct years retreiving
+
+FIX : route suffix for benevole stats
+
+ADD : option and routing for stats
+
+ADD : years array build
+
+ADD : firstYear method
+
+ADD : StatsYearPicker stack and routing
+
+BUMP 1.4.8
+
+UPDATE : Move reports options to single list
+
+ADD : ReportingService for non ihm reports
+
+UPDATE : Implement download method
+
+UPDATE : Link to download method
+
+UPDATE : Add Report SubMenu without interface design
+
+Bump to 1.4.72
+
+Add border-bottom and odd background color
+
+Remove dump on add Benevole template
+
+Bump to 1.4.7
+
+Implements trancheAge dependency
+
+Implements addTrancheAge method
+
+Move mat-select to simple display
+
+Add age computation
+
+Implements date Change and Input
+
+Add TrancheAge to Benevole model
+
+Add TrancheAge ui component
+
+Bump to 1.4.6
+
+Keep filters on type and mode
+
+Update filtering on Association
+
+PosteService injection
+
+Bump to 1.4.51
+
+Pertinent poste design
+
+Filter associations, modes and types migration
+
+Bump to 1.4.5
+
+Refactor benevole to live search
+
+Add BenevoleSearch component
+
+Add import of SharedModule
+
+Bump to 1.4.41
+
+Fix filtering Orientation by Accueillant
+
+Fix benevole filter strategy
+
+Bump to 1.4.4
+
+Reset filters on page unload
+
+Reset filters on page unload
+
+Bump to 1.4.35
+
+Implements onDestroy to clear filters
+
+Refactor to Object.assign
+
+Just code cosmetic
+
+Bump to 1.4.34
+
+Fix domain deserialization
+
+Refactor to get prescripteurs list
+
+Add findAll method
+
+Refactor to object assign for parameters model
+
+Bump to 1.4.32
+
+Update showDisabled filtering handling
+
+Fix typing for pertinentPoste
+
+Fix types for pertinentPoste
+
+Bump to 1.4.3
+
+Finalize orientation managing
+
+Add progress bar while poste processing
+
+Add slice and button spacing
+
+Refactor deserialize method
+
+Refactor poste loader
+
+Add pertinent poste method
+
+Remove pertinence criterias but mode and type
+
+Update interfaces according parameter model
+
+Add interfaces for Poste
+
+Change Object.assign to specific deserialization
+
+Clean subscribers with take
+
+Update poste display
+
+affectationForm initializer in constructor
+
+Set matching postes as empty at loading
+
+Remove gauge ui
+
+Fix association undefined when twice search
+
+Bump to 1.4.22
+
+Refactor keyword filter to reflect free search
+
+Refactor address updates
+
+Updgrade to 1.4.21
+
+Update list fetching and filter afterward
+
+Bump to 1.4.2
+
+Update filtering strategies at Benevole creation
+
+First to 0 filtered and progress spinner
+
+Guard on signin if remember statued
+
+Add rememberMeProvider
+
+Add user checking method at app start
+
+Store token in localStorage
+
+Add rememberMe control
+
+Bump to 1.4.11
+
+Update byKeyword strategy according backend filtering
+
+Bump to 1.4.1
+
+Remove poor consoles
+
+Add dates : creation and modification controls
+
+Add special handling for dateModification
+
+Add update date model and control
+
+Remove console from address setter
+
+Clean logging
+
+Update address model and address component to authorize city editing
+
+Bump to 1.4.0
+
+Fix orientation by date strategy
+
+Add per date filter strategy for Benevole
+
+Add date filter strategy for Benevoles
+
+Add date form to filter Benevole on entry dates
+
+Add controls to both add and update association
+
+Add controls for adhesion and declaration
+
+Update association model to add adhesion and declaration dates
+
+Upgrade to 1.3.91
+
+Remove progress bars for matchings
+
+Bump to 1.3.9
+
+Add between dates filter
+
+Add between dates form
+
+Remove unused logs
+
+Add dateForm and interface
+
+Add Orientation by Accueillant filtering
+
+Move interface outside implements accueillant strategy
+
+Implements Modes Benevolat filtering
+
+Add used Modes to panel
+
+Fix Accueillant ACL
+
+Bump to 1.3.82
+
+Update BenevoleStrategy to get back Orientations
+
+## [v-userACL]
+
+
+## [v-updateContact]
+
+
+## [v-removeBenevoleDump]
+
+
+Remove dump on add Benevole template
+
+Bump to 1.4.7
+
+Implements trancheAge dependency
+
+Implements addTrancheAge method
+
+Move mat-select to simple display
+
+Add age computation
+
+Implements date Change and Input
+
+Add TrancheAge to Benevole model
+
+Add TrancheAge ui component
+
+Bump to 1.4.6
+
+Keep filters on type and mode
+
+Update filtering on Association
+
+PosteService injection
+
+Bump to 1.4.51
+
+Pertinent poste design
+
+Filter associations, modes and types migration
+
+Bump to 1.4.5
+
+Refactor benevole to live search
+
+Add BenevoleSearch component
+
+Add import of SharedModule
+
+Bump to 1.4.41
+
+Fix filtering Orientation by Accueillant
+
+Fix benevole filter strategy
+
+Bump to 1.4.4
+
+Reset filters on page unload
+
+Reset filters on page unload
+
+Bump to 1.4.35
+
+Implements onDestroy to clear filters
+
+Refactor to Object.assign
+
+Just code cosmetic
+
+Bump to 1.4.34
+
+Fix domain deserialization
+
+## [v-prescripteurList]
+
+
+Refactor to get prescripteurs list
+
+Add findAll method
+
+Refactor to object assign for parameters model
+
+Bump to 1.4.32
+
+Update showDisabled filtering handling
+
+Fix typing for pertinentPoste
+
+Fix types for pertinentPoste
+
+Bump to 1.4.3
+
+Finalize orientation managing
+
+Add progress bar while poste processing
+
+Add slice and button spacing
+
+Refactor deserialize method
+
+Refactor poste loader
+
+Add pertinent poste method
+
+Remove pertinence criterias but mode and type
+
+Update interfaces according parameter model
+
+Add interfaces for Poste
+
+Change Object.assign to specific deserialization
+
+Clean subscribers with take
+
+Update poste display
+
+affectationForm initializer in constructor
+
+Set matching postes as empty at loading
+
+Remove gauge ui
+
+Fix association undefined when twice search
+
+Bump to 1.4.22
+
+Refactor keyword filter to reflect free search
+
+Refactor address updates
+
+Updgrade to 1.4.21
+
+Update list fetching and filter afterward
+
+Bump to 1.4.2
+
+Update filtering strategies at Benevole creation
+
+First to 0 filtered and progress spinner
+
+Guard on signin if remember statued
+
+Add rememberMeProvider
+
+Add user checking method at app start
+
+Store token in localStorage
+
+Add rememberMe control
+
+Bump to 1.4.11
+
+Update byKeyword strategy according backend filtering
+
+Bump to 1.4.1
+
+Remove poor consoles
+
+Add dates : creation and modification controls
+
+Add special handling for dateModification
+
+Add update date model and control
+
+Remove console from address setter
+
+Clean logging
+
+Update address model and address component to authorize city editing
+
+Bump to 1.4.0
+
+Fix orientation by date strategy
+
+Add per date filter strategy for Benevole
+
+Add date filter strategy for Benevoles
+
+Add date form to filter Benevole on entry dates
+
+Add controls to both add and update association
+
+Add controls for adhesion and declaration
+
+Update association model to add adhesion and declaration dates
+
+Upgrade to 1.3.91
+
+Remove progress bars for matchings
+
+Bump to 1.3.9
+
+Add between dates filter
+
+Add between dates form
+
+Remove unused logs
+
+Add dateForm and interface
+
+Add Orientation by Accueillant filtering
+
+Move interface outside implements accueillant strategy
+
+Implements Modes Benevolat filtering
+
+Add used Modes to panel
+
+Fix Accueillant ACL
+
+Bump to 1.3.82
+
+Update BenevoleStrategy to get back Orientations
+
+Update to 1.3.81
+
+Fix Accueillant rights
+
+Update to 1.3.8
+
+Modes and Types filtering
+
+Add Permis and Vehicule filter strategies
+
+Add close button to go back to association list
+
+Add autocomplete on all input fields
+
+Update to 1.3.71
+
+Update specific account configuration
+
+Update to 1.3.61
+
+Update contextual menu from Association Poste
+
+Manage dialog and display back
+
+Update remove poste service : Route to correct action
+
+Update contextual menu
+
+Set styles to inactive postes
+
+Add toggle for showing or hide disabled poste
+
+Upgrade to 1.3.6
+
+Print poste
+
+Print Association
+
+Bump to 1.3.51
+
+Filtering as event
+
+Move poste list to private and transmit map of active filter
+
+Transmit poste list as datasource
+
+Externalize Poste Interface
+
+Filtering layout
+
+Add panel to post list
+
+Add poste panel component
+
+Update ng script
+
+Bump to 1.3.5
+
 Param removing interface and implementation
 
 Param remove dialog component
@@ -25,6 +663,331 @@ Reload authenticated user after browser refresh
 ## [v-paramStatus]
 
 
+## [v-orientation]
+
+
+## [v-byAccFilter]
+
+
+Bump to 1.4.41
+
+Fix filtering Orientation by Accueillant
+
+Fix benevole filter strategy
+
+Bump to 1.4.4
+
+Reset filters on page unload
+
+Reset filters on page unload
+
+Bump to 1.4.35
+
+Implements onDestroy to clear filters
+
+Refactor to Object.assign
+
+Just code cosmetic
+
+Bump to 1.4.34
+
+Fix domain deserialization
+
+Refactor to get prescripteurs list
+
+Add findAll method
+
+Refactor to object assign for parameters model
+
+Bump to 1.4.32
+
+Update showDisabled filtering handling
+
+Fix typing for pertinentPoste
+
+Fix types for pertinentPoste
+
+Bump to 1.4.3
+
+Finalize orientation managing
+
+Add progress bar while poste processing
+
+Add slice and button spacing
+
+Refactor deserialize method
+
+Refactor poste loader
+
+Add pertinent poste method
+
+Remove pertinence criterias but mode and type
+
+Update interfaces according parameter model
+
+Add interfaces for Poste
+
+Change Object.assign to specific deserialization
+
+Clean subscribers with take
+
+Update poste display
+
+affectationForm initializer in constructor
+
+Set matching postes as empty at loading
+
+Remove gauge ui
+
+## [v-bugTwiceSearch]
+
+
+## [v-associationUpdate]
+
+
+Fix domain deserialization
+
+Refactor to get prescripteurs list
+
+Add findAll method
+
+Refactor to object assign for parameters model
+
+Bump to 1.4.32
+
+Update showDisabled filtering handling
+
+Fix typing for pertinentPoste
+
+Fix types for pertinentPoste
+
+Bump to 1.4.3
+
+Finalize orientation managing
+
+Add progress bar while poste processing
+
+Add slice and button spacing
+
+Refactor deserialize method
+
+Refactor poste loader
+
+Add pertinent poste method
+
+Remove pertinence criterias but mode and type
+
+Update interfaces according parameter model
+
+Add interfaces for Poste
+
+Change Object.assign to specific deserialization
+
+Clean subscribers with take
+
+Update poste display
+
+affectationForm initializer in constructor
+
+Set matching postes as empty at loading
+
+Remove gauge ui
+
+Fix association undefined when twice search
+
+Bump to 1.4.22
+
+Refactor keyword filter to reflect free search
+
+Refactor address updates
+
+Updgrade to 1.4.21
+
+Update list fetching and filter afterward
+
+Bump to 1.4.2
+
+Update filtering strategies at Benevole creation
+
+First to 0 filtered and progress spinner
+
+Guard on signin if remember statued
+
+Add rememberMeProvider
+
+Add user checking method at app start
+
+Store token in localStorage
+
+Add rememberMe control
+
+## [v-associationByKeyword]
+
+
+## [v-assoFreeSearch]
+
+
+Refactor keyword filter to reflect free search
+
+## [v-assoAddress]
+
+
+Refactor address updates
+
+Updgrade to 1.4.21
+
+Update list fetching and filter afterward
+
+Bump to 1.4.2
+
+Update filtering strategies at Benevole creation
+
+First to 0 filtered and progress spinner
+
+Guard on signin if remember statued
+
+Add rememberMeProvider
+
+Add user checking method at app start
+
+Store token in localStorage
+
+Add rememberMe control
+
+Bump to 1.4.11
+
+Update byKeyword strategy according backend filtering
+
+Bump to 1.4.1
+
+Remove poor consoles
+
+Add dates : creation and modification controls
+
+Add special handling for dateModification
+
+Add update date model and control
+
+Remove console from address setter
+
+Clean logging
+
+Update address model and address component to authorize city editing
+
+Bump to 1.4.0
+
+Fix orientation by date strategy
+
+Add per date filter strategy for Benevole
+
+Add date filter strategy for Benevoles
+
+Add date form to filter Benevole on entry dates
+
+Add controls to both add and update association
+
+Add controls for adhesion and declaration
+
+Update association model to add adhesion and declaration dates
+
+Upgrade to 1.3.91
+
+Remove progress bars for matchings
+
+Bump to 1.3.9
+
+Add between dates filter
+
+Add between dates form
+
+Remove unused logs
+
+Add dateForm and interface
+
+Add Orientation by Accueillant filtering
+
+Move interface outside implements accueillant strategy
+
+Implements Modes Benevolat filtering
+
+Add used Modes to panel
+
+Fix Accueillant ACL
+
+Bump to 1.3.82
+
+Update BenevoleStrategy to get back Orientations
+
+Update to 1.3.81
+
+Fix Accueillant rights
+
+Update to 1.3.8
+
+Modes and Types filtering
+
+Add Permis and Vehicule filter strategies
+
+Add close button to go back to association list
+
+Add autocomplete on all input fields
+
+Update to 1.3.71
+
+Update specific account configuration
+
+Update to 1.3.61
+
+Update contextual menu from Association Poste
+
+Manage dialog and display back
+
+Update remove poste service : Route to correct action
+
+Update contextual menu
+
+Set styles to inactive postes
+
+Add toggle for showing or hide disabled poste
+
+Upgrade to 1.3.6
+
+Print poste
+
+Print Association
+
+Bump to 1.3.51
+
+Filtering as event
+
+Move poste list to private and transmit map of active filter
+
+Transmit poste list as datasource
+
+Externalize Poste Interface
+
+Filtering layout
+
+Add panel to post list
+
+Add poste panel component
+
+Update ng script
+
+Bump to 1.3.5
+
+Param removing interface and implementation
+
+Param remove dialog component
+
+Update param services for disabling and removing
+
+Update CHANGELOG to v-1.3.41
+
+Update CHANGELOG
+
+Bump to 1.3.41
+
 ## [v-adminHandling]
 
 
@@ -36,6 +999,598 @@ Update immutable param list as status is toggled
 
 ## [v-adminACL]
 
+
+## [v-accueillantList]
+
+
+Updgrade to 1.4.21
+
+Update list fetching and filter afterward
+
+Bump to 1.4.2
+
+Update filtering strategies at Benevole creation
+
+First to 0 filtered and progress spinner
+
+Guard on signin if remember statued
+
+Add rememberMeProvider
+
+Add user checking method at app start
+
+Store token in localStorage
+
+Add rememberMe control
+
+Bump to 1.4.11
+
+Update byKeyword strategy according backend filtering
+
+Bump to 1.4.1
+
+Remove poor consoles
+
+Add dates : creation and modification controls
+
+Add special handling for dateModification
+
+Add update date model and control
+
+Remove console from address setter
+
+Clean logging
+
+Update address model and address component to authorize city editing
+
+Bump to 1.4.0
+
+Fix orientation by date strategy
+
+Add per date filter strategy for Benevole
+
+Add date filter strategy for Benevoles
+
+Add date form to filter Benevole on entry dates
+
+Add controls to both add and update association
+
+Add controls for adhesion and declaration
+
+Update association model to add adhesion and declaration dates
+
+Upgrade to 1.3.91
+
+Remove progress bars for matchings
+
+Bump to 1.3.9
+
+Add between dates filter
+
+Add between dates form
+
+Remove unused logs
+
+Add dateForm and interface
+
+Add Orientation by Accueillant filtering
+
+Move interface outside implements accueillant strategy
+
+Implements Modes Benevolat filtering
+
+Add used Modes to panel
+
+## [v-accueillantACL]
+
+
+## [v-1.5.0]
+
+
+Bump to 1.5.0
+
+Fix hours display
+
+Fix TimeSlot clone method Avoid who was copied if deep is false (default is true)
+
+Update MonthCalendar Add previous and next month view Fix timeSlot clone
+
+Finalize direct booking persistence
+
+Gather Person Give booking full back
+
+Open Booking form Remove submit button (unused in Dialog)
+
+Form builder and rendering
+
+Add calendar with bookings available for a month
+
+Update package.lock after pulling
+
+Refactor calendar Move logic to specific class
+
+Add Direct component Routing to component Card to access from HomePage
+
+Implements remove and patch methods
+
+Implements PATCH and DELETE BookingModel
+
+Update calendar color profile
+
+Fix day - 1 bug Use UTC date to get back correct date
+
+Use clones instead of instances
+
+Implements copy booking date
+
+Move modal to correct folder
+
+Add copy modal component
+
+Add copy icon
+
+Add Button to save slots
+
+Add removeSlot method
+
+Move lists to divs
+
+Place slot from modal
+
+Implements calendar
+
+Add ngxMaterialTimepickerModule
+
+Exports FormsModule To be abble to use ngModel
+
+Add Monthes array
+
+IMPORT momentModule
+
+Add ngx-angular-timepicker package
+
+Implements booking service and dto
+
+Add HttpClientModule as shared
+
+Implements form and dto
+
+Use Moment Adapter
+
+Export ReactiveFormsModule
+
+Move cards to row-col grid Add settings page Routing to settings page
+
+Add title management
+
+Add link to home booking
+
+Fix guards to Booking
+
+Add Home component for Booking
+
+Add lazy loaded route to Booking
+
+Add Booking deserializer
+
+Add Booking models
+
+Add class-transformer dependencies
+
+Add Booking module and router
+
+## [v-1.4.9]
+
+
+Bump to 1.4.9
+
+UPDATE : Disable button while report generation
+
+FIX : body sending to api report/action endpoint
+
+FIX : exclude id 3 for modes
+
+FIX : move endpoint to report/action
+
+UPDATE : Call service to load report
+
+UPDATE : implements slide toggle
+
+UPDATE : import FormsModule to access to ngModel
+
+UPDATE : Button to load report
+
+UPDATE : Design mode blocks and selection
+
+UPDATE : row and col arrangement
+
+FIX : Filter and Map Mode
+
+UPDATE : add path to PonctualAction
+
+UPDATE : Move from Model to Type
+
+ADD : Add ModeWrapper type to handle state
+
+ADD : filter all modes from 003
+
+ADD : Stack for Benevole Ponctual report
+
+UPDATE : Add menu entry  Benevole Ponctual report
+
+## [v-1.4.81]
+
+
+Bump to 1.4.81
+
+UPDATE : Stats year picker stack
+
+ADD : download method
+
+FIX : correct years retreiving
+
+FIX : route suffix for benevole stats
+
+ADD : option and routing for stats
+
+ADD : years array build
+
+ADD : firstYear method
+
+ADD : StatsYearPicker stack and routing
+
+## [v-1.4.8]
+
+
+BUMP 1.4.8
+
+UPDATE : Move reports options to single list
+
+ADD : ReportingService for non ihm reports
+
+UPDATE : Implement download method
+
+UPDATE : Link to download method
+
+UPDATE : Add Report SubMenu without interface design
+
+## [v-1.4.72]
+
+
+Bump to 1.4.72
+
+Add border-bottom and odd background color
+
+Remove dump on add Benevole template
+
+## [v-1.4.7]
+
+
+Bump to 1.4.7
+
+Implements trancheAge dependency
+
+Implements addTrancheAge method
+
+Move mat-select to simple display
+
+Add age computation
+
+Implements date Change and Input
+
+Add TrancheAge to Benevole model
+
+Add TrancheAge ui component
+
+## [v-1.4.6]
+
+
+Bump to 1.4.6
+
+Keep filters on type and mode
+
+Update filtering on Association
+
+PosteService injection
+
+## [v-1.4.51]
+
+
+Bump to 1.4.51
+
+Pertinent poste design
+
+Filter associations, modes and types migration
+
+## [v-1.4.5]
+
+
+Bump to 1.4.5
+
+Refactor benevole to live search
+
+Add BenevoleSearch component
+
+Add import of SharedModule
+
+Bump to 1.4.41
+
+Fix filtering Orientation by Accueillant
+
+Fix benevole filter strategy
+
+## [v-1.4.4]
+
+
+Bump to 1.4.4
+
+Reset filters on page unload
+
+Reset filters on page unload
+
+## [v-1.4.35]
+
+
+Bump to 1.4.35
+
+Implements onDestroy to clear filters
+
+Refactor to Object.assign
+
+Just code cosmetic
+
+Bump to 1.4.34
+
+Fix domain deserialization
+
+Refactor to get prescripteurs list
+
+Add findAll method
+
+Refactor to object assign for parameters model
+
+## [v-1.4.32]
+
+
+Bump to 1.4.32
+
+Update showDisabled filtering handling
+
+## [v-1.4.31]
+
+
+Fix typing for pertinentPoste
+
+Fix types for pertinentPoste
+
+## [v-1.4.3]
+
+
+Bump to 1.4.3
+
+Finalize orientation managing
+
+Add progress bar while poste processing
+
+Add slice and button spacing
+
+Refactor deserialize method
+
+Refactor poste loader
+
+Add pertinent poste method
+
+Remove pertinence criterias but mode and type
+
+Update interfaces according parameter model
+
+Add interfaces for Poste
+
+Change Object.assign to specific deserialization
+
+Clean subscribers with take
+
+Update poste display
+
+affectationForm initializer in constructor
+
+Set matching postes as empty at loading
+
+Remove gauge ui
+
+Fix association undefined when twice search
+
+## [v-1.4.22]
+
+
+Bump to 1.4.22
+
+Refactor keyword filter to reflect free search
+
+Refactor address updates
+
+Updgrade to 1.4.21
+
+Update list fetching and filter afterward
+
+## [v-1.4.2]
+
+
+Bump to 1.4.2
+
+Update filtering strategies at Benevole creation
+
+First to 0 filtered and progress spinner
+
+Guard on signin if remember statued
+
+Add rememberMeProvider
+
+Add user checking method at app start
+
+Store token in localStorage
+
+Add rememberMe control
+
+Bump to 1.4.11
+
+Update byKeyword strategy according backend filtering
+
+## [v-1.4.1]
+
+
+Bump to 1.4.1
+
+Remove poor consoles
+
+Add dates : creation and modification controls
+
+Add special handling for dateModification
+
+Add update date model and control
+
+Remove console from address setter
+
+Clean logging
+
+Update address model and address component to authorize city editing
+
+## [v-1.4.0]
+
+
+Bump to 1.4.0
+
+Fix orientation by date strategy
+
+Add per date filter strategy for Benevole
+
+Add date filter strategy for Benevoles
+
+Add date form to filter Benevole on entry dates
+
+Add controls to both add and update association
+
+Add controls for adhesion and declaration
+
+Update association model to add adhesion and declaration dates
+
+## [v-1.3.91]
+
+
+Upgrade to 1.3.91
+
+Remove progress bars for matchings
+
+## [v-1.3.9]
+
+
+Bump to 1.3.9
+
+Add between dates filter
+
+Add between dates form
+
+Remove unused logs
+
+Add dateForm and interface
+
+Add Orientation by Accueillant filtering
+
+Move interface outside implements accueillant strategy
+
+Implements Modes Benevolat filtering
+
+Add used Modes to panel
+
+Fix Accueillant ACL
+
+Bump to 1.3.82
+
+Update BenevoleStrategy to get back Orientations
+
+Update to 1.3.81
+
+Fix Accueillant rights
+
+## [v-1.3.8]
+
+
+Update to 1.3.8
+
+Modes and Types filtering
+
+Add Permis and Vehicule filter strategies
+
+Add close button to go back to association list
+
+Add autocomplete on all input fields
+
+## [v-1.3.71]
+
+
+Update to 1.3.71
+
+Update specific account configuration
+
+## [v-1.3.61]
+
+
+Update to 1.3.61
+
+Update contextual menu from Association Poste
+
+Manage dialog and display back
+
+Update remove poste service : Route to correct action
+
+Update contextual menu
+
+Set styles to inactive postes
+
+Add toggle for showing or hide disabled poste
+
+## [v-1.3.6]
+
+
+Upgrade to 1.3.6
+
+Print poste
+
+Print Association
+
+## [v-1.3.51]
+
+
+Bump to 1.3.51
+
+Filtering as event
+
+Move poste list to private and transmit map of active filter
+
+Transmit poste list as datasource
+
+Externalize Poste Interface
+
+Filtering layout
+
+Add panel to post list
+
+Add poste panel component
+
+Update ng script
+
+## [v-1.3.5]
+
+
+Bump to 1.3.5
+
+Param removing interface and implementation
+
+Param remove dialog component
+
+Update param services for disabling and removing
+
+Update CHANGELOG to v-1.3.41
 
 ## [v-1.3.41]
 
