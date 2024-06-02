@@ -6,7 +6,7 @@
     "email": "jla.webprojet@gmail.com"
   },
   "scripts": {
-    "ng": "./node_modules/@angular/cli/bin/ng",
+    "ng": "./node_modules/.bin/ng",
     "start": "ng serve",
     "build": "ng build",
     "test": "ng test",
