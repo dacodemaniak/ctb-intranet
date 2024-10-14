@@ -37,7 +37,7 @@ import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
   imports: [
     CommonModule,
     MatDialogModule,
-    NgxMaterialTimepickerModule.setLocale('fr-FR')
+    NgxMaterialTimepickerModule.setOpts('fr-FR', 'Latn')
   ],
   exports: [
     MatToolbarModule,
