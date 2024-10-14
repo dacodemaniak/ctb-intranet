@@ -46,6 +46,12 @@ const routes: Routes = [
     canActivate: [HasUserGuard, IsAdminGuard]
   },
   {
+    path: 'cms',
+    loadChildren: () => import('./core/modules/cms/cms.module')
+      .then((module) => module.CmsModule),
+    canActivate: [HasUserGuard, IsAdminGuard]
+  },
+  {
     path: '**',
     redirectTo: 'association'
   }

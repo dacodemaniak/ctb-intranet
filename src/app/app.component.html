@@ -53,6 +53,11 @@
           <span [routerLink]="['booking']">Gestion des rendez-vous</span>
         </mat-list-item>
 
+        <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
+          <mat-icon>language</mat-icon>
+          <span [routerLink]="['cms']">Contenus du site web</span>
+        </mat-list-item>
+
         <mat-divider></mat-divider>
 
         <mat-list-item role="listitem" [disabled]="!isAdmin" (click)=closeMenu()>
