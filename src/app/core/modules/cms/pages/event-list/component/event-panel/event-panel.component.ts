@@ -14,16 +14,18 @@ export class EventPanelComponent implements OnInit {
   public user: Observable<UserModel>
   
   constructor(
-    private router: Router,
-    private userService: UserService,
+    private _router: Router,
+    private _userService: UserService,
   ) { }
 
   ngOnInit(): void {
-    this.userService.getUser().then((user: UserModel) => {
+    this._userService.getUser().then((user: UserModel) => {
       this.user = of(user);
     });
   }
 
-  public doAdd(): void {}
+  public doAdd(): void {
+    this._router.navigate(['/','cms','add'])
+  }
 
 }
