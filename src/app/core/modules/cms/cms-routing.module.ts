@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HomeCmsComponent } from './pages/home-cms/home-cms.component';
 import { EventListComponent } from './pages/event-list/event-list.component';
+import { EventHandlerComponent } from './pages/event-handler/event-handler.component';
 
 
 const routes: Routes = [
@@ -13,6 +14,11 @@ const routes: Routes = [
   {
     path: 'events',
     component: EventListComponent,
+    pathMatch: 'full'
+  },
+  {
+    path: 'add',
+    component: EventHandlerComponent,
     pathMatch: 'full'
   }
 ];
