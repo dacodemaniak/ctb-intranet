@@ -8,9 +8,10 @@ import { EventListComponent } from './pages/event-list/event-list.component';
 import { EventPanelComponent } from './pages/event-list/component/event-panel/event-panel.component';
 import { EventHandlerComponent } from './pages/event-handler/event-handler.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
+import { HomeContentComponent } from './pages/home-content/home-content.component';
 
 @NgModule({
-  declarations: [HomeCmsComponent, EventListComponent, EventPanelComponent, EventHandlerComponent],
+  declarations: [HomeCmsComponent, EventListComponent, EventPanelComponent, EventHandlerComponent, HomeContentComponent],
   imports: [
     CommonModule,
     CmsRoutingModule,
