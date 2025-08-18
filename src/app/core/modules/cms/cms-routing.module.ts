@@ -4,6 +4,7 @@ import { HomeCmsComponent } from './pages/home-cms/home-cms.component';
 import { EventListComponent } from './pages/event-list/event-list.component';
 import { EventHandlerComponent } from './pages/event-handler/event-handler.component';
 import { HomeContentComponent } from './pages/home-content/home-content.component';
+import { HomeContentResolver } from './resolver/home-content-resolver';
 
 
 const routes: Routes = [
@@ -15,8 +16,10 @@ const routes: Routes = [
   {
     path: 'home-content',
     component: HomeContentComponent,
-    pathMatch: 'full'
-    // Do a resolver before
+    pathMatch: 'full',
+    resolve: {
+      content: HomeContentResolver
+    }
   },
   {
     path: 'events',
