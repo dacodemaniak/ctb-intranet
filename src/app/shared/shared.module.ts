@@ -4,10 +4,11 @@ import { MaterialModule } from './ui/material/material.module';
 import { BenevoleSearchComponent } from './components/benevole-search/benevole-search.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
+import { DropImageDirective } from './directives/drop-image.directive';
 
 
 @NgModule({
-  declarations: [BenevoleSearchComponent],
+  declarations: [BenevoleSearchComponent, DropImageDirective],
   imports: [
     CommonModule,
     MaterialModule,
@@ -18,7 +19,8 @@ import { HttpClientModule } from '@angular/common/http';
     ReactiveFormsModule,
     FormsModule,
     HttpClientModule,
-    BenevoleSearchComponent
+    BenevoleSearchComponent,
+    DropImageDirective
   ]
 })
 export class SharedModule { }

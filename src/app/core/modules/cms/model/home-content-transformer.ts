@@ -11,12 +11,10 @@ export class HomeContentTransformer {
         const partial: Partial<HomeContentModel> =  {
             date: new Date(this._content.date),
             title: this._content.title,
-            content: this._content.content
+            content: this._content.content,
+            figure: this._content.figure ? this._content.figure.uniqueName : ''
         }
-        if (this._content.figure) {
-            partial.figure!.uniqueName = this._content.figure.uniqueName
-        }
-
+        
         return partial
     }
 }

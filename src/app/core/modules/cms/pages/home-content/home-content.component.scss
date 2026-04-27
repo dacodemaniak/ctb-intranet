@@ -1,0 +1,12 @@
+.drop-zone {
+  border: 2px dashed #ccc;
+  padding: 20px;
+  text-align: center;
+  margin: 10px 0;
+  transition: all 0.3s;
+}
+
+.drop-zone.drag-over {
+  border-color: #4CAF50;
+  background-color: rgba(76, 175, 80, 0.1);
+}

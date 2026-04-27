@@ -1,1 +1,58 @@
-<p>home-content works!</p>
+<ng-container *ngIf="form">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <mat-form-field class="col m6 xs12">
+            <mat-label appRequiredField>
+                Titre
+            </mat-label>
+            <input matInput formControlName="title">
+            <mat-hint align="start">Titre de l'article</mat-hint>
+            <mat-error *ngIf="c['title'].touched && c['title'].errors">
+              <span class="form-error" *ngIf="c['title'].hasError('required')">
+                Le titre ne peut pas être vide
+              </span>
+            </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field class="col m6 xs12">
+            <mat-label appRequiredField>
+                Contenu
+            </mat-label>
+            <textarea matInput formControlName="content"></textarea>
+            <mat-hint align="start">Contenu</mat-hint>
+            <mat-error *ngIf="c['content'].touched && c['content'].errors">
+              <span class="form-error" *ngIf="c['content'].hasError('required')">
+                Le contenu ne peut pas être vide
+              </span>
+            </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <div class="col m6 xs12">
+          <label appRequiredField>Image de l'article</label>
+          <img [src]="filePreview" alt="Aperçu" class="image-preview">
+          <div
+            class="drop-image"
+            appDropImage
+            (droppedImage)="onFileDropped($event)"
+          >
+            <p>Déposez une image ici, ou cliquez pour sélectionner un fichier</p>
+
+            <input
+              type="file"
+              (change)="onFileSelected($event)"
+              accept="image/*"
+              style="display: none;"
+              id="fileInput"
+            />
+
+          </div>
+        </div>
+        </div>
+        <div class="validate">
+            <button mat-raised-button type="submit" color="primary" [disabled]="form.invalid">Valider</button>
+        </div>  
+    </form>
+</ng-container>
